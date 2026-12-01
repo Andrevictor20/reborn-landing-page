@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Reborn — Design tokens v6
+   Uso: importar antes de qualquer folha de componente.
+   Não contém estilos de componente, reset ou layout aplicado.
+   Base: porcelana #f7f5f0 + grafite #111317. Tema único, claro.
+   Contraste medido em 26/11/2026 (WCAG 2.1, fórmula de luminância relativa).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* --- Campo e superfícies ------------------------------------------------ */
+  --reb-field: #f7f5f0;           /* fundo único da página */
+  --reb-field-sunken: #f1ece2;    /* único poço tonal: faixa de números */
+  --reb-surface: #fbfaf7;         /* única superfície elevada (card de apoio) */
+  --reb-veil: rgba(247, 245, 240, 0.82);   /* header em pílula, estado topo */
+  --reb-veil-strong: rgba(247, 245, 240, 0.94); /* header, estado rolado */
+
+  /* --- Tinta -------------------------------------------------------------- */
+  --reb-ink: #111317;             /* 17.07:1 sobre o campo */
+  --reb-ink-2: #5a6070;           /* 5.77:1 — texto secundário, corpo de apoio */
+  --reb-ink-3: #8a5a12;           /* 5.43:1 — rótulos e dados em âmbar escuro */
+  --reb-on-ink: #f7f5f0;          /* 17.07:1 sobre grafite */
+  --reb-ink-hover: #20242b;       /* 14.29:1 com porcelana */
+  --reb-ink-press: #0b0c0e;       /* 17.96:1 com porcelana */
+
+  /* --- Ação --------------------------------------------------------------- */
+  --reb-action: #c2340f;          /* 5.08:1 sobre o campo; 5.54:1 sobre #fff */
+  --reb-action-hover: #a82c0c;    /* 6.36:1 sobre o campo */
+  --reb-action-press: #8f250a;    /* 7.91:1 sobre o campo */
+  --reb-focus: #c2340f;
+
+  /* --- Materiais (nunca texto) -------------------------------------------- */
+  --reb-material-amber: #c97a16;  /* 3.07:1 — só filetes, nós e rim light */
+  --reb-material-fire: #e03e1a;   /* 3.95:1 — só marca gráfica e luz 3D */
+
+  /* --- Linhas ------------------------------------------------------------- */
+  --reb-hairline: rgba(17, 19, 23, 0.12);
+  --reb-hairline-strong: rgba(17, 19, 23, 0.24);
+  --reb-hairline-inverse: rgba(247, 245, 240, 0.18);
+
+  /* --- Tipografia --------------------------------------------------------- */
+  /* Self-hosted em site-v6/assets/fonts/ (fonts.css). Sem Google Fonts. */
+  --reb-font-display: "Archivo", "Archivo Fallback", "Helvetica Neue", Arial, sans-serif;
+  --reb-font-text: "Instrument Sans", "Instrument Sans Fallback", "Helvetica Neue", Arial, sans-serif;
+  --reb-font-mono: "Spline Sans Mono", "Spline Sans Mono Fallback", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* font-stretch equivalente ao eixo wdth do Archivo (62%–125%). */
+  --reb-display-stretch: 112%;
+  --reb-display-stretch-wide: 120%;
+  --reb-weight-regular: 400;
+  --reb-weight-medium: 500;
+  --reb-weight-semibold: 600;
+  --reb-weight-bold: 700;
+
+  --reb-text-2xs: 0.6875rem;      /* 11px — mono, só micro-rótulo */
+  --reb-text-xs: 0.75rem;         /* 12px — mono, piso absoluto */
+  --reb-text-sm: 0.875rem;        /* 14px — meta, links inline */
+  --reb-text-base: 1rem;          /* 16px — UI */
+  --reb-text-md: 1.0625rem;       /* 17px — corpo padrão */
+  --reb-text-lg: 1.125rem;        /* 18px — lead curto */
+  --reb-text-xl: clamp(1.25rem, 1.13rem + 0.4vw, 1.5rem);   /* 20–24 */
+  --reb-text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);      /* 24–32 */
+  --reb-text-3xl: clamp(2rem, 1.55rem + 2.1vw, 3.25rem);    /* 32–52 */
+  /* H1 medido no archivo-latin.woff2 (wdth 112, wght 700, tracking -0.035em):
+     a 84px o par de linhas fecha em 889/891px; 82px é o teto de segurança
+     para 2 linhas numa coluna de 900px. Ver §3 do design-system-v6.md. */
+  --reb-text-4xl: clamp(2.5rem, 1.2rem + 5.4vw, 5.125rem);  /* 40–82 */
+  --reb-text-5xl: clamp(3.25rem, 16.7vw, 15rem);            /* 52–240; wordmark enche 1240px */
+  --reb-measure-h1: 900px;
+
+  --reb-leading-display: 0.94;
+  --reb-leading-heading: 1.02;
+  --reb-leading-snug: 1.15;
+  --reb-leading-body: 1.55;
+  --reb-leading-mono: 1.45;
+
+  --reb-tracking-display: -0.035em;
+  --reb-tracking-heading: -0.025em;
+  --reb-tracking-body: 0;
+  --reb-tracking-mono: 0.08em;
+
+  --reb-measure-head: 24ch;
+  --reb-measure-lead: 48ch;
+  --reb-measure-body: 62ch;
+
+  /* --- Espaço (base 4px) -------------------------------------------------- */
+  --reb-space-1: 0.25rem;
+  --reb-space-2: 0.5rem;
+  --reb-space-3: 0.75rem;
+  --reb-space-4: 1rem;
+  --reb-space-5: 1.5rem;
+  --reb-space-6: 2rem;
+  --reb-space-7: 2.5rem;
+  --reb-space-8: 3rem;
+  --reb-space-9: 4rem;
+  --reb-space-10: 5rem;
+  --reb-space-11: 6rem;
+  --reb-space-12: 8rem;
+
+  /* --- Layout ------------------------------------------------------------- */
+  --reb-container: 1240px;
+  --reb-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --reb-grid-columns: 12;
+  --reb-grid-gap: clamp(1rem, 1.8vw, 1.5rem);
+  --reb-section-y: clamp(4.5rem, 9vw, 8.5rem);
+  --reb-section-head-y: clamp(2.5rem, 5vw, 4.25rem);
+  --reb-header-h: 60px;
+  --reb-header-offset: 16px;
+  --reb-sticky-top: 108px;
+
+  /* --- Raios -------------------------------------------------------------- */
+  --reb-radius-xs: 2px;           /* emblemas, imagens */
+  --reb-radius-sm: 3px;           /* botões */
+  --reb-radius-md: 6px;           /* único card elevado */
+  --reb-radius-lg: 10px;          /* painel de menu mobile */
+  --reb-radius-pill: 999px;       /* só o header */
+
+  /* --- Sombras tingidas (calor, não azul) --------------------------------- */
+  --reb-shadow-1: 0 1px 2px rgba(17, 19, 23, 0.05),
+                  0 10px 28px -18px rgba(46, 36, 20, 0.22);
+  --reb-shadow-2: 0 2px 3px rgba(17, 19, 23, 0.05),
+                  0 28px 56px -32px rgba(46, 36, 20, 0.30);
+  --reb-shadow-header: 0 1px 1px rgba(17, 19, 23, 0.04),
+                       0 16px 40px -28px rgba(46, 36, 20, 0.35);
+  --reb-bevel: inset 0 0 0 1px rgba(255, 255, 255, 0.65),
+               inset 0 1px 0 rgba(255, 255, 255, 0.80);
+
+  /* --- Movimento ---------------------------------------------------------- */
+  --reb-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --reb-dur-1: 120ms;             /* estado de controle */
+  --reb-dur-2: 220ms;             /* hover, menu */
+  --reb-dur-3: 420ms;             /* reveal */
+  --reb-dur-4: 720ms;             /* entrada do hero, wordmark */
+  --reb-stagger: 70ms;
+  --reb-reveal-shift: 14px;
+  --reb-reveal-scale: 0.985;
+
+  /* --- Foco --------------------------------------------------------------- */
+  --reb-focus-width: 2px;
+  --reb-focus-offset: 3px;
+
+  /* --- Textura ------------------------------------------------------------ */
+  --reb-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  --reb-grain-opacity: 0.035;
+
+  /* --- Camadas ------------------------------------------------------------ */
+  --reb-z-raised: 10;
+  --reb-z-sticky: 40;
+  --reb-z-header: 60;
+  --reb-z-menu: 70;
+  --reb-z-skip: 90;
+}
+
+/* Tokens de degradação: nenhum componente precisa de valores próprios. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --reb-dur-1: 1ms;
+    --reb-dur-2: 1ms;
+    --reb-dur-3: 1ms;
+    --reb-dur-4: 1ms;
+    --reb-stagger: 0ms;
+    --reb-reveal-shift: 0px;
+    --reb-reveal-scale: 1;
+  }
+}
+
+/* Reforço de contraste para quem pede mais que o AA. */
+@media (prefers-contrast: more) {
+  :root {
+    --reb-ink-2: #3f4550;
+    --reb-ink-3: #6b450d;
+    --reb-hairline: rgba(17, 19, 23, 0.28);
+    --reb-hairline-strong: rgba(17, 19, 23, 0.48);
+  }
+}
+
+/* Tema escuro suave (grafite/ardósia, sem #000) */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --reb-field: #14171c;
+  --reb-field-sunken: #1a1e25;
+  --reb-surface: #1d222a;
+  --reb-ink: #eef0f3;
+  --reb-ink-2: #b2b8c4;
+  --reb-ink-3: #e0a44a;
+  --reb-action: #ff6b45;
+  --reb-action-hover: #ff8566;
+  --reb-action-press: #ff9c82;
+  --reb-focus: #ff6b45;
+  --reb-ink-hover: #d8dce3;
+  --reb-ink-press: #c2c8d1;
+  --reb-on-ink: #14171c;
+  --reb-hairline: rgba(238, 240, 243, 0.12);
+  --reb-hairline-strong: rgba(238, 240, 243, 0.24);
+  --reb-veil: rgba(20, 23, 28, 0.78);
+  --reb-veil-strong: rgba(20, 23, 28, 0.92);
+  --reb-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.28);
+  --reb-shadow-2: var(--reb-shadow-card);
+  --reb-shadow-header: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --reb-bevel: inset 0 0 0 1px rgba(238, 240, 243, 0.08),
+               inset 0 1px 0 rgba(238, 240, 243, 0.12);
+}
