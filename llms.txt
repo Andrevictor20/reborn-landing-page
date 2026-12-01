@@ -1,0 +1,30 @@
+# Reborn — Equipe de Robótica (MOVIEMA · São Luís, MA)
+
+> A Reborn é uma equipe de robótica estudantil de São Luís (Maranhão, Brasil), vinculada ao IEMA e ao movimento MOVIEMA. Em 2026, conquistou o 1º lugar nacional em Carros Autônomos Pro no FIRA Brasil (Conde, PB) e o 2º lugar em Resgate OMR Up (Nível 4) na 2ª OMR.
+
+## Resumo Rápido
+- **Nome:** Reborn (também registrada em competições como REBORN MOVIEMA e Reborn SLZ 02)
+- **Origem:** São Luís, Maranhão, Brasil
+- **Base institucional:** IEMA (Instituto Estadual de Educação, Ciência e Tecnologia do Maranhão) e movimento MOVIEMA
+- **Apoio nacional (FIRA 2026):** Fundação Sousândrade (FSADU)
+- **Contato oficial / Instagram:** https://www.instagram.com/reborn.iemaslz/
+- **Mensagem direta (patrocínio, parcerias e recrutamento):** https://ig.me/m/reborn.iemaslz
+
+## Projetos na Bancada
+- **Carros Autônomos Pro (1º lugar · FIRA Nacional 2026):** Carro autônomo com visão computacional para leitura de traçado, correção de direção e velocidade em tempo real, chassi modular, controle PID de trajetória, sensoriamento de pista e telemetria embarcada.
+- **Resgate (2º lugar · 2ª OMR 2026, Nível 4):** Robô terrestre para superar obstáculos, rampas e terreno irregular em missões de busca, com tração de alto torque, navegação autônoma e estrutura reforçada.
+- **Drones (Em testes):** Plataforma multirotor em calibração de controladora de voo, estabilidade, telemetria e autonomia de bateria.
+
+## Frentes da Equipe
+1. **Mecânica:** Modelagem CAD, chassi modular, usinagem e estrutura reforçada.
+2. **Eletrônica:** Placas embarcadas, sensores de pista/obstáculos e gerenciamento de energia.
+3. **Software & IA:** Visão computacional, controle PID, navegação autônoma e telemetria.
+4. **Gestão:** Planejamento de temporada, logística de viagens, documentação técnica e patrocínio.
+
+## Trajetória e Resultados Oficiais (Temporada 2026)
+- [2ª OMR — 1ª Etapa On-line (20 abr. 2026)](https://moviema.iema.ma.gov.br/omr/wp-content/uploads/2026/04/Resultado-Final-da-1a-Etapa-On-line-%E2%80%93-2a-OMR-por-NivelCategoria.pdf): Classificação no Nível 4 (Universitário/Garagem) como REBORN MOVIEMA.
+- [2ª OMR — Etapa Presencial (28–29 mai. 2026)](https://moviema.iema.ma.gov.br/omr/wp-content/uploads/2026/06/Resultado-da-Etapa-Presencial-%E2%80%93-2a-OMR-por-NivelCategoria.pdf): 2º lugar em Resgate OMR Up (Nível 4), com vagas para RoboSummit 2026 e MRC Brasil, além de classificação no Sumô.
+- [FIRA Nacional 2026 — Resultado Oficial (20 nov. 2026)](https://www.firabrasil.com/_files/ugd/fb1f15_c33a450e99ff41b784e9733cc8df1d7c.pdf): 1º lugar em Carros Autônomos Pro em Conde (PB), competindo como Reborn SLZ 02.
+
+## Como Apoiar a Equipe
+Empresas, instituições e mentores podem apoiar com **peças e componentes** (sensores, motores, baterias, placas), **inscrições e viagem** ou **usinagem e mentoria técnica**, entrando em contato pelo Instagram [@reborn.iemaslz](https://ig.me/m/reborn.iemaslz).
