@@ -28,4 +28,4 @@ User-agent: PerplexityBot
 Allow: /
 
 # Troque pelo seu domínio definitivo quando publicar na Vercel
-Sitemap: https://reborn-landing-page.vercel.app/sitemap.xml
+Sitemap: https://rebornrobotica.vercel.app/sitemap.xml
