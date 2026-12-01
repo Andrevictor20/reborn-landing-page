@@ -8,6 +8,12 @@
   <meta property="og:title" content="Reborn | 1º lugar em Carros Autônomos Pro no FIRA 2026">
   <meta property="og:description" content="Conquistamos o 1º lugar em Carros Autônomos Pro no FIRA 2026, o 2º em Resgate OMR Up e seguimos com drones em testes. Projetamos, testamos e competimos em São Luís.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="assets/phoenix-rest-dark.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reborn | 1º lugar em Carros Autônomos Pro no FIRA 2026">
+  <meta name="twitter:description" content="Equipe de robótica de São Luís (MA) do movimento MOVIEMA. 1º lugar em Carros Autônomos Pro no FIRA 2026 e 2º em Resgate OMR Up.">
+  <meta name="twitter:image" content="assets/phoenix-rest-dark.webp">
   <meta name="theme-color" content="#14171c" id="meta-theme-color">
   <link rel="icon" type="image/jpeg" href="assets/instagram-avatar-source.jpg">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
@@ -23,9 +29,9 @@
       } catch (error) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/fonts.css?v=28">
-  <link rel="stylesheet" href="assets/tokens-v6.css?v=28">
-  <link rel="stylesheet" href="assets/styles.css?v=28">
+  <link rel="stylesheet" href="assets/fonts.css?v=29">
+  <link rel="stylesheet" href="assets/tokens-v6.css?v=29">
+  <link rel="stylesheet" href="assets/styles.css?v=29">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,12 +59,13 @@
 
   <header class="site-header" id="site-header">
     <div class="header-pill">
-      <a class="brand" href="#inicio" aria-label="Reborn, início">
-        <img src="assets/instagram-avatar-source.jpg" alt="Emblema da Reborn" width="32" height="32" decoding="async">
+      <a class="brand" href="#inicio">
+        <img src="assets/instagram-avatar-source.jpg" alt="" width="32" height="32" decoding="async">
         <span class="brand-text">
           <strong>REBORN</strong>
           <small>MOVIEMA · SLZ/MA</small>
         </span>
+        <span class="sr-only"> — voltar ao início</span>
       </a>
 
       <nav id="nav-principal" class="header-nav" aria-label="Navegação principal">
@@ -107,15 +114,18 @@
     <!-- 1. HERO -->
     <section id="inicio" class="hero">
       <canvas id="hero-ashes" class="hero-ashes" aria-hidden="true"></canvas>
-      <div class="intro-stage" id="intro-stage" aria-hidden="true" hidden>
-        <video id="intro-video" class="intro-video" muted playsinline preload="auto" aria-hidden="true"
+      <div class="intro-stage" id="intro-stage" role="region" aria-label="Abertura animada" hidden>
+        <video id="intro-video" class="intro-video" muted playsinline preload="metadata" aria-hidden="true"
           data-src-dark="assets/phoenix-intro-dark.mp4" data-src-light="assets/phoenix-intro-light.mp4"></video>
-        <div class="intro-brand">
+        <div class="intro-brand" aria-hidden="true">
           <img class="intro-logo" src="assets/instagram-avatar-source.jpg" alt="" width="64" height="64" decoding="async">
           <span class="intro-wordmark">REBORN</span>
           <span class="intro-sub">MOVIEMA · SÃO LUÍS, MA</span>
-          <div class="intro-progress" aria-hidden="true"><span></span></div>
+          <div class="intro-progress"><span></span></div>
         </div>
+        <button type="button" id="intro-skip" class="intro-skip" aria-label="Pular animação de abertura">
+          Pular intro
+        </button>
       </div>
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -295,11 +305,31 @@
           <p class="section-lead">Nossa bancada reúne estudantes de São Luís divididos entre projeto mecânico, eletrônica embarcada, software com visão computacional e gestão.</p>
         </div>
 
-        <div class="team-empty">
-          <img src="assets/instagram-avatar-source.jpg" alt="Emblema da Reborn" width="64" height="64" decoding="async">
-          <div class="team-empty-copy">
-            <h3>Quatro frentes na nossa bancada</h3>
-            <p>Trabalhamos juntos em Mecânica, Eletrônica, Software/IA e Gestão, da modelagem ao ajuste de pista. No Instagram, compartilhamos nossa rotina de testes, montagem e viagens.</p>
+        <div class="team-pillars">
+          <div class="team-pillars-grid">
+            <article class="team-pillar">
+              <span class="team-pillar-idx">01</span>
+              <h3>Mecânica</h3>
+              <p>Modelagem CAD, chassi modular, usinagem e estrutura reforçada para impacto e pista.</p>
+            </article>
+            <article class="team-pillar">
+              <span class="team-pillar-idx">02</span>
+              <h3>Eletrônica</h3>
+              <p>Placas embarcadas, sensores de pista e obstáculos, gerenciamento de energia e baterias.</p>
+            </article>
+            <article class="team-pillar">
+              <span class="team-pillar-idx">03</span>
+              <h3>Software &amp; IA</h3>
+              <p>Visão computacional, controle PID de trajetória, navegação autônoma e telemetria.</p>
+            </article>
+            <article class="team-pillar">
+              <span class="team-pillar-idx">04</span>
+              <h3>Gestão</h3>
+              <p>Planejamento de temporada, logística de viagens, documentação técnica e parcerias.</p>
+            </article>
+          </div>
+          <div class="team-pillars-foot">
+            <p>Acompanhe nossa rotina de bancada, testes e competições no Instagram.</p>
             <a class="inline-link" href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">
               Ver nosso Instagram<span class="sr-only"> (abre em nova aba)</span>
             </a>
@@ -529,6 +559,6 @@
     </div>
   </footer>
 
-  <script type="module" src="assets/app.js?v=28"></script>
+  <script type="module" src="assets/app.js?v=29"></script>
 </body>
 </html>

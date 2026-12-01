@@ -1,4 +1,4 @@
-// Reborn v6 — Interações, acessibilidade e carregamento sob demanda da fênix 3D
+// Reborn v6 — Interações, acessibilidade e carregamento sob demanda da fênix
 const root = document.documentElement;
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -10,6 +10,7 @@ if (!isReducedMotion()) {
 
 // 0. Tema claro/escuro
 const THEME_KEY = "reborn_theme";
+const INTRO_SEEN_KEY = "reborn_intro_seen";
 const themeMeta = document.getElementById("meta-theme-color");
 const themeButtons = [...document.querySelectorAll("[data-theme-toggle]")];
 const currentTheme = () => (root.dataset.theme === "light" ? "light" : "dark");
@@ -230,87 +231,51 @@ if (!isReducedMotion()) {
   window.addEventListener("resize", requestScrollMetrics, { passive: true });
 }
 
-// 5. Intro de abertura (vídeo 48fps) + Fênix e cinzas no Hero (./phoenix.js)
+// 5. Intro de abertura (1x por sessão + botão Pular) + Fênix e cinzas no Hero (./phoenix.js)
 const introStage = document.getElementById("intro-stage");
 const introVideo = document.getElementById("intro-video");
+const introSkipBtn = document.getElementById("intro-skip");
 const heroAshesCanvas = document.getElementById("hero-ashes");
 const sceneWrap = document.querySelector(".scene-wrap");
 const sceneCanvas = document.getElementById("scene");
 const sceneStatus = document.getElementById("scene-status");
 let phoenixHandle = null;
+let phoenixBooted = false;
 
-const shouldPlayIntro = Boolean(introStage && introVideo && sceneWrap && !isReducedMotion() && !window.location.hash);
-let introDone = !shouldPlayIntro;
-let introTimer = 0;
-
-const finishIntro = () => {
-  if (introDone) return;
-  introDone = true;
-  if (introTimer) {
-    window.clearTimeout(introTimer);
-    introTimer = 0;
-  }
-  window.removeEventListener("scroll", onIntroSkip);
-  window.removeEventListener("pointerdown", onIntroSkip);
-  window.removeEventListener("keydown", onIntroKey);
-  if (introVideo) {
-    introVideo.removeEventListener("ended", finishIntro);
-    introVideo.pause();
-  }
-  if (sceneWrap) sceneWrap.classList.remove("intro-flight");
-  if (introStage) {
-    introStage.classList.add("is-leaving");
-    window.setTimeout(() => {
-      introStage.hidden = true;
-      document.body.classList.remove("intro-active");
-    }, 1150);
-  } else {
-    document.body.classList.remove("intro-active");
+const hasSeenIntro = () => {
+  try {
+    return sessionStorage.getItem(INTRO_SEEN_KEY) === "1";
+  } catch {
+    return false;
   }
 };
 
-function onIntroSkip() { finishIntro(); }
-function onIntroKey(e) {
-  if (e.key === "Escape" || e.key === " " || e.key === "Enter") finishIntro();
-}
-
-if (shouldPlayIntro) {
-  document.body.classList.add("intro-active");
-  introStage.hidden = false;
-  const introSrc = currentTheme() === "light" ? introVideo.dataset.srcLight : introVideo.dataset.srcDark;
-  if (introSrc) {
-    introVideo.src = introSrc;
-    introVideo.load();
-  }
-  introVideo.addEventListener("ended", finishIntro, { once: true });
-  introVideo.play().catch(finishIntro);
-  window.addEventListener("scroll", onIntroSkip, { passive: true, once: true });
-  window.addEventListener("pointerdown", onIntroSkip, { passive: true, once: true });
-  window.addEventListener("keydown", onIntroKey);
-  introTimer = window.setTimeout(finishIntro, 15800);
-}
+const markIntroSeen = () => {
+  try {
+    sessionStorage.setItem(INTRO_SEEN_KEY, "1");
+  } catch {}
+};
 
 const setSceneError = () => {
   if (sceneWrap) sceneWrap.classList.remove("scene-live");
   if (sceneStatus) {
-    sceneStatus.textContent = "A cena 3D não carregou. O conteúdo da página continua abaixo.";
+    sceneStatus.textContent = "A cena visual não carregou. O conteúdo da página continua abaixo.";
   }
   finishIntro();
 };
 
 const bootPhoenix = async () => {
-  if (!sceneCanvas || !sceneWrap) return;
+  if (phoenixBooted || !sceneCanvas || !sceneWrap) return;
+  phoenixBooted = true;
   try {
-    const { initPhoenix } = await import("./phoenix.js?v=28");
+    const { initPhoenix } = await import("./phoenix.js?v=29");
     if (typeof initPhoenix !== "function") {
       setSceneError();
       return;
     }
     phoenixHandle = await initPhoenix(sceneCanvas, {
       reducedMotion: isReducedMotion(),
-      introFlight: false,
       heroAshesCanvas,
-      targetEl: sceneWrap,
       onReady: () => {
         sceneWrap.classList.add("scene-live");
         if (sceneStatus) sceneStatus.textContent = "";
@@ -322,20 +287,101 @@ const bootPhoenix = async () => {
   }
 };
 
-const schedulePhoenix = () => {
-  if (shouldPlayIntro) {
-    bootPhoenix();
-  } else if ("requestIdleCallback" in window) {
-    window.requestIdleCallback(() => { bootPhoenix(); }, { timeout: 1200 });
-  } else {
-    window.setTimeout(bootPhoenix, 120);
-  }
-};
+const shouldPlayIntro = Boolean(
+  introStage && introVideo && sceneWrap && !isReducedMotion() && !window.location.hash && !hasSeenIntro()
+);
+let introDone = !shouldPlayIntro;
+let introTimer = 0;
 
-if (document.readyState === "complete" || shouldPlayIntro) {
-  schedulePhoenix();
+function finishIntro() {
+  if (introDone) return;
+  introDone = true;
+  markIntroSeen();
+
+  if (introTimer) {
+    window.clearTimeout(introTimer);
+    introTimer = 0;
+  }
+  window.removeEventListener("scroll", onIntroSkip);
+  window.removeEventListener("pointerdown", onIntroSkip);
+  window.removeEventListener("keydown", onIntroKey);
+  if (introSkipBtn) introSkipBtn.removeEventListener("click", onIntroSkip);
+  if (introVideo) {
+    introVideo.removeEventListener("ended", finishIntro);
+    introVideo.removeEventListener("timeupdate", onIntroTimeUpdate);
+    introVideo.removeEventListener("loadedmetadata", onIntroMetadata);
+  }
+
+  // Inicia o canvas da fênix somente na transição de saída da intro
+  bootPhoenix();
+
+  if (introStage) {
+    introStage.classList.add("is-leaving");
+    document.body.classList.remove("intro-active");
+    window.setTimeout(() => {
+      if (introVideo) introVideo.pause();
+      introStage.hidden = true;
+    }, 1150);
+  } else {
+    document.body.classList.remove("intro-active");
+  }
+}
+
+function onIntroSkip() {
+  finishIntro();
+}
+
+function onIntroKey(e) {
+  if (e.key === "Escape" || e.key === " " || e.key === "Enter") {
+    e.preventDefault();
+    finishIntro();
+  }
+}
+
+function onIntroMetadata() {
+  if (!introVideo || !Number.isFinite(introVideo.duration) || introVideo.duration <= 0) return;
+  const dur = introVideo.duration;
+  if (introStage) introStage.style.setProperty("--intro-dur", `${dur.toFixed(2)}s`);
+  if (introTimer) window.clearTimeout(introTimer);
+  introTimer = window.setTimeout(finishIntro, Math.round((dur + 0.8) * 1000));
+}
+
+function onIntroTimeUpdate() {
+  if (!introVideo || !Number.isFinite(introVideo.duration) || introVideo.duration < 3) return;
+  // Inicia o crossfade suave ~0.9s antes do final do vídeo (sincronizado com a dissipação das cinzas)
+  if (introVideo.duration - introVideo.currentTime <= 0.9) {
+    finishIntro();
+  }
+}
+
+if (shouldPlayIntro) {
+  document.body.classList.add("intro-active");
+  introStage.hidden = false;
+  const introSrc = currentTheme() === "light" ? introVideo.dataset.srcLight : introVideo.dataset.srcDark;
+  if (introSrc) {
+    introVideo.src = introSrc;
+    introVideo.load();
+  }
+  introVideo.addEventListener("loadedmetadata", onIntroMetadata, { once: true });
+  introVideo.addEventListener("timeupdate", onIntroTimeUpdate);
+  introVideo.addEventListener("ended", finishIntro, { once: true });
+  introVideo.play().catch(finishIntro);
+
+  if (introSkipBtn) introSkipBtn.addEventListener("click", onIntroSkip);
+  window.addEventListener("scroll", onIntroSkip, { passive: true, once: true });
+  window.addEventListener("pointerdown", onIntroSkip, { passive: true, once: true });
+  window.addEventListener("keydown", onIntroKey);
+  introTimer = window.setTimeout(finishIntro, 15800);
 } else {
-  window.addEventListener("load", schedulePhoenix, { once: true });
+  const schedulePhoenix = () => {
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(() => bootPhoenix(), { timeout: 1200 });
+    } else {
+      window.setTimeout(bootPhoenix, 120);
+    }
+  };
+  if (document.readyState === "complete") schedulePhoenix();
+  else window.addEventListener("load", schedulePhoenix, { once: true });
 }
 
 motionQuery.addEventListener("change", (e) => {

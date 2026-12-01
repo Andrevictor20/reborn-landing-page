@@ -65,9 +65,9 @@
   /* H1 medido no archivo-latin.woff2 (wdth 112, wght 700, tracking -0.035em):
      a 84px o par de linhas fecha em 889/891px; 82px é o teto de segurança
      para 2 linhas numa coluna de 900px. Ver §3 do design-system-v6.md. */
-  --reb-text-4xl: clamp(2.5rem, 1.2rem + 5.4vw, 5.125rem);  /* 40–82 */
+  --reb-text-4xl: clamp(2.5rem, 1.1rem + 4.4vw, 4.5rem);    /* 40–72; 2 linhas com respiro antes da fênix */
   --reb-text-5xl: clamp(3.25rem, 16.7vw, 15rem);            /* 52–240; wordmark enche 1240px */
-  --reb-measure-h1: 900px;
+  --reb-measure-h1: 760px;
 
   --reb-leading-display: 0.94;
   --reb-leading-heading: 1.02;
