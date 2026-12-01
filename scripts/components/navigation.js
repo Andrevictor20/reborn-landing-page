@@ -1,0 +1,105 @@
+// Navegação: header rolado, scroll-spy (header + trilho lateral) e menu mobile acessível
+export function initNavigation() {
+  const header = document.getElementById("site-header");
+  const navLinks = [...document.querySelectorAll(".header-nav a[href^='#']")];
+  const railItems = [...document.querySelectorAll(".rail-nav li[data-rail]")];
+
+  const syncHeader = () => {
+    if (!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY >= 8);
+  };
+  syncHeader();
+  window.addEventListener("scroll", syncHeader, { passive: true });
+
+  const setActiveSection = (sectionId) => {
+    navLinks.forEach((link) => {
+      link.classList.toggle("is-current", link.getAttribute("href") === `#${sectionId}`);
+    });
+    railItems.forEach((item) => {
+      item.classList.toggle("is-active", item.dataset.rail === sectionId);
+    });
+  };
+
+  if ("IntersectionObserver" in window) {
+    const trackedSections = ["inicio", "projetos", "equipe", "trajetoria", "patrocinio"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (trackedSections.length) {
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              setActiveSection(entry.target.id);
+            }
+          }
+        },
+        { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+      );
+      trackedSections.forEach((sec) => sectionObserver.observe(sec));
+    }
+  }
+
+  // Menu mobile com foco preso e Esc
+  const menuToggle = document.querySelector(".menu-toggle");
+  const mobileMenu = document.getElementById("mobile-menu");
+  if (!menuToggle || !mobileMenu) return;
+
+  const getFocusables = () =>
+    [...mobileMenu.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+
+  const closeMenu = (restoreFocus = false) => {
+    mobileMenu.hidden = true;
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir menu");
+    document.body.style.overflow = "";
+    if (restoreFocus) menuToggle.focus();
+  };
+
+  const openMenu = () => {
+    mobileMenu.hidden = false;
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Fechar menu");
+    document.body.style.overflow = "hidden";
+    const first = getFocusables()[0];
+    if (first) first.focus();
+  };
+
+  menuToggle.addEventListener("click", () => {
+    if (mobileMenu.hidden) openMenu();
+    else closeMenu(false);
+  });
+
+  mobileMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => closeMenu(false));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (mobileMenu.hidden) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeMenu(true);
+      return;
+    }
+    if (e.key === "Tab") {
+      const items = getFocusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (mobileMenu.hidden) return;
+    if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+      closeMenu(false);
+    }
+  });
+}

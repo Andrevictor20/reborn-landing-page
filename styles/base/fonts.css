@@ -1,11 +1,12 @@
-/* Reborn v6 — fontes self-hosted (OFL 1.1).
+/* Hallmark · built: the project · redesign: polish · modes: light+dark */
+/* Reborn v7 — fontes self-hosted (OFL 1.1).
    Archivo (display, eixos wdth/wght) + Instrument Sans (texto) + Spline Sans Mono (labels).
    Licenças em assets/fonts/OFL-*.txt. Fallbacks com métricas medidas para evitar CLS. */
 
 /* ---------- Archivo: display ---------- */
 @font-face {
   font-family: "Archivo";
-  src: url("fonts/archivo-latin.woff2") format("woff2");
+  src: url("../../assets/fonts/archivo-latin.woff2") format("woff2");
   font-weight: 100 900;
   font-stretch: 62% 125%;
   font-style: normal;
@@ -14,7 +15,7 @@
 }
 @font-face {
   font-family: "Archivo";
-  src: url("fonts/archivo-latin-ext.woff2") format("woff2");
+  src: url("../../assets/fonts/archivo-latin-ext.woff2") format("woff2");
   font-weight: 100 900;
   font-stretch: 62% 125%;
   font-style: normal;
@@ -25,7 +26,7 @@
 /* ---------- Instrument Sans: texto ---------- */
 @font-face {
   font-family: "Instrument Sans";
-  src: url("fonts/instrument-sans-latin.woff2") format("woff2");
+  src: url("../../assets/fonts/instrument-sans-latin.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -33,7 +34,7 @@
 }
 @font-face {
   font-family: "Instrument Sans";
-  src: url("fonts/instrument-sans-latin-ext.woff2") format("woff2");
+  src: url("../../assets/fonts/instrument-sans-latin-ext.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -43,7 +44,7 @@
 /* ---------- Spline Sans Mono: labels ---------- */
 @font-face {
   font-family: "Spline Sans Mono";
-  src: url("fonts/spline-sans-mono-latin.woff2") format("woff2");
+  src: url("../../assets/fonts/spline-sans-mono-latin.woff2") format("woff2");
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
@@ -51,7 +52,7 @@
 }
 @font-face {
   font-family: "Spline Sans Mono";
-  src: url("fonts/spline-sans-mono-latin-ext.woff2") format("woff2");
+  src: url("../../assets/fonts/spline-sans-mono-latin-ext.woff2") format("woff2");
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;

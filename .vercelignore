@@ -1,0 +1,15 @@
+# Arquivos e pastas que nunca devem entrar no deploy estático da Vercel
+.git
+.gitignore
+.vercel
+.agents
+.env
+.env.*
+docs
+security-audit-skill-main
+skills-lock.json
+Generated Video*.mp4
+node_modules
+*.log
+.DS_Store
+Thumbs.db

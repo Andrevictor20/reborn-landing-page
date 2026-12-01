@@ -1,6 +1,12 @@
 # Vídeos brutos / arquivos de origem não utilizados no site (evita bloat no Git e Vercel)
 Generated Video*.mp4
 
+# Tooling local de agentes, auditoria e arquivo bruto de referência (não faz parte do site público)
+.agents/
+docs/
+security-audit-skill-main/
+skills-lock.json
+
 # Dependências e builds
 node_modules/
 dist/

@@ -1,0 +1,114 @@
+/* ---------- 7. Recrutamento unificado (faixa full-bleed integrada, sem caixa cinza) ---------- */
+.join-section {
+  padding-block: clamp(56px, 7vw, 96px);
+  position: relative;
+  background: linear-gradient(180deg, var(--reb-field-sunken) 0%, var(--reb-field) 100%);
+  border-top: 1px solid var(--reb-hairline);
+}
+.join-banner {
+  position: relative;
+  border-radius: 0;
+  background: transparent;
+  color: var(--reb-ink);
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.join-banner::before { display: none; }
+.join-banner-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--reb-grid-gap);
+  align-items: center;
+  padding: 0;
+}
+.join-banner-copy {
+  grid-column: 1 / 8;
+  display: flex;
+  flex-direction: column;
+  gap: var(--reb-space-4);
+}
+.join-banner-copy h2 {
+  max-inline-size: 16ch;
+}
+.join-lead {
+  font-size: var(--reb-text-lg);
+  line-height: 1.55;
+  color: var(--reb-ink-2);
+  max-inline-size: 54ch;
+  text-wrap: pretty;
+}
+.join-motto {
+  margin-top: var(--reb-space-2);
+  padding-top: var(--reb-space-4);
+  border-top: 1px solid var(--reb-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 20px;
+}
+.join-motto-quote {
+  font-family: var(--reb-font-display);
+  font-size: clamp(1.1875rem, 1.5vw, 1.5rem);
+  font-weight: var(--reb-weight-semibold);
+  letter-spacing: -0.02em;
+  color: var(--reb-ink);
+}
+.join-motto-call {
+  font-family: var(--reb-font-text);
+  font-size: var(--reb-text-sm);
+  font-weight: var(--reb-weight-semibold);
+  letter-spacing: 0;
+  color: var(--reb-action);
+}
+
+.join-action-panel {
+  grid-column: 8 / 13;
+  padding: 4px 0 4px clamp(20px, 2.8vw, 36px);
+  border-left: 1px solid var(--reb-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.join-action-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--reb-hairline);
+  font-family: var(--reb-font-text);
+  font-size: 0.8125rem;
+  font-weight: var(--reb-weight-medium);
+  letter-spacing: 0;
+}
+.join-action-status { color: var(--reb-ink); display: inline-flex; align-items: center; font-weight: var(--reb-weight-semibold); }
+.join-action-code { color: var(--reb-ink-3); }
+.join-action-note {
+  font-size: var(--reb-text-sm);
+  line-height: 1.55;
+  color: var(--reb-ink-2);
+}
+.join-action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.join-action-buttons .btn-primary,
+.join-action-buttons .btn-ghost {
+  width: 100%;
+}
+.join-action-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--reb-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--reb-font-text);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  color: var(--reb-ink-2);
+}

@@ -1,0 +1,46 @@
+/* ---------- Controles e botões ---------- */
+.btn-primary, .btn-quiet, .btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: var(--reb-font-text); font-weight: var(--reb-weight-semibold);
+  text-decoration: none; border-radius: var(--reb-radius-sm);
+  white-space: nowrap;
+  transition: background var(--reb-dur-2) var(--reb-ease), color var(--reb-dur-2) var(--reb-ease), border-color var(--reb-dur-2) var(--reb-ease), transform var(--reb-dur-1) var(--reb-ease), box-shadow var(--reb-dur-2) var(--reb-ease);
+}
+.btn-primary:disabled, .btn-quiet:disabled, .btn-ghost:disabled,
+[aria-disabled="true"] {
+  opacity: 0.48;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.btn-primary {
+  height: 54px; padding: 0 26px; font-size: 0.9375rem;
+  background: var(--reb-ink); color: var(--reb-on-ink);
+  box-shadow: var(--reb-shadow-btn);
+}
+.btn-primary:active { background: var(--reb-ink-press); transform: translateY(1px); }
+.btn-arrow { width: 18px; height: 18px; transition: transform var(--reb-dur-2) var(--reb-ease-spring); }
+.btn-ghost {
+  height: 54px; padding: 0 22px; font-size: 0.9375rem; font-weight: var(--reb-weight-medium);
+  color: var(--reb-ink); background: transparent;
+  border: 1px solid var(--reb-hairline-strong);
+}
+.btn-quiet {
+  height: 40px; padding: 0 14px; font-size: var(--reb-text-sm); font-weight: var(--reb-weight-medium);
+  color: var(--reb-ink); border: 1px solid var(--reb-hairline-strong); background: transparent;
+}
+.btn-quiet:active { background: var(--reb-ink-press); color: var(--reb-on-ink); }
+.inline-link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 24px;
+  font-size: var(--reb-text-sm); font-weight: var(--reb-weight-medium); color: var(--reb-action);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+  transition: color var(--reb-dur-1) var(--reb-ease), text-decoration-thickness var(--reb-dur-1) var(--reb-ease);
+}
+.inline-link:active { color: var(--reb-action-press); }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { background: var(--reb-ink-hover); transform: translateY(-1px); box-shadow: var(--reb-shadow-btn-hover); }
+  .btn-primary:hover .btn-arrow { transform: translateX(4px); }
+  .btn-ghost:hover { border-color: var(--reb-action); color: var(--reb-ink); background: var(--reb-surface); transform: translateY(-1px); }
+  .btn-quiet:hover { background: var(--reb-ink); color: var(--reb-on-ink); border-color: var(--reb-ink); }
+  .inline-link:hover { color: var(--reb-action-hover); text-decoration-thickness: 2px; }
+}

@@ -4,14 +4,21 @@
   "description": "Equipe de robótica de São Luís (MA). 1º lugar em Carros Autônomos Pro no FIRA 2026 e 2º lugar em Resgate OMR Up.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#14171c",
-  "theme_color": "#14171c",
+  "background_color": "#0b0a09",
+  "theme_color": "#0b0a09",
   "lang": "pt-BR",
   "icons": [
     {
-      "src": "assets/instagram-avatar-source.jpg",
+      "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

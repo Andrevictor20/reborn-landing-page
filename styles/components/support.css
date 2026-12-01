@@ -1,0 +1,95 @@
+/* ---------- 6. Apoio (arquitetura aberta em filetes, sem caixas cinzas) ---------- */
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--reb-hairline);
+}
+.support-col {
+  position: relative;
+  padding: clamp(28px, 3vw, 40px) clamp(20px, 2.4vw, 32px);
+  border-radius: 0;
+  background: transparent;
+  color: var(--reb-ink);
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: background var(--reb-dur-2) var(--reb-ease);
+}
+.support-col:first-child { padding-left: 0; }
+.support-col:last-child { padding-right: 0; }
+.support-col + .support-col { border-left: 1px solid var(--reb-hairline); }
+.support-col::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--reb-action), var(--reb-material-amber));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 360ms var(--reb-ease-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .support-col:hover {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--reb-action) 5%, transparent) 0%, transparent 100%);
+  }
+  .support-col:hover::after {
+    transform: scaleX(1);
+  }
+}
+.support-col h3 { font-size: 1.45rem; }
+.support-col p { font-size: 0.9375rem; color: var(--reb-ink-2); flex: 1; }
+.support-col .inline-link { align-self: flex-start; }
+
+.supporters-card {
+  margin-top: clamp(40px, 5vw, 64px);
+  padding: clamp(32px, 4vw, 48px) 0 0;
+  background: transparent;
+  color: var(--reb-ink);
+  border: 0;
+  border-top: 1px solid var(--reb-hairline);
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.supporters-card::before { display: none; }
+.supporters-tier { display: flex; flex-direction: column; gap: 16px; }
+.supporters-label { font-family: var(--reb-font-text); font-size: var(--reb-text-sm); font-weight: var(--reb-weight-semibold); letter-spacing: 0; color: var(--reb-ink-3); }
+.supporters-logos { display: grid; border-block: 1px solid var(--reb-hairline); }
+.supporters-sponsors { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.supporters-institutional { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.supporter-item {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  min-height: 152px; gap: 12px; padding: 28px 24px; color: var(--reb-ink);
+  transition: background var(--reb-dur-2) var(--reb-ease);
+}
+.supporter-item:first-child { padding-left: 0; }
+.supporter-item:last-child { padding-right: 0; }
+.supporter-item + .supporter-item { border-left: 1px solid var(--reb-hairline); }
+.supporters-institutional .supporter-item { min-height: 124px; padding: 24px 20px; }
+.supporters-institutional .supporter-item:first-child { padding-left: 0; }
+.supporters-institutional .supporter-item:last-child { padding-right: 0; }
+.supporter-logo { height: 52px; width: auto; max-width: 210px; object-fit: contain; filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; opacity: 0.88; }
+.supporter-logo-sm { height: 42px; max-width: 170px; }
+.supporter-logo-iema { height: 68px; max-width: 220px; }
+.supporter-lockup { display: flex; align-items: center; gap: 12px; min-height: 52px; }
+.supporters-institutional .supporter-lockup { min-height: 44px; }
+.supporter-lockup-stack { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; }
+.supporter-icon { width: 34px; height: 34px; flex-shrink: 0; color: var(--reb-ink); }
+.supporter-icon-unesco { width: 40px; height: 36px; }
+.supporter-icon-ma { width: 46px; height: 33px; }
+.supporter-name { font-family: var(--reb-font-display); font-size: 1.65rem; font-weight: var(--reb-weight-bold); font-stretch: var(--reb-display-stretch); line-height: 1; letter-spacing: -0.025em; color: var(--reb-ink); }
+.supporter-name-ska { font-size: 2.15rem; font-stretch: var(--reb-display-stretch-wide); letter-spacing: -0.04em; }
+.supporter-name-compact { font-size: 1.375rem; }
+.supporter-name-sm { font-size: 1.1875rem; line-height: 1.1; }
+.supporter-sub { font-family: var(--reb-font-text); font-size: 0.8125rem; font-weight: var(--reb-weight-medium); line-height: 1.3; color: var(--reb-ink-2); }
+.supporter-role { font-family: var(--reb-font-text); font-size: 0.75rem; line-height: 1.4; letter-spacing: 0; color: var(--reb-ink-2); }
+.supporters-meta { display: flex; flex-direction: column; gap: 8px; }
+.supporters-meta-line { font-size: var(--reb-text-sm); line-height: 1.5; color: var(--reb-ink-2); }
+.supporters-meta-line strong { color: var(--reb-ink); font-weight: var(--reb-weight-semibold); }
+.supporters-empty { margin-top: 4px; font-family: var(--reb-font-mono); font-size: var(--reb-text-xs); line-height: var(--reb-leading-mono); color: var(--reb-ink-3); }

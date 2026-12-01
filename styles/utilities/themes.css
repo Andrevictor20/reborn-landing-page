@@ -1,0 +1,21 @@
+/* ---------- Tema escuro cinematográfico ---------- */
+html[data-theme="dark"] body::before { opacity: 0.024; mix-blend-mode: soft-light; }
+html[data-theme="dark"] .supporter-logo {
+  filter: grayscale(1) invert(1) brightness(1.15) contrast(1.4);
+  mix-blend-mode: screen;
+  opacity: 0.92;
+}
+html[data-theme="dark"] .telemetry-svg [stroke="#111317"] { stroke: var(--reb-ink); }
+html[data-theme="dark"] .telemetry-svg [fill="#fbfaf7"] { fill: var(--reb-surface); }
+html[data-theme="dark"] .telemetry-svg [stroke="#e03e1a"] { stroke: var(--reb-action); }
+html[data-theme="dark"] .telemetry-svg [fill="#e03e1a"] { fill: var(--reb-action); }
+
+/* ---------- Impressão ---------- */
+@media print {
+  body::before, .site-header, .mobile-menu, .intro-stage, .intro-backdrop, .intro-video-wrap, .hero-ashes, .cinema-rails, .cinema-marquee { display: none !important; }
+  .reveal-item, .reveal-hero { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .timeline-progress { transform: scaleY(1) !important; }
+  .wordmark-fill { clip-path: inset(0 0 0 0) !important; animation: none !important; }
+  .wordmark-ember { display: none !important; }
+  .hero { min-height: 0; padding-top: 24px; }
+}

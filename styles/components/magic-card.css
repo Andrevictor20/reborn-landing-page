@@ -1,0 +1,27 @@
+/* ---------- Superfície interativa Magic Card (cursor spotlight) ---------- */
+.magic-card {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+  --spotlight-opacity: 0;
+}
+.magic-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--mx) var(--my), var(--reb-spotlight), transparent 65%);
+  opacity: var(--spotlight-opacity);
+  transition: opacity var(--reb-dur-2) var(--reb-ease);
+  pointer-events: none;
+  z-index: 0;
+}
+.magic-card > * {
+  position: relative;
+  z-index: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .magic-card:hover {
+    --spotlight-opacity: 1;
+  }
+}

@@ -1,19 +1,35 @@
 # Reborn — Equipe de Robótica (MOVIEMA · São Luís, MA)
 
-> A Reborn é uma equipe de robótica estudantil de São Luís (Maranhão, Brasil), vinculada ao IEMA e ao movimento MOVIEMA. Em 2026, conquistou o 1º lugar nacional em Carros Autônomos Pro no FIRA Brasil (Conde, PB) e o 2º lugar em Resgate OMR Up (Nível 4) na 2ª OMR.
+> A Reborn é uma equipe de robótica de São Luís (Maranhão, Brasil), formada por estudantes e profissionais vinculados ao IEMA São Luís Centro por meio do projeto de extensão MOVIEMA. Em 2026, conquistou o 1º lugar nacional em Carros Autônomos Pro (Liga Universitária) no FIRA Brasil (Conde, PB) e o 2º lugar em Resgate OMR Up (Nível 4) na 2ª OMR com credencial oficial para o MRC Brasil 2026.
 
 ## Resumo Rápido
-- **Nome:** Reborn (também registrada em competições como REBORN MOVIEMA e Reborn SLZ 02)
+- **Nome:** Reborn (também registrada como REBORN MOVIEMA, Reborn SLZ 02 e Liga Universitária Reborn)
 - **Origem:** São Luís, Maranhão, Brasil
-- **Base institucional:** IEMA (Instituto Estadual de Educação, Ciência e Tecnologia do Maranhão) e movimento MOVIEMA
-- **Apoio nacional (FIRA 2026):** Fundação Sousândrade (FSADU)
+- **Base institucional:** IEMA (Instituto Estadual de Educação, Ciência e Tecnologia do Maranhão), Unidade Plena São Luís (membro da Rede de Escolas Associadas da UNESCO), SEDUC, Governo do Maranhão e projeto de extensão MOVIEMA
+- **Orientação:** Prof. Wanderson Aguiar (eleito Professor Destaque do FIRA Brasil 2026) · Coach José Nascimento (credencial MRC Brasil 2026)
 - **Contato oficial / Instagram:** https://www.instagram.com/reborn.iemaslz/
 - **Mensagem direta (patrocínio, parcerias e recrutamento):** https://ig.me/m/reborn.iemaslz
 
+## Patrocinadores, Apoiadores e Parceiros
+### Patrocinadores Oficiais e Apoio — Temporada 2026
+- **SKA (Conectando a Indústria 4.0):** Patrocinadora oficial em 2026 — licenças de softwares e treinamentos.
+- **Oxygeni Hub:** Patrocinadora oficial em 2026 e parceira técnica (sede de eventos, Ligas Universitárias e equipe parceira OXYBOTS).
+- **Fundação Sousândrade (FSADU):** Apoio nacional para a participação na Final Nacional do FIRA Brasil 2026 (Conde, PB).
+- **Vereador Cleber Verde Filho** *(com apoio do Dep. Federal Cleber Verde)*: Patrocinador oficial em 2026 — apoio à Liga Universitária Reborn e investimento em materiais/componentes da modalidade de Drones.
+
+### Fundador e Parceiros Institucionais
+- **MOVIEMA** (Fundador e Apoiador · Projeto de Extensão)
+- **IEMA** & **Unidade Plena São Luís (IEMA São Luís Centro · Escolas Associadas da UNESCO)**
+- **SEDUC** & **Governo do Maranhão**
+
+### Parceiros Técnicos & Histórico 2025
+- **Parceiros técnicos e de pista:** LARA League (Bootcamp LARA e construção conjunta da pista de Carros Autônomos), OXYBOTS (dobradinha 1º e 2º lugar no FIRA Brasil 2026), Universidade CEUMA e Incode Tech School.
+- **Apoio temporada 2025 (FIRA Nacional Santo André, SP):** Paulo Casé Fernandes e Gardênia Saboia (SEDES).
+
 ## Projetos na Bancada
-- **Carros Autônomos Pro (1º lugar · FIRA Nacional 2026):** Carro autônomo com visão computacional para leitura de traçado, correção de direção e velocidade em tempo real, chassi modular, controle PID de trajetória, sensoriamento de pista e telemetria embarcada.
-- **Resgate (2º lugar · 2ª OMR 2026, Nível 4):** Robô terrestre para superar obstáculos, rampas e terreno irregular em missões de busca, com tração de alto torque, navegação autônoma e estrutura reforçada.
-- **Drones (Em testes):** Plataforma multirotor em calibração de controladora de voo, estabilidade, telemetria e autonomia de bateria.
+- **Carros Autônomos Pro (1º lugar · FIRA Brasil Nacional 2026):** Carro autônomo com visão computacional embarcada para leitura de traçado, correção de direção e velocidade em tempo real, chassi modular, controle PID, pista de testes desenvolvida com a LARA League e telemetria.
+- **Resgate & Sumô (2º lugar · 2ª OMR 2026, Nível 4 · Credencial MRC Brasil 2026):** Robôs terrestres para superar obstáculos, rampas e terreno irregular em missões de busca e disputas de Sumô, com tração de alto torque, navegação autônoma e estrutura reforçada.
+- **Drones (Em testes de voo · Nova Era 2026):** Plataforma multirotor em expansão desde jun/2026 com calibração de controladora de voo, estabilidade, telemetria e autonomia de bateria.
 
 ## Frentes da Equipe
 1. **Mecânica:** Modelagem CAD, chassi modular, usinagem e estrutura reforçada.
@@ -21,10 +37,14 @@
 3. **Software & IA:** Visão computacional, controle PID, navegação autônoma e telemetria.
 4. **Gestão:** Planejamento de temporada, logística de viagens, documentação técnica e patrocínio.
 
-## Trajetória e Resultados Oficiais (Temporada 2026)
-- [2ª OMR — 1ª Etapa On-line (20 abr. 2026)](https://moviema.iema.ma.gov.br/omr/wp-content/uploads/2026/04/Resultado-Final-da-1a-Etapa-On-line-%E2%80%93-2a-OMR-por-NivelCategoria.pdf): Classificação no Nível 4 (Universitário/Garagem) como REBORN MOVIEMA.
-- [2ª OMR — Etapa Presencial (28–29 mai. 2026)](https://moviema.iema.ma.gov.br/omr/wp-content/uploads/2026/06/Resultado-da-Etapa-Presencial-%E2%80%93-2a-OMR-por-NivelCategoria.pdf): 2º lugar em Resgate OMR Up (Nível 4), com vagas para RoboSummit 2026 e MRC Brasil, além de classificação no Sumô.
-- [FIRA Nacional 2026 — Resultado Oficial (20 nov. 2026)](https://www.firabrasil.com/_files/ugd/fb1f15_c33a450e99ff41b784e9733cc8df1d7c.pdf): 1º lugar em Carros Autônomos Pro em Conde (PB), competindo como Reborn SLZ 02.
+## Trajetória e Resultados Oficiais (2025–2026)
+- **Mai. 2025 — FIRA Estadual 2025:** 1º lugar na estreia em Carros Autônomos (Liga Universitária). [Matéria oficial IEMA](https://iema.ma.gov.br/?p=4696).
+- **04–05 out. 2025 — NASA International Space Apps Challenge 2025:** Participação no maior hackathon global colaborativo da NASA.
+- **Nov–Dez. 2025 — FIRA Nacional 2025 (Santo André, SP) & Final Nacional Online:** Participação na etapa nacional em São Paulo e 1º e 2º lugar na Final Nacional Online (REBORN MOVIEMA SLZ e REBORN MOVIEMA 2).
+- **20 abr. 2026 — [2ª OMR — 1ª Etapa On-line](https://moviema.iema.ma.gov.br/omr/wp-content/uploads/2026/04/Resultado-Final-da-1a-Etapa-On-line-%E2%80%93-2a-OMR-por-NivelCategoria.pdf):** Classificação no Nível 4 (Universitário/Garagem) como REBORN MOVIEMA; participação na abertura das Ligas Universitárias (Oxygeni Hub) e Bootcamp LARA.
+- **28–30 mai. 2026 — [2ª OMR — Etapa Presencial (Golden Shopping Calhau, SLZ)](https://moviema.iema.ma.gov.br/omr/wp-content/uploads/2026/06/Resultado-da-Etapa-Presencial-%E2%80%93-2a-OMR-por-NivelCategoria.pdf):** 2º lugar em Resgate OMR Up (Nível 4), classificação no Sumô, vaga para o RoboSummit 2026 e **Credencial Oficial para o MRC Brasil 2026**.
+- **17–19 nov. 2026 — [FIRA Brasil Nacional 2026 — Resultado Oficial](https://www.firabrasil.com/_files/ugd/fb1f15_c33a450e99ff41b784e9733cc8df1d7c.pdf):** 1º lugar em Carros Autônomos Pro (Liga Universitária) em Conde (PB) como Reborn SLZ 02, dobradinha com a parceira OXYBOTS (2º) e **Professor Destaque do FIRA Brasil 2026** (Prof. Wanderson Aguiar).
+- **Próximos eventos:** Participação credenciada no **MRC Brasil** e **RoboSummit** (vagas obtidas na 2ª OMR) e estreia da frente de **Drones** em competições na próxima temporada.
 
 ## Como Apoiar a Equipe
-Empresas, instituições e mentores podem apoiar com **peças e componentes** (sensores, motores, baterias, placas), **inscrições e viagem** ou **usinagem e mentoria técnica**, entrando em contato pelo Instagram [@reborn.iemaslz](https://ig.me/m/reborn.iemaslz).
+Empresas, instituições e mentores podem apoiar a equipe com **peças e componentes**, **inscrições e viagem** ou **softwares, usinagem e mentoria técnica**, entrando em contato pelo Instagram [@reborn.iemaslz](https://ig.me/m/reborn.iemaslz).

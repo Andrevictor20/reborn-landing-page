@@ -1,0 +1,223 @@
+/* ---------- Rodapé arquitetônico ---------- */
+.site-footer {
+  border-top: 1px solid var(--reb-hairline);
+  background: linear-gradient(180deg, var(--reb-field-sunken) 0%, var(--reb-field) 58%);
+  padding-top: clamp(48px, 5.5vw, 72px);
+  padding-bottom: 36px;
+  position: relative;
+  z-index: 1;
+  overflow: clip;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--reb-grid-gap);
+  padding-bottom: clamp(40px, 5vw, 56px);
+  border-bottom: 1px solid var(--reb-hairline);
+}
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.footer-col-brand { grid-column: 1 / 6; }
+.footer-col-nav { grid-column: 6 / 8; }
+.footer-col-tracks { grid-column: 8 / 10; }
+.footer-col-contact { grid-column: 10 / 13; }
+
+.footer-logo-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: var(--reb-ink);
+  align-self: flex-start;
+}
+.footer-logo-lockup img {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  border: 1px solid var(--reb-hairline-strong);
+  object-fit: cover;
+}
+.footer-logo-lockup span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.12;
+  gap: 3px;
+}
+.footer-logo-lockup strong {
+  font-family: var(--reb-font-display);
+  font-size: 1.45rem;
+  font-weight: var(--reb-weight-bold);
+  letter-spacing: -0.02em;
+}
+.footer-logo-lockup small {
+  font-family: var(--reb-font-text);
+  font-size: 0.8125rem;
+  font-weight: var(--reb-weight-medium);
+  letter-spacing: 0;
+  color: var(--reb-ink-3);
+}
+.footer-desc {
+  font-size: var(--reb-text-sm);
+  line-height: 1.6;
+  color: var(--reb-ink-2);
+  max-inline-size: 46ch;
+}
+.footer-status {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--reb-hairline-strong);
+  background: transparent;
+  font-family: var(--reb-font-text);
+  font-size: 0.8125rem;
+  font-weight: var(--reb-weight-medium);
+  letter-spacing: 0;
+  color: var(--reb-ink);
+}
+.footer-heading {
+  font-family: var(--reb-font-text);
+  font-size: 0.875rem;
+  font-weight: var(--reb-weight-semibold);
+  letter-spacing: 0;
+  color: var(--reb-ink);
+}
+.footer-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.footer-links a {
+  font-size: var(--reb-text-sm);
+  color: var(--reb-ink-2);
+  text-decoration: none;
+  transition: color var(--reb-dur-1) var(--reb-ease), transform var(--reb-dur-1) var(--reb-ease);
+  display: inline-block;
+}
+.footer-meta-text {
+  font-size: var(--reb-text-sm);
+  color: var(--reb-ink-2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .footer-links a:hover {
+    color: var(--reb-ink);
+    transform: translateX(3px);
+  }
+}
+
+.footer-wordmark-wrap {
+  position: relative;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.footer-wordmark {
+  position: relative;
+  font-family: var(--reb-font-display);
+  font-size: clamp(3.5rem, 16vw, 19rem);
+  font-weight: var(--reb-weight-bold);
+  font-stretch: var(--reb-display-stretch-wide);
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+  user-select: none;
+  overflow: hidden;
+  text-align: center;
+}
+.wordmark-outline {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--reb-wordmark-stroke);
+}
+.wordmark-fill,
+.wordmark-ember {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.wordmark-fill {
+  color: var(--reb-ink);
+  clip-path: inset(0 0 0 0);
+}
+.wordmark-ember {
+  color: var(--reb-action);
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+}
+html.motion-ready .footer-wordmark .wordmark-fill {
+  clip-path: inset(0 100% 0 0);
+}
+html.motion-ready .footer-wordmark.is-animating .wordmark-fill {
+  animation: wordmarkFillCycle 7.4s linear infinite;
+  will-change: clip-path;
+}
+html.motion-ready .footer-wordmark.is-animating .wordmark-ember {
+  animation: wordmarkEmberCycle 7.4s linear infinite;
+  will-change: clip-path, opacity;
+}
+
+@keyframes wordmarkFillCycle {
+  0%, 6% {
+    clip-path: inset(0 100% 0 0);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  34%, 70% {
+    clip-path: inset(0 0% 0 0);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  92% {
+    clip-path: inset(0 0% 0 100%);
+  }
+  92.01%, 100% {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes wordmarkEmberCycle {
+  0%, 5.99% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+  6% {
+    clip-path: inset(0 92% 0 0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  34% {
+    clip-path: inset(0 0% 0 92%);
+    opacity: 1;
+  }
+  36% {
+    clip-path: inset(0 0% 0 100%);
+    opacity: 0;
+  }
+  69.99% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+  70% {
+    clip-path: inset(0 92% 0 0);
+    opacity: 0.95;
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  92% {
+    clip-path: inset(0 0% 0 92%);
+    opacity: 0.95;
+  }
+  94%, 100% {
+    clip-path: inset(0 0% 0 100%);
+    opacity: 0;
+  }
+}
+.footer-bar {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--reb-hairline);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px;
+}
+.footer-brand { display: flex; align-items: center; gap: 10px; font-family: var(--reb-font-text); font-size: 0.75rem; letter-spacing: 0; color: var(--reb-ink-2); }
+.footer-bar-right { display: flex; align-items: center; gap: 20px; }
+.footer-coords { font-family: var(--reb-font-mono); font-size: 0.75rem; letter-spacing: 0.01em; color: var(--reb-ink-2); }

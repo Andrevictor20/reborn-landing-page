@@ -1,0 +1,362 @@
+/* ---------- 4. Equipe — Vitrine Criativa ---------- */
+.section-team {
+  position: relative;
+  overflow: clip;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--reb-field-sunken) 85%, var(--reb-field)) 0%, var(--reb-field) 42%, var(--reb-field) 100%);
+}
+.section-team > .container { position: relative; z-index: 1; }
+
+/* Filtros */
+.team-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--reb-space-6);
+}
+.team-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--reb-radius-pill);
+  border: 1px solid var(--reb-hairline);
+  background: transparent;
+  color: var(--reb-ink-2);
+  font-family: var(--reb-font-text);
+  font-size: var(--reb-text-sm);
+  font-weight: var(--reb-weight-medium);
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background var(--reb-dur-2) var(--reb-ease), color var(--reb-dur-2) var(--reb-ease), border-color var(--reb-dur-2) var(--reb-ease), transform var(--reb-dur-1) var(--reb-ease);
+}
+.team-filter-pill .pill-count {
+  font-family: var(--reb-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  opacity: 0.78;
+}
+.team-filter-pill.is-active {
+  background: var(--reb-ink);
+  color: var(--reb-on-ink);
+  border-color: var(--reb-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .team-filter-pill:not(.is-active):hover {
+    border-color: var(--reb-hairline-strong);
+    color: var(--reb-ink);
+    background: color-mix(in srgb, var(--reb-ink) 4%, transparent);
+  }
+}
+
+/* Vitrine compacta estilo Índice Editorial (12 nomes à esquerda + retrato/perfil ao vivo à direita) */
+.team-directory {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--reb-grid-gap);
+  align-items: start;
+}
+
+.team-index {
+  grid-column: 1 / 8;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--reb-hairline);
+}
+
+.team-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(170px, 1.15fr) minmax(160px, 1.35fr) auto;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 15px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--reb-hairline);
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--reb-ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--reb-dur-2) var(--reb-ease),
+    border-color var(--reb-dur-2) var(--reb-ease),
+    opacity var(--reb-dur-2) var(--reb-ease),
+    padding-left 260ms var(--reb-ease-spring);
+}
+.team-row.is-filtered-out {
+  display: none;
+}
+.team-row.is-active {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--reb-action) 9%, transparent) 0%, transparent 94%);
+  border-left-color: var(--reb-action);
+  padding-left: 22px;
+}
+.team-row.is-mentor.is-active {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--reb-material-amber) 11%, transparent) 0%, transparent 94%);
+  border-left-color: var(--reb-material-amber);
+}
+@media (hover: hover) and (pointer: fine) {
+  .team-index:has(.team-row:hover) .team-row:not(:hover):not(.is-active) {
+    opacity: 0.56;
+  }
+  .team-row:hover:not(.is-active) {
+    background: color-mix(in srgb, var(--reb-ink) 3%, transparent);
+    padding-left: 20px;
+  }
+}
+
+.team-row-idx {
+  font-family: var(--reb-font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--reb-ink-2);
+  transition: color var(--reb-dur-1) var(--reb-ease);
+}
+.team-row.is-active .team-row-idx {
+  color: var(--reb-action);
+}
+.team-row.is-mentor.is-active .team-row-idx {
+  color: var(--reb-ink-3);
+}
+.team-row-name {
+  font-family: var(--reb-font-display);
+  font-size: clamp(1rem, 1.15vw, 1.1875rem);
+  font-weight: var(--reb-weight-semibold);
+  letter-spacing: -0.02em;
+  color: var(--reb-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.team-row-role {
+  font-size: 0.875rem;
+  color: var(--reb-ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.team-row-tag {
+  font-family: var(--reb-font-text);
+  font-size: 0.75rem;
+  font-weight: var(--reb-weight-medium);
+  letter-spacing: 0;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--reb-hairline);
+  background: transparent;
+  color: var(--reb-ink-2);
+  white-space: nowrap;
+  transition: border-color var(--reb-dur-1) var(--reb-ease), color var(--reb-dur-1) var(--reb-ease), background var(--reb-dur-1) var(--reb-ease);
+}
+.team-row.is-mentor .team-row-tag {
+  border-color: color-mix(in srgb, var(--reb-material-amber) 40%, transparent);
+  color: var(--reb-ink-3);
+}
+.team-row.is-active .team-row-tag {
+  background: var(--reb-ink);
+  color: var(--reb-on-ink);
+  border-color: var(--reb-ink);
+}
+
+/* Palco de retrato ao vivo (sticky à direita) */
+.team-preview-wrap {
+  grid-column: 8 / 13;
+  position: sticky;
+  top: var(--reb-sticky-top);
+}
+.team-preview-card {
+  border-radius: 10px;
+  background: var(--reb-instrument);
+  color: var(--reb-ink);
+  border: 1px solid var(--reb-hairline-strong);
+  box-shadow: var(--reb-shadow-2);
+  overflow: hidden;
+  transition: border-color 320ms var(--reb-ease);
+}
+.team-preview-photo {
+  position: relative;
+  height: 330px;
+  background: transparent;
+  border-bottom: 1px solid var(--reb-hairline);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.team-preview-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--reb-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--reb-grid-line) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+.team-preview-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.team-preview-num,
+.team-preview-area {
+  font-family: var(--reb-font-text);
+  font-size: 0.75rem;
+  font-weight: var(--reb-weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--reb-instrument) 78%, transparent);
+  border: 1px solid var(--reb-hairline);
+  color: var(--reb-ink-2);
+}
+.team-preview-area {
+  color: var(--reb-ink);
+  border-color: color-mix(in srgb, var(--card-accent, var(--reb-action)) 46%, var(--reb-hairline));
+}
+.team-preview-avatar {
+  position: relative;
+  z-index: 2;
+  width: 112px;
+  height: 112px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 26px;
+  background: var(--reb-surface);
+  border: 1.5px solid color-mix(in srgb, var(--card-accent, var(--reb-action)) 68%, var(--reb-hairline));
+  font-family: var(--reb-font-display);
+  font-size: 2.25rem;
+  font-weight: var(--reb-weight-bold);
+  letter-spacing: -0.03em;
+  color: var(--reb-ink);
+  transition: transform 340ms var(--reb-ease-spring), opacity 220ms var(--reb-ease), border-color 280ms var(--reb-ease);
+}
+.team-preview-silhouette {
+  position: absolute;
+  bottom: -44px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 230px;
+  height: 120px;
+  border-radius: 999px 999px 0 0;
+  background: color-mix(in srgb, var(--reb-ink) 5%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--card-accent, var(--reb-action)) 35%, var(--reb-hairline));
+  z-index: 1;
+}
+.team-preview-body {
+  padding: 26px 28px 28px;
+  background: var(--reb-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: opacity 220ms var(--reb-ease), transform 280ms var(--reb-ease-spring);
+}
+.team-preview-card.is-swapping .team-preview-body {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.team-preview-card.is-swapping .team-preview-avatar {
+  opacity: 0;
+  transform: scale(0.92);
+}
+.team-preview-body h3 {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  line-height: 1.06;
+  color: var(--reb-ink);
+}
+.team-preview-role {
+  font-family: var(--reb-font-text);
+  font-size: 0.875rem;
+  font-weight: var(--reb-weight-medium);
+  letter-spacing: 0;
+  color: var(--reb-ink-3);
+}
+.team-preview-quote {
+  font-size: 0.95rem;
+  line-height: 1.58;
+  color: var(--reb-ink-2);
+}
+.team-card-chips {
+  list-style: none;
+  padding: 0;
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.team-card-chips li {
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--reb-hairline);
+  background: transparent;
+  font-family: var(--reb-font-text);
+  font-size: 0.75rem;
+  font-weight: var(--reb-weight-medium);
+  letter-spacing: 0;
+  color: var(--reb-ink);
+}
+
+/* 4 Frentes Técnicas — Grade arquitetônica aberta em filetes (sem cards cinzas) */
+.team-pillars-bento {
+  margin-top: var(--reb-space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--reb-space-5);
+}
+.team-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--reb-hairline);
+  border-bottom: 1px solid var(--reb-hairline);
+}
+.team-pillar {
+  position: relative;
+  padding: clamp(26px, 2.8vw, 36px) clamp(18px, 2vw, 28px);
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: background var(--reb-dur-2) var(--reb-ease);
+}
+.team-pillar:first-child { padding-left: 0; }
+.team-pillar:last-child { padding-right: 0; }
+.team-pillar + .team-pillar { border-left: 1px solid var(--reb-hairline); }
+.team-pillar::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--reb-action), var(--reb-material-amber));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 360ms var(--reb-ease-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .team-pillar:hover {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--reb-action) 5%, transparent) 0%, transparent 100%);
+  }
+  .team-pillar:hover::after {
+    transform: scaleX(1);
+  }
+}
+.team-pillar h3 { font-size: 1.375rem; }
+.team-pillar p { font-size: 0.9375rem; color: var(--reb-ink-2); }
+.team-pillars-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px 24px;
+}
+.team-pillars-foot p { font-size: var(--reb-text-sm); color: var(--reb-ink-2); }
