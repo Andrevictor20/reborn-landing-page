@@ -11,5 +11,4 @@ export default defineCliConfig({
   deployment: {
     autoUpdates: false,
   },
-  autoUpdates: false,
 })

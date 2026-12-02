@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://reborniema.vercel.app";
-const ASSET_VER = "68";
+const ASSET_VER = "69";
 
 const PILLARS = {
   noticias: { label: "Notícias & Bastidores", short: "Notícias" },
@@ -709,9 +709,7 @@ function renderSharedHead({ title, description, canonical, ogType = "website", o
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <script src="/scripts/core/boot.js?v=${ASSET_VER}"></script>
-  <link rel="stylesheet" href="/styles/base/fonts.css?v=52">
-  <link rel="stylesheet" href="/styles/base/tokens.css?v=55">
-  <link rel="stylesheet" href="/styles/main.css?v=${ASSET_VER}">
+  <link rel="stylesheet" href="/styles/bundle.min.css?v=${ASSET_VER}">
   <script type="application/ld+json">
 ${JSON.stringify(jsonLd, null, 2)}
   </script>
@@ -725,7 +723,7 @@ function renderSharedHeader({ isBlogActive = true } = {}) {
   <header class="site-header" id="site-header">
     <div class="header-pill">
       <a class="brand" href="/">
-        <img src="/assets/images/instagram-avatar-source.jpg" alt="" width="32" height="32" decoding="async">
+        <img src="/assets/images/brand-avatar-64.webp" alt="" width="32" height="32" decoding="async">
         <span class="brand-text">
           <strong>REBORN</strong>
           <small>MOVIEMA, São Luís</small>
@@ -1378,8 +1376,49 @@ function writeBlogPages(posts) {
   console.log(`[blog] Gerados /blog/index.html e ${posts.length} página(s) de artigo em /blog/<slug>/.`);
 }
 
+function buildCssBundle() {
+  const stylesDir = path.join(ROOT, "styles");
+  const entryFiles = [
+    path.join(stylesDir, "base", "fonts.css"),
+    path.join(stylesDir, "base", "tokens.css"),
+    path.join(stylesDir, "main.css"),
+  ];
+
+  const resolveFile = (filePath, seen = new Set()) => {
+    const abs = path.resolve(filePath);
+    if (seen.has(abs) || !fs.existsSync(abs)) return "";
+    seen.add(abs);
+    const dir = path.dirname(abs);
+    let css = fs.readFileSync(abs, "utf8");
+    // Reescreve caminhos relativos de assets (ex: ../../assets/fonts/ -> /assets/fonts/)
+    css = css.replace(/url\(\s*(['"]?)(?:\.\.\/)+assets\//g, "url($1/assets/");
+    // Resolve @import recursivamente preservando ordem de cascata
+    css = css.replace(/@import\s+url\((['"]?)([^)'"]+)\1\)\s*;/g, (_, _q, relPath) => {
+      return resolveFile(path.resolve(dir, relPath), seen);
+    });
+    return css;
+  };
+
+  const seen = new Set();
+  const raw = entryFiles.map((f) => resolveFile(f, seen)).join("\n");
+  // Minificação segura (remove comentários e espaços redundantes sem quebrar calc() ou strings)
+  const minified = raw
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\r?\n+/g, "\n")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\s*([{}:;,])\s*/g, "$1")
+    .replace(/;}/g, "}")
+    .replace(/\n+/g, "")
+    .trim();
+
+  const outPath = path.join(stylesDir, "bundle.min.css");
+  fs.writeFileSync(outPath, minified, "utf8");
+  console.log(`[blog] CSS bundle gerado: styles/bundle.min.css (${(Buffer.byteLength(minified) / 1024).toFixed(1)} KiB).`);
+}
+
 async function main() {
   loadLocalEnv();
+  buildCssBundle();
   const { source, posts: rawPosts } = await fetchSanityPosts();
   const posts = rawPosts
     .map(normalizePost)

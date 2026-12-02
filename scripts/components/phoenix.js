@@ -337,6 +337,7 @@ function createLivingPhoenixWebGL(canvas) {
     depth: false,
     stencil: false,
     powerPreference: "high-performance",
+    failIfMajorPerformanceCaveat: true,
   };
   const gl = canvas.getContext("webgl2", opts) || canvas.getContext("webgl", opts);
   if (!gl) return null;
