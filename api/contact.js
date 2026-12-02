@@ -228,7 +228,9 @@ module.exports = async function handler(req, res) {
   recordHit(clientIp, limit.prev, now);
 
   const topicLabel = TOPICS[topicKey];
-  const subject = `[Reborn · ${topicLabel}] Mensagem de ${name}`;
+  const refId = crypto.randomUUID();
+  const shortId = refId.slice(0, 6).toUpperCase();
+  const subject = `[Reborn · ${topicLabel}] ${name} (#${shortId})`;
   const receivedAt = new Intl.DateTimeFormat("pt-BR", {
     dateStyle: "long",
     timeStyle: "short",
@@ -350,6 +352,9 @@ module.exports = async function handler(req, res) {
         subject,
         text,
         html,
+        headers: {
+          "X-Entity-Ref-ID": refId,
+        },
         tags: [{ name: "topic", value: topicKey }],
       }),
     });
