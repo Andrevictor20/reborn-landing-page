@@ -7,6 +7,9 @@
   <meta name="description" content="Resultados de campeonatos, relatórios de viagem, treinos e Academia Reborn: guias educativos do básico ao avançado sobre robótica e competições.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://reborniema.vercel.app/blog">
+  <link rel="alternate" hreflang="pt-BR" href="https://reborniema.vercel.app/blog">
+  <link rel="alternate" hreflang="en" href="https://reborniema.vercel.app/en/blog">
+  <link rel="alternate" hreflang="x-default" href="https://reborniema.vercel.app/blog">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://cdn.sanity.io" crossorigin>
   <link rel="dns-prefetch" href="https://cdn.sanity.io">
@@ -15,6 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://reborniema.vercel.app/blog">
   <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="Reborn">
   <meta property="og:image" content="https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -29,14 +33,14 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-latin.woff2" crossorigin>
-  <script src="/scripts/core/boot.js?v=79"></script>
-  <link rel="stylesheet" href="/styles/bundle.min.css?v=79">
+  <script src="/scripts/core/boot.js?v=80"></script>
+  <link rel="stylesheet" href="/styles/bundle.min.css?v=80">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Blog",
   "name": "Blog & Notícias · Reborn MOVIEMA",
-  "description": "Notícias da equipe de robótica Reborn, resultados de campeonatos, relatórios de viagem, eventos e guias educativos sobre robótica do básico ao avançado.",
+  "description": "Resultados de campeonatos, relatórios de viagem, treinos e Academia Reborn: guias educativos do básico ao avançado sobre robótica e competições.",
   "url": "https://reborniema.vercel.app/blog",
   "inLanguage": "pt-BR",
   "publisher": {
@@ -70,9 +74,14 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn-quiet header-cta" href="https://ig.me/m/reborn.iemaslz" target="_blank" rel="noopener noreferrer">
-          Fale com a gente<span class="sr-only"> (abre em nova aba)</span>
+        <a class="btn-quiet header-cta" href="/#contato">
+          Patrocinar ou falar
         </a>
+
+        <nav class="lang-switch" aria-label="Idioma">
+          <a href="/blog" lang="pt-BR" hreflang="pt-BR" aria-current="page">PT</a>
+          <a href="/en/blog" lang="en" hreflang="en">EN</a>
+        </nav>
 
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro" aria-pressed="false">
           <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
@@ -95,9 +104,13 @@
       <a href="/#patrocinio">Patrocínio</a>
       <a href="/blog" aria-current="page">Blog e Notícias</a>
     </nav>
-    <a class="btn-primary mobile-cta" href="https://ig.me/m/reborn.iemaslz" target="_blank" rel="noopener noreferrer">
-      Fale com a gente<span class="sr-only"> (abre em nova aba)</span>
+    <a class="btn-primary mobile-cta" href="/#contato">
+      Patrocinar ou falar
     </a>
+    <nav class="lang-switch mobile-lang-switch" aria-label="Idioma">
+      <a href="/blog" lang="pt-BR" hreflang="pt-BR" aria-current="page">PT</a>
+      <a href="/en/blog" lang="en" hreflang="en">EN</a>
+    </nav>
     <button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro" aria-pressed="false">
       <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
       <svg class="theme-icon" data-icon="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
@@ -342,7 +355,7 @@
       <div class="footer-grid">
         <div class="footer-col footer-col-brand">
           <a class="footer-logo-lockup" href="/">
-            <img src="/assets/icons/icon-192.png" alt="Emblema da Reborn" width="64" height="64" decoding="async">
+            <img src="/assets/icons/icon-192.png" alt="Reborn" width="64" height="64" decoding="async">
             <span>
               <strong>REBORN</strong>
               <small>Equipe oficial MOVIEMA</small>
@@ -367,10 +380,10 @@
         <div class="footer-col footer-col-tracks">
           <h3 class="footer-heading">Blog &amp; Academia</h3>
           <ul class="footer-links">
-            <li><a href="/blog?categoria=competicoes">Competições e resultados</a></li>
-            <li><a href="/blog?categoria=viagem">Relatórios de viagem</a></li>
-            <li><a href="/blog?categoria=eventos">Eventos e treinos</a></li>
-            <li><a href="/blog?pilar=academia">Academia Reborn (Guias)</a></li>
+            <li><a href="/blog?categoria=competicoes">Competições &amp; Resultados</a></li>
+            <li><a href="/blog?categoria=viagem">Relatórios de Viagem</a></li>
+            <li><a href="/blog?categoria=eventos">Eventos &amp; Treinos</a></li>
+            <li><a href="/blog?pilar=academia">Academia Reborn</a></li>
           </ul>
         </div>
 
@@ -406,6 +419,6 @@
     </div>
   </footer>
 
-  <script type="module" src="/scripts/blog.js?v=79"></script>
+  <script type="module" src="/scripts/blog.js?v=80"></script>
 </body>
 </html>

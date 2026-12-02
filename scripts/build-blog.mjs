@@ -5,11 +5,225 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { translatePostsToEn, EN_CALLOUT_LABELS } from "./translate-blog.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://reborniema.vercel.app";
-const ASSET_VER = "79";
+const ASSET_VER = "80";
+
+const BLOG_UI = {
+  pt: {
+    htmlLang: "pt-BR",
+    ogLocale: "pt_BR",
+    ogLocaleAlt: "en_US",
+    homePath: "/",
+    blogPath: "/blog",
+    skipToContent: "Pular para o conteúdo",
+    backHomeSr: ", voltar ao início",
+    navLabel: "Navegação principal",
+    mobileNavLabel: "Navegação mobile",
+    menuDialogLabel: "Menu de navegação",
+    langLabel: "Idioma",
+    navProjects: "Projetos",
+    navTeam: "Equipe",
+    navTimeline: "Trajetória",
+    navSponsors: "Patrocínio",
+    navBlog: "Blog",
+    navBlogLong: "Blog e Notícias",
+    ctaLabel: "Patrocinar ou falar",
+    themeAria: "Alternar tema claro e escuro",
+    themeSr: "Tema",
+    themeDark: "Tema escuro",
+    openMenu: "Abrir menu",
+    newTabSr: " (abre em nova aba)",
+    featured: "Destaque",
+    readArticle: "Ler publicação",
+    newsTrack: "Notícias & Bastidores",
+    travelTrack: "Relatórios de Viagem",
+    academyTrack: "Academia Reborn",
+    exploreBlog: "Explorar todo o blog",
+    blogTitle: "Blog & Notícias | Reborn · Robótica MOVIEMA",
+    blogDesc: "Resultados de campeonatos, relatórios de viagem, treinos e Academia Reborn: guias educativos do básico ao avançado sobre robótica e competições.",
+    blogName: "Blog & Notícias · Reborn MOVIEMA",
+    breadcrumbAria: "Navegação estrutural",
+    homeCrumb: "Início",
+    blogCrumb: "Blog & Notícias",
+    heroH1: 'Notícias da pista e guias de <span class="text-ember">robótica aplicada.</span>',
+    heroLead: "Resultados de campeonatos, relatórios de viagem, agenda de treinos e conteúdos educativos, do zero aos algoritmos autônomos, escritos pelos integrantes da Reborn.",
+    metricsAria: "Resumo do acervo",
+    metricPosts: "Publicações",
+    metricNews: "Notícias & viagens",
+    metricGuides: "Guias educativos",
+    toolbarAria: "Busca e filtros do blog",
+    tabsAria: "Filtrar por seção",
+    tabAll: "Tudo",
+    tabNews: "Notícias",
+    tabAcademy: "Academia",
+    searchSr: "Buscar artigos por título, tema ou autor",
+    searchPlaceholder: "Buscar no acervo…",
+    filtersBtn: "Filtros",
+    catLabel: "Categoria",
+    catAll: "Todas",
+    catCompeticoes: "Competições & Resultados",
+    catViagem: "Relatórios de Viagem",
+    catEventos: "Eventos & Treinos",
+    catGuia: "Guia de Competições",
+    catPratica: "Robótica na Prática",
+    levelLabel: "Nível técnico (Academia Reborn)",
+    levelAll: "Todos os níveis",
+    levelInit: "Iniciante",
+    levelMid: "Intermediário",
+    levelAdv: "Avançado",
+    clearFilters: "Limpar filtros",
+    applyClose: "Aplicar e fechar",
+    showingWord: "Mostrando",
+    postsWord: "publicações",
+    emptyTitle: "Nenhum artigo encontrado com esses filtros.",
+    emptyDesc: "Tente outro termo de busca ou volte para todas as categorias da Reborn.",
+    emptyBtn: "Ver todos os artigos",
+    tocSummary: (n) => `Neste artigo (${n} seções)`,
+    shareAria: "Compartilhar artigo",
+    shareWa: "Compartilhar no WhatsApp",
+    shareLi: "Compartilhar no LinkedIn",
+    copyLinkAria: "Copiar link do artigo",
+    copyLinkTitle: "Copiar link",
+    relatedTitle: "Outros artigos da Reborn",
+    relatedAll: "Ver todo o blog",
+    minRead: "min de leitura",
+    writtenBy: "Escrito por",
+    backToAll: "← Voltar para todos os artigos",
+    lightboxAria: "Visualização ampliada da imagem",
+    closeImgAria: "Fechar imagem",
+    articleTitleSuffix: "Blog Reborn",
+    openIg: "Abrir no Instagram ↗",
+    watchVideo: "Assistir vídeo",
+    playYtAria: "Reproduzir vídeo do YouTube",
+    watchYt: "Assistir no YouTube",
+    noVideoSupport: "Seu navegador não suporta reprodução de vídeo.",
+    copyCode: "Copiar",
+    copyCodeAria: "Copiar código",
+    footerSub: "Equipe oficial MOVIEMA",
+    footerDesc: "Robótica competitiva de São Luís (MA): engenharia, pesquisa aplicada e pódio nacional.",
+    footerStatus: "Campeã Nacional FIRA Brasil 2026",
+    footerNav: "Navegação",
+    footerProjects: "Projetos na bancada",
+    footerTeam: "Equipe e disciplinas",
+    footerTimeline: "Trajetória 2025/2026",
+    footerSponsors: "Apoio e patrocínio",
+    footerBlog: "Blog e notícias",
+    footerTracks: "Blog &amp; Academia",
+    footerContact: "Contato e base",
+    footerDm: "Mensagem direta (DM)",
+    footerLocation: "São Luís, Maranhão, Brasil",
+    backToTop: "Voltar ao topo",
+  },
+  en: {
+    htmlLang: "en",
+    ogLocale: "en_US",
+    ogLocaleAlt: "pt_BR",
+    homePath: "/en",
+    blogPath: "/en/blog",
+    skipToContent: "Skip to content",
+    backHomeSr: ", back to home",
+    navLabel: "Primary navigation",
+    mobileNavLabel: "Mobile navigation",
+    menuDialogLabel: "Navigation menu",
+    langLabel: "Language",
+    navProjects: "Projects",
+    navTeam: "Team",
+    navTimeline: "Timeline",
+    navSponsors: "Sponsors",
+    navBlog: "Blog",
+    navBlogLong: "Blog & News",
+    ctaLabel: "Sponsor or contact",
+    themeAria: "Toggle light and dark theme",
+    themeSr: "Theme",
+    themeDark: "Dark theme",
+    openMenu: "Open menu",
+    newTabSr: " (opens in a new tab)",
+    featured: "Featured",
+    readArticle: "Read article",
+    newsTrack: "News & Lab Logs",
+    travelTrack: "Travel Reports",
+    academyTrack: "Reborn Academy",
+    exploreBlog: "Explore all articles",
+    blogTitle: "Blog & News | Reborn · MOVIEMA Robotics",
+    blogDesc: "Competition results, travel reports, lab logs, and Reborn Academy: hands-on robotics guides from fundamentals to autonomous algorithms.",
+    blogName: "Blog & News · Reborn MOVIEMA",
+    breadcrumbAria: "Breadcrumb",
+    homeCrumb: "Home",
+    blogCrumb: "Blog & News",
+    heroH1: 'Track reports and guides on <span class="text-ember">applied robotics.</span>',
+    heroLead: "Competition results, travel logs, training sessions, and technical guides from fundamentals to autonomous navigation, written by Reborn engineers.",
+    metricsAria: "Archive summary",
+    metricPosts: "Articles",
+    metricNews: "News & travel",
+    metricGuides: "Technical guides",
+    toolbarAria: "Blog search and filters",
+    tabsAria: "Filter by section",
+    tabAll: "All",
+    tabNews: "News",
+    tabAcademy: "Academy",
+    searchSr: "Search articles by title, topic, or author",
+    searchPlaceholder: "Search archive…",
+    filtersBtn: "Filters",
+    catLabel: "Category",
+    catAll: "All",
+    catCompeticoes: "Competitions & Results",
+    catViagem: "Travel Reports",
+    catEventos: "Events & Training",
+    catGuia: "Competition Guides",
+    catPratica: "Hands-on Robotics",
+    levelLabel: "Technical level (Reborn Academy)",
+    levelAll: "All levels",
+    levelInit: "Beginner",
+    levelMid: "Intermediate",
+    levelAdv: "Advanced",
+    clearFilters: "Clear filters",
+    applyClose: "Apply & close",
+    showingWord: "Showing",
+    postsWord: "articles",
+    emptyTitle: "No articles match these filters.",
+    emptyDesc: "Try another search term or return to all Reborn categories.",
+    emptyBtn: "View all articles",
+    tocSummary: (n) => `In this article (${n} sections)`,
+    shareAria: "Share article",
+    shareWa: "Share on WhatsApp",
+    shareLi: "Share on LinkedIn",
+    copyLinkAria: "Copy article link",
+    copyLinkTitle: "Copy link",
+    relatedTitle: "More articles from Reborn",
+    relatedAll: "View full blog",
+    minRead: "min read",
+    writtenBy: "Written by",
+    backToAll: "← Back to all articles",
+    lightboxAria: "Expanded image preview",
+    closeImgAria: "Close image",
+    articleTitleSuffix: "Reborn Blog",
+    openIg: "Open on Instagram ↗",
+    watchVideo: "Watch video",
+    playYtAria: "Play YouTube video",
+    watchYt: "Watch on YouTube",
+    noVideoSupport: "Your browser does not support video playback.",
+    copyCode: "Copy",
+    copyCodeAria: "Copy code",
+    footerSub: "Official MOVIEMA team",
+    footerDesc: "Competitive robotics from São Luís, Brazil: engineering, applied research, and national podiums.",
+    footerStatus: "FIRA Brazil 2026 National Champions",
+    footerNav: "Navigation",
+    footerProjects: "Projects",
+    footerTeam: "Team & tracks",
+    footerTimeline: "2025/2026 Timeline",
+    footerSponsors: "Sponsorship",
+    footerBlog: "Blog & news",
+    footerTracks: "Blog &amp; Academy",
+    footerContact: "Contact & lab",
+    footerDm: "Direct message (DM)",
+    footerLocation: "São Luís, Maranhão, Brazil",
+    backToTop: "Back to top",
+  },
+};
 
 const PILLARS = {
   noticias: { label: "Notícias & Bastidores", short: "Notícias" },
@@ -335,7 +549,9 @@ function renderSpans(block) {
     .join("");
 }
 
-function renderPortableText(blocks = []) {
+function renderPortableText(blocks = [], lang = "pt") {
+  const ui = BLOG_UI[lang] || BLOG_UI.pt;
+  const calloutMap = lang === "en" ? EN_CALLOUT_LABELS : CALLOUT_LABELS;
   const toc = [];
   const usedIds = new Map();
   const out = [];
@@ -467,7 +683,7 @@ function renderPortableText(blocks = []) {
                 <span>@${escapeHtml(parsed.handle)} · ${typeLabel}</span>
               </span>
               <a class="embed-external-link" href="${escapeHtml(parsed.canonicalUrl)}" target="_blank" rel="noopener noreferrer">
-                Abrir no Instagram ↗<span class="sr-only"> (abre em nova aba)</span>
+                ${ui.openIg}<span class="sr-only">${ui.newTabSr}</span>
               </a>
             </div>
             ${mediaHtml}
@@ -487,12 +703,12 @@ function renderPortableText(blocks = []) {
         out.push(`
           <figure class="prose-embed prose-embed-youtube">
             <div class="youtube-facade" data-youtube-embed="${escapeHtml(videoId)}">
-              <img src="${escapeHtml(thumb)}" alt="${escapeHtml(block.caption || "Vídeo do YouTube da equipe Reborn")}" loading="lazy" decoding="async">
-              <button type="button" class="youtube-play-btn" aria-label="Reproduzir vídeo do YouTube">
+              <img src="${escapeHtml(thumb)}" alt="${escapeHtml(block.caption || "Reborn YouTube video")}" loading="lazy" decoding="async">
+              <button type="button" class="youtube-play-btn" aria-label="${escapeHtml(ui.playYtAria)}">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
-                <span>Assistir vídeo</span>
+                <span>${escapeHtml(ui.watchVideo)}</span>
               </button>
-              <noscript><a href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a></noscript>
+              <noscript><a href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.watchYt)}</a></noscript>
             </div>
             ${captionHtml}
           </figure>
@@ -510,7 +726,7 @@ function renderPortableText(blocks = []) {
           <figure class="prose-figure prose-video">
             <video controls playsinline preload="metadata"${poster}>
               <source src="${escapeHtml(videoUrl)}" type="video/mp4">
-              Seu navegador não suporta reprodução de vídeo.
+              ${escapeHtml(ui.noVideoSupport)}
             </video>
             ${captionHtml}
           </figure>
@@ -520,11 +736,11 @@ function renderPortableText(blocks = []) {
     }
 
     if (block._type === "callout") {
-      const tone = CALLOUT_LABELS[block.tone] ? block.tone : "dica";
+      const tone = calloutMap[block.tone] ? block.tone : "dica";
       out.push(`
         <aside class="prose-callout prose-callout-${escapeHtml(tone)}">
           <div class="prose-callout-head">
-            <span class="prose-callout-tag">${escapeHtml(CALLOUT_LABELS[tone])}</span>
+            <span class="prose-callout-tag">${escapeHtml(calloutMap[tone])}</span>
             <strong>${escapeHtml(block.title || "")}</strong>
           </div>
           <p>${escapeHtml(block.text || "")}</p>
@@ -534,19 +750,19 @@ function renderPortableText(blocks = []) {
     }
 
     if (block._type === "codeBlock") {
-      const lang = String(block.language || "text").toLowerCase();
-      const title = block.filename || lang.toUpperCase();
+      const codeLang = String(block.language || "text").toLowerCase();
+      const title = block.filename || codeLang.toUpperCase();
       const code = String(block.code || "");
       out.push(`
         <div class="prose-code-block" data-code-block>
           <div class="prose-code-bar">
             <span class="prose-code-title">${escapeHtml(title)}</span>
             <div class="prose-code-actions">
-              <span class="prose-code-lang">${escapeHtml(lang)}</span>
-              <button type="button" class="prose-code-copy" data-copy-code aria-label="Copiar código">Copiar</button>
+              <span class="prose-code-lang">${escapeHtml(codeLang)}</span>
+              <button type="button" class="prose-code-copy" data-copy-code aria-label="${escapeHtml(ui.copyCodeAria)}">${escapeHtml(ui.copyCode)}</button>
             </div>
           </div>
-          <pre><code class="language-${escapeHtml(lang)}">${escapeHtml(code)}</code></pre>
+          <pre><code class="language-${escapeHtml(codeLang)}">${escapeHtml(code)}</code></pre>
         </div>
       `);
     }
@@ -563,10 +779,11 @@ function renderAuthorAvatar(author, sizeClass = "") {
   return `<span class="blog-avatar blog-avatar-initials ${sizeClass}" aria-hidden="true">${escapeHtml(author.initials)}</span>`;
 }
 
-function renderMetaLine(post, { indexLabel = "", showFeatured = false } = {}) {
+function renderMetaLine(post, { indexLabel = "", showFeatured = false, lang = "pt" } = {}) {
+  const ui = BLOG_UI[lang] || BLOG_UI.pt;
   const parts = [];
   if (indexLabel) parts.push(`<span class="blog-index-num">${escapeHtml(indexLabel)}</span>`);
-  if (showFeatured) parts.push(`<span class="blog-meta-featured">Destaque</span>`);
+  if (showFeatured) parts.push(`<span class="blog-meta-featured">${escapeHtml(ui.featured)}</span>`);
   parts.push(`<span class="blog-meta-cat">${escapeHtml(post.categoryLabel)}</span>`);
   if (post.levelLabel) {
     parts.push(`<span class="blog-level-tag blog-level-${escapeHtml(post.level)}">${escapeHtml(post.levelLabel)}</span>`);
@@ -584,22 +801,24 @@ function coverStyleAttr(coverImage) {
   return "";
 }
 
-function renderHomePreviewHtml(posts) {
+function renderHomePreviewHtml(posts, lang = "pt") {
+  const ui = BLOG_UI[lang] || BLOG_UI.pt;
+  const baseBlog = ui.blogPath;
   if (!posts.length) {
     return `
     <div class="blog-empty-home" data-reveal="up">
       <div class="blog-empty-home-copy">
-        <span class="blog-meta-mono">EM BREVE · DIÁRIO DE BANCADA</span>
-        <h3>As primeiras publicações oficiais da Reborn estão sendo preparadas.</h3>
-        <p>Aqui vão entrar resultados de campeonatos, relatórios de viagem, agenda de treinos e guias educativos sobre robótica publicados diretamente pelos integrantes da equipe.</p>
+        <span class="blog-meta-mono">${lang === "en" ? "COMING SOON · LAB LOG" : "EM BREVE · DIÁRIO DE BANCADA"}</span>
+        <h3>${lang === "en" ? "Reborn’s first official articles are on the way." : "As primeiras publicações oficiais da Reborn estão sendo preparadas."}</h3>
+        <p>${escapeHtml(ui.blogDesc)}</p>
       </div>
       <div class="blog-empty-home-actions">
-        <a class="btn-primary btn-cinema" href="/blog">
-          <span>Acessar página do Blog</span>
+        <a class="btn-primary btn-cinema" href="${baseBlog}">
+          <span>${escapeHtml(ui.exploreBlog)}</span>
           <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m0 0-4.2-4.2M15.5 10l-4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <a class="btn-ghost" href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">
-          Acompanhar no @reborn.iemaslz<span class="sr-only"> (abre em nova aba)</span>
+          @reborn.iemaslz<span class="sr-only">${ui.newTabSr}</span>
         </a>
       </div>
     </div>
@@ -611,13 +830,13 @@ function renderHomePreviewHtml(posts) {
 
   const featuredHtml = `
     <article class="blog-lead-story" data-reveal="up">
-      <a class="blog-lead-link" href="/blog/${escapeHtml(featured.slug)}">
+      <a class="blog-lead-link" href="${baseBlog}/${escapeHtml(featured.slug)}">
         <div class="blog-frame">
           <img ${sanityResponsiveAttrs(featured.coverImage.url, [480, 760, 1080], "(max-width: 1023px) 94vw, 56vw", 76)} alt="${escapeHtml(featured.coverImage.alt)}" width="1080" height="608"${coverStyleAttr(featured.coverImage)} loading="lazy" decoding="async">
         </div>
         <div class="blog-lead-copy">
           <div class="blog-lead-meta">
-            ${renderMetaLine(featured, { indexLabel: "01", showFeatured: true })}
+            ${renderMetaLine(featured, { indexLabel: "01", showFeatured: true, lang })}
             <span class="blog-meta-mono">${escapeHtml(featured.dateFormatted)} · ${featured.readingMinutes} min</span>
           </div>
           <h3>${escapeHtml(featured.title)}</h3>
@@ -625,7 +844,7 @@ function renderHomePreviewHtml(posts) {
           <div class="blog-lead-foot">
             <span class="blog-byline-simple">${escapeHtml(featured.author.name)} · ${escapeHtml(featured.author.area)}</span>
             <span class="blog-inline-cta">
-              Ler publicação
+              ${escapeHtml(ui.readArticle)}
               <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m0 0-4.2-4.2M15.5 10l-4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
           </div>
@@ -639,9 +858,9 @@ function renderHomePreviewHtml(posts) {
       const num = String(idx + 2).padStart(2, "0");
       return `
         <article class="blog-index-item" data-reveal="up" style="--stagger-i:${idx + 1}">
-          <a class="blog-index-link" href="/blog/${escapeHtml(post.slug)}">
+          <a class="blog-index-link" href="${baseBlog}/${escapeHtml(post.slug)}">
             <div class="blog-index-head">
-              ${renderMetaLine(post, { indexLabel: num })}
+              ${renderMetaLine(post, { indexLabel: num, lang })}
               <span class="blog-meta-mono">${escapeHtml(post.dateFormatted)}</span>
             </div>
             <h3>${escapeHtml(post.title)}</h3>
@@ -662,25 +881,27 @@ function renderHomePreviewHtml(posts) {
     </div>
     <div class="blog-home-footer" data-reveal="up">
       <div class="blog-home-tracks">
-        <a class="blog-track-link" href="/blog?pilar=noticias">Notícias &amp; Bastidores</a>
+        <a class="blog-track-link" href="${baseBlog}?pilar=noticias">${escapeHtml(ui.newsTrack)}</a>
         <span aria-hidden="true">·</span>
-        <a class="blog-track-link" href="/blog?categoria=viagem">Relatórios de Viagem</a>
+        <a class="blog-track-link" href="${baseBlog}?categoria=viagem">${escapeHtml(ui.travelTrack)}</a>
         <span aria-hidden="true">·</span>
-        <a class="blog-track-link" href="/blog?pilar=academia">Academia Reborn</a>
+        <a class="blog-track-link" href="${baseBlog}?pilar=academia">${escapeHtml(ui.academyTrack)}</a>
       </div>
-      <a class="btn-primary btn-cinema" href="/blog">
-        <span>Explorar todo o blog</span>
+      <a class="btn-primary btn-cinema" href="${baseBlog}">
+        <span>${escapeHtml(ui.exploreBlog)}</span>
         <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m0 0-4.2-4.2M15.5 10l-4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
   `.trim();
 }
 
-function renderSharedHead({ title, description, canonical, ogType = "website", ogImage, jsonLd }) {
+function renderSharedHead({ title, description, canonical, ogType = "website", ogImage, jsonLd, lang = "pt", ptPath = "/blog", enPath = "/en/blog" }) {
+  const ui = BLOG_UI[lang] || BLOG_UI.pt;
   const resolvedOgImage = ogImage.startsWith("http") ? ogImage : `${SITE_URL}${ogImage}`;
-  const igPreconnect = "";
+  const ptUrl = `${SITE_URL}${ptPath}`;
+  const enUrl = `${SITE_URL}${enPath}`;
   return `<!doctype html>
-<html lang="pt-BR" class="no-js" data-theme="dark">
+<html lang="${ui.htmlLang}" class="no-js" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -688,14 +909,18 @@ function renderSharedHead({ title, description, canonical, ogType = "website", o
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="${escapeHtml(canonical)}">
+  <link rel="alternate" hreflang="pt-BR" href="${escapeHtml(ptUrl)}">
+  <link rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}">
+  <link rel="alternate" hreflang="x-default" href="${escapeHtml(ptUrl)}">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://cdn.sanity.io" crossorigin>
-  <link rel="dns-prefetch" href="https://cdn.sanity.io">${igPreconnect}
+  <link rel="dns-prefetch" href="https://cdn.sanity.io">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:type" content="${escapeHtml(ogType)}">
   <meta property="og:url" content="${escapeHtml(canonical)}">
-  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale" content="${ui.ogLocale}">
+  <meta property="og:locale:alternate" content="${ui.ogLocaleAlt}">
   <meta property="og:site_name" content="Reborn">
   <meta property="og:image" content="${escapeHtml(resolvedOgImage)}">
   <meta name="twitter:card" content="summary_large_image">
@@ -718,112 +943,125 @@ ${JSON.stringify(jsonLd, null, 2)}
 </head>`;
 }
 
-function renderSharedHeader({ isBlogActive = true } = {}) {
+function renderSharedHeader({ isBlogActive = true, lang = "pt", ptPath = "/blog", enPath = "/en/blog" } = {}) {
+  const ui = BLOG_UI[lang] || BLOG_UI.pt;
+  const homePrefix = lang === "en" ? "/en" : "";
   return `
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="skip-link" href="#conteudo">${escapeHtml(ui.skipToContent)}</a>
 
   <header class="site-header" id="site-header">
     <div class="header-pill">
-      <a class="brand" href="/">
+      <a class="brand" href="${ui.homePath}">
         <img src="/assets/images/brand-avatar-64.webp" alt="" width="32" height="32" decoding="async">
         <span class="brand-text">
           <strong>REBORN</strong>
           <small>MOVIEMA, São Luís</small>
         </span>
-        <span class="sr-only">, voltar ao início</span>
+        <span class="sr-only">${escapeHtml(ui.backHomeSr)}</span>
       </a>
 
-      <nav id="nav-principal" class="header-nav" aria-label="Navegação principal">
-        <a href="/#projetos">Projetos</a>
-        <a href="/#equipe">Equipe</a>
-        <a href="/#trajetoria">Trajetória</a>
-        <a href="/#patrocinio">Patrocínio</a>
-        <a href="/blog"${isBlogActive ? ' class="is-current" aria-current="page"' : ""}>Blog</a>
+      <nav id="nav-principal" class="header-nav" aria-label="${escapeHtml(ui.navLabel)}">
+        <a href="${homePrefix}/#projetos">${escapeHtml(ui.navProjects)}</a>
+        <a href="${homePrefix}/#equipe">${escapeHtml(ui.navTeam)}</a>
+        <a href="${homePrefix}/#trajetoria">${escapeHtml(ui.navTimeline)}</a>
+        <a href="${homePrefix}/#patrocinio">${escapeHtml(ui.navSponsors)}</a>
+        <a href="${ui.blogPath}"${isBlogActive ? ' class="is-current" aria-current="page"' : ""}>${escapeHtml(ui.navBlog)}</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn-quiet header-cta" href="https://ig.me/m/reborn.iemaslz" target="_blank" rel="noopener noreferrer">
-          Fale com a gente<span class="sr-only"> (abre em nova aba)</span>
+        <a class="btn-quiet header-cta" href="${homePrefix}/#contato">
+          ${escapeHtml(ui.ctaLabel)}
         </a>
 
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro" aria-pressed="false">
+        <nav class="lang-switch" aria-label="${escapeHtml(ui.langLabel)}">
+          <a href="${escapeHtml(ptPath)}" lang="pt-BR" hreflang="pt-BR"${lang === "pt" ? ' aria-current="page"' : ""}>PT</a>
+          <a href="${escapeHtml(enPath)}" lang="en" hreflang="en"${lang === "en" ? ' aria-current="page"' : ""}>EN</a>
+        </nav>
+
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="${escapeHtml(ui.themeAria)}" aria-pressed="false">
           <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
           <svg class="theme-icon" data-icon="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
-          <span class="sr-only">Tema</span>
+          <span class="sr-only">${escapeHtml(ui.themeSr)}</span>
         </button>
 
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="${escapeHtml(ui.openMenu)}">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu de navegação" hidden>
-    <nav aria-label="Navegação mobile">
-      <a href="/#projetos">Projetos</a>
-      <a href="/#equipe">Equipe</a>
-      <a href="/#trajetoria">Trajetória</a>
-      <a href="/#patrocinio">Patrocínio</a>
-      <a href="/blog"${isBlogActive ? ' aria-current="page"' : ""}>Blog e Notícias</a>
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="${escapeHtml(ui.menuDialogLabel)}" hidden>
+    <nav aria-label="${escapeHtml(ui.mobileNavLabel)}">
+      <a href="${homePrefix}/#projetos">${escapeHtml(ui.navProjects)}</a>
+      <a href="${homePrefix}/#equipe">${escapeHtml(ui.navTeam)}</a>
+      <a href="${homePrefix}/#trajetoria">${escapeHtml(ui.navTimeline)}</a>
+      <a href="${homePrefix}/#patrocinio">${escapeHtml(ui.navSponsors)}</a>
+      <a href="${ui.blogPath}"${isBlogActive ? ' aria-current="page"' : ""}>${escapeHtml(ui.navBlogLong)}</a>
     </nav>
-    <a class="btn-primary mobile-cta" href="https://ig.me/m/reborn.iemaslz" target="_blank" rel="noopener noreferrer">
-      Fale com a gente<span class="sr-only"> (abre em nova aba)</span>
+    <a class="btn-primary mobile-cta" href="${homePrefix}/#contato">
+      ${escapeHtml(ui.ctaLabel)}
     </a>
-    <button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro" aria-pressed="false">
+    <nav class="lang-switch mobile-lang-switch" aria-label="${escapeHtml(ui.langLabel)}">
+      <a href="${escapeHtml(ptPath)}" lang="pt-BR" hreflang="pt-BR"${lang === "pt" ? ' aria-current="page"' : ""}>PT</a>
+      <a href="${escapeHtml(enPath)}" lang="en" hreflang="en"${lang === "en" ? ' aria-current="page"' : ""}>EN</a>
+    </nav>
+    <button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle aria-label="${escapeHtml(ui.themeAria)}" aria-pressed="false">
       <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
       <svg class="theme-icon" data-icon="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
-      <span data-theme-label>Tema escuro</span>
+      <span data-theme-label>${escapeHtml(ui.themeDark)}</span>
     </button>
   </div>`;
 }
 
-function renderSharedFooter() {
+function renderSharedFooter(lang = "pt") {
+  const ui = BLOG_UI[lang] || BLOG_UI.pt;
+  const homePrefix = lang === "en" ? "/en" : "";
   return `
   <footer class="site-footer">
     <div class="container container-wide">
       <div class="footer-grid">
         <div class="footer-col footer-col-brand">
-          <a class="footer-logo-lockup" href="/">
-            <img src="/assets/icons/icon-192.png" alt="Emblema da Reborn" width="64" height="64" decoding="async">
+          <a class="footer-logo-lockup" href="${ui.homePath}">
+            <img src="/assets/icons/icon-192.png" alt="Reborn" width="64" height="64" decoding="async">
             <span>
               <strong>REBORN</strong>
-              <small>Equipe oficial MOVIEMA</small>
+              <small>${escapeHtml(ui.footerSub)}</small>
             </span>
           </a>
-          <p class="footer-desc">Robótica competitiva de São Luís (MA): engenharia, pesquisa aplicada e pódio nacional.</p>
-          <span class="footer-status">Campeã Nacional FIRA Brasil 2026</span>
+          <p class="footer-desc">${escapeHtml(ui.footerDesc)}</p>
+          <span class="footer-status">${escapeHtml(ui.footerStatus)}</span>
         </div>
 
         <div class="footer-col footer-col-nav">
-          <h3 class="footer-heading">Navegação</h3>
+          <h3 class="footer-heading">${escapeHtml(ui.footerNav)}</h3>
           <ul class="footer-links">
-            <li><a href="/">Início</a></li>
-            <li><a href="/#projetos">Projetos na bancada</a></li>
-            <li><a href="/#equipe">Equipe e disciplinas</a></li>
-            <li><a href="/#trajetoria">Trajetória 2025/2026</a></li>
-            <li><a href="/#patrocinio">Apoio e patrocínio</a></li>
-            <li><a href="/blog">Blog e notícias</a></li>
+            <li><a href="${ui.homePath}">${escapeHtml(ui.homeCrumb)}</a></li>
+            <li><a href="${homePrefix}/#projetos">${escapeHtml(ui.footerProjects)}</a></li>
+            <li><a href="${homePrefix}/#equipe">${escapeHtml(ui.footerTeam)}</a></li>
+            <li><a href="${homePrefix}/#trajetoria">${escapeHtml(ui.footerTimeline)}</a></li>
+            <li><a href="${homePrefix}/#patrocinio">${escapeHtml(ui.footerSponsors)}</a></li>
+            <li><a href="${ui.blogPath}">${escapeHtml(ui.footerBlog)}</a></li>
           </ul>
         </div>
 
         <div class="footer-col footer-col-tracks">
-          <h3 class="footer-heading">Blog &amp; Academia</h3>
+          <h3 class="footer-heading">${ui.footerTracks}</h3>
           <ul class="footer-links">
-            <li><a href="/blog?categoria=competicoes">Competições e resultados</a></li>
-            <li><a href="/blog?categoria=viagem">Relatórios de viagem</a></li>
-            <li><a href="/blog?categoria=eventos">Eventos e treinos</a></li>
-            <li><a href="/blog?pilar=academia">Academia Reborn (Guias)</a></li>
+            <li><a href="${ui.blogPath}?categoria=competicoes">${escapeHtml(ui.catCompeticoes)}</a></li>
+            <li><a href="${ui.blogPath}?categoria=viagem">${escapeHtml(ui.catViagem)}</a></li>
+            <li><a href="${ui.blogPath}?categoria=eventos">${escapeHtml(ui.catEventos)}</a></li>
+            <li><a href="${ui.blogPath}?pilar=academia">${escapeHtml(ui.academyTrack)}</a></li>
           </ul>
         </div>
 
         <div class="footer-col footer-col-contact">
-          <h3 class="footer-heading">Contato e base</h3>
+          <h3 class="footer-heading">${escapeHtml(ui.footerContact)}</h3>
           <ul class="footer-links">
             <li><a href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">Instagram @reborn.iemaslz</a></li>
-            <li><a href="https://ig.me/m/reborn.iemaslz" target="_blank" rel="noopener noreferrer">Mensagem direta (DM)</a></li>
+            <li><a href="https://ig.me/m/reborn.iemaslz" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.footerDm)}</a></li>
             <li><span class="footer-meta-text">IEMA São Luís Centro, MOVIEMA</span></li>
-            <li><span class="footer-meta-text">São Luís, Maranhão, Brasil</span></li>
+            <li><span class="footer-meta-text">${escapeHtml(ui.footerLocation)}</span></li>
           </ul>
         </div>
       </div>
@@ -843,7 +1081,7 @@ function renderSharedFooter() {
         <div class="footer-bar-right">
           <span class="footer-coords">02°31'S 44°18'W, São Luís</span>
           <button type="button" class="footer-cookie-trigger" data-open-cookie-settings>Cookies</button>
-          <a class="inline-link footer-top" href="#topo">Voltar ao topo</a>
+          <a class="inline-link footer-top" href="#topo">${escapeHtml(ui.backToTop)}</a>
         </div>
       </div>
     </div>
@@ -854,7 +1092,9 @@ function renderSharedFooter() {
 </html>`;
 }
 
-function renderBlogIndexPage(posts) {
+function renderBlogIndexPage(posts, lang = "pt") {
+  const ui = BLOG_UI[lang] || BLOG_UI.pt;
+  const baseBlog = ui.blogPath;
   const featured = posts.find((p) => p.featured) || posts[0];
   const noticiasCount = posts.filter((p) => p.pillar === "noticias").length;
   const academiaCount = posts.filter((p) => p.pillar === "academia").length;
@@ -862,21 +1102,22 @@ function renderBlogIndexPage(posts) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: "Blog & Notícias · Reborn MOVIEMA",
-    description:
-      "Notícias da equipe de robótica Reborn, resultados de campeonatos, relatórios de viagem, eventos e guias educativos sobre robótica do básico ao avançado.",
-    url: `${SITE_URL}/blog`,
-    inLanguage: "pt-BR",
+    name: ui.blogName,
+    description: ui.blogDesc,
+    url: `${SITE_URL}${baseBlog}`,
+    inLanguage: ui.htmlLang,
     publisher: { "@id": `${SITE_URL}/#organization` },
   };
 
   const head = renderSharedHead({
-    title: "Blog & Notícias | Reborn · Robótica MOVIEMA",
-    description:
-      "Resultados de campeonatos, relatórios de viagem, treinos e Academia Reborn: guias educativos do básico ao avançado sobre robótica e competições.",
-    canonical: `${SITE_URL}/blog`,
+    title: ui.blogTitle,
+    description: ui.blogDesc,
+    canonical: `${SITE_URL}${baseBlog}`,
     ogImage: featured?.coverImage?.url || "/assets/images/phoenix-rest-dark.webp",
     jsonLd,
+    lang,
+    ptPath: "/blog",
+    enPath: "/en/blog",
   });
 
   const entriesHtml = posts
@@ -902,12 +1143,12 @@ function renderBlogIndexPage(posts) {
           data-category="${escapeHtml(post.category)}"
           data-level="${escapeHtml(post.level || "")}"
           data-search="${escapeHtml(searchBlob)}">
-          <a class="blog-grid-entry-link" href="/blog/${escapeHtml(post.slug)}">
+          <a class="blog-grid-entry-link" href="${baseBlog}/${escapeHtml(post.slug)}">
             <div class="blog-frame blog-frame-sm">
               <img ${sanityResponsiveAttrs(post.coverImage.url, [380, 640, 880], "(max-width: 767px) 94vw, (max-width: 1199px) 46vw, 31vw", 74)} alt="${escapeHtml(post.coverImage.alt)}" width="640" height="360"${coverStyleAttr(post.coverImage)} loading="lazy" decoding="async">
             </div>
             <div class="blog-entry-meta">
-              ${renderMetaLine(post, { indexLabel: num, showFeatured: post.featured })}
+              ${renderMetaLine(post, { indexLabel: num, showFeatured: post.featured, lang })}
               <span class="blog-meta-mono">${escapeHtml(post.dateFormatted)}</span>
             </div>
             <h2>${escapeHtml(post.title)}</h2>
@@ -926,13 +1167,13 @@ function renderBlogIndexPage(posts) {
     ? `
       <section class="blog-spotlight-wrap" data-blog-spotlight>
         <article class="blog-spotlight-entry">
-          <a class="blog-spotlight-link" href="/blog/${escapeHtml(featured.slug)}">
+          <a class="blog-spotlight-link" href="${baseBlog}/${escapeHtml(featured.slug)}">
             <div class="blog-frame">
               <img ${sanityResponsiveAttrs(featured.coverImage.url, [480, 800, 1120], "(max-width: 1023px) 94vw, 52vw", 76)} alt="${escapeHtml(featured.coverImage.alt)}" width="1120" height="630"${coverStyleAttr(featured.coverImage)} loading="eager" fetchpriority="high" decoding="async">
             </div>
             <div class="blog-spotlight-copy">
               <div class="blog-lead-meta">
-                ${renderMetaLine(featured, { indexLabel: "01", showFeatured: true })}
+                ${renderMetaLine(featured, { indexLabel: "01", showFeatured: true, lang })}
                 <span class="blog-meta-mono">${escapeHtml(featured.dateFormatted)} · ${featured.readingMinutes} min</span>
               </div>
               <h2>${escapeHtml(featured.title)}</h2>
@@ -940,7 +1181,7 @@ function renderBlogIndexPage(posts) {
               <div class="blog-lead-foot">
                 <span class="blog-byline-simple">${escapeHtml(featured.author.name)} · ${escapeHtml(featured.author.role)}</span>
                 <span class="blog-inline-cta">
-                  Ler publicação
+                  ${escapeHtml(ui.readArticle)}
                   <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m0 0-4.2-4.2M15.5 10l-4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
               </div>
@@ -954,34 +1195,34 @@ function renderBlogIndexPage(posts) {
   return `${head}
 <body class="blog-page">
   <div id="topo"></div>
-  ${renderSharedHeader({ isBlogActive: true })}
+  ${renderSharedHeader({ isBlogActive: true, lang, ptPath: "/blog", enPath: "/en/blog" })}
 
   <main id="conteudo" class="blog-main">
     <section class="blog-hero">
       <div class="container container-wide">
-        <nav class="blog-breadcrumb" aria-label="Navegação estrutural">
-          <a href="/">Início</a>
+        <nav class="blog-breadcrumb" aria-label="${escapeHtml(ui.breadcrumbAria)}">
+          <a href="${ui.homePath}">${escapeHtml(ui.homeCrumb)}</a>
           <span aria-hidden="true">/</span>
-          <span aria-current="page">Blog &amp; Notícias</span>
+          <span aria-current="page">${escapeHtml(ui.blogCrumb)}</span>
         </nav>
 
         <div class="blog-hero-grid">
           <div class="blog-hero-copy">
-            <h1>Notícias da pista e guias de <span class="text-ember">robótica aplicada.</span></h1>
-            <p class="section-lead">Resultados de campeonatos, relatórios de viagem, agenda de treinos e conteúdos educativos, do zero aos algoritmos autônomos, escritos pelos integrantes da Reborn.</p>
+            <h1>${ui.heroH1}</h1>
+            <p class="section-lead">${escapeHtml(ui.heroLead)}</p>
           </div>
-          <div class="blog-hero-metrics" aria-label="Resumo do acervo">
+          <div class="blog-hero-metrics" aria-label="${escapeHtml(ui.metricsAria)}">
             <div class="blog-metric">
               <strong>${String(posts.length).padStart(2, "0")}</strong>
-              <span>Publicações</span>
+              <span>${escapeHtml(ui.metricPosts)}</span>
             </div>
             <div class="blog-metric">
               <strong>${String(noticiasCount).padStart(2, "0")}</strong>
-              <span>Notícias &amp; viagens</span>
+              <span>${escapeHtml(ui.metricNews)}</span>
             </div>
             <div class="blog-metric">
               <strong>${String(academiaCount).padStart(2, "0")}</strong>
-              <span>Guias educativos</span>
+              <span>${escapeHtml(ui.metricGuides)}</span>
             </div>
           </div>
         </div>
@@ -990,30 +1231,30 @@ function renderBlogIndexPage(posts) {
 
     <section class="blog-catalog-section">
       <div class="container container-wide">
-        <div class="blog-toolbar" role="region" aria-label="Busca e filtros do blog">
+        <div class="blog-toolbar" role="region" aria-label="${escapeHtml(ui.toolbarAria)}">
           <div class="blog-toolbar-row">
-            <div class="blog-pillar-tabs" role="tablist" aria-label="Filtrar por seção">
+            <div class="blog-pillar-tabs" role="tablist" aria-label="${escapeHtml(ui.tabsAria)}">
               <button type="button" class="team-filter-pill is-active" role="tab" aria-selected="true" data-filter-pillar="all">
-                <span>Tudo</span><span class="pill-count">${posts.length}</span>
+                <span>${escapeHtml(ui.tabAll)}</span><span class="pill-count">${posts.length}</span>
               </button>
               <button type="button" class="team-filter-pill" role="tab" aria-selected="false" data-filter-pillar="noticias">
-                <span>Notícias</span><span class="pill-count">${noticiasCount}</span>
+                <span>${escapeHtml(ui.tabNews)}</span><span class="pill-count">${noticiasCount}</span>
               </button>
               <button type="button" class="team-filter-pill" role="tab" aria-selected="false" data-filter-pillar="academia">
-                <span>Academia</span><span class="pill-count">${academiaCount}</span>
+                <span>${escapeHtml(ui.tabAcademy)}</span><span class="pill-count">${academiaCount}</span>
               </button>
             </div>
 
             <div class="blog-toolbar-actions">
               <label class="blog-search-box">
-                <span class="sr-only">Buscar artigos por título, tema ou autor</span>
+                <span class="sr-only">${escapeHtml(ui.searchSr)}</span>
                 <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5" stroke-linecap="round"/></svg>
-                <input type="search" id="blog-search-input" placeholder="Buscar no acervo…" autocomplete="off">
+                <input type="search" id="blog-search-input" placeholder="${escapeHtml(ui.searchPlaceholder)}" autocomplete="off">
               </label>
 
               <button type="button" class="blog-filter-trigger" id="blog-filter-toggle" aria-expanded="false" aria-controls="blog-filter-drawer">
                 <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3" stroke-linecap="round"/></svg>
-                <span>Filtros</span>
+                <span>${escapeHtml(ui.filtersBtn)}</span>
                 <span class="blog-filter-badge" id="blog-filter-badge" hidden>0</span>
               </button>
             </div>
@@ -1022,37 +1263,37 @@ function renderBlogIndexPage(posts) {
           <div class="blog-filter-drawer" id="blog-filter-drawer" hidden>
             <div class="blog-drawer-grid">
               <div class="blog-drawer-group">
-                <span class="blog-drawer-label">Categoria</span>
+                <span class="blog-drawer-label">${escapeHtml(ui.catLabel)}</span>
                 <div class="blog-drawer-options">
-                  <button type="button" class="blog-option-btn is-active" data-filter-category="all">Todas</button>
-                  <button type="button" class="blog-option-btn" data-filter-category="competicoes" data-chip-pillar="noticias">Competições &amp; Resultados</button>
-                  <button type="button" class="blog-option-btn" data-filter-category="viagem" data-chip-pillar="noticias">Relatórios de Viagem</button>
-                  <button type="button" class="blog-option-btn" data-filter-category="eventos" data-chip-pillar="noticias">Eventos &amp; Treinos</button>
-                  <button type="button" class="blog-option-btn" data-filter-category="guia-competicoes" data-chip-pillar="academia">Guia de Competições</button>
-                  <button type="button" class="blog-option-btn" data-filter-category="robotica-pratica" data-chip-pillar="academia">Robótica na Prática</button>
+                  <button type="button" class="blog-option-btn is-active" data-filter-category="all">${escapeHtml(ui.catAll)}</button>
+                  <button type="button" class="blog-option-btn" data-filter-category="competicoes" data-chip-pillar="noticias">${escapeHtml(ui.catCompeticoes)}</button>
+                  <button type="button" class="blog-option-btn" data-filter-category="viagem" data-chip-pillar="noticias">${escapeHtml(ui.catViagem)}</button>
+                  <button type="button" class="blog-option-btn" data-filter-category="eventos" data-chip-pillar="noticias">${escapeHtml(ui.catEventos)}</button>
+                  <button type="button" class="blog-option-btn" data-filter-category="guia-competicoes" data-chip-pillar="academia">${escapeHtml(ui.catGuia)}</button>
+                  <button type="button" class="blog-option-btn" data-filter-category="robotica-pratica" data-chip-pillar="academia">${escapeHtml(ui.catPratica)}</button>
                 </div>
               </div>
 
               <div class="blog-drawer-group" data-level-bar>
-                <span class="blog-drawer-label">Nível técnico (Academia Reborn)</span>
+                <span class="blog-drawer-label">${escapeHtml(ui.levelLabel)}</span>
                 <div class="blog-drawer-options">
-                  <button type="button" class="blog-option-btn is-active" data-filter-level="all">Todos os níveis</button>
-                  <button type="button" class="blog-option-btn" data-filter-level="iniciante">Iniciante</button>
-                  <button type="button" class="blog-option-btn" data-filter-level="intermediario">Intermediário</button>
-                  <button type="button" class="blog-option-btn" data-filter-level="avancado">Avançado</button>
+                  <button type="button" class="blog-option-btn is-active" data-filter-level="all">${escapeHtml(ui.levelAll)}</button>
+                  <button type="button" class="blog-option-btn" data-filter-level="iniciante">${escapeHtml(ui.levelInit)}</button>
+                  <button type="button" class="blog-option-btn" data-filter-level="intermediario">${escapeHtml(ui.levelMid)}</button>
+                  <button type="button" class="blog-option-btn" data-filter-level="avancado">${escapeHtml(ui.levelAdv)}</button>
                 </div>
               </div>
             </div>
 
             <div class="blog-drawer-foot">
-              <button type="button" class="inline-link blog-drawer-reset" data-reset-filters>Limpar filtros</button>
-              <button type="button" class="btn-quiet" id="blog-filter-done">Aplicar e fechar</button>
+              <button type="button" class="inline-link blog-drawer-reset" data-reset-filters>${escapeHtml(ui.clearFilters)}</button>
+              <button type="button" class="btn-quiet" id="blog-filter-done">${escapeHtml(ui.applyClose)}</button>
             </div>
           </div>
 
           <div class="blog-results-bar">
-            <p id="blog-results-count" aria-live="polite">Mostrando <strong>${posts.length}</strong> publicações</p>
-            <button type="button" id="blog-clear-filters" class="inline-link" hidden>Limpar filtros</button>
+            <p id="blog-results-count" aria-live="polite">${escapeHtml(ui.showingWord)} <strong>${posts.length}</strong> ${escapeHtml(ui.postsWord)}</p>
+            <button type="button" id="blog-clear-filters" class="inline-link" hidden>${escapeHtml(ui.clearFilters)}</button>
           </div>
         </div>
 
@@ -1063,21 +1304,25 @@ function renderBlogIndexPage(posts) {
         </div>
 
         <div class="blog-empty-state" id="blog-empty-state"${posts.length > 0 ? " hidden" : ""}>
-          <h3>${posts.length === 0 ? "Nenhuma publicação no ar ainda." : "Nenhum artigo encontrado com esses filtros."}</h3>
-          <p>${posts.length === 0 ? "Em breve, os integrantes da Reborn publicarão aqui resultados de campeonatos, relatórios de viagem, treinos e guias da Academia Reborn." : "Tente outro termo de busca ou volte para todas as categorias da Reborn."}</p>
-          ${posts.length === 0 ? '<a class="btn-ghost" href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">Acompanhar no @reborn.iemaslz</a>' : '<button type="button" class="btn-ghost" data-reset-filters>Ver todos os artigos</button>'}
+          <h3>${escapeHtml(ui.emptyTitle)}</h3>
+          <p>${escapeHtml(ui.emptyDesc)}</p>
+          <button type="button" class="btn-ghost" data-reset-filters>${escapeHtml(ui.emptyBtn)}</button>
         </div>
       </div>
     </section>
   </main>
 
-  ${renderSharedFooter()}`;
+  ${renderSharedFooter(lang)}`;
 }
 
-function renderArticlePage(post, allPosts) {
-  const { html: bodyHtml, toc } = renderPortableText(post.body);
-  const canonical = `${SITE_URL}/blog/${post.slug}`;
-  const shareText = encodeURIComponent(`${post.title} — Equipe Reborn`);
+function renderArticlePage(post, allPosts, lang = "pt") {
+  const ui = BLOG_UI[lang] || BLOG_UI.pt;
+  const baseBlog = ui.blogPath;
+  const ptPath = `/blog/${post.slug}`;
+  const enPath = `/en/blog/${post.slug}`;
+  const { html: bodyHtml, toc } = renderPortableText(post.body, lang);
+  const canonical = `${SITE_URL}${baseBlog}/${post.slug}`;
+  const shareText = encodeURIComponent(`${post.title} — Reborn`);
   const shareUrl = encodeURIComponent(canonical);
 
   const related = allPosts
@@ -1099,7 +1344,7 @@ function renderArticlePage(post, allPosts) {
         image: post.coverImage.url.startsWith("http") ? post.coverImage.url : `${SITE_URL}${post.coverImage.url}`,
         datePublished: post.publishedAt,
         dateModified: post.publishedAt,
-        inLanguage: "pt-BR",
+        inLanguage: ui.htmlLang,
         mainEntityOfPage: canonical,
         author: {
           "@type": "Person",
@@ -1113,23 +1358,24 @@ function renderArticlePage(post, allPosts) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "Blog & Notícias", item: `${SITE_URL}/blog` },
+          { "@type": "ListItem", position: 1, name: ui.homeCrumb, item: `${SITE_URL}${ui.homePath}` },
+          { "@type": "ListItem", position: 2, name: ui.blogCrumb, item: `${SITE_URL}${baseBlog}` },
           { "@type": "ListItem", position: 3, name: post.title, item: canonical },
         ],
       },
     ],
   };
 
-  const hasInstagram = (post.body || []).some((b) => b?._type === "instagramEmbed");
   const head = renderSharedHead({
-    title: `${post.title} | Blog Reborn`,
+    title: `${post.title} | ${ui.articleTitleSuffix}`,
     description: post.excerpt,
     canonical,
     ogType: "article",
     ogImage: sanityImageUrl(post.coverImage.url, 1200, 80),
     jsonLd,
-    hasInstagram,
+    lang,
+    ptPath,
+    enPath,
   });
 
   const tocItemsHtml = toc
@@ -1143,21 +1389,21 @@ function renderArticlePage(post, allPosts) {
     toc.length >= 2
       ? `
         <details class="article-toc-inline">
-          <summary>Neste artigo (${toc.length} seções)</summary>
+          <summary>${escapeHtml(ui.tocSummary(toc.length))}</summary>
           <ol class="toc-list">${tocItemsHtml}</ol>
         </details>
       `
       : "";
 
   const shareIconsHtml = `
-    <div class="article-share-icons" aria-label="Compartilhar artigo">
-      <a class="share-icon-btn" href="https://wa.me/?text=${shareText}%20${shareUrl}" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no WhatsApp" title="Compartilhar no WhatsApp">
+    <div class="article-share-icons" aria-label="${escapeHtml(ui.shareAria)}">
+      <a class="share-icon-btn" href="https://wa.me/?text=${shareText}%20${shareUrl}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(ui.shareWa)}" title="${escapeHtml(ui.shareWa)}">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M9.5 9.2c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.5.6c.5.9 1.3 1.7 2.2 2.2l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.4.8-.5.3-1.4.5-2.7 0-1.5-.6-3.4-2.5-4-4-.5-1.3-.3-2.2 0-2.7Z"/></svg>
       </a>
-      <a class="share-icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no LinkedIn" title="Compartilhar no LinkedIn">
+      <a class="share-icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(ui.shareLi)}" title="${escapeHtml(ui.shareLi)}">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg>
       </a>
-      <button type="button" class="share-icon-btn" data-copy-url="${escapeHtml(canonical)}" aria-label="Copiar link do artigo" title="Copiar link">
+      <button type="button" class="share-icon-btn" data-copy-url="${escapeHtml(canonical)}" aria-label="${escapeHtml(ui.copyLinkAria)}" title="${escapeHtml(ui.copyLinkTitle)}">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1.4l2.1-2.1a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.1-.4L4.8 12.7a5 5 0 0 0 7.1 7.1l1.2-1.2"/></svg>
       </button>
     </div>
@@ -1173,26 +1419,26 @@ function renderArticlePage(post, allPosts) {
         <div class="container container-wide">
           <div class="article-related-head">
             <div>
-              <h2>Outros artigos da Reborn</h2>
+              <h2>${escapeHtml(ui.relatedTitle)}</h2>
             </div>
-            <a class="inline-link" href="/blog">Ver todo o blog</a>
+            <a class="inline-link" href="${baseBlog}">${escapeHtml(ui.relatedAll)}</a>
           </div>
           <div class="article-related-grid">
             ${related
               .map(
                 (item, idx) => `
               <article class="blog-grid-entry">
-                <a class="blog-grid-entry-link" href="/blog/${escapeHtml(item.slug)}">
+                <a class="blog-grid-entry-link" href="${baseBlog}/${escapeHtml(item.slug)}">
                   <div class="blog-frame blog-frame-sm">
                     <img ${sanityResponsiveAttrs(item.coverImage.url, [360, 600, 800], "(max-width: 767px) 94vw, 31vw", 74)} alt="${escapeHtml(item.coverImage.alt)}" width="600" height="338"${coverStyleAttr(item.coverImage)} loading="lazy" decoding="async">
                   </div>
                   <div class="blog-entry-meta">
-                    ${renderMetaLine(item, { indexLabel: String(idx + 1).padStart(2, "0") })}
+                    ${renderMetaLine(item, { indexLabel: String(idx + 1).padStart(2, "0"), lang })}
                     <span class="blog-meta-mono">${escapeHtml(item.dateFormatted)}</span>
                   </div>
                   <h3>${escapeHtml(item.title)}</h3>
                   <div class="blog-entry-foot">
-                    <span class="blog-meta-mono">${item.readingMinutes} min de leitura</span>
+                    <span class="blog-meta-mono">${item.readingMinutes} ${escapeHtml(ui.minRead)}</span>
                     <span class="blog-index-arrow" aria-hidden="true">→</span>
                   </div>
                 </a>
@@ -1213,22 +1459,22 @@ function renderArticlePage(post, allPosts) {
     <span class="reading-progress-bar" id="reading-progress-bar"></span>
   </div>
 
-  ${renderSharedHeader({ isBlogActive: true })}
+  ${renderSharedHeader({ isBlogActive: true, lang, ptPath, enPath })}
 
   <main id="conteudo" class="blog-main">
     <article class="article-shell">
       <header class="article-header">
         <div class="article-container article-container-wide">
-          <nav class="blog-breadcrumb" aria-label="Navegação estrutural">
-            <a href="/">Início</a>
+          <nav class="blog-breadcrumb" aria-label="${escapeHtml(ui.breadcrumbAria)}">
+            <a href="${ui.homePath}">${escapeHtml(ui.homeCrumb)}</a>
             <span aria-hidden="true">/</span>
-            <a href="/blog">Blog &amp; Notícias</a>
+            <a href="${baseBlog}">${escapeHtml(ui.blogCrumb)}</a>
             <span aria-hidden="true">/</span>
-            <a href="/blog?categoria=${escapeHtml(post.category)}">${escapeHtml(post.categoryLabel)}</a>
+            <a href="${baseBlog}?categoria=${escapeHtml(post.category)}">${escapeHtml(post.categoryLabel)}</a>
           </nav>
 
           <div class="article-header-inner">
-            ${renderMetaLine(post)}
+            ${renderMetaLine(post, { lang })}
 
             <h1>${escapeHtml(post.title)}</h1>
             <p class="article-excerpt">${escapeHtml(post.excerpt)}</p>
@@ -1275,14 +1521,14 @@ function renderArticlePage(post, allPosts) {
           <div class="article-author-band">
             ${renderAuthorAvatar(post.author, "blog-avatar-lg")}
             <div class="article-author-info">
-              <span class="article-side-label">Escrito por · ${escapeHtml(post.author.area)}</span>
+              <span class="article-side-label">${escapeHtml(ui.writtenBy)} · ${escapeHtml(post.author.area)}</span>
               <h3>${escapeHtml(post.author.name)}</h3>
               <p>${escapeHtml(post.author.bio)}</p>
             </div>
           </div>
 
           <div class="article-back-row">
-            <a class="inline-link" href="/blog">← Voltar para todos os artigos</a>
+            <a class="inline-link" href="${baseBlog}">${escapeHtml(ui.backToAll)}</a>
           </div>
         </footer>
       </div>
@@ -1291,19 +1537,19 @@ function renderArticlePage(post, allPosts) {
     ${relatedHtml}
   </main>
 
-  <div class="blog-lightbox" id="blog-lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da imagem" hidden>
-    <button type="button" class="blog-lightbox-close" data-lightbox-close aria-label="Fechar imagem">✕</button>
+  <div class="blog-lightbox" id="blog-lightbox" role="dialog" aria-modal="true" aria-label="${escapeHtml(ui.lightboxAria)}" hidden>
+    <button type="button" class="blog-lightbox-close" data-lightbox-close aria-label="${escapeHtml(ui.closeImgAria)}">✕</button>
     <figure class="blog-lightbox-stage">
       <img id="blog-lightbox-img" src="" alt="">
       <figcaption id="blog-lightbox-caption"></figcaption>
     </figure>
   </div>
 
-  ${renderSharedFooter()}`;
+  ${renderSharedFooter(lang)}`;
 }
 
-function updateHomeIndex(posts) {
-  const indexPath = path.join(ROOT, "index.html");
+function updateHomeIndex(posts, lang = "pt") {
+  const indexPath = lang === "en" ? path.join(ROOT, "en", "index.html") : path.join(ROOT, "index.html");
   if (!fs.existsSync(indexPath)) return;
   const html = fs.readFileSync(indexPath, "utf8");
   const startMarker = "<!-- BLOG_HOME_START -->";
@@ -1312,55 +1558,58 @@ function updateHomeIndex(posts) {
   const endIdx = html.indexOf(endMarker);
 
   if (startIdx === -1 || endIdx === -1) {
-    console.warn("[blog] Marcadores BLOG_HOME_START/END não encontrados em index.html.");
+    console.warn(`[blog] Marcadores BLOG_HOME_START/END não encontrados em ${path.relative(ROOT, indexPath)}.`);
     return;
   }
 
-  const previewMarkup = renderHomePreviewHtml(posts);
+  const previewMarkup = renderHomePreviewHtml(posts, lang);
   const updated = `${html.slice(0, startIdx + startMarker.length)}\n        ${previewMarkup}\n        ${html.slice(endIdx)}`;
   fs.writeFileSync(indexPath, updated, "utf8");
-  console.log("[blog] Prévia na Home (index.html) atualizada com 1 destaque + 3 matérias em índice aberto.");
+  console.log(`[blog] Prévia na Home (${path.relative(ROOT, indexPath)}) atualizada com 1 destaque + 3 matérias.`);
 }
 
 function updateSitemap(posts) {
   const today = new Date().toISOString().slice(0, 10);
-  const urls = [
-    { loc: `${SITE_URL}/`, lastmod: today, changefreq: "weekly", priority: "1.0", alternates: true },
-    { loc: `${SITE_URL}/en`, lastmod: today, changefreq: "weekly", priority: "1.0", alternates: true },
-    { loc: `${SITE_URL}/blog`, lastmod: today, changefreq: "weekly", priority: "0.9" },
+  const pairs = [
+    { pt: `${SITE_URL}/`, en: `${SITE_URL}/en`, lastmod: today, changefreq: "weekly", priority: "1.0" },
+    { pt: `${SITE_URL}/blog`, en: `${SITE_URL}/en/blog`, lastmod: today, changefreq: "weekly", priority: "0.9" },
     ...posts.map((post) => ({
-      loc: `${SITE_URL}/blog/${post.slug}`,
+      pt: `${SITE_URL}/blog/${post.slug}`,
+      en: `${SITE_URL}/en/blog/${post.slug}`,
       lastmod: post.dateIso || today,
       changefreq: "monthly",
       priority: "0.8",
     })),
   ];
 
-  const alternatesXml = `    <xhtml:link rel="alternate" hreflang="pt-BR" href="${SITE_URL}/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/"/>`;
+  const entries = [];
+  for (const pair of pairs) {
+    const alts = `    <xhtml:link rel="alternate" hreflang="pt-BR" href="${escapeHtml(pair.pt)}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${escapeHtml(pair.en)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeHtml(pair.pt)}"/>`;
+    for (const loc of [pair.pt, pair.en]) {
+      entries.push(`  <url>
+    <loc>${escapeHtml(loc)}</loc>
+    <lastmod>${escapeHtml(pair.lastmod)}</lastmod>
+    <changefreq>${pair.changefreq}</changefreq>
+    <priority>${pair.priority}</priority>
+${alts}
+  </url>`);
+    }
+  }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urls
-  .map(
-    (u) => `  <url>
-    <loc>${escapeHtml(u.loc)}</loc>
-    <lastmod>${escapeHtml(u.lastmod)}</lastmod>
-    <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>${u.alternates ? `\n${alternatesXml}` : ""}
-  </url>`
-  )
-  .join("\n")}
+${entries.join("\n")}
 </urlset>
 `;
 
   fs.writeFileSync(path.join(ROOT, "sitemap.xml"), xml, "utf8");
-  console.log(`[blog] sitemap.xml atualizado (${urls.length} URLs).`);
+  console.log(`[blog] sitemap.xml atualizado (${entries.length} URLs PT+EN com hreflang).`);
 }
 
-function writeBlogPages(posts) {
-  const blogDir = path.join(ROOT, "blog");
+function writeBlogPages(posts, lang = "pt") {
+  const blogDir = lang === "en" ? path.join(ROOT, "en", "blog") : path.join(ROOT, "blog");
   fs.mkdirSync(blogDir, { recursive: true });
 
   const validSlugs = new Set(posts.map((p) => p.slug));
@@ -1370,15 +1619,16 @@ function writeBlogPages(posts) {
     }
   }
 
-  fs.writeFileSync(path.join(blogDir, "index.html"), renderBlogIndexPage(posts), "utf8");
+  fs.writeFileSync(path.join(blogDir, "index.html"), renderBlogIndexPage(posts, lang), "utf8");
 
   for (const post of posts) {
     const postDir = path.join(blogDir, post.slug);
     fs.mkdirSync(postDir, { recursive: true });
-    fs.writeFileSync(path.join(postDir, "index.html"), renderArticlePage(post, posts), "utf8");
+    fs.writeFileSync(path.join(postDir, "index.html"), renderArticlePage(post, posts, lang), "utf8");
   }
 
-  console.log(`[blog] Gerados /blog/index.html e ${posts.length} página(s) de artigo em /blog/<slug>/.`);
+  const prefix = lang === "en" ? "/en/blog" : "/blog";
+  console.log(`[blog] Gerados ${prefix}/index.html e ${posts.length} página(s) de artigo em ${prefix}/<slug>/.`);
 }
 
 function buildCssBundle() {
@@ -1430,10 +1680,14 @@ async function main() {
     .map(normalizePost)
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
-  writeBlogPages(posts);
-  updateHomeIndex(posts);
+  const enPosts = await translatePostsToEn(posts, __dirname);
+
+  writeBlogPages(posts, "pt");
+  writeBlogPages(enPosts, "en");
+  updateHomeIndex(posts, "pt");
+  updateHomeIndex(enPosts, "en");
   updateSitemap(posts);
-  console.log(`[blog] Build finalizado com sucesso (origem: ${source}).`);
+  console.log(`[blog] Build finalizado com sucesso (origem: ${source}, PT + EN).`);
 }
 
 main().catch((err) => {

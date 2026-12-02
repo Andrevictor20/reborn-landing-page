@@ -1,11 +1,36 @@
 // Reborn — Ponto de entrada das páginas de Blog (/blog e /blog/<slug>)
-import { initMotionClass } from "./core/env.js";
+import { initMotionClass, isEn } from "./core/env.js";
 import { initTheme } from "./core/theme.js";
 import { initNavigation } from "./components/navigation.js";
 import { initSpotlight } from "./components/spotlight.js";
 import { initScrollChoreography } from "./components/scroll-choreography.js";
 import { initCookieConsent, hasExternalMediaConsent } from "./components/consent.js";
 import { initSkeletons } from "./components/skeleton.js";
+
+const en = isEn();
+const T = en
+  ? {
+      showing: "Showing ",
+      onePost: " article",
+      manyPosts: " articles",
+      ytTitle: "YouTube video",
+      copyCode: "Copy",
+      copiedCode: "Copied!",
+      copyErr: "Copy failed",
+      copyLink: "Copy link",
+      copiedLink: "Link copied!",
+    }
+  : {
+      showing: "Mostrando ",
+      onePost: " publicação",
+      manyPosts: " publicações",
+      ytTitle: "Vídeo do YouTube",
+      copyCode: "Copiar",
+      copiedCode: "Copiado!",
+      copyErr: "Erro ao copiar",
+      copyLink: "Copiar link",
+      copiedLink: "Link copiado!",
+    };
 
 initMotionClass();
 initSkeletons();
@@ -137,10 +162,10 @@ function initBlogCatalog() {
     if (clearBtn) clearBtn.hidden = !hasActiveFilter;
     if (emptyState) emptyState.hidden = visible > 0;
     if (resultsCount) {
-      const label = visible === 1 ? "publicação" : "publicações";
+      const label = visible === 1 ? T.onePost : T.manyPosts;
       const strong = document.createElement("strong");
       strong.textContent = String(visible);
-      resultsCount.replaceChildren("Mostrando ", strong, ` ${label}`);
+      resultsCount.replaceChildren(T.showing, strong, label);
     }
 
     syncUrl();
@@ -249,7 +274,7 @@ function initYouTubeEmbeds() {
       }
       const iframe = document.createElement("iframe");
       iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
-      iframe.title = "Vídeo do YouTube";
+      iframe.title = T.ytTitle;
       iframe.referrerPolicy = "strict-origin-when-cross-origin";
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
       iframe.allowFullscreen = true;
@@ -268,7 +293,7 @@ function initCopyActions() {
         button.textContent = defaultLabel;
       }, 2200);
     } catch {
-      button.textContent = "Erro ao copiar";
+      button.textContent = T.copyErr;
     }
   };
 
@@ -276,20 +301,20 @@ function initCopyActions() {
     const block = btn.closest("[data-code-block]");
     const codeEl = block?.querySelector("code");
     if (!codeEl) return;
-    btn.addEventListener("click", () => copyText(codeEl.textContent || "", btn, "Copiar", "Copiado!"));
+    btn.addEventListener("click", () => copyText(codeEl.textContent || "", btn, T.copyCode, T.copiedCode));
   });
 
   document.querySelectorAll("[data-copy-url]").forEach((btn) => {
     const url = btn.dataset.copyUrl || window.location.href;
     const isIconBtn = btn.classList.contains("share-icon-btn");
-    const originalTitle = btn.getAttribute("title") || "Copiar link";
+    const originalTitle = btn.getAttribute("title") || T.copyLink;
     const originalHtml = btn.innerHTML;
     btn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(url);
         if (isIconBtn) {
           btn.classList.add("is-copied");
-          btn.setAttribute("title", "Link copiado!");
+          btn.setAttribute("title", T.copiedLink);
           btn.innerHTML =
             '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
           window.setTimeout(() => {
@@ -298,14 +323,14 @@ function initCopyActions() {
             btn.innerHTML = originalHtml;
           }, 2000);
         } else {
-          const originalText = btn.textContent || "Copiar link";
-          btn.textContent = "Link copiado!";
+          const originalText = btn.textContent || T.copyLink;
+          btn.textContent = T.copiedLink;
           window.setTimeout(() => {
             btn.textContent = originalText;
           }, 2200);
         }
       } catch {
-        btn.setAttribute("title", "Erro ao copiar");
+        btn.setAttribute("title", T.copyErr);
       }
     });
   });
