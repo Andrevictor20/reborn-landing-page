@@ -653,15 +653,31 @@ export async function initPhoenix(
   let webgl = createLivingPhoenixWebGL(canvas);
   let fallbackCtx = webgl ? null : canvas.getContext("2d");
 
-  const [imgDark, imgLight] = await Promise.all([
-    loadImage(new URL("../../assets/images/phoenix-rest-dark.webp?v=43", import.meta.url).href),
-    loadImage(new URL("../../assets/images/phoenix-rest-light.webp?v=43", import.meta.url).href),
-  ]);
+  const useSmallAsset = IS_MOBILE_QUERY() || !webgl;
+  const darkAssetUrl = new URL(
+    useSmallAsset ? "../../assets/images/phoenix-rest-dark-720.webp" : "../../assets/images/phoenix-rest-dark.webp?v=43",
+    import.meta.url
+  ).href;
+  const lightAssetUrl = new URL(
+    useSmallAsset ? "../../assets/images/phoenix-rest-light-720.webp" : "../../assets/images/phoenix-rest-light.webp?v=43",
+    import.meta.url
+  ).href;
+
+  let imgDark = isLightTheme() ? null : await loadImage(darkAssetUrl);
+  let imgLight = isLightTheme() ? await loadImage(lightAssetUrl) : null;
 
   if (disposed) {
     webgl?.dispose();
     return noop;
   }
+
+  const ensureThemeImage = async () => {
+    if (isLightTheme() && !imgLight) {
+      imgLight = await loadImage(lightAssetUrl);
+    } else if (!isLightTheme() && !imgDark) {
+      imgDark = await loadImage(darkAssetUrl);
+    }
+  };
 
   const getPhoenixImage = () => (isLightTheme() ? imgLight : imgDark) || imgDark || imgLight;
   if (!getPhoenixImage()) {
@@ -672,6 +688,12 @@ export async function initPhoenix(
 
   const uploadThemeImage = () => {
     const img = getPhoenixImage();
+    if (!img) {
+      ensureThemeImage().then(() => {
+        if (!disposed) uploadThemeImage();
+      });
+      return;
+    }
     if (webgl && img) {
       if (!webgl.setImage(img)) {
         webgl.dispose();
@@ -1133,8 +1155,11 @@ export async function initPhoenix(
     for (let i = 0; i < particles.length; i++) {
       particles[i].ashColor = ashPalette[i % ashPalette.length];
     }
-    uploadThemeImage();
-    if (!running) renderLivingPhoenix(0, true);
+    ensureThemeImage().then(() => {
+      if (disposed) return;
+      uploadThemeImage();
+      if (!running) renderLivingPhoenix(0, true);
+    });
   };
 
   const onVisibilityChange = () => {

@@ -28,8 +28,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://cdn.sanity.io" crossorigin>
   <link rel="dns-prefetch" href="https://cdn.sanity.io">
-  <script src="scripts/core/boot.js?v=69"></script>
-  <link rel="stylesheet" href="styles/bundle.min.css?v=69">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-sans-latin.woff2" crossorigin>
+  <script src="scripts/core/boot.js?v=70"></script>
+  <link rel="stylesheet" href="styles/bundle.min.css?v=70">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -125,7 +127,7 @@
   <div class="intro-backdrop" id="intro-backdrop" aria-hidden="true" hidden></div>
   <div class="intro-video-wrap" id="intro-video-wrap" aria-hidden="true" hidden>
     <video id="intro-video" class="intro-video" muted playsinline preload="metadata" aria-hidden="true"
-      data-src-dark="assets/video/phoenix-intro-dark.mp4?v=42" data-src-light="assets/video/phoenix-intro-light.mp4?v=42"></video>
+      data-src-dark="assets/video/phoenix-intro-dark.mp4?v=70" data-src-light="assets/video/phoenix-intro-light.mp4?v=70"></video>
   </div>
   <div class="intro-stage" id="intro-stage" role="region" aria-label="Abertura animada" hidden>
     <div class="intro-brand" aria-hidden="true">
@@ -499,8 +501,8 @@
 
         <!-- Desktop: índice editorial + palco sticky · Mobile: grade compacta 2-col + Bottom Sheet nativo -->
         <div class="team-directory" id="team-directory" data-reveal="up">
-          <div class="team-index" role="list" aria-label="Integrantes e orientadores da equipe Reborn">
-            <button type="button" class="team-row is-active is-mentor" data-member="0" data-area="orientacao" style="--row-accent: var(--reb-material-amber);" role="listitem">
+          <div class="team-index" role="group" aria-label="Integrantes e orientadores da equipe Reborn">
+            <button type="button" class="team-row is-active is-mentor" data-member="0" data-area="orientacao" style="--row-accent: var(--reb-material-amber);">
               <span class="team-row-badge" aria-hidden="true">WA</span>
               <span class="team-row-idx">01</span>
               <span class="team-row-name">Prof. Wanderson Aguiar</span>
@@ -508,7 +510,7 @@
               <span class="team-row-tag">Orientação</span>
             </button>
 
-            <button type="button" class="team-row is-mentor" data-member="1" data-area="orientacao" style="--row-accent: var(--reb-action);" role="listitem">
+            <button type="button" class="team-row is-mentor" data-member="1" data-area="orientacao" style="--row-accent: var(--reb-action);">
               <span class="team-row-badge" aria-hidden="true">JN</span>
               <span class="team-row-idx">02</span>
               <span class="team-row-name">Coach José Nascimento</span>
@@ -516,7 +518,7 @@
               <span class="team-row-tag">Orientação</span>
             </button>
 
-            <button type="button" class="team-row" data-member="2" data-area="software" style="--row-accent: var(--reb-action);" role="listitem">
+            <button type="button" class="team-row" data-member="2" data-area="software" style="--row-accent: var(--reb-action);">
               <span class="team-row-badge" aria-hidden="true">LA</span>
               <span class="team-row-idx">03</span>
               <span class="team-row-name">Lucas Andrade</span>
@@ -524,7 +526,7 @@
               <span class="team-row-tag">Software &amp; IA</span>
             </button>
 
-            <button type="button" class="team-row" data-member="3" data-area="mecanica" style="--row-accent: var(--reb-material-amber);" role="listitem">
+            <button type="button" class="team-row" data-member="3" data-area="mecanica" style="--row-accent: var(--reb-material-amber);">
               <span class="team-row-badge" aria-hidden="true">MV</span>
               <span class="team-row-idx">04</span>
               <span class="team-row-name">Marina Vasconcelos</span>
@@ -532,7 +534,7 @@
               <span class="team-row-tag">Mecânica</span>
             </button>
 
-            <button type="button" class="team-row" data-member="4" data-area="eletronica" style="--row-accent: var(--reb-action);" role="listitem">
+            <button type="button" class="team-row" data-member="4" data-area="eletronica" style="--row-accent: var(--reb-action);">
               <span class="team-row-badge" aria-hidden="true">RM</span>
               <span class="team-row-idx">05</span>
               <span class="team-row-name">Rafael Mendes</span>
@@ -540,7 +542,7 @@
               <span class="team-row-tag">Eletrônica</span>
             </button>
 
-            <button type="button" class="team-row" data-member="5" data-area="gestao" style="--row-accent: var(--reb-material-amber);" role="listitem">
+            <button type="button" class="team-row" data-member="5" data-area="gestao" style="--row-accent: var(--reb-material-amber);">
               <span class="team-row-badge" aria-hidden="true">BC</span>
               <span class="team-row-idx">06</span>
               <span class="team-row-name">Beatriz Costa</span>
@@ -548,7 +550,7 @@
               <span class="team-row-tag">Gestão</span>
             </button>
 
-            <button type="button" class="team-row" data-member="6" data-area="software" style="--row-accent: var(--reb-action);" role="listitem">
+            <button type="button" class="team-row" data-member="6" data-area="software" style="--row-accent: var(--reb-action);">
               <span class="team-row-badge" aria-hidden="true">TN</span>
               <span class="team-row-idx">07</span>
               <span class="team-row-name">Thiago Nogueira</span>
@@ -556,7 +558,7 @@
               <span class="team-row-tag">Software &amp; IA</span>
             </button>
 
-            <button type="button" class="team-row" data-member="7" data-area="mecanica" style="--row-accent: var(--reb-action);" role="listitem">
+            <button type="button" class="team-row" data-member="7" data-area="mecanica" style="--row-accent: var(--reb-action);">
               <span class="team-row-badge" aria-hidden="true">CR</span>
               <span class="team-row-idx">08</span>
               <span class="team-row-name">Camila Rocha</span>
@@ -564,7 +566,7 @@
               <span class="team-row-tag">Mecânica</span>
             </button>
 
-            <button type="button" class="team-row" data-member="8" data-area="eletronica" style="--row-accent: var(--reb-action);" role="listitem">
+            <button type="button" class="team-row" data-member="8" data-area="eletronica" style="--row-accent: var(--reb-action);">
               <span class="team-row-badge" aria-hidden="true">GF</span>
               <span class="team-row-idx">09</span>
               <span class="team-row-name">Gabriel Ferreira</span>
@@ -572,7 +574,7 @@
               <span class="team-row-tag">Eletrônica</span>
             </button>
 
-            <button type="button" class="team-row" data-member="9" data-area="software" style="--row-accent: var(--reb-material-amber);" role="listitem">
+            <button type="button" class="team-row" data-member="9" data-area="software" style="--row-accent: var(--reb-material-amber);">
               <span class="team-row-badge" aria-hidden="true">SA</span>
               <span class="team-row-idx">10</span>
               <span class="team-row-name">Sofia Almeida</span>
@@ -580,7 +582,7 @@
               <span class="team-row-tag">Software &amp; IA</span>
             </button>
 
-            <button type="button" class="team-row" data-member="10" data-area="mecanica" style="--row-accent: var(--reb-action);" role="listitem">
+            <button type="button" class="team-row" data-member="10" data-area="mecanica" style="--row-accent: var(--reb-action);">
               <span class="team-row-badge" aria-hidden="true">MO</span>
               <span class="team-row-idx">11</span>
               <span class="team-row-name">Matheus Oliveira</span>
@@ -588,7 +590,7 @@
               <span class="team-row-tag">Mecânica</span>
             </button>
 
-            <button type="button" class="team-row" data-member="11" data-area="gestao" style="--row-accent: var(--reb-material-amber);" role="listitem">
+            <button type="button" class="team-row" data-member="11" data-area="gestao" style="--row-accent: var(--reb-material-amber);">
               <span class="team-row-badge" aria-hidden="true">LR</span>
               <span class="team-row-idx">12</span>
               <span class="team-row-name">Larissa Ribeiro</span>
@@ -1433,6 +1435,6 @@
     </div>
   </footer>
 
-  <script type="module" src="scripts/main.js?v=69"></script>
+  <script type="module" src="scripts/main.js?v=70"></script>
 </body>
 </html>

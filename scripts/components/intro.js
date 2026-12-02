@@ -53,7 +53,7 @@ export function initIntro({ onReducedMotion } = {}) {
     phoenixBooted = true;
     phoenixBootPromise = (async () => {
       try {
-        const { initPhoenix } = await import("./phoenix.js?v=53");
+        const { initPhoenix } = await import("./phoenix.js?v=54");
         if (typeof initPhoenix !== "function") {
           setSceneError();
           return null;
