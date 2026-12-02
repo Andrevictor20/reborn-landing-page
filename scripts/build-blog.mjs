@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://reborniema.vercel.app";
-const ASSET_VER = "61";
+const ASSET_VER = "62";
 
 const PILLARS = {
   noticias: { label: "Notícias & Bastidores", short: "Notícias" },
@@ -117,12 +117,22 @@ function formatIsoDate(iso) {
   return date.toISOString().slice(0, 10);
 }
 
-function sanityImageUrl(url, width = 1200) {
+function sanityImageUrl(url, width = 1000, quality = 75) {
   const clean = safeUrl(url);
   if (!clean) return "/assets/images/phoenix-rest-dark.webp";
   if (!clean.includes("cdn.sanity.io")) return clean;
   const sep = clean.includes("?") ? "&" : "?";
-  return `${clean}${sep}auto=format&fit=max&w=${width}&q=82`;
+  return `${clean}${sep}auto=format&fit=max&w=${width}&q=${quality}`;
+}
+
+function sanityResponsiveAttrs(url, widths = [480, 800, 1200], sizes = "(max-width: 768px) 100vw, 800px", quality = 75) {
+  const clean = safeUrl(url);
+  if (!clean || !clean.includes("cdn.sanity.io")) {
+    return `src="${escapeHtml(clean || "/assets/images/phoenix-rest-dark.webp")}"`;
+  }
+  const fallbackWidth = widths[Math.min(1, widths.length - 1)] || widths[0];
+  const srcset = widths.map((w) => `${sanityImageUrl(clean, w, quality)} ${w}w`).join(", ");
+  return `src="${escapeHtml(sanityImageUrl(clean, fallbackWidth, quality))}" srcset="${escapeHtml(srcset)}" sizes="${escapeHtml(sizes)}"`;
 }
 
 function parseInstagramUrl(rawUrl) {
@@ -376,13 +386,14 @@ function renderPortableText(blocks = []) {
     closeList();
 
     if (block._type === "image") {
-      const src = sanityImageUrl(block.url, 1280);
+      const fullSrc = sanityImageUrl(block.url, 1440, 80);
+      const imgAttrs = sanityResponsiveAttrs(block.url, [480, 760, 1080], "(max-width: 768px) 94vw, 760px", 75);
       const alt = escapeHtml(block.alt || "Imagem do artigo");
       const caption = block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : "";
       out.push(`
         <figure class="prose-figure">
-          <button type="button" class="prose-figure-trigger" data-lightbox-src="${escapeHtml(src)}" data-lightbox-alt="${alt}" data-lightbox-caption="${escapeHtml(block.caption || "")}" aria-label="Ampliar imagem: ${alt}">
-            <img src="${escapeHtml(src)}" alt="${alt}" loading="lazy" decoding="async">
+          <button type="button" class="prose-figure-trigger" data-lightbox-src="${escapeHtml(fullSrc)}" data-lightbox-alt="${alt}" data-lightbox-caption="${escapeHtml(block.caption || "")}" aria-label="Ampliar imagem: ${alt}">
+            <img ${imgAttrs} alt="${alt}" loading="lazy" decoding="async">
           </button>
           ${caption}
         </figure>
@@ -393,13 +404,13 @@ function renderPortableText(blocks = []) {
     if (block._type === "gallery" && Array.isArray(block.images) && block.images.length > 0) {
       const items = block.images
         .map((img) => {
-          const src = sanityImageUrl(img.url, 960);
-          const fullSrc = sanityImageUrl(img.url, 1600);
+          const imgAttrs = sanityResponsiveAttrs(img.url, [360, 560, 760], "(max-width: 768px) 92vw, 370px", 72);
+          const fullSrc = sanityImageUrl(img.url, 1440, 80);
           const alt = escapeHtml(img.alt || "Foto da galeria Reborn");
           const cap = escapeHtml(img.caption || "");
           return `
             <button type="button" class="prose-gallery-item" data-lightbox-src="${escapeHtml(fullSrc)}" data-lightbox-alt="${alt}" data-lightbox-caption="${cap}" aria-label="Ampliar foto: ${alt}">
-              <img src="${escapeHtml(src)}" alt="${alt}" loading="lazy" decoding="async">
+              <img ${imgAttrs} alt="${alt}" loading="lazy" decoding="async">
             </button>
           `;
         })
@@ -577,7 +588,7 @@ function renderHomePreviewHtml(posts) {
     <article class="blog-lead-story" data-reveal="up">
       <a class="blog-lead-link" href="/blog/${escapeHtml(featured.slug)}">
         <div class="blog-frame">
-          <img src="${escapeHtml(sanityImageUrl(featured.coverImage.url, 1200))}" alt="${escapeHtml(featured.coverImage.alt)}" width="1200" height="675"${coverStyleAttr(featured.coverImage)} loading="lazy" decoding="async">
+          <img ${sanityResponsiveAttrs(featured.coverImage.url, [480, 760, 1080], "(max-width: 1023px) 94vw, 56vw", 76)} alt="${escapeHtml(featured.coverImage.alt)}" width="1080" height="608"${coverStyleAttr(featured.coverImage)} loading="lazy" decoding="async">
         </div>
         <div class="blog-lead-copy">
           <div class="blog-lead-meta">
@@ -640,8 +651,11 @@ function renderHomePreviewHtml(posts) {
   `.trim();
 }
 
-function renderSharedHead({ title, description, canonical, ogType = "website", ogImage, jsonLd }) {
+function renderSharedHead({ title, description, canonical, ogType = "website", ogImage, jsonLd, hasInstagram = false }) {
   const resolvedOgImage = ogImage.startsWith("http") ? ogImage : `${SITE_URL}${ogImage}`;
+  const igPreconnect = hasInstagram
+    ? `\n  <link rel="preconnect" href="https://www.instagram.com">\n  <link rel="dns-prefetch" href="https://static.cdninstagram.com">`
+    : "";
   return `<!doctype html>
 <html lang="pt-BR" class="no-js" data-theme="dark">
 <head>
@@ -652,6 +666,8 @@ function renderSharedHead({ title, description, canonical, ogType = "website", o
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="${escapeHtml(canonical)}">
   <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://cdn.sanity.io" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.sanity.io">${igPreconnect}
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:type" content="${escapeHtml(ogType)}">
@@ -864,7 +880,7 @@ function renderBlogIndexPage(posts) {
           data-search="${escapeHtml(searchBlob)}">
           <a class="blog-grid-entry-link" href="/blog/${escapeHtml(post.slug)}">
             <div class="blog-frame blog-frame-sm">
-              <img src="${escapeHtml(sanityImageUrl(post.coverImage.url, 880))}" alt="${escapeHtml(post.coverImage.alt)}" width="880" height="495"${coverStyleAttr(post.coverImage)} loading="lazy" decoding="async">
+              <img ${sanityResponsiveAttrs(post.coverImage.url, [380, 640, 880], "(max-width: 767px) 94vw, (max-width: 1199px) 46vw, 31vw", 74)} alt="${escapeHtml(post.coverImage.alt)}" width="640" height="360"${coverStyleAttr(post.coverImage)} loading="lazy" decoding="async">
             </div>
             <div class="blog-entry-meta">
               ${renderMetaLine(post, { indexLabel: num, showFeatured: post.featured })}
@@ -888,7 +904,7 @@ function renderBlogIndexPage(posts) {
         <article class="blog-spotlight-entry">
           <a class="blog-spotlight-link" href="/blog/${escapeHtml(featured.slug)}">
             <div class="blog-frame">
-              <img src="${escapeHtml(sanityImageUrl(featured.coverImage.url, 1280))}" alt="${escapeHtml(featured.coverImage.alt)}" width="1280" height="720"${coverStyleAttr(featured.coverImage)} loading="eager" decoding="async">
+              <img ${sanityResponsiveAttrs(featured.coverImage.url, [480, 800, 1120], "(max-width: 1023px) 94vw, 52vw", 76)} alt="${escapeHtml(featured.coverImage.alt)}" width="1120" height="630"${coverStyleAttr(featured.coverImage)} loading="eager" fetchpriority="high" decoding="async">
             </div>
             <div class="blog-spotlight-copy">
               <div class="blog-lead-meta">
@@ -1082,13 +1098,15 @@ function renderArticlePage(post, allPosts) {
     ],
   };
 
+  const hasInstagram = (post.body || []).some((b) => b?._type === "instagramEmbed");
   const head = renderSharedHead({
     title: `${post.title} | Blog Reborn`,
     description: post.excerpt,
     canonical,
     ogType: "article",
-    ogImage: sanityImageUrl(post.coverImage.url, 1200),
+    ogImage: sanityImageUrl(post.coverImage.url, 1200, 80),
     jsonLd,
+    hasInstagram,
   });
 
   const tocItemsHtml = toc
@@ -1144,7 +1162,7 @@ function renderArticlePage(post, allPosts) {
               <article class="blog-grid-entry">
                 <a class="blog-grid-entry-link" href="/blog/${escapeHtml(item.slug)}">
                   <div class="blog-frame blog-frame-sm">
-                    <img src="${escapeHtml(sanityImageUrl(item.coverImage.url, 720))}" alt="${escapeHtml(item.coverImage.alt)}" width="720" height="405" loading="lazy" decoding="async">
+                    <img ${sanityResponsiveAttrs(item.coverImage.url, [360, 600, 800], "(max-width: 767px) 94vw, 31vw", 74)} alt="${escapeHtml(item.coverImage.alt)}" width="600" height="338"${coverStyleAttr(item.coverImage)} loading="lazy" decoding="async">
                   </div>
                   <div class="blog-entry-meta">
                     ${renderMetaLine(item, { indexLabel: String(idx + 1).padStart(2, "0") })}
@@ -1214,7 +1232,7 @@ function renderArticlePage(post, allPosts) {
           </div>
 
           <figure class="article-cover">
-            <img src="${escapeHtml(sanityImageUrl(post.coverImage.url, 1440))}" alt="${escapeHtml(post.coverImage.alt)}" width="1440" height="810"${coverStyleAttr(post.coverImage)} loading="eager" decoding="async">
+            <img ${sanityResponsiveAttrs(post.coverImage.url, [480, 840, 1200], "(max-width: 768px) 94vw, 960px", 78)} alt="${escapeHtml(post.coverImage.alt)}" width="1200" height="675"${coverStyleAttr(post.coverImage)} loading="eager" fetchpriority="high" decoding="async">
             ${post.coverImage.caption ? `<figcaption>${escapeHtml(post.coverImage.caption)}</figcaption>` : ""}
           </figure>
         </div>

@@ -26,10 +26,12 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://cdn.sanity.io" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.sanity.io">
   <script src="scripts/core/boot.js?v=55"></script>
   <link rel="stylesheet" href="styles/base/fonts.css?v=52">
   <link rel="stylesheet" href="styles/base/tokens.css?v=55">
-  <link rel="stylesheet" href="styles/main.css?v=61">
+  <link rel="stylesheet" href="styles/main.css?v=62">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -257,7 +259,7 @@
         <div class="scene-wrap" aria-hidden="true">
           <div class="scene-halo"></div>
           <img class="scene-poster scene-poster-dark" src="assets/images/phoenix-rest-dark.webp?v=43" alt="" width="1400" height="1400" decoding="async" fetchpriority="high">
-          <img class="scene-poster scene-poster-light" src="assets/images/phoenix-rest-light.webp?v=43" alt="" width="1400" height="1400" decoding="async">
+          <img class="scene-poster scene-poster-light" src="assets/images/phoenix-rest-light.webp?v=43" alt="" width="1400" height="1400" loading="lazy" decoding="async">
           <canvas id="scene"></canvas>
         </div>
         <p class="sr-only" id="scene-status" aria-live="polite">Carregando a cena.</p>
@@ -1350,7 +1352,7 @@
       <div class="footer-grid">
         <div class="footer-col footer-col-brand">
           <a class="footer-logo-lockup" href="#inicio">
-            <img src="/icon-192.png" alt="Emblema da Reborn" width="64" height="64" decoding="async">
+            <img src="/icon-192.png" alt="Emblema da Reborn" width="64" height="64" loading="lazy" decoding="async">
             <span>
               <strong>REBORN</strong>
               <small>Equipe oficial MOVIEMA</small>

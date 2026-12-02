@@ -228,27 +228,67 @@ function initReadingExperience() {
   }
 }
 
-// 3. Embeds do Instagram com carregamento automático ao aproximar na rolagem (zero peso inicial)
+// 3. Embeds do Instagram com pré-carregamento antecipado + fallback anti-bloqueio
 function initInstagramEmbeds() {
   const embeds = [...document.querySelectorAll("[data-instagram-embed]")];
   if (!embeds.length) return;
 
-  const mountEmbed = (container) => {
-    if (container.dataset.mounted === "true") return;
+  const mountEmbed = (container, forceReload = false) => {
+    if (container.dataset.mounted === "true" && !forceReload) return;
     container.dataset.mounted = "true";
     const src = container.dataset.embedSrc;
+    const originalUrl = container.dataset.originalUrl || src;
     const slot = container.querySelector("[data-instagram-slot]");
     if (!src || !slot) return;
+
+    slot.classList.remove("is-loaded", "is-timeout");
+    const existingIframe = slot.querySelector("iframe");
+    if (existingIframe) existingIframe.remove();
+
+    const skeleton = slot.querySelector(".embed-skeleton");
+    if (skeleton) {
+      skeleton.innerHTML =
+        '<span class="embed-spinner" aria-hidden="true"></span><span>Carregando publicação do Instagram…</span>';
+    }
 
     const iframe = document.createElement("iframe");
     iframe.src = src;
     iframe.title = "Publicação do Instagram da equipe Reborn";
-    iframe.loading = "lazy";
     iframe.allowFullscreen = true;
     iframe.setAttribute("allowtransparency", "true");
+    iframe.setAttribute("scrolling", "no");
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    iframe.addEventListener("load", () => {
+
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      window.clearTimeout(timer);
+      slot.classList.remove("is-timeout");
       slot.classList.add("is-loaded");
+    };
+
+    const timer = window.setTimeout(() => {
+      if (done) return;
+      slot.classList.add("is-timeout");
+      if (skeleton) {
+        skeleton.innerHTML = `
+          <p class="embed-fallback-msg">Seu navegador ou bloqueador impediu a prévia incorporada do Instagram.</p>
+          <div class="embed-fallback-actions">
+            <a class="btn-quiet" href="${originalUrl}" target="_blank" rel="noopener noreferrer">Ver publicação no Instagram →</a>
+            <button type="button" class="btn-quiet" data-retry-instagram>Tentar novamente</button>
+          </div>
+        `;
+        skeleton.querySelector("[data-retry-instagram]")?.addEventListener("click", () => {
+          mountEmbed(container, true);
+        });
+      }
+    }, 6500);
+
+    iframe.addEventListener("load", finish);
+    iframe.addEventListener("error", () => {
+      window.clearTimeout(timer);
+      slot.classList.add("is-timeout");
     });
 
     slot.appendChild(iframe);
@@ -264,11 +304,11 @@ function initInstagramEmbeds() {
           }
         }
       },
-      { rootMargin: "320px 0px 320px 0px", threshold: 0 }
+      { rootMargin: "1200px 0px 1200px 0px", threshold: 0 }
     );
     embeds.forEach((el) => observer.observe(el));
   } else {
-    embeds.forEach(mountEmbed);
+    embeds.forEach((el) => mountEmbed(el));
   }
 }
 

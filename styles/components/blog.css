@@ -1383,6 +1383,30 @@
   display: none;
 }
 
+.instagram-embed-slot.is-timeout {
+  min-height: 220px;
+  background: var(--reb-instrument);
+}
+
+.instagram-embed-slot.is-timeout iframe {
+  display: none;
+}
+
+.embed-fallback-msg {
+  max-width: 34ch;
+  font-family: var(--reb-font-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--reb-ink-2);
+}
+
+.embed-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
 .embed-spinner {
   width: 24px;
   height: 24px;
