@@ -229,34 +229,109 @@ module.exports = async function handler(req, res) {
 
   const topicLabel = TOPICS[topicKey];
   const subject = `[Reborn · ${topicLabel}] Mensagem de ${name}`;
+  const receivedAt = new Intl.DateTimeFormat("pt-BR", {
+    dateStyle: "long",
+    timeStyle: "short",
+    timeZone: "America/Fortaleza",
+  }).format(new Date(now));
+  const replySubject = encodeURIComponent(`Re: ${topicLabel} — Equipe Reborn`);
 
   const text = [
     `Nova mensagem recebida pelo site da Equipe Reborn`,
     ``,
-    `Assunto: ${topicLabel}`,
+    `Categoria: ${topicLabel}`,
     `Nome: ${name}`,
     `Email: ${email}`,
+    `Recebido em: ${receivedAt} (São Luís, MA)`,
+    `Origem: https://reborniema.vercel.app/#contato`,
     ``,
     `Mensagem:`,
     message,
+    ``,
+    `---`,
+    `Responda diretamente a este email para falar com ${name}.`,
   ].join("\n");
 
   const html = `
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background: #0b0a09; color: #f5f1ea; border-radius: 12px; border: 1px solid #26221e;">
-      <p style="margin: 0 0 8px; font-size: 12px; color: #e8a449; font-weight: 600;">Equipe Reborn · Contato pelo site</p>
-      <h1 style="margin: 0 0 20px; font-size: 20px; line-height: 1.3; color: #f5f1ea;">${escapeHtml(topicLabel)}</h1>
-      <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px;">
+    <div style="margin: 0; padding: 24px 12px; background: #141210; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+      <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width: 680px; margin: 0 auto; background: #0b0a09; color: #f5f1ea; border: 1px solid #2a2520; border-radius: 10px; overflow: hidden;">
         <tr>
-          <td style="padding: 8px 0; border-top: 1px solid #26221e; color: #b0a699; width: 90px;">Nome</td>
-          <td style="padding: 8px 0; border-top: 1px solid #26221e; color: #f5f1ea; font-weight: 600;">${escapeHtml(name)}</td>
+          <td style="height: 3px; background: linear-gradient(90deg, #e8a449 0%, #f25c30 100%); font-size: 0; line-height: 0;">&nbsp;</td>
         </tr>
         <tr>
-          <td style="padding: 8px 0; border-top: 1px solid #26221e; color: #b0a699;">Email</td>
-          <td style="padding: 8px 0; border-top: 1px solid #26221e; color: #f5f1ea;"><a href="mailto:${escapeHtml(email)}" style="color: #f25c30;">${escapeHtml(email)}</a></td>
+          <td style="padding: 28px 32px 24px; border-bottom: 1px solid #221e1a;">
+            <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+              <tr>
+                <td style="vertical-align: middle;">
+                  <table role="presentation" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td style="padding-right: 12px; vertical-align: middle;">
+                        <img src="https://reborniema.vercel.app/icon-192.png" alt="Reborn" width="40" height="40" style="display: block; border-radius: 6px; border: 1px solid #2a2520;">
+                      </td>
+                      <td style="vertical-align: middle;">
+                        <div style="font-size: 16px; font-weight: 700; letter-spacing: 0.02em; color: #f5f1ea; line-height: 1.15;">REBORN</div>
+                        <div style="font-size: 12px; color: #b0a699; line-height: 1.3;">MOVIEMA · IEMA São Luís Centro</div>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <td align="right" style="vertical-align: middle;">
+                  <span style="display: inline-block; padding: 6px 12px; border-radius: 4px; background: #1b1815; border: 1px solid #3a2d22; color: #e8a449; font-size: 12px; font-weight: 600;">${escapeHtml(topicLabel)}</span>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 28px 32px 0;">
+            <div style="font-size: 13px; color: #b0a699; margin-bottom: 6px;">Novo contato recebido pelo site</div>
+            <h1 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700; color: #f5f1ea;">Mensagem de ${escapeHtml(name)}</h1>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 24px 32px 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-top: 1px solid #221e1a; border-bottom: 1px solid #221e1a; font-size: 14px;">
+              <tr>
+                <td style="padding: 12px 0; color: #b0a699; width: 130px; border-bottom: 1px solid #1b1815;">Remetente</td>
+                <td style="padding: 12px 0; color: #f5f1ea; font-weight: 600; border-bottom: 1px solid #1b1815;">${escapeHtml(name)}</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px 0; color: #b0a699; border-bottom: 1px solid #1b1815;">Email</td>
+                <td style="padding: 12px 0; border-bottom: 1px solid #1b1815;"><a href="mailto:${escapeHtml(email)}" style="color: #f25c30; text-decoration: none; font-weight: 600;">${escapeHtml(email)}</a></td>
+              </tr>
+              <tr>
+                <td style="padding: 12px 0; color: #b0a699; border-bottom: 1px solid #1b1815;">Categoria</td>
+                <td style="padding: 12px 0; color: #f5f1ea; border-bottom: 1px solid #1b1815;">${escapeHtml(topicLabel)}</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px 0; color: #b0a699; border-bottom: 1px solid #1b1815;">Recebido em</td>
+                <td style="padding: 12px 0; color: #f5f1ea; border-bottom: 1px solid #1b1815;">${escapeHtml(receivedAt)} (São Luís, MA)</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px 0; color: #b0a699;">Origem</td>
+                <td style="padding: 12px 0; color: #b0a699;">reborniema.vercel.app/#contato</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 24px 32px 0;">
+            <div style="font-size: 12px; font-weight: 600; color: #e8a449; margin-bottom: 10px;">Mensagem</div>
+            <div style="padding: 22px 24px; background: #141210; border: 1px solid #2a2520; border-radius: 6px; font-size: 16px; line-height: 1.7; color: #f5f1ea; white-space: pre-wrap;">${escapeHtml(message)}</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 26px 32px 28px;">
+            <a href="mailto:${escapeHtml(email)}?subject=${replySubject}" style="display: inline-block; padding: 13px 22px; background: #f5f1ea; color: #0b0a09; text-decoration: none; font-size: 14px; font-weight: 700; border-radius: 6px;">Responder para ${escapeHtml(name)}</a>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 18px 32px; background: #100e0c; border-top: 1px solid #221e1a; font-size: 12px; color: #8c8276; line-height: 1.5;">
+            Você também pode usar o botão <strong style="color: #b0a699;">Responder</strong> do seu cliente de email — o campo <em>Reply-To</em> já aponta para ${escapeHtml(email)}.<br>
+            <a href="https://reborniema.vercel.app" style="color: #e8a449; text-decoration: none;">reborniema.vercel.app</a> · IEMA Pleno São Luís Centro
+          </td>
         </tr>
       </table>
-      <div style="padding: 16px; background: #141210; border: 1px solid #26221e; border-radius: 8px; font-size: 15px; line-height: 1.6; color: #f5f1ea; white-space: pre-wrap;">${escapeHtml(message)}</div>
-      <p style="margin: 18px 0 0; font-size: 12px; color: #b0a699;">Responda diretamente a este email para falar com ${escapeHtml(name)}.</p>
     </div>
   `;
 
