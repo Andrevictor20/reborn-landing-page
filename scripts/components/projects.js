@@ -36,6 +36,8 @@ export function initProjects() {
 
   let sectionVisible = false;
   let activeKey = projectsLayout?.dataset.active || "auto";
+  let lastScrollAt = 0;
+  window.addEventListener("scroll", () => { lastScrollAt = performance.now(); }, { passive: true });
 
   const syncDesktopVideos = () => {
     const isDesktop = window.innerWidth >= 1024;
@@ -91,8 +93,12 @@ export function initProjects() {
     const key = step.dataset.project;
     step.addEventListener("click", () => setActiveProject(key));
     step.addEventListener("focusin", () => setActiveProject(key));
-    step.addEventListener("pointerenter", () => {
-      if (finePointerQuery.matches) setActiveProject(key);
+    // Só troca por hover quando o mouse realmente se move (scroll sob o cursor não conta)
+    step.addEventListener("pointermove", (e) => {
+      if (!finePointerQuery.matches || activeKey === key) return;
+      if (Math.abs(e.movementX) + Math.abs(e.movementY) < 2) return;
+      if (performance.now() - lastScrollAt < 350) return;
+      setActiveProject(key);
     });
     step.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
@@ -120,10 +126,13 @@ export function initProjects() {
       (entries) => {
         if (window.innerWidth < 1024) return;
         for (const entry of entries) {
-          if (entry.isIntersecting) setActiveProject(entry.target.dataset.project);
+          if (!entry.isIntersecting) continue;
+          const key = entry.target.dataset.project;
+          if (key === activeKey) continue;
+          setActiveProject(key);
         }
       },
-      { rootMargin: "-38% 0px -42% 0px", threshold: 0 }
+      { rootMargin: "-44% 0px -44% 0px", threshold: 0 }
     );
 
     // Mobile: reproduz/pausa o vídeo inline conforme o card entra/sai da tela
