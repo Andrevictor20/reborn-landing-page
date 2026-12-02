@@ -72,8 +72,25 @@ export function initCookieConsent() {
     banner.hidden = false;
   };
 
+  // Na Home, o banner só aparece depois que a intro termina (ou é pulada).
+  const introRunning = () =>
+    document.body.classList.contains("intro-active") || document.body.classList.contains("intro-handoff");
+
+  const showAfterIntro = () => {
+    if (!introRunning()) {
+      window.setTimeout(show, 900);
+      return;
+    }
+    const observer = new MutationObserver(() => {
+      if (introRunning()) return;
+      observer.disconnect();
+      window.setTimeout(show, 900);
+    });
+    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  };
+
   if (!existing) {
-    show();
+    showAfterIntro();
   }
 
   banner.querySelector('[data-consent-action="all"]')?.addEventListener("click", () => {

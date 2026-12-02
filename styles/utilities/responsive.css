@@ -92,7 +92,8 @@
   }
   .project-inline-stage.has-video {
     display: block;
-    height: 212px;
+    height: auto;
+    aspect-ratio: 5 / 4;
     padding: 0;
   }
   .project-inline-stage .telemetry-svg {

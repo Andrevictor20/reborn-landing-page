@@ -6,13 +6,13 @@
   align-items: start;
 }
 .projects-art-sticky {
-  grid-column: 1 / 7;
+  grid-column: 1 / 8;
   position: sticky;
   top: var(--reb-sticky-top);
 }
 .telemetry-console {
   position: relative;
-  height: min(580px, 70vh);
+  height: clamp(520px, calc(100vh - var(--reb-sticky-top) - 32px), 780px);
   border-radius: 10px;
   background: var(--reb-instrument);
   color: var(--reb-ink);
@@ -135,7 +135,7 @@
 .telemetry-svg { width: 100%; max-width: 440px; height: auto; filter: var(--reb-svg-drop); }
 
 .projects-steps {
-  grid-column: 7 / 13;
+  grid-column: 8 / 13;
   display: flex;
   flex-direction: column;
   gap: 0;
