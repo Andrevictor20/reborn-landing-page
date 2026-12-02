@@ -8,7 +8,9 @@ export default defineCliConfig({
     projectId,
     dataset,
   },
+  studioHost: 'reborniema',
   deployment: {
+    appId: 'qhkj9jpm2q32t951ma860wd9',
     autoUpdates: false,
   },
 })
