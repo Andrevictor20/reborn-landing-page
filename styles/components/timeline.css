@@ -132,10 +132,33 @@
 .traj-photo-canvas {
   position: relative;
   flex: 1;
-  display: grid;
-  place-items: center;
+  min-height: 0;
   overflow: hidden;
-  background: transparent;
+  background: var(--reb-instrument);
+}
+.traj-photo-canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 10, 9, 0.14) 0%, transparent 24%, transparent 74%, rgba(11, 10, 9, 0.28) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+.traj-photo-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--photo-pos, center 25%);
+  display: block;
+}
+.traj-photo-img.is-contain {
+  object-fit: contain;
+  object-position: center center;
+  padding: 12px;
+  background: #0b0a09;
 }
 .traj-photo-bg {
   position: absolute;
