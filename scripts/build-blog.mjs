@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://reborniema.vercel.app";
-const ASSET_VER = "76";
+const ASSET_VER = "77";
 
 const PILLARS = {
   noticias: { label: "Notícias & Bastidores", short: "Notícias" },
