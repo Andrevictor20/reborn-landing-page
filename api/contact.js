@@ -268,7 +268,7 @@ module.exports = async function handler(req, res) {
                   <table role="presentation" cellpadding="0" cellspacing="0">
                     <tr>
                       <td style="padding-right: 12px; vertical-align: middle;">
-                        <img src="https://reborniema.vercel.app/icon-192.png" alt="Reborn" width="40" height="40" style="display: block; border-radius: 6px; border: 1px solid #2a2520;">
+                        <img src="https://reborniema.vercel.app/assets/icons/icon-192.png" alt="Reborn" width="40" height="40" style="display: block; border-radius: 6px; border: 1px solid #2a2520;">
                       </td>
                       <td style="vertical-align: middle;">
                         <div style="font-size: 16px; font-weight: 700; letter-spacing: 0.02em; color: #f5f1ea; line-height: 1.15;">REBORN</div>

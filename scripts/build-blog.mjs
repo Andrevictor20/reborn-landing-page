@@ -704,10 +704,10 @@ function renderSharedHead({ title, description, canonical, ogType = "website", o
   <meta name="twitter:image" content="${escapeHtml(resolvedOgImage)}">
   <meta name="theme-color" content="#0b0a09" id="meta-theme-color">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-latin.woff2" crossorigin>
   <script src="/scripts/core/boot.js?v=${ASSET_VER}"></script>
@@ -785,7 +785,7 @@ function renderSharedFooter() {
       <div class="footer-grid">
         <div class="footer-col footer-col-brand">
           <a class="footer-logo-lockup" href="/">
-            <img src="/icon-192.png" alt="Emblema da Reborn" width="64" height="64" decoding="async">
+            <img src="/assets/icons/icon-192.png" alt="Emblema da Reborn" width="64" height="64" decoding="async">
             <span>
               <strong>REBORN</strong>
               <small>Equipe oficial MOVIEMA</small>
