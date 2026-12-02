@@ -78,6 +78,7 @@
 
 .blog-frame {
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: 6px;
   overflow: hidden;
@@ -89,6 +90,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
   transition: transform 520ms var(--reb-ease-expo);
 }
 
@@ -227,8 +229,9 @@
 }
 
 .blog-lead-story .blog-frame {
-  aspect-ratio: 21 / 9;
-  max-height: 270px;
+  width: 100%;
+  aspect-ratio: auto;
+  height: clamp(240px, 23vw, 340px);
 }
 
 .blog-lead-copy {
@@ -993,6 +996,7 @@
   aspect-ratio: 16 / 9;
   max-height: 480px;
   object-fit: cover;
+  object-position: center 22%;
 }
 
 .article-cover figcaption {

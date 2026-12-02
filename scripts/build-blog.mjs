@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://reborniema.vercel.app";
-const ASSET_VER = "60";
+const ASSET_VER = "61";
 
 const PILLARS = {
   noticias: { label: "Notícias & Bastidores", short: "Notícias" },
@@ -199,7 +199,8 @@ async function fetchSanityPosts() {
     "coverImage": {
       "url": coverImage.asset->url,
       "alt": coverImage.alt,
-      "caption": coverImage.caption
+      "caption": coverImage.caption,
+      "hotspot": coverImage.hotspot
     },
     "author": author->{
       name,
@@ -277,6 +278,7 @@ function normalizePost(raw) {
       url: coverUrl,
       alt: String(raw.coverImage?.alt || raw.title || "Capa do artigo Reborn").trim(),
       caption: String(raw.coverImage?.caption || "").trim(),
+      hotspot: raw.coverImage?.hotspot || null,
     },
     author: {
       name: authorName,
@@ -536,6 +538,16 @@ function renderMetaLine(post, { indexLabel = "", showFeatured = false } = {}) {
   return `<div class="blog-meta-line">${parts.join('<span class="blog-meta-sep" aria-hidden="true">·</span>')}</div>`;
 }
 
+function coverStyleAttr(coverImage) {
+  const hs = coverImage?.hotspot;
+  if (hs && typeof hs.x === "number" && typeof hs.y === "number") {
+    const x = Math.round(Math.min(1, Math.max(0, hs.x)) * 100);
+    const y = Math.round(Math.min(1, Math.max(0, hs.y)) * 100);
+    return ` style="object-position:${x}% ${y}%"`;
+  }
+  return "";
+}
+
 function renderHomePreviewHtml(posts) {
   if (!posts.length) {
     return `
@@ -565,7 +577,7 @@ function renderHomePreviewHtml(posts) {
     <article class="blog-lead-story" data-reveal="up">
       <a class="blog-lead-link" href="/blog/${escapeHtml(featured.slug)}">
         <div class="blog-frame">
-          <img src="${escapeHtml(sanityImageUrl(featured.coverImage.url, 1200))}" alt="${escapeHtml(featured.coverImage.alt)}" width="1200" height="675" loading="lazy" decoding="async">
+          <img src="${escapeHtml(sanityImageUrl(featured.coverImage.url, 1200))}" alt="${escapeHtml(featured.coverImage.alt)}" width="1200" height="675"${coverStyleAttr(featured.coverImage)} loading="lazy" decoding="async">
         </div>
         <div class="blog-lead-copy">
           <div class="blog-lead-meta">
@@ -852,7 +864,7 @@ function renderBlogIndexPage(posts) {
           data-search="${escapeHtml(searchBlob)}">
           <a class="blog-grid-entry-link" href="/blog/${escapeHtml(post.slug)}">
             <div class="blog-frame blog-frame-sm">
-              <img src="${escapeHtml(sanityImageUrl(post.coverImage.url, 880))}" alt="${escapeHtml(post.coverImage.alt)}" width="880" height="495" loading="lazy" decoding="async">
+              <img src="${escapeHtml(sanityImageUrl(post.coverImage.url, 880))}" alt="${escapeHtml(post.coverImage.alt)}" width="880" height="495"${coverStyleAttr(post.coverImage)} loading="lazy" decoding="async">
             </div>
             <div class="blog-entry-meta">
               ${renderMetaLine(post, { indexLabel: num, showFeatured: post.featured })}
@@ -876,7 +888,7 @@ function renderBlogIndexPage(posts) {
         <article class="blog-spotlight-entry">
           <a class="blog-spotlight-link" href="/blog/${escapeHtml(featured.slug)}">
             <div class="blog-frame">
-              <img src="${escapeHtml(sanityImageUrl(featured.coverImage.url, 1280))}" alt="${escapeHtml(featured.coverImage.alt)}" width="1280" height="720" loading="eager" decoding="async">
+              <img src="${escapeHtml(sanityImageUrl(featured.coverImage.url, 1280))}" alt="${escapeHtml(featured.coverImage.alt)}" width="1280" height="720"${coverStyleAttr(featured.coverImage)} loading="eager" decoding="async">
             </div>
             <div class="blog-spotlight-copy">
               <div class="blog-lead-meta">
@@ -1202,7 +1214,7 @@ function renderArticlePage(post, allPosts) {
           </div>
 
           <figure class="article-cover">
-            <img src="${escapeHtml(sanityImageUrl(post.coverImage.url, 1440))}" alt="${escapeHtml(post.coverImage.alt)}" width="1440" height="810" loading="eager" decoding="async">
+            <img src="${escapeHtml(sanityImageUrl(post.coverImage.url, 1440))}" alt="${escapeHtml(post.coverImage.alt)}" width="1440" height="810"${coverStyleAttr(post.coverImage)} loading="eager" decoding="async">
             ${post.coverImage.caption ? `<figcaption>${escapeHtml(post.coverImage.caption)}</figcaption>` : ""}
           </figure>
         </div>
