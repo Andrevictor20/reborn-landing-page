@@ -103,7 +103,7 @@ export function initTeam() {
       filterPills.forEach((p) => {
         const selected = p === pill;
         p.classList.toggle("is-active", selected);
-        p.setAttribute("aria-selected", String(selected));
+        p.setAttribute("aria-pressed", String(selected));
       });
       if (window.innerWidth < 1024) {
         centerHorizontalItem(pill.parentElement, pill);

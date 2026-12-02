@@ -3,6 +3,9 @@ Generated Video*.mp4
 
 # Tooling local de agentes, auditoria e arquivo bruto de referência (não faz parte do site público)
 .agents/
+.hallmark/
+.impeccable/
+.playwright-mcp/
 docs/
 security-audit-skill-main/
 skills-lock.json

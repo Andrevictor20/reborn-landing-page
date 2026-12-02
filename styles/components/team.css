@@ -206,7 +206,7 @@
   border: 1px solid color-mix(in srgb, var(--blade-accent, var(--reb-action)) 55%, var(--reb-hairline));
   background: color-mix(in srgb, var(--reb-surface) 80%, transparent);
   font-family: var(--reb-font-mono);
-  font-size: 0.66rem;
+  font-size: var(--reb-text-2xs);
   font-weight: var(--reb-weight-semibold);
   color: var(--reb-ink-2);
   transform: translateX(-14px);
@@ -221,10 +221,13 @@
   justify-content: space-between;
   gap: 16px;
   padding: 28px 46px;
+  transition: opacity 220ms var(--reb-ease), transform 320ms var(--reb-ease-expo);
+}
+
+html.motion-ready .team-blade:not(.is-active) .team-blade-content {
   opacity: 0;
   pointer-events: none;
   transform: translate3d(14px, 0, 0);
-  transition: opacity 220ms var(--reb-ease), transform 320ms var(--reb-ease-expo);
 }
 
 .team-blade.is-active .team-blade-content {
@@ -368,8 +371,8 @@
 .team-nav-btn {
   display: inline-grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   border: 1px solid var(--reb-hairline-strong);
   background: transparent;

@@ -18,6 +18,14 @@
   --reb-veil: rgba(246, 243, 236, 0.88);        /* header em pílula, estado topo */
   --reb-veil-strong: rgba(246, 243, 236, 0.96); /* header, estado rolado */
   --reb-backdrop: rgba(14, 12, 10, 0.56);
+  --reb-media-bg: #0b0a09;
+  --reb-media-ink: #f5f1ea;
+  --reb-media-scrim-top: rgba(11, 10, 9, 0.16);
+  --reb-media-scrim-bottom: rgba(11, 10, 9, 0.28);
+  --reb-media-scrim-strong: rgba(11, 10, 9, 0.78);
+  --reb-media-pill-bg: rgba(11, 10, 9, 0.84);
+  --reb-media-border: rgba(245, 241, 234, 0.18);
+  --reb-media-border-strong: rgba(245, 241, 234, 0.28);
   --reb-mask-opaque: #000000;
   --reb-mask-cutout: #ffffff;
   --reb-glow-ember: rgba(196, 54, 16, 0.12);
@@ -121,9 +129,9 @@
   --reb-grid-gap: clamp(1rem, 1.8vw, 1.75rem);
   --reb-section-y: clamp(4.5rem, 8.2vw, 8rem);
   --reb-section-head-y: clamp(2.5rem, 4.5vw, 4rem);
-  --reb-header-h: 62px;
-  --reb-header-offset: 16px;
-  --reb-sticky-top: 108px;
+  --reb-header-h: 52px;
+  --reb-header-offset: 12px;
+  --reb-sticky-top: 88px;
 
   /* --- Raios -------------------------------------------------------------- */
   --reb-radius-xs: 3px;           /* emblemas, micro-tags */

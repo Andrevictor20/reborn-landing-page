@@ -34,6 +34,14 @@ export function initTimeline() {
     }
   };
 
+  const syncExpandedAttrs = () => {
+    timelineEventItems.forEach((el) => {
+      const expanded = el.classList.contains("is-expanded");
+      const trigger = el.querySelector(".timeline-trigger");
+      if (trigger) trigger.setAttribute("aria-expanded", String(expanded));
+    });
+  };
+
   timelineEventItems.forEach((item) => {
     const idx = Number(item.dataset.event);
     item.addEventListener("click", (e) => {
@@ -42,6 +50,7 @@ export function initTimeline() {
         const wasOpen = item.classList.contains("is-expanded");
         timelineEventItems.forEach((el) => el.classList.remove("is-expanded"));
         if (!wasOpen) item.classList.add("is-expanded");
+        syncExpandedAttrs();
       }
       setActiveTrajEvent(idx);
     });
@@ -49,6 +58,8 @@ export function initTimeline() {
       if (finePointerQuery.matches) setActiveTrajEvent(idx);
     });
   });
+
+  syncExpandedAttrs();
 
   trajDots.forEach((dot) => {
     dot.addEventListener("click", () => {

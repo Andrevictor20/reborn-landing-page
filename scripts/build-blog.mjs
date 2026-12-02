@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://reborniema.vercel.app";
-const ASSET_VER = "70";
+const ASSET_VER = "76";
 
 const PILLARS = {
   noticias: { label: "Notícias & Bastidores", short: "Notícias" },
@@ -571,7 +571,7 @@ function renderMetaLine(post, { indexLabel = "", showFeatured = false } = {}) {
   if (post.levelLabel) {
     parts.push(`<span class="blog-level-tag blog-level-${escapeHtml(post.level)}">${escapeHtml(post.levelLabel)}</span>`);
   }
-  return `<div class="blog-meta-line">${parts.join('<span class="blog-meta-sep" aria-hidden="true">·</span>')}</div>`;
+  return `<div class="blog-meta-line">${parts.join('<span class="blog-meta-sep" aria-hidden="true">/</span>')}</div>`;
 }
 
 function coverStyleAttr(coverImage) {
@@ -967,7 +967,6 @@ function renderBlogIndexPage(posts) {
 
         <div class="blog-hero-grid">
           <div class="blog-hero-copy">
-            <p class="blog-eyebrow">DIÁRIO DE BANCADA · ACADEMIA REBORN</p>
             <h1>Notícias da pista e guias de <span class="text-ember">robótica aplicada.</span></h1>
             <p class="section-lead">Resultados de campeonatos, relatórios de viagem, agenda de treinos e conteúdos educativos, do zero aos algoritmos autônomos, escritos pelos integrantes da Reborn.</p>
           </div>
@@ -1174,10 +1173,9 @@ function renderArticlePage(post, allPosts) {
         <div class="container container-wide">
           <div class="article-related-head">
             <div>
-              <p class="blog-eyebrow">CONTINUE EXPLORANDO</p>
               <h2>Outros artigos da Reborn</h2>
             </div>
-            <a class="inline-link" href="/blog">Ver todo o blog →</a>
+            <a class="inline-link" href="/blog">Ver todo o blog</a>
           </div>
           <div class="article-related-grid">
             ${related
@@ -1413,9 +1411,10 @@ function buildCssBundle() {
     .replace(/\n+/g, "")
     .trim();
 
+  const stamp = "/* Hallmark · built: the project · redesign: polish · modes: light+dark */\n";
   const outPath = path.join(stylesDir, "bundle.min.css");
-  fs.writeFileSync(outPath, minified, "utf8");
-  console.log(`[blog] CSS bundle gerado: styles/bundle.min.css (${(Buffer.byteLength(minified) / 1024).toFixed(1)} KiB).`);
+  fs.writeFileSync(outPath, stamp + minified + "\n", "utf8");
+  console.log(`[blog] CSS bundle gerado: styles/bundle.min.css (${(Buffer.byteLength(stamp + minified) / 1024).toFixed(1)} KiB).`);
 }
 
 async function main() {

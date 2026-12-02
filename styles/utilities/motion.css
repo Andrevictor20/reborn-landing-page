@@ -126,8 +126,7 @@ html.motion-ready [data-reveal="scale"].is-revealed {
       opacity 540ms var(--reb-ease-expo) calc(var(--row-i, 0) * 32ms),
       transform 640ms var(--reb-ease-expo) calc(var(--row-i, 0) * 32ms),
       background var(--reb-dur-2) var(--reb-ease),
-      border-color var(--reb-dur-2) var(--reb-ease),
-      padding-left 260ms var(--reb-ease-spring);
+      border-color var(--reb-dur-2) var(--reb-ease);
   }
   html.motion-ready .team-directory .team-preview-card {
     opacity: 0;

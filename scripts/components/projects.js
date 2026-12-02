@@ -72,7 +72,9 @@ export function initProjects() {
     activeKey = key;
     projectsLayout.dataset.active = key;
     projectSteps.forEach((step) => {
-      step.classList.toggle("is-active", step.dataset.project === key);
+      const isMatch = step.dataset.project === key;
+      step.classList.toggle("is-active", isMatch);
+      step.setAttribute("aria-pressed", String(isMatch));
     });
     projectPanels.forEach((panel) => {
       const isMatch = panel.dataset.panel === key;

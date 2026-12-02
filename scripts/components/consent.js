@@ -45,15 +45,13 @@ function createBannerElement() {
 
   banner.innerHTML = `
     <div class="cookie-banner-copy">
-      <span class="cookie-banner-eyebrow">PRIVACIDADE &amp; COOKIES · LGPD</span>
       <p>
-        Usamos armazenamento local <strong>essencial</strong> para salvar sua preferência de tema e
-        <strong>mídias externas</strong> (Instagram e YouTube nos artigos do blog). Nenhum dado é vendido ou usado para anúncios.
+        Usamos cookies para lembrar sua preferência de tema e carregar vídeos incorporados no blog.
       </p>
     </div>
     <div class="cookie-banner-actions">
       <button type="button" class="btn-quiet cookie-btn-essential" data-consent-action="essential">Apenas essenciais</button>
-      <button type="button" class="btn-primary cookie-btn-accept" data-consent-action="all">Aceitar tudo</button>
+      <button type="button" class="btn-primary cookie-btn-accept" data-consent-action="all">Aceitar</button>
     </div>
   `;
 
@@ -101,6 +99,12 @@ export function initCookieConsent() {
   banner.querySelector('[data-consent-action="essential"]')?.addEventListener("click", () => {
     saveConsent(false);
     hide();
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !banner.hidden) {
+      hide();
+    }
   });
 
   document.querySelectorAll("[data-open-cookie-settings]").forEach((btn) => {

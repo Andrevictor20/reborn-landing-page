@@ -94,11 +94,25 @@
   gap: 11px;
 }
 .footer-links a {
+  position: relative;
   font-size: var(--reb-text-sm);
   color: var(--reb-ink-2);
   text-decoration: none;
-  transition: color var(--reb-dur-1) var(--reb-ease), transform var(--reb-dur-1) var(--reb-ease);
+  padding-bottom: 2px;
+  transition: color var(--reb-dur-2) var(--reb-ease);
   display: inline-block;
+}
+.footer-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--reb-action);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 280ms var(--reb-ease-expo);
 }
 .footer-meta-text {
   font-size: var(--reb-text-sm);
@@ -107,7 +121,10 @@
 @media (hover: hover) and (pointer: fine) {
   .footer-links a:hover {
     color: var(--reb-ink);
-    transform: translateX(3px);
+  }
+  .footer-links a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
   }
 }
 

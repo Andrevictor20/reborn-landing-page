@@ -9,6 +9,7 @@ import { initTimeline } from "./components/timeline.js";
 import { initScrollChoreography } from "./components/scroll-choreography.js";
 import { initIntro } from "./components/intro.js";
 import { initCookieConsent } from "./components/consent.js";
+import { initContact } from "./components/contact.js";
 
 initMotionClass();
 initTheme();
@@ -21,3 +22,4 @@ initTimeline();
 const { updateScrollMetrics } = initScrollChoreography();
 initIntro({ onReducedMotion: updateScrollMetrics });
 initCookieConsent();
+initContact();

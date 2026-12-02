@@ -118,10 +118,10 @@
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(11, 10, 9, 0.16) 0%,
+    var(--reb-media-scrim-top) 0%,
     transparent 18%,
     transparent 82%,
-    rgba(11, 10, 9, 0.24) 100%
+    var(--reb-media-scrim-bottom) 100%
   );
 }
 .project-art-panel.is-active { opacity: 1; transform: scale(1); }
@@ -191,7 +191,15 @@
   letter-spacing: 0; color: var(--reb-ink-3);
 }
 .project-step.is-active .project-status { color: var(--reb-ink); }
-.project-step h3 { margin-bottom: var(--reb-space-3); }
+.project-step h3 {
+  margin-bottom: var(--reb-space-3);
+  transition: color var(--reb-dur-2) var(--reb-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-step:hover h3 {
+    color: var(--reb-action);
+  }
+}
 .project-step p { color: var(--reb-ink-2); max-inline-size: 58ch; }
 .project-specs {
   list-style: none;

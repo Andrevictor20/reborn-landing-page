@@ -4,7 +4,7 @@ import { initTheme } from "./core/theme.js";
 import { initNavigation } from "./components/navigation.js";
 import { initSpotlight } from "./components/spotlight.js";
 import { initScrollChoreography } from "./components/scroll-choreography.js";
-import { initCookieConsent } from "./components/consent.js";
+import { initCookieConsent, hasExternalMediaConsent } from "./components/consent.js";
 
 initMotionClass();
 initTheme();
@@ -136,7 +136,9 @@ function initBlogCatalog() {
     if (emptyState) emptyState.hidden = visible > 0;
     if (resultsCount) {
       const label = visible === 1 ? "publicação" : "publicações";
-      resultsCount.innerHTML = `Mostrando <strong>${visible}</strong> ${label}`;
+      const strong = document.createElement("strong");
+      strong.textContent = String(visible);
+      resultsCount.replaceChildren("Mostrando ", strong, ` ${label}`);
     }
 
     syncUrl();
@@ -230,7 +232,7 @@ function initReadingExperience() {
   }
 }
 
-// 3. YouTube Lite Embed (carrega player só ao clicar)
+// 3. YouTube Lite Embed (carrega player só ao clicar, respeitando preferência de cookies)
 function initYouTubeEmbeds() {
   const facades = [...document.querySelectorAll("[data-youtube-embed]")];
   facades.forEach((box) => {
@@ -238,13 +240,18 @@ function initYouTubeEmbeds() {
     const videoId = box.dataset.youtubeEmbed;
     if (!btn || !videoId) return;
     btn.addEventListener("click", () => {
+      if (!hasExternalMediaConsent()) {
+        const openSettings = document.querySelector("[data-open-cookie-settings]");
+        if (openSettings) openSettings.click();
+        return;
+      }
       const iframe = document.createElement("iframe");
       iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
       iframe.title = "Vídeo do YouTube";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
       iframe.allowFullscreen = true;
-      box.innerHTML = "";
-      box.appendChild(iframe);
+      box.replaceChildren(iframe);
     });
   });
 }
@@ -321,8 +328,10 @@ function initLightbox() {
 
   document.querySelectorAll("[data-lightbox-src]").forEach((trigger) => {
     trigger.addEventListener("click", () => {
+      const rawSrc = (trigger.dataset.lightboxSrc || "").trim();
+      if (!rawSrc || (!rawSrc.startsWith("/") && !/^https:\/\//i.test(rawSrc))) return;
       lastTrigger = trigger;
-      img.src = trigger.dataset.lightboxSrc || "";
+      img.src = rawSrc;
       img.alt = trigger.dataset.lightboxAlt || "";
       caption.textContent = trigger.dataset.lightboxCaption || "";
       modal.hidden = false;

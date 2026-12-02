@@ -238,18 +238,20 @@ export function initIntro({ onReducedMotion } = {}) {
     }
   }
 
+  const INTRO_PLAYBACK_RATE = 1.55;
+
   function onIntroMetadata() {
     if (!introVideo || !Number.isFinite(introVideo.duration) || introVideo.duration <= 0) return;
-    const dur = introVideo.duration;
-    if (introStage) introStage.style.setProperty("--intro-dur", `${dur.toFixed(2)}s`);
+    const effectiveDur = introVideo.duration / INTRO_PLAYBACK_RATE;
+    if (introStage) introStage.style.setProperty("--intro-dur", `${effectiveDur.toFixed(2)}s`);
     if (introTimer) window.clearTimeout(introTimer);
-    introTimer = window.setTimeout(() => finishIntro({ skip: false }), Math.round((dur + 0.65) * 1000));
+    introTimer = window.setTimeout(() => finishIntro({ skip: false }), Math.round((effectiveDur + 0.45) * 1000));
   }
 
   function watchIntroProgress() {
     if (introDone || !introVideo) return;
     if (Number.isFinite(introVideo.duration) && introVideo.duration > 2) {
-      if (introVideo.duration - introVideo.currentTime <= 0.78) {
+      if (introVideo.duration - introVideo.currentTime <= 0.85) {
         finishIntro({ skip: false });
         return;
       }
@@ -268,24 +270,26 @@ export function initIntro({ onReducedMotion } = {}) {
       introVideo.src = introSrc;
       introVideo.load();
     }
+    introVideo.playbackRate = INTRO_PLAYBACK_RATE;
     introVideo.addEventListener("loadedmetadata", onIntroMetadata, { once: true });
     introVideo.addEventListener("ended", onIntroEnded, { once: true });
     introVideo
       .play()
       .then(() => {
+        introVideo.playbackRate = INTRO_PLAYBACK_RATE;
         introWatchRaf = window.requestAnimationFrame(watchIntroProgress);
       })
       .catch(() => finishIntro({ skip: true }));
 
     window.setTimeout(() => {
       if (!phoenixBooted) bootPhoenix();
-    }, 300);
+    }, 240);
 
     if (introSkipBtn) introSkipBtn.addEventListener("click", onIntroSkip);
     window.addEventListener("scroll", onIntroSkip, { passive: true, once: true });
     window.addEventListener("pointerdown", onIntroSkip, { passive: true, once: true });
     window.addEventListener("keydown", onIntroKey);
-    introTimer = window.setTimeout(() => finishIntro({ skip: false }), 6200);
+    introTimer = window.setTimeout(() => finishIntro({ skip: false }), 3600);
   } else {
     revealHeroEntered({ holdScene: false });
     const schedulePhoenix = () => {

@@ -3,6 +3,9 @@
 .gitignore
 .vercel
 .agents
+.hallmark
+.impeccable
+.playwright-mcp
 .env
 .env.*
 docs

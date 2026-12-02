@@ -31,7 +31,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-sans-latin.woff2" crossorigin>
   <script src="scripts/core/boot.js?v=70"></script>
-  <link rel="stylesheet" href="styles/bundle.min.css?v=71">
+  <link rel="stylesheet" href="styles/bundle.min.css?v=76">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -126,7 +126,7 @@
   <!-- Abertura cinematográfica no nível raiz de <body> para mix-blend-mode sem isolamento (zero quadrado) -->
   <div class="intro-backdrop" id="intro-backdrop" aria-hidden="true" hidden></div>
   <div class="intro-video-wrap" id="intro-video-wrap" aria-hidden="true" hidden>
-    <video id="intro-video" class="intro-video" muted playsinline preload="metadata" aria-hidden="true"
+    <video id="intro-video" class="intro-video" muted playsinline preload="metadata" poster="assets/images/phoenix-rest-dark-720.webp" aria-hidden="true"
       data-src-dark="assets/video/phoenix-intro-dark.mp4?v=70" data-src-light="assets/video/phoenix-intro-light.mp4?v=70"></video>
   </div>
   <div class="intro-stage" id="intro-stage" role="region" aria-label="Abertura animada" hidden>
@@ -238,7 +238,7 @@
             <a class="btn-ghost" href="#patrocinio">Apoiar a equipe</a>
             <a class="inline-link" href="#equipe">Conhecer o time</a>
           </div>
-          <div class="hero-telemetry reveal-hero" aria-hidden="true">
+          <div class="hero-telemetry reveal-hero">
             <div class="hero-telemetry-item">
               <span class="telemetry-k">Temporada</span>
               <span class="telemetry-v">FIRA Brasil 2026, 1º lugar</span>
@@ -334,12 +334,12 @@
             <div class="telemetry-console">
               <span class="border-beam" aria-hidden="true"></span>
               <div class="console-bar">
-                <span class="console-sys" id="project-console-id">SYS // autonomous_nav_26</span>
+                <span class="console-sys" id="project-console-id">Carros Autônomos, FIRA 2026</span>
                 <span class="console-live">Em ação</span>
               </div>
               <div class="console-stage">
                 <div class="console-grid-bg"></div>
-                <div class="project-art-panel has-video is-active" data-panel="auto" data-sys="SYS // autonomous_nav_26" data-metric="PID + visão computacional, FIRA Brasil 2026">
+                <div class="project-art-panel has-video is-active" data-panel="auto" data-sys="Carros Autônomos, FIRA 2026" data-metric="PID + visão computacional, FIRA Brasil 2026">
                   <video
                     class="project-stage-video"
                     data-src="assets/video/projects/carros-autonomos.mp4"
@@ -353,7 +353,7 @@
                   ></video>
                 </div>
 
-                <div class="project-art-panel has-video" data-panel="rescue" data-sys="SYS // rescue_omr_lvl4" data-metric="Tração alto torque, arena 2ª OMR">
+                <div class="project-art-panel has-video" data-panel="rescue" data-sys="Resgate Autônomo, 2ª OMR" data-metric="Tração alto torque, arena 2ª OMR">
                   <video
                     class="project-stage-video"
                     data-src="assets/video/projects/resgate-autonomo.mp4"
@@ -367,7 +367,7 @@
                   ></video>
                 </div>
 
-                <div class="project-art-panel has-video" data-panel="drone" data-sys="SYS // aerial_rotor_exp" data-metric="Calibração em bancada, multirotor autônomo">
+                <div class="project-art-panel has-video" data-panel="drone" data-sys="Drones Autônomos, bancada" data-metric="Calibração em bancada, multirotor autônomo">
                   <video
                     class="project-stage-video"
                     data-src="assets/video/projects/drones-autonomos.mp4"
@@ -389,9 +389,9 @@
           </div>
 
           <div class="projects-steps">
-            <article class="project-step magic-card is-active" data-project="auto" data-spotlight data-reveal="up" style="--stagger-i: 0" tabindex="0">
+            <article class="project-step magic-card is-active" data-project="auto" data-spotlight data-reveal="up" style="--stagger-i: 0" tabindex="0" role="button" aria-pressed="true">
               <div class="project-inline-stage has-video" aria-hidden="true">
-                <span class="project-inline-tag">autonomous_nav_26</span>
+                <span class="project-inline-tag">Carros Autônomos</span>
                 <video
                   class="project-stage-video"
                   data-src="assets/video/projects/carros-autonomos.mp4"
@@ -417,9 +417,9 @@
               </ul>
             </article>
 
-            <article class="project-step magic-card" data-project="rescue" data-spotlight data-reveal="up" style="--stagger-i: 1" tabindex="0">
+            <article class="project-step magic-card" data-project="rescue" data-spotlight data-reveal="up" style="--stagger-i: 1" tabindex="0" role="button" aria-pressed="false">
               <div class="project-inline-stage has-video" aria-hidden="true">
-                <span class="project-inline-tag">rescue_omr_lvl4</span>
+                <span class="project-inline-tag">Resgate Nível 4</span>
                 <video
                   class="project-stage-video"
                   data-src="assets/video/projects/resgate-autonomo.mp4"
@@ -445,9 +445,9 @@
               </ul>
             </article>
 
-            <article class="project-step magic-card" data-project="drone" data-spotlight data-reveal="up" style="--stagger-i: 2" tabindex="0">
+            <article class="project-step magic-card" data-project="drone" data-spotlight data-reveal="up" style="--stagger-i: 2" tabindex="0" role="button" aria-pressed="false">
               <div class="project-inline-stage has-video" aria-hidden="true">
-                <span class="project-inline-tag">aerial_rotor_exp</span>
+                <span class="project-inline-tag">Drones em voo</span>
                 <video
                   class="project-stage-video"
                   data-src="assets/video/projects/drones-autonomos.mp4"
@@ -490,13 +490,13 @@
         </div>
 
         <!-- Filtros de área (2 orientadores/professores + 10 membros = 12) -->
-        <div class="team-filter-bar" data-reveal="up" role="tablist" aria-label="Filtrar equipe por frente">
-          <button type="button" class="team-filter-pill is-active" data-team-filter="all" role="tab" aria-selected="true">Todos <span class="pill-count">12</span></button>
-          <button type="button" class="team-filter-pill" data-team-filter="orientacao" role="tab" aria-selected="false">Orientação <span class="pill-count">02</span></button>
-          <button type="button" class="team-filter-pill" data-team-filter="software" role="tab" aria-selected="false">Software &amp; IA <span class="pill-count">03</span></button>
-          <button type="button" class="team-filter-pill" data-team-filter="mecanica" role="tab" aria-selected="false">Mecânica <span class="pill-count">03</span></button>
-          <button type="button" class="team-filter-pill" data-team-filter="eletronica" role="tab" aria-selected="false">Eletrônica <span class="pill-count">02</span></button>
-          <button type="button" class="team-filter-pill" data-team-filter="gestao" role="tab" aria-selected="false">Gestão <span class="pill-count">02</span></button>
+        <div class="team-filter-bar" data-reveal="up" role="group" aria-label="Filtrar equipe por frente">
+          <button type="button" class="team-filter-pill is-active" data-team-filter="all" aria-pressed="true">Todos <span class="pill-count">12</span></button>
+          <button type="button" class="team-filter-pill" data-team-filter="orientacao" aria-pressed="false">Orientação <span class="pill-count">02</span></button>
+          <button type="button" class="team-filter-pill" data-team-filter="software" aria-pressed="false">Software &amp; IA <span class="pill-count">03</span></button>
+          <button type="button" class="team-filter-pill" data-team-filter="mecanica" aria-pressed="false">Mecânica <span class="pill-count">03</span></button>
+          <button type="button" class="team-filter-pill" data-team-filter="eletronica" aria-pressed="false">Eletrônica <span class="pill-count">02</span></button>
+          <button type="button" class="team-filter-pill" data-team-filter="gestao" aria-pressed="false">Gestão <span class="pill-count">02</span></button>
         </div>
 
         <!-- Desktop: Slanted Horizontal Expanding Accordion · Mobile: Carrossel inclinado com swipe -->
@@ -628,7 +628,7 @@
                       </span>
                     </span>
                     <span class="team-blade-quote">“Projetamos placas próprias, sensores redundantes e distribuição limpa de energia sob carga máxima.”</span>
-                    <span class="team-blade-chips"><span>PCB &amp; MCU</span><span>Baterias LiPo</span><span>Sensores</span></span>
+                    <span class="team-blade-chips"><span>Placas e MCU</span><span>Baterias LiPo</span><span>Sensores</span></span>
                   </span>
                 </span>
               </button>
@@ -818,9 +818,9 @@
           </div>
           <div class="team-blades-bar">
             <div class="team-blades-meta">
-              <span class="team-blades-status" id="team-blades-status">01 / 12</span>
+              <span class="team-blades-status" id="team-blades-status" aria-live="polite">01 / 12</span>
               <span class="team-blades-hint-desktop">Passe o mouse ou clique em uma lâmina</span>
-              <span class="team-blades-hint-mobile">Arraste para o lado para explorar →</span>
+              <span class="team-blades-hint-mobile">Arraste para o lado para explorar</span>
             </div>
             <div class="team-blades-nav" aria-label="Navegar entre integrantes">
               <button type="button" class="team-nav-btn" data-team-dir="-1" aria-label="Integrante anterior">
@@ -883,11 +883,11 @@
             <ol class="timeline">
               <li class="timeline-item reveal-item is-active" data-event="0">
                 <span class="timeline-node" aria-hidden="true"></span>
-                <div class="timeline-trigger">
-                  <p class="timeline-date">Mai. 2025, FIRA Estadual em São Luís</p>
-                  <h3>1º lugar na estreia em Carros Autônomos</h3>
+                <button type="button" class="timeline-trigger" aria-expanded="false">
+                  <span class="timeline-date">Mai. 2025, FIRA Estadual em São Luís</span>
+                  <span class="timeline-title" role="heading" aria-level="3">1º lugar na estreia em Carros Autônomos</span>
                   <span class="timeline-chevron" aria-hidden="true">+</span>
-                </div>
+                </button>
                 <div class="timeline-detail">
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-material-amber);">
@@ -910,11 +910,11 @@
 
               <li class="timeline-item reveal-item" data-event="1">
                 <span class="timeline-node" aria-hidden="true"></span>
-                <div class="timeline-trigger">
-                  <p class="timeline-date">Out. 2025, Hackathon Global</p>
-                  <h3>NASA Space Apps Challenge</h3>
+                <button type="button" class="timeline-trigger" aria-expanded="false">
+                  <span class="timeline-date">Out. 2025, Hackathon Global</span>
+                  <span class="timeline-title" role="heading" aria-level="3">NASA Space Apps Challenge</span>
                   <span class="timeline-chevron" aria-hidden="true">+</span>
-                </div>
+                </button>
                 <div class="timeline-detail">
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-action);">
@@ -936,11 +936,11 @@
 
               <li class="timeline-item reveal-item" data-event="2">
                 <span class="timeline-node" aria-hidden="true"></span>
-                <div class="timeline-trigger">
-                  <p class="timeline-date">Nov e Dez. 2025, Santo André (SP) e Final Online</p>
-                  <h3>Dobradinha (1º e 2º) na Final Nacional Online</h3>
+                <button type="button" class="timeline-trigger" aria-expanded="false">
+                  <span class="timeline-date">Nov e Dez. 2025, Santo André (SP) e Final Online</span>
+                  <span class="timeline-title" role="heading" aria-level="3">Dobradinha (1º e 2º) na Final Nacional Online</span>
                   <span class="timeline-chevron" aria-hidden="true">+</span>
-                </div>
+                </button>
                 <div class="timeline-detail">
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-material-amber);">
@@ -962,11 +962,11 @@
 
               <li class="timeline-item reveal-item" data-event="3">
                 <span class="timeline-node" aria-hidden="true"></span>
-                <div class="timeline-trigger">
-                  <p class="timeline-date">Abr. 2026, 2ª OMR On-line e LARA</p>
-                  <h3>Classificação Nível 4 e Bootcamp LARA</h3>
+                <button type="button" class="timeline-trigger" aria-expanded="false">
+                  <span class="timeline-date">Abr. 2026, 2ª OMR On-line e LARA</span>
+                  <span class="timeline-title" role="heading" aria-level="3">Classificação Nível 4 e Bootcamp LARA</span>
                   <span class="timeline-chevron" aria-hidden="true">+</span>
-                </div>
+                </button>
                 <div class="timeline-detail">
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-material-amber);">
@@ -989,11 +989,11 @@
 
               <li class="timeline-item reveal-item" data-event="4">
                 <span class="timeline-node" aria-hidden="true"></span>
-                <div class="timeline-trigger">
-                  <p class="timeline-date">Mai. 2026, 2ª OMR Presencial em São Luís</p>
-                  <h3>2º lugar em Resgate e Credencial MRC Brasil</h3>
+                <button type="button" class="timeline-trigger" aria-expanded="false">
+                  <span class="timeline-date">Mai. 2026, 2ª OMR Presencial em São Luís</span>
+                  <span class="timeline-title" role="heading" aria-level="3">2º lugar em Resgate e Credencial MRC Brasil</span>
                   <span class="timeline-chevron" aria-hidden="true">+</span>
-                </div>
+                </button>
                 <div class="timeline-detail">
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-action);">
@@ -1016,11 +1016,11 @@
 
               <li class="timeline-item reveal-item" data-event="5">
                 <span class="timeline-node" aria-hidden="true"></span>
-                <div class="timeline-trigger">
-                  <p class="timeline-date">Jun a Out. 2026, Preparação Nacional</p>
-                  <h3>Frente de Drones, pista própria e SKA</h3>
+                <button type="button" class="timeline-trigger" aria-expanded="false">
+                  <span class="timeline-date">Jun a Out. 2026, Preparação Nacional</span>
+                  <span class="timeline-title" role="heading" aria-level="3">Frente de Drones, pista própria e SKA</span>
                   <span class="timeline-chevron" aria-hidden="true">+</span>
-                </div>
+                </button>
                 <div class="timeline-detail">
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-material-amber);">
@@ -1042,11 +1042,11 @@
 
               <li class="timeline-item timeline-highlight reveal-item is-expanded" data-event="6">
                 <span class="timeline-node" aria-hidden="true"></span>
-                <div class="timeline-trigger">
-                  <p class="timeline-date">Nov. 2026, FIRA Brasil Nacional em Conde (PB)</p>
-                  <h3>1º lugar Nacional: Carros Autônomos Pro</h3>
+                <button type="button" class="timeline-trigger" aria-expanded="false">
+                  <span class="timeline-date">Nov. 2026, FIRA Brasil Nacional em Conde (PB)</span>
+                  <span class="timeline-title" role="heading" aria-level="3">1º lugar Nacional: Carros Autônomos Pro</span>
                   <span class="timeline-chevron" aria-hidden="true">+</span>
-                </div>
+                </button>
                 <div class="timeline-detail">
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-action);">
@@ -1069,11 +1069,11 @@
 
               <li class="timeline-item timeline-upcoming reveal-item" data-event="7">
                 <span class="timeline-node" aria-hidden="true"></span>
-                <div class="timeline-trigger">
-                  <p class="timeline-date">Próximo evento, equipe credenciada</p>
-                  <h3>MRC Brasil e RoboSummit</h3>
+                <button type="button" class="timeline-trigger" aria-expanded="false">
+                  <span class="timeline-date">Próximo evento, equipe credenciada</span>
+                  <span class="timeline-title" role="heading" aria-level="3">MRC Brasil e RoboSummit</span>
                   <span class="timeline-chevron" aria-hidden="true">+</span>
-                </div>
+                </button>
                 <div class="timeline-detail">
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-material-amber);">
@@ -1095,11 +1095,11 @@
 
               <li class="timeline-item timeline-upcoming reveal-item" data-event="8">
                 <span class="timeline-node" aria-hidden="true"></span>
-                <div class="timeline-trigger">
-                  <p class="timeline-date">Próxima temporada, em campo</p>
-                  <h3>Estreia da frente de Drones</h3>
+                <button type="button" class="timeline-trigger" aria-expanded="false">
+                  <span class="timeline-date">Próxima temporada, em campo</span>
+                  <span class="timeline-title" role="heading" aria-level="3">Estreia da frente de Drones</span>
                   <span class="timeline-chevron" aria-hidden="true">+</span>
-                </div>
+                </button>
                 <div class="timeline-detail">
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-action);">
@@ -1414,7 +1414,6 @@
       <div class="container container-wide">
         <div class="section-head section-head-split" data-reveal="up">
           <div class="section-head-main">
-            <p class="blog-eyebrow">DIÁRIO DE BANCADA &amp; ACADEMIA REBORN</p>
             <h2>Notícias da pista e guias de robótica.</h2>
           </div>
           <p class="section-lead">Resultados de campeonatos, relatórios de viagem, agenda de treinos e artigos educativos, do básico ao avançado, publicados pelos integrantes da Reborn.</p>
@@ -1430,7 +1429,7 @@
         </div>
         <div class="blog-lead-copy">
           <div class="blog-lead-meta">
-            <div class="blog-meta-line"><span class="blog-index-num">01</span><span class="blog-meta-sep" aria-hidden="true">·</span><span class="blog-meta-featured">Destaque</span><span class="blog-meta-sep" aria-hidden="true">·</span><span class="blog-meta-cat">Relatórios de Viagem</span></div>
+            <div class="blog-meta-line"><span class="blog-index-num">01</span><span class="blog-meta-sep" aria-hidden="true">/</span><span class="blog-meta-featured">Destaque</span><span class="blog-meta-sep" aria-hidden="true">/</span><span class="blog-meta-cat">Relatórios de Viagem</span></div>
             <span class="blog-meta-mono">24 nov 2026 · 7 min</span>
           </div>
           <h3>FIRA Brasil 2026 em Conde (PB): bastidores da viagem, título nacional e vaga para o Mundial na Malásia 2027</h3>
@@ -1451,7 +1450,7 @@
         <article class="blog-index-item" data-reveal="up" style="--stagger-i:1">
           <a class="blog-index-link" href="/blog/carros-autonomos-como-funcionam-na-pratica">
             <div class="blog-index-head">
-              <div class="blog-meta-line"><span class="blog-index-num">02</span><span class="blog-meta-sep" aria-hidden="true">·</span><span class="blog-meta-cat">Robótica na Prática</span><span class="blog-meta-sep" aria-hidden="true">·</span><span class="blog-level-tag blog-level-intermediario">Intermediário</span></div>
+              <div class="blog-meta-line"><span class="blog-index-num">02</span><span class="blog-meta-sep" aria-hidden="true">/</span><span class="blog-meta-cat">Robótica na Prática</span><span class="blog-meta-sep" aria-hidden="true">/</span><span class="blog-level-tag blog-level-intermediario">Intermediário</span></div>
               <span class="blog-meta-mono">19 nov 2026</span>
             </div>
             <h3>Carros Autônomos na prática: da visão computacional com PID às arquiteturas mais precisas (SLAM, Stanley, MPC e IA)</h3>
@@ -1466,7 +1465,7 @@
         <article class="blog-index-item" data-reveal="up" style="--stagger-i:2">
           <a class="blog-index-link" href="/blog/como-funciona-fira-brasil-competicoes-robotica">
             <div class="blog-index-head">
-              <div class="blog-meta-line"><span class="blog-index-num">03</span><span class="blog-meta-sep" aria-hidden="true">·</span><span class="blog-meta-cat">Guia de Competições</span><span class="blog-meta-sep" aria-hidden="true">·</span><span class="blog-level-tag blog-level-iniciante">Iniciante</span></div>
+              <div class="blog-meta-line"><span class="blog-index-num">03</span><span class="blog-meta-sep" aria-hidden="true">/</span><span class="blog-meta-cat">Guia de Competições</span><span class="blog-meta-sep" aria-hidden="true">/</span><span class="blog-level-tag blog-level-iniciante">Iniciante</span></div>
               <span class="blog-meta-mono">12 nov 2026</span>
             </div>
             <h3>Como funciona o FIRA Brasil e as competições de robótica: guia completo do zero ao pódio</h3>
@@ -1481,7 +1480,7 @@
         <article class="blog-index-item" data-reveal="up" style="--stagger-i:3">
           <a class="blog-index-link" href="/blog/2-omr-2026-credencial-mrc-brasil-e-drones">
             <div class="blog-index-head">
-              <div class="blog-meta-line"><span class="blog-index-num">04</span><span class="blog-meta-sep" aria-hidden="true">·</span><span class="blog-meta-cat">Competições &amp; Resultados</span></div>
+              <div class="blog-meta-line"><span class="blog-index-num">04</span><span class="blog-meta-sep" aria-hidden="true">/</span><span class="blog-meta-cat">Competições &amp; Resultados</span></div>
               <span class="blog-meta-mono">18 out 2026</span>
             </div>
             <h3>2ª OMR 2026, credencial para o MRC Brasil e a nova frente de Drones da Reborn</h3>
@@ -1497,9 +1496,9 @@
     <div class="blog-home-footer" data-reveal="up">
       <div class="blog-home-tracks">
         <a class="blog-track-link" href="/blog?pilar=noticias">Notícias &amp; Bastidores</a>
-        <span aria-hidden="true">·</span>
+        <span aria-hidden="true">/</span>
         <a class="blog-track-link" href="/blog?categoria=viagem">Relatórios de Viagem</a>
-        <span aria-hidden="true">·</span>
+        <span aria-hidden="true">/</span>
         <a class="blog-track-link" href="/blog?pilar=academia">Academia Reborn</a>
       </div>
       <a class="btn-primary btn-cinema" href="/blog">
@@ -1513,40 +1512,130 @@
 
     <div class="section-bridge" aria-hidden="true"><span class="bridge-beam"></span></div>
 
-    <!-- 7. RECRUTAMENTO & ENCERRAMENTO UNIFICADO -->
+    <!-- 7. CONTATO, FORMULÁRIO & LOCALIZAÇÃO (IEMA SÃO LUÍS CENTRO) -->
     <section id="contato" class="section join-section cinema-chapter">
       <div class="container container-wide">
-        <div class="join-banner magic-card" data-spotlight data-reveal="scale">
-          <div class="join-banner-inner">
-            <div class="join-banner-copy">
-              <h2>Construa a próxima pista com a gente.</h2>
-              <p class="join-lead">Aberto a novos patrocinadores técnicos e estudantes do IEMA em São Luís.</p>
-              <div class="join-motto">
-                <p class="join-motto-quote">“Superando limites com criatividade.”</p>
-                <span class="join-motto-call">Vamos, Reborn.</span>
-              </div>
+        <div class="join-head" data-reveal="head">
+          <div class="join-head-main">
+            <h2>Construa a próxima pista com a gente.</h2>
+            <p class="join-lead">Aberto a patrocinadores técnicos, parceiros de viagem e estudantes do IEMA em São Luís.</p>
+          </div>
+          <div class="join-motto">
+            <p class="join-motto-quote">“Superando limites com criatividade.”</p>
+            <span class="join-motto-call">Vamos, Reborn.</span>
+          </div>
+        </div>
+
+        <div class="contact-grid" data-reveal="up">
+          <div class="contact-form-col">
+            <div class="contact-col-head">
+              <span class="contact-col-title">Enviar mensagem</span>
+              <span class="contact-col-meta">Resposta por email</span>
             </div>
 
-            <div class="join-action-panel">
-              <div class="join-action-head">
-                <span class="join-action-status">Contato direto</span>
-                <span class="join-action-code">São Luís, MA</span>
+            <form id="contact-form" class="contact-form" method="post" action="/api/contact" novalidate>
+              <input type="hidden" name="topic" value="patrocinio">
+              <div class="contact-hp" aria-hidden="true">
+                <label for="contact-website">Site</label>
+                <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
               </div>
-              <p class="join-action-note">Fale direto pelo Instagram para parcerias, patrocínio ou treinos na bancada.</p>
-              <div class="join-action-buttons">
-                <a class="btn-primary btn-cinema" href="https://ig.me/m/reborn.iemaslz" target="_blank" rel="noopener noreferrer">
-                  <span>Apoiar ou participar</span>
+
+              <fieldset class="contact-topics">
+                <legend>Motivo do contato</legend>
+                <div class="contact-topic-pills" role="group" aria-label="Motivo do contato">
+                  <button type="button" class="contact-topic-pill is-active" data-contact-topic="patrocinio" aria-pressed="true">Patrocínio e hardware</button>
+                  <button type="button" class="contact-topic-pill" data-contact-topic="parceria" aria-pressed="false">Parceria e viagem</button>
+                  <button type="button" class="contact-topic-pill" data-contact-topic="equipe" aria-pressed="false">Entrar na equipe</button>
+                  <button type="button" class="contact-topic-pill" data-contact-topic="outro" aria-pressed="false">Outro</button>
+                </div>
+              </fieldset>
+
+              <div class="contact-field-row">
+                <div class="contact-field">
+                  <label for="contact-name">Nome</label>
+                  <input id="contact-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Seu nome ou empresa">
+                </div>
+                <div class="contact-field">
+                  <label for="contact-email">Email</label>
+                  <input id="contact-email" name="email" type="email" required maxlength="180" autocomplete="email" placeholder="voce@empresa.com">
+                </div>
+              </div>
+
+              <div class="contact-field">
+                <label for="contact-message">Mensagem</label>
+                <textarea id="contact-message" name="message" rows="4" required minlength="10" maxlength="2500" placeholder="Conte como quer apoiar, propor parceria ou participar da bancada."></textarea>
+              </div>
+
+              <div class="contact-form-foot">
+                <button type="submit" class="btn-primary btn-cinema contact-submit">
+                  <span>Enviar mensagem</span>
                   <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m0 0-4.2-4.2M15.5 10l-4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="sr-only"> (abre em nova aba)</span>
+                </button>
+                <p id="contact-form-status" class="contact-form-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+
+            <div class="contact-direct-bar">
+              <span class="contact-direct-label">Prefere mensagem rápida?</span>
+              <div class="contact-direct-links">
+                <a class="inline-link" href="https://ig.me/m/reborn.iemaslz" target="_blank" rel="noopener noreferrer">
+                  Apoiar ou participar via DM<span class="sr-only"> (abre em nova aba)</span>
                 </a>
-                <a class="btn-ghost" href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">
+                <a class="inline-link" href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">
                   @reborn.iemaslz<span class="sr-only"> (abre em nova aba)</span>
                 </a>
               </div>
-              <div class="join-action-foot">
-                <span>IEMA São Luís Centro</span>
-                <span>Projeto MOVIEMA</span>
+            </div>
+          </div>
+
+          <div class="contact-map-col">
+            <div class="contact-col-head">
+              <span class="contact-col-title">Onde fica a bancada</span>
+              <span class="contact-col-meta">02°32'S 44°17'W</span>
+            </div>
+
+            <div class="reborn-map-frame">
+              <div
+                id="reborn-map"
+                class="reborn-map"
+                role="region"
+                aria-label="Mapa interativo da localização da equipe Reborn no IEMA Pleno São Luís Centro"
+              >
+                <div id="reborn-map-tiles" class="reborn-map-tiles" aria-hidden="true"></div>
+
+                <div id="reborn-map-pin" class="reborn-map-pin" hidden>
+                  <span class="reborn-map-pin-dot" aria-hidden="true"></span>
+                  <span class="reborn-map-pin-label">IEMA São Luís Centro</span>
+                </div>
+
+                <div class="reborn-map-controls" role="group" aria-label="Controles do mapa">
+                  <button type="button" class="reborn-map-btn" data-map-zoom="in" aria-label="Aproximar mapa">+</button>
+                  <button type="button" class="reborn-map-btn" data-map-zoom="out" aria-label="Afastar mapa">−</button>
+                  <button type="button" class="reborn-map-btn" data-map-recenter aria-label="Centralizar no IEMA São Luís Centro">⌖</button>
+                </div>
+
+                <span class="reborn-map-attr">© Esri, OpenStreetMap</span>
               </div>
+
+              <div class="reborn-map-info">
+                <div class="reborn-map-address">
+                  <strong>IEMA Pleno São Luís Centro</strong>
+                  <span>Rua Oswaldo Cruz, 954, Centro, São Luís, MA, 65020-250</span>
+                </div>
+                <a
+                  class="btn-ghost reborn-map-cta"
+                  href="https://www.google.com/maps/place/Instituto+Estadual+do+Maranh%C3%A3o+-+Centro/@-2.5315011,-44.2977661,17z/data=!3m1!4b1!4m6!3m5!1s0x7f68efb5b98c87b:0x8d744d2cd60c02!8m2!3d-2.5315011!4d-44.2951912!16s%2Fg%2F1td2h3kv"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Abrir no Google Maps<span class="sr-only"> (abre em nova aba)</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="join-action-foot">
+              <span>Projeto de extensão MOVIEMA</span>
+              <span>São Luís, Maranhão</span>
             </div>
           </div>
         </div>
@@ -1623,6 +1712,6 @@
     </div>
   </footer>
 
-  <script type="module" src="scripts/main.js?v=71"></script>
+  <script type="module" src="scripts/main.js?v=75"></script>
 </body>
 </html>
