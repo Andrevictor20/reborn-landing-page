@@ -75,4 +75,4 @@ No painel da Vercel → projeto `reborniema` → **Settings → Environment Vari
    - Na página completa `/blog` com busca e filtros;
    - Na URL própria `/blog/<slug>` com preview para WhatsApp/Instagram e `sitemap.xml` atualizado.
 
-> **Nota sobre posts iniciais:** enquanto não houver nenhum post publicado no Sanity (ou sem `SANITY_PROJECT_ID` configurado), o site exibe automaticamente os 5 artigos iniciais da Reborn em `scripts/data/blog-seed.mjs`. Assim que o primeiro post for publicado no Sanity, o blog passa a exibir 100% o conteúdo do Sanity.
+> **Nota:** o blog exibe exclusivamente os posts reais publicados no Sanity. Enquanto nenhum post for publicado no Studio, a Home e `/blog` exibem um estado vazio limpo avisando que as primeiras publicações estão em preparação.

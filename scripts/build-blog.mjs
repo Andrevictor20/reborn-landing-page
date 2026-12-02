@@ -5,12 +5,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { BLOG_SEED_POSTS } from "./data/blog-seed.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://reborniema.vercel.app";
-const ASSET_VER = "59";
+const ASSET_VER = "60";
 
 const PILLARS = {
   noticias: { label: "Notícias & Bastidores", short: "Notícias" },
@@ -120,7 +119,7 @@ function formatIsoDate(iso) {
 
 function sanityImageUrl(url, width = 1200) {
   const clean = safeUrl(url);
-  if (!clean) return "/assets/images/blog/cover-fira-2026.svg";
+  if (!clean) return "/assets/images/phoenix-rest-dark.webp";
   if (!clean.includes("cdn.sanity.io")) return clean;
   const sep = clean.includes("?") ? "&" : "?";
   return `${clean}${sep}auto=format&fit=max&w=${width}&q=82`;
@@ -183,7 +182,8 @@ async function fetchSanityPosts() {
   const token = (process.env.SANITY_READ_TOKEN || "").trim();
 
   if (!projectId || projectId === "COLOQUE_SEU_PROJECT_ID_AQUI") {
-    return { source: "seed", posts: BLOG_SEED_POSTS };
+    console.warn("[blog] SANITY_PROJECT_ID não definido. Gerando blog em estado vazio.");
+    return { source: "sanity-empty", posts: [] };
   }
 
   const groq = `*[_type == "post" && defined(slug.current)] | order(publishedAt desc) {
@@ -237,20 +237,16 @@ async function fetchSanityPosts() {
   try {
     const res = await fetch(endpoint, { headers });
     if (!res.ok) {
-      console.warn(`[blog] Sanity retornou HTTP ${res.status}. Usando posts iniciais da Reborn.`);
-      return { source: "seed", posts: BLOG_SEED_POSTS };
+      console.warn(`[blog] Sanity retornou HTTP ${res.status}. Gerando blog sem posts.`);
+      return { source: "sanity-error", posts: [] };
     }
     const payload = await res.json();
     const list = Array.isArray(payload?.result) ? payload.result : [];
-    if (list.length === 0) {
-      console.log("[blog] Sanity conectado, mas ainda sem posts publicados. Usando posts iniciais.");
-      return { source: "seed", posts: BLOG_SEED_POSTS };
-    }
-    console.log(`[blog] ${list.length} post(s) carregado(s) do Sanity (${projectId}/${dataset}).`);
+    console.log(`[blog] ${list.length} post(s) real(is) carregado(s) do Sanity (${projectId}/${dataset}).`);
     return { source: "sanity", posts: list };
   } catch (err) {
-    console.warn(`[blog] Falha ao consultar Sanity (${err.message}). Usando posts iniciais.`);
-    return { source: "seed", posts: BLOG_SEED_POSTS };
+    console.warn(`[blog] Falha ao consultar Sanity (${err.message}). Gerando blog sem posts.`);
+    return { source: "sanity-error", posts: [] };
   }
 }
 
@@ -260,7 +256,7 @@ function normalizePost(raw) {
   const pillarKey = PILLARS[raw.pillar] ? raw.pillar : categoryInfo.pillar;
   const levelKey = pillarKey === "academia" && LEVELS[raw.level] ? raw.level : null;
   const authorName = raw.author?.name || "Equipe Reborn";
-  const coverUrl = safeUrl(raw.coverImage?.url) || "/assets/images/blog/cover-fira-2026.svg";
+  const coverUrl = safeUrl(raw.coverImage?.url) || "/assets/images/phoenix-rest-dark.webp";
 
   return {
     slug: slugify(raw.slug || raw.title || "artigo"),
@@ -541,9 +537,29 @@ function renderMetaLine(post, { indexLabel = "", showFeatured = false } = {}) {
 }
 
 function renderHomePreviewHtml(posts) {
-  if (!posts.length) return "";
+  if (!posts.length) {
+    return `
+    <div class="blog-empty-home" data-reveal="up">
+      <div class="blog-empty-home-copy">
+        <span class="blog-meta-mono">EM BREVE · DIÁRIO DE BANCADA</span>
+        <h3>As primeiras publicações oficiais da Reborn estão sendo preparadas.</h3>
+        <p>Aqui vão entrar resultados de campeonatos, relatórios de viagem, agenda de treinos e guias educativos sobre robótica publicados diretamente pelos integrantes da equipe.</p>
+      </div>
+      <div class="blog-empty-home-actions">
+        <a class="btn-primary btn-cinema" href="/blog">
+          <span>Acessar página do Blog</span>
+          <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m0 0-4.2-4.2M15.5 10l-4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn-ghost" href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">
+          Acompanhar no @reborn.iemaslz<span class="sr-only"> (abre em nova aba)</span>
+        </a>
+      </div>
+    </div>
+    `.trim();
+  }
   const featured = posts.find((p) => p.featured) || posts[0];
   const secondary = posts.filter((p) => p.slug !== featured.slug).slice(0, 3);
+  const isSingle = secondary.length === 0;
 
   const featuredHtml = `
     <article class="blog-lead-story" data-reveal="up">
@@ -592,11 +608,9 @@ function renderHomePreviewHtml(posts) {
     .join("\n");
 
   return `
-    <div class="blog-editorial-split">
+    <div class="blog-editorial-split${isSingle ? " is-single" : ""}">
       ${featuredHtml}
-      <div class="blog-editorial-index">
-        ${secondaryHtml}
-      </div>
+      ${isSingle ? "" : `<div class="blog-editorial-index">\n        ${secondaryHtml}\n      </div>`}
     </div>
     <div class="blog-home-footer" data-reveal="up">
       <div class="blog-home-tracks">
@@ -993,14 +1007,14 @@ function renderBlogIndexPage(posts) {
 
         ${featuredBanner}
 
-        <div class="blog-catalog-grid" id="blog-catalog-grid">
+        <div class="blog-catalog-grid" id="blog-catalog-grid"${posts.length === 0 ? " hidden" : ""}>
           ${entriesHtml}
         </div>
 
-        <div class="blog-empty-state" id="blog-empty-state" hidden>
-          <h3>Nenhum artigo encontrado com esses filtros.</h3>
-          <p>Tente outro termo de busca ou volte para todas as categorias da Reborn.</p>
-          <button type="button" class="btn-ghost" data-reset-filters>Ver todos os artigos</button>
+        <div class="blog-empty-state" id="blog-empty-state"${posts.length > 0 ? " hidden" : ""}>
+          <h3>${posts.length === 0 ? "Nenhuma publicação no ar ainda." : "Nenhum artigo encontrado com esses filtros."}</h3>
+          <p>${posts.length === 0 ? "Em breve, os integrantes da Reborn publicarão aqui resultados de campeonatos, relatórios de viagem, treinos e guias da Academia Reborn." : "Tente outro termo de busca ou volte para todas as categorias da Reborn."}</p>
+          ${posts.length === 0 ? '<a class="btn-ghost" href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">Acompanhar no @reborn.iemaslz</a>' : '<button type="button" class="btn-ghost" data-reset-filters>Ver todos os artigos</button>'}
         </div>
       </div>
     </section>
