@@ -1,6 +1,10 @@
-// Skeleton loaders — shimmer progressivo para imagens lazy e vídeos sob demanda
+// Skeleton loaders estilo YouTube — shimmer progressivo para imagens (Home + Blog) e vídeos sob demanda
 const IMAGE_CONTAINER_SELECTOR = [
   ".blog-frame",
+  ".article-cover",
+  ".prose-figure-trigger",
+  ".prose-gallery-item",
+  ".instagram-card-media",
   ".traj-photo-canvas",
   ".timeline-inline-media",
   ".scene-wrap",
@@ -10,36 +14,42 @@ const VIDEO_CONTAINER_SELECTOR = ".project-art-panel.has-video, .project-inline-
 
 function bindImageSkeleton(container) {
   const imgs = [...container.querySelectorAll("img")];
-  if (!imgs.length) return;
+  if (!imgs.length) {
+    container.classList.add("is-skeleton-ready");
+    return;
+  }
 
   // Considera apenas imagens visíveis/relevantes (ex.: no hero há 2 posters, dark/light)
-  const pending = imgs.filter((img) => {
-    if (img.complete && img.naturalWidth > 0) return false;
-    const style = window.getComputedStyle(img);
-    return style.display !== "none";
-  });
+  const visibleImgs = imgs.filter((img) => window.getComputedStyle(img).display !== "none");
+  const targets = visibleImgs.length ? visibleImgs : imgs;
+  const pending = targets.filter((img) => !(img.complete && img.naturalWidth > 0));
 
-  if (!pending.length) return;
+  if (!pending.length) {
+    container.classList.add("is-skeleton-ready");
+    return;
+  }
 
   container.classList.add("skeleton-host", "is-skeleton-loading");
   let remaining = pending.length;
+  let hadError = false;
 
-  const done = () => {
+  const markDone = (failed = false) => {
+    if (failed) hadError = true;
     remaining -= 1;
     if (remaining <= 0) {
       container.classList.remove("is-skeleton-loading");
+      container.classList.add(hadError ? "is-skeleton-error" : "is-skeleton-ready");
     }
   };
 
   pending.forEach((img) => {
-    img.addEventListener("load", done, { once: true });
-    img.addEventListener("error", done, { once: true });
+    if (img.complete && img.naturalWidth > 0) {
+      markDone(false);
+      return;
+    }
+    img.addEventListener("load", () => markDone(false), { once: true });
+    img.addEventListener("error", () => markDone(true), { once: true });
   });
-
-  // Fallback de segurança para nunca manter mídia oculta em conexões instáveis
-  window.setTimeout(() => {
-    container.classList.remove("is-skeleton-loading");
-  }, 4500);
 }
 
 function bindVideoSkeleton(container) {

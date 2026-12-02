@@ -5,8 +5,10 @@ import { initNavigation } from "./components/navigation.js";
 import { initSpotlight } from "./components/spotlight.js";
 import { initScrollChoreography } from "./components/scroll-choreography.js";
 import { initCookieConsent, hasExternalMediaConsent } from "./components/consent.js";
+import { initSkeletons } from "./components/skeleton.js";
 
 initMotionClass();
+initSkeletons();
 initTheme();
 initNavigation();
 initSpotlight();

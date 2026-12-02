@@ -1,4 +1,4 @@
-/* ---------- Skeleton loaders (imagens lazy, vídeos sob demanda, cena hero e envio) ---------- */
+/* ---------- Skeleton loaders estilo YouTube (Home + Blog, dark & light) ---------- */
 @keyframes reborn-skeleton-shimmer {
   0% {
     transform: translateX(-100%);
@@ -8,13 +8,61 @@
   }
 }
 
+/* Containers de mídia já nascem com base de skeleton antes mesmo do JS carregar */
+.blog-frame,
+.article-cover,
+.prose-figure-trigger,
+.prose-gallery-item,
+.instagram-card-media,
+.traj-photo-canvas,
+.timeline-inline-media,
 .skeleton-host {
   position: relative;
   overflow: hidden;
-  background-color: var(--reb-surface-2, #181614);
+  background-color: #1e1b18;
 }
 
-.skeleton-host::before {
+:root[data-theme="light"] .blog-frame,
+:root[data-theme="light"] .article-cover,
+:root[data-theme="light"] .prose-figure-trigger,
+:root[data-theme="light"] .prose-gallery-item,
+:root[data-theme="light"] .instagram-card-media,
+:root[data-theme="light"] .traj-photo-canvas,
+:root[data-theme="light"] .timeline-inline-media,
+:root[data-theme="light"] .skeleton-host {
+  background-color: #e4ddd2;
+}
+
+/* Esconde texto alt cru que o Firefox renderiza enquanto a imagem ainda baixa */
+.blog-frame img,
+.article-cover img,
+.prose-figure-trigger img,
+.prose-gallery-item img,
+.instagram-card-media img,
+.traj-photo-canvas img,
+.timeline-inline-media img,
+.skeleton-host > img {
+  color: transparent;
+  font-size: 0;
+  transition: opacity 280ms var(--reb-ease, ease);
+}
+
+/* Só exibe o alt como fallback se a imagem realmente falhar */
+.is-skeleton-error > img {
+  color: var(--reb-ink-2);
+  font-size: var(--reb-text-xs, 0.8125rem);
+  opacity: 1 !important;
+}
+
+/* Onda shimmer estilo YouTube ativa enquanto não houver .is-skeleton-ready */
+.blog-frame:not(.is-skeleton-ready):not(.is-skeleton-error)::before,
+.article-cover:not(.is-skeleton-ready):not(.is-skeleton-error)::before,
+.prose-figure-trigger:not(.is-skeleton-ready):not(.is-skeleton-error)::before,
+.prose-gallery-item:not(.is-skeleton-ready):not(.is-skeleton-error)::before,
+.instagram-card-media:not(.is-skeleton-ready):not(.is-skeleton-error)::before,
+.traj-photo-canvas:not(.is-skeleton-ready):not(.is-skeleton-error)::before,
+.timeline-inline-media:not(.is-skeleton-ready):not(.is-skeleton-error)::before,
+.skeleton-host.is-skeleton-loading::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -23,41 +71,39 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.06) 45%,
-    rgba(232, 93, 36, 0.08) 55%,
+    rgba(255, 255, 255, 0.08) 35%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0.08) 65%,
     transparent 100%
   );
   transform: translateX(-100%);
-  animation: reborn-skeleton-shimmer 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  opacity: 0;
-  transition: opacity 260ms var(--reb-ease, ease);
+  animation: reborn-skeleton-shimmer 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-:root[data-theme="light"] .skeleton-host::before {
+:root[data-theme="light"] .blog-frame:not(.is-skeleton-ready):not(.is-skeleton-error)::before,
+:root[data-theme="light"] .article-cover:not(.is-skeleton-ready):not(.is-skeleton-error)::before,
+:root[data-theme="light"] .prose-figure-trigger:not(.is-skeleton-ready):not(.is-skeleton-error)::before,
+:root[data-theme="light"] .prose-gallery-item:not(.is-skeleton-ready):not(.is-skeleton-error)::before,
+:root[data-theme="light"] .instagram-card-media:not(.is-skeleton-ready):not(.is-skeleton-error)::before,
+:root[data-theme="light"] .traj-photo-canvas:not(.is-skeleton-ready):not(.is-skeleton-error)::before,
+:root[data-theme="light"] .timeline-inline-media:not(.is-skeleton-ready):not(.is-skeleton-error)::before,
+:root[data-theme="light"] .skeleton-host.is-skeleton-loading::before {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(20, 18, 16, 0.05) 45%,
-    rgba(216, 74, 24, 0.07) 55%,
+    rgba(255, 255, 255, 0.45) 35%,
+    rgba(255, 255, 255, 0.78) 50%,
+    rgba(255, 255, 255, 0.45) 65%,
     transparent 100%
   );
-}
-
-.skeleton-host.is-skeleton-loading::before {
-  opacity: 1;
 }
 
 .skeleton-host.is-skeleton-loading > img,
 .skeleton-host.is-skeleton-loading > video {
-  opacity: 0.01;
+  opacity: 0;
 }
 
-.skeleton-host > img,
-.skeleton-host > video {
-  transition: opacity 320ms var(--reb-ease, ease);
-}
-
-/* Vídeos nos cards de projeto: mantém o poster visível mas aplica shimmer sutil enquanto o mp4 carrega */
+/* Vídeos nos cards de projeto: mantém o poster visível mas aplica shimmer enquanto o mp4 carrega */
 .project-art-panel.is-video-buffering::after,
 .project-inline-stage.is-video-buffering::after {
   content: "";
@@ -68,11 +114,11 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.14) 50%,
     transparent 100%
   );
   transform: translateX(-100%);
-  animation: reborn-skeleton-shimmer 1.4s ease-in-out infinite;
+  animation: reborn-skeleton-shimmer 1.3s ease-in-out infinite;
 }
 
 /* Botão de envio do formulário em estado de carregamento */
@@ -91,7 +137,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.28) 50%,
     transparent 100%
   );
   transform: translateX(-100%);
@@ -99,12 +145,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .blog-frame::before,
+  .article-cover::before,
+  .prose-figure-trigger::before,
+  .prose-gallery-item::before,
+  .instagram-card-media::before,
+  .traj-photo-canvas::before,
+  .timeline-inline-media::before,
   .skeleton-host::before,
   .project-art-panel.is-video-buffering::after,
   .project-inline-stage.is-video-buffering::after,
   .contact-submit.is-loading::after {
     animation: none;
     transform: none;
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.06);
   }
 }
