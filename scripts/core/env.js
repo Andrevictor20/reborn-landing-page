@@ -8,6 +8,7 @@ export const INTRO_SEEN_KEY = "reborn_intro_seen";
 
 export const isReducedMotion = () => motionQuery.matches;
 export const currentTheme = () => (root.dataset.theme === "light" ? "light" : "dark");
+export const isEn = () => (root.lang || "").toLowerCase().startsWith("en");
 
 export function initMotionClass() {
   if (!isReducedMotion()) {

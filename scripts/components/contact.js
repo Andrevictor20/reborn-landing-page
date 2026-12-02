@@ -1,7 +1,40 @@
 // Contato — Formulário acessível via /api/contact (Resend)
+import { isEn } from "../core/env.js";
+
 export function initContact() {
   const form = document.getElementById("contact-form");
   if (!form) return;
+
+  const en = isEn();
+  const t = en
+    ? {
+        cooldown: (s) => `Please wait ${s}s before sending another message.`,
+        nameErr: "Enter your name so we can reply.",
+        emailErr: "Enter a valid email address.",
+        msgErr: "Write a message with at least 10 characters.",
+        sendingBtn: "Sending...",
+        sendBtn: "Send message",
+        sendingStatus: "Sending your message to the team...",
+        success: "Message sent. We will reply to your email shortly.",
+        rateLimit: "Submission limit reached. Please wait a few minutes.",
+        localPreview: "Email delivery runs on the live Vercel site. For local preview, reach us on Instagram @reborn.iemaslz.",
+        genericErr: "Could not send right now. Please try again in a moment.",
+        offlineErr: "Could not reach the email server. Try again or message us on Instagram @reborn.iemaslz.",
+      }
+    : {
+        cooldown: (s) => `Aguarde ${s}s antes de enviar outra mensagem.`,
+        nameErr: "Informe seu nome para continuarmos.",
+        emailErr: "Informe um endereço de email válido.",
+        msgErr: "Escreva uma mensagem com pelo menos 10 caracteres.",
+        sendingBtn: "Enviando...",
+        sendBtn: "Enviar mensagem",
+        sendingStatus: "Enviando sua mensagem para a equipe...",
+        success: "Mensagem enviada com sucesso. Responderemos em breve no seu email.",
+        rateLimit: "Limite de envios atingido. Aguarde alguns minutos.",
+        localPreview: "O envio de email funciona no ambiente publicado na Vercel. No preview local, use o Instagram @reborn.iemaslz.",
+        genericErr: "Não foi possível enviar agora. Tente novamente em instantes.",
+        offlineErr: "Sem conexão com o servidor de email. Tente novamente ou fale pelo Instagram @reborn.iemaslz.",
+      };
 
   const COOLDOWN_KEY = "reborn_contact_last_sent";
   const COOLDOWN_MS = 30_000;
@@ -38,7 +71,7 @@ export function initContact() {
       const lastSent = Number(localStorage.getItem(COOLDOWN_KEY) || 0);
       const remaining = Math.ceil((COOLDOWN_MS - (Date.now() - lastSent)) / 1000);
       if (remaining > 0) {
-        setStatus(`Aguarde ${remaining}s antes de enviar outra mensagem.`, "error");
+        setStatus(t.cooldown(remaining), "error");
         return;
       }
     } catch {}
@@ -54,24 +87,27 @@ export function initContact() {
     };
 
     if (payload.name.length < 2) {
-      setStatus("Informe seu nome para continuarmos.", "error");
+      setStatus(t.nameErr, "error");
       form.querySelector('input[name="name"]')?.focus();
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email)) {
-      setStatus("Informe um endereço de email válido.", "error");
+      setStatus(t.emailErr, "error");
       form.querySelector('input[name="email"]')?.focus();
       return;
     }
     if (payload.message.length < 10) {
-      setStatus("Escreva uma mensagem com pelo menos 10 caracteres.", "error");
+      setStatus(t.msgErr, "error");
       form.querySelector('textarea[name="message"]')?.focus();
       return;
     }
 
-    if (submitBtn) submitBtn.disabled = true;
-    if (submitLabel) submitLabel.textContent = "Enviando...";
-    setStatus("Enviando sua mensagem para a equipe...", "pending");
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.classList.add("is-loading");
+    }
+    if (submitLabel) submitLabel.textContent = t.sendingBtn;
+    setStatus(t.sendingStatus, "pending");
 
     try {
       const res = await fetch("/api/contact", {
@@ -93,19 +129,22 @@ export function initContact() {
           p.setAttribute("aria-pressed", String(active));
         });
         if (topicInput) topicInput.value = "patrocinio";
-        setStatus("Mensagem enviada com sucesso. Responderemos em breve no seu email.", "success");
+        setStatus(t.success, "success");
       } else if (res.status === 429) {
-        setStatus(data.error || "Limite de envios atingido. Aguarde alguns minutos.", "error");
+        setStatus(data.error || t.rateLimit, "error");
       } else if (res.status === 404 || res.status === 405 || res.status === 501) {
-        setStatus("O envio de email funciona no ambiente publicado na Vercel. No preview local, use o Instagram @reborn.iemaslz.", "error");
+        setStatus(t.localPreview, "error");
       } else {
-        setStatus(data.error || "Não foi possível enviar agora. Tente novamente em instantes.", "error");
+        setStatus(data.error || t.genericErr, "error");
       }
     } catch {
-      setStatus("Sem conexão com o servidor de email. Tente novamente ou fale pelo Instagram @reborn.iemaslz.", "error");
+      setStatus(t.offlineErr, "error");
     } finally {
-      if (submitBtn) submitBtn.disabled = false;
-      if (submitLabel) submitLabel.textContent = "Enviar mensagem";
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove("is-loading");
+      }
+      if (submitLabel) submitLabel.textContent = t.sendBtn;
     }
   });
 }

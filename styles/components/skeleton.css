@@ -1,0 +1,110 @@
+/* ---------- Skeleton loaders (imagens lazy, vídeos sob demanda, cena hero e envio) ---------- */
+@keyframes reborn-skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-host {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--reb-surface-2, #181614);
+}
+
+.skeleton-host::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 45%,
+    rgba(232, 93, 36, 0.08) 55%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: reborn-skeleton-shimmer 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  opacity: 0;
+  transition: opacity 260ms var(--reb-ease, ease);
+}
+
+:root[data-theme="light"] .skeleton-host::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(20, 18, 16, 0.05) 45%,
+    rgba(216, 74, 24, 0.07) 55%,
+    transparent 100%
+  );
+}
+
+.skeleton-host.is-skeleton-loading::before {
+  opacity: 1;
+}
+
+.skeleton-host.is-skeleton-loading > img,
+.skeleton-host.is-skeleton-loading > video {
+  opacity: 0.01;
+}
+
+.skeleton-host > img,
+.skeleton-host > video {
+  transition: opacity 320ms var(--reb-ease, ease);
+}
+
+/* Vídeos nos cards de projeto: mantém o poster visível mas aplica shimmer sutil enquanto o mp4 carrega */
+.project-art-panel.is-video-buffering::after,
+.project-inline-stage.is-video-buffering::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: reborn-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+/* Botão de envio do formulário em estado de carregamento */
+.contact-submit.is-loading {
+  position: relative;
+  overflow: hidden;
+  cursor: wait;
+  opacity: 0.92;
+}
+
+.contact-submit.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: reborn-skeleton-shimmer 1.1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-host::before,
+  .project-art-panel.is-video-buffering::after,
+  .project-inline-stage.is-video-buffering::after,
+  .contact-submit.is-loading::after {
+    animation: none;
+    transform: none;
+    background: rgba(255, 255, 255, 0.04);
+  }
+}

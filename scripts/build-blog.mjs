@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://reborniema.vercel.app";
-const ASSET_VER = "77";
+const ASSET_VER = "78";
 
 const PILLARS = {
   noticias: { label: "Notícias & Bastidores", short: "Notícias" },
@@ -1325,7 +1325,8 @@ function updateHomeIndex(posts) {
 function updateSitemap(posts) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
-    { loc: `${SITE_URL}/`, lastmod: today, changefreq: "weekly", priority: "1.0" },
+    { loc: `${SITE_URL}/`, lastmod: today, changefreq: "weekly", priority: "1.0", alternates: true },
+    { loc: `${SITE_URL}/en`, lastmod: today, changefreq: "weekly", priority: "1.0", alternates: true },
     { loc: `${SITE_URL}/blog`, lastmod: today, changefreq: "weekly", priority: "0.9" },
     ...posts.map((post) => ({
       loc: `${SITE_URL}/blog/${post.slug}`,
@@ -1335,15 +1336,19 @@ function updateSitemap(posts) {
     })),
   ];
 
+  const alternatesXml = `    <xhtml:link rel="alternate" hreflang="pt-BR" href="${SITE_URL}/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/"/>`;
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls
   .map(
     (u) => `  <url>
     <loc>${escapeHtml(u.loc)}</loc>
     <lastmod>${escapeHtml(u.lastmod)}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
+    <priority>${u.priority}</priority>${u.alternates ? `\n${alternatesXml}` : ""}
   </url>`
   )
   .join("\n")}

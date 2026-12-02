@@ -23,6 +23,7 @@
 @import url("./components/contact.css");
 @import url("./components/footer.css");
 @import url("./components/consent.css");
+@import url("./components/skeleton.css");
 
 /* Utilitários, responsividade, movimento e overrides de tema */
 @import url("./utilities/responsive.css");

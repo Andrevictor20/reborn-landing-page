@@ -1,6 +1,6 @@
 // Trajetória — Galeria sincronizada ao scroll (desktop) + Accordion vertical compacto (mobile)
-import { finePointerQuery } from "../core/env.js";
-import { TRAJ_META } from "../data/timeline-meta.js";
+import { finePointerQuery, isEn } from "../core/env.js";
+import { TRAJ_META, TRAJ_META_EN } from "../data/timeline-meta.js";
 
 export function initTimeline() {
   const timelineEventItems = [...document.querySelectorAll(".timeline-item[data-event]")];
@@ -27,7 +27,7 @@ export function initTimeline() {
     trajDots.forEach((dot) => {
       dot.classList.toggle("is-active", Number(dot.dataset.slideTarget) === n);
     });
-    const meta = TRAJ_META[n];
+    const meta = (isEn() ? TRAJ_META_EN : TRAJ_META)[n];
     if (meta) {
       if (trajStageCode) trajStageCode.textContent = meta.code;
       if (trajFootMeta) trajFootMeta.textContent = meta.foot;

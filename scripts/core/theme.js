@@ -1,5 +1,5 @@
 // Controle de tema claro / escuro com persistência e evento customizado
-import { root, THEME_KEY, currentTheme } from "./env.js";
+import { root, THEME_KEY, currentTheme, isEn } from "./env.js";
 
 export function initTheme() {
   const themeMeta = document.getElementById("meta-theme-color");
@@ -7,10 +7,13 @@ export function initTheme() {
 
   const syncThemeButtons = () => {
     const theme = currentTheme();
-    const nextLabel = theme === "light" ? "Tema escuro" : "Tema claro";
+    const en = isEn();
+    const nextLabel = en
+      ? (theme === "light" ? "Dark theme" : "Light theme")
+      : (theme === "light" ? "Tema escuro" : "Tema claro");
     themeButtons.forEach((btn) => {
       btn.setAttribute("aria-pressed", String(theme === "light"));
-      btn.setAttribute("aria-label", `Alternar para ${nextLabel.toLowerCase()}`);
+      btn.setAttribute("aria-label", en ? `Switch to ${nextLabel.toLowerCase()}` : `Alternar para ${nextLabel.toLowerCase()}`);
       const label = btn.querySelector("[data-theme-label]");
       if (label) label.textContent = nextLabel;
     });

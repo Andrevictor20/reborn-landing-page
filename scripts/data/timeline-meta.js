@@ -10,3 +10,15 @@ export const TRAJ_META = [
   { code: "Registro 08/09, próximo evento", foot: "MRC Brasil e RoboSummit" },
   { code: "Registro 09/09, próxima temporada", foot: "Frente de Drones, São Luís" },
 ];
+
+export const TRAJ_META_EN = [
+  { code: "Record 01/09, May 2025", foot: "FIRA State Qualifier, São Luís" },
+  { code: "Record 02/09, Oct 2025", foot: "NASA Space Apps Challenge" },
+  { code: "Record 03/09, Nov–Dec 2025", foot: "Santo André (SP) & Online Finals" },
+  { code: "Record 04/09, Apr 2026", foot: "2nd OMR Online & LARA Bootcamp" },
+  { code: "Record 05/09, May 2026", foot: "2nd OMR In-Person, MRC Credential" },
+  { code: "Record 06/09, Jun–Oct 2026", foot: "Drones, own test track & SKA" },
+  { code: "Record 07/09, Nov 2026", foot: "FIRA Brazil, Conde (PB), 1st place" },
+  { code: "Record 08/09, next event", foot: "MRC Brazil & RoboSummit" },
+  { code: "Record 09/09, next season", foot: "Autonomous Drones, São Luís" },
+];

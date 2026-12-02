@@ -10,8 +10,10 @@ import { initScrollChoreography } from "./components/scroll-choreography.js";
 import { initIntro } from "./components/intro.js";
 import { initCookieConsent } from "./components/consent.js";
 import { initContact } from "./components/contact.js";
+import { initSkeletons } from "./components/skeleton.js";
 
 initMotionClass();
+initSkeletons();
 initTheme();
 initNavigation();
 initSpotlight();

@@ -1,4 +1,6 @@
 // Navegação: header rolado, scroll-spy (header + trilho lateral) e menu mobile acessível
+import { isEn } from "../core/env.js";
+
 export function initNavigation() {
   const header = document.getElementById("site-header");
   const navLinks = [...document.querySelectorAll(".header-nav a[href^='#']")];
@@ -51,7 +53,7 @@ export function initNavigation() {
   const closeMenu = (restoreFocus = false) => {
     mobileMenu.hidden = true;
     menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Abrir menu");
+    menuToggle.setAttribute("aria-label", isEn() ? "Open menu" : "Abrir menu");
     document.body.style.overflow = "";
     if (restoreFocus) menuToggle.focus();
   };
@@ -59,7 +61,7 @@ export function initNavigation() {
   const openMenu = () => {
     mobileMenu.hidden = false;
     menuToggle.setAttribute("aria-expanded", "true");
-    menuToggle.setAttribute("aria-label", "Fechar menu");
+    menuToggle.setAttribute("aria-label", isEn() ? "Close menu" : "Fechar menu");
     document.body.style.overflow = "hidden";
     const first = getFocusables()[0];
     if (first) first.focus();

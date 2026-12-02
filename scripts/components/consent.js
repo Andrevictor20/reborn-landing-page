@@ -1,4 +1,6 @@
 // Consentimento de Cookies & Privacidade (LGPD) — compartilhado entre Home e Blog
+import { isEn } from "../core/env.js";
+
 const CONSENT_KEY = "reborn_cookie_consent_v1";
 
 export function getCookieConsent() {
@@ -35,15 +37,28 @@ function createBannerElement() {
   let banner = document.getElementById("cookie-banner");
   if (banner) return banner;
 
+  const en = isEn();
   banner = document.createElement("aside");
   banner.id = "cookie-banner";
   banner.className = "cookie-banner";
   banner.setAttribute("role", "dialog");
   banner.setAttribute("aria-live", "polite");
-  banner.setAttribute("aria-label", "Preferências de cookies e privacidade");
+  banner.setAttribute("aria-label", en ? "Cookie and privacy preferences" : "Preferências de cookies e privacidade");
   banner.hidden = true;
 
-  banner.innerHTML = `
+  banner.innerHTML = en
+    ? `
+    <div class="cookie-banner-copy">
+      <p>
+        We use cookies to remember your theme preference and load embedded videos on the blog.
+      </p>
+    </div>
+    <div class="cookie-banner-actions">
+      <button type="button" class="btn-quiet cookie-btn-essential" data-consent-action="essential">Essential only</button>
+      <button type="button" class="btn-primary cookie-btn-accept" data-consent-action="all">Accept</button>
+    </div>
+  `
+    : `
     <div class="cookie-banner-copy">
       <p>
         Usamos cookies para lembrar sua preferência de tema e carregar vídeos incorporados no blog.
