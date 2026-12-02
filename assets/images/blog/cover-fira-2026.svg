@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="72%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#f25c30" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#e8a449" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0b0a09" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid1" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" stroke="#e8a449" stroke-opacity="0.085" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#0b0a09"/>
+  <rect width="1200" height="675" fill="url(#grid1)"/>
+  <rect width="1200" height="675" fill="url(#g1)"/>
+  <path d="M60 540 C230 540, 290 175, 520 175 C730 175, 735 480, 930 445 C1050 422, 1085 245, 1165 130" stroke="#f5f1ea" stroke-opacity="0.12" stroke-width="76" stroke-linecap="round"/>
+  <path d="M60 540 C230 540, 290 175, 520 175 C730 175, 735 480, 930 445 C1050 422, 1085 245, 1165 130" stroke="#f5f1ea" stroke-opacity="0.22" stroke-width="1.5"/>
+  <path d="M60 540 C230 540, 290 175, 520 175 C730 175, 735 480, 930 445 C1050 422, 1085 245, 1165 130" stroke="#f25c30" stroke-width="4" stroke-dasharray="14 10" stroke-linecap="round"/>
+  <line x1="520" y1="80" x2="520" y2="270" stroke="#e8a449" stroke-opacity="0.32" stroke-dasharray="4 6"/>
+  <line x1="930" y1="350" x2="930" y2="540" stroke="#e8a449" stroke-opacity="0.32" stroke-dasharray="4 6"/>
+  <circle cx="520" cy="175" r="14" fill="#0b0a09" stroke="#f25c30" stroke-width="3"/>
+  <circle cx="930" cy="445" r="12" fill="#0b0a09" stroke="#e8a449" stroke-width="3"/>
+  <circle cx="1085" cy="255" r="34" fill="#f25c30" fill-opacity="0.18"/>
+  <circle cx="1085" cy="255" r="18" stroke="#f25c30" stroke-opacity="0.6" stroke-width="1.5"/>
+  <circle cx="1085" cy="255" r="7" fill="#f25c30"/>
+  <rect x="82" y="82" width="180" height="110" rx="4" stroke="#f5f1ea" stroke-opacity="0.16" fill="#141210" fill-opacity="0.65"/>
+  <path d="M104 162 L134 134 L164 148 L196 112 L238 122" stroke="#e8a449" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

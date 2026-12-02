@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="g3" cx="54%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#f25c30" stop-opacity="0.24"/>
+      <stop offset="60%" stop-color="#e8a449" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0b0a09" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid3" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" stroke="#f5f1ea" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#0b0a09"/>
+  <rect width="1200" height="675" fill="url(#grid3)"/>
+  <rect width="1200" height="675" fill="url(#g3)"/>
+  <rect x="160" y="135" width="380" height="405" rx="8" stroke="#f5f1ea" stroke-opacity="0.22" stroke-width="1.5"/>
+  <path d="M210 470 L210 215 L360 215 L360 350 L490 350 L490 470" stroke="#e8a449" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="360" cy="215" r="8" fill="#e8a449"/>
+  <circle cx="490" cy="350" r="8" fill="#f25c30"/>
+  <circle cx="845" cy="338" r="190" stroke="#f5f1ea" stroke-opacity="0.22" stroke-width="1.5"/>
+  <circle cx="845" cy="338" r="132" stroke="#f25c30" stroke-opacity="0.65" stroke-width="2.5" stroke-dasharray="12 8"/>
+  <circle cx="845" cy="338" r="46" stroke="#e8a449" stroke-width="2"/>
+  <line x1="620" y1="338" x2="1070" y2="338" stroke="#f5f1ea" stroke-opacity="0.12"/>
+  <line x1="845" y1="115" x2="845" y2="560" stroke="#f5f1ea" stroke-opacity="0.12"/>
+  <circle cx="845" cy="338" r="8" fill="#f25c30"/>
+</svg>

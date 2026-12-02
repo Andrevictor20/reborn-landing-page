@@ -21,7 +21,7 @@ export function initNavigation() {
   };
 
   if ("IntersectionObserver" in window) {
-    const trackedSections = ["inicio", "projetos", "equipe", "trajetoria", "patrocinio"]
+    const trackedSections = ["inicio", "projetos", "equipe", "trajetoria", "patrocinio", "blog"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 

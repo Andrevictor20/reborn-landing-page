@@ -1,0 +1,1329 @@
+#!/usr/bin/env node
+// Gerador estático do Blog & Notícias da Reborn (Sanity CMS -> HTML estático na Vercel)
+// Zero dependências externas: roda nativamente em Node 18+
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { BLOG_SEED_POSTS } from "./data/blog-seed.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const SITE_URL = "https://reborniema.vercel.app";
+const ASSET_VER = "59";
+
+const PILLARS = {
+  noticias: { label: "Notícias & Bastidores", short: "Notícias" },
+  academia: { label: "Academia Reborn", short: "Academia" },
+};
+
+const CATEGORIES = {
+  competicoes: { label: "Competições & Resultados", pillar: "noticias" },
+  viagem: { label: "Relatórios de Viagem", pillar: "noticias" },
+  eventos: { label: "Eventos & Treinos", pillar: "noticias" },
+  "guia-competicoes": { label: "Guia de Competições", pillar: "academia" },
+  "robotica-pratica": { label: "Robótica na Prática", pillar: "academia" },
+};
+
+const LEVELS = {
+  iniciante: { label: "Iniciante", order: 1 },
+  intermediario: { label: "Intermediário", order: 2 },
+  avancado: { label: "Avançado", order: 3 },
+};
+
+const CALLOUT_LABELS = {
+  dica: "Dica de Bancada",
+  regra: "Regra da Arena",
+  resultado: "Placar & Resultado",
+  atencao: "Atenção Técnica",
+};
+
+function loadLocalEnv() {
+  for (const envName of [".env.local", ".env"]) {
+    const filePath = path.join(ROOT, envName);
+    if (!fs.existsSync(filePath)) continue;
+    const raw = fs.readFileSync(filePath, "utf8");
+    for (const line of raw.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#")) continue;
+      const eq = trimmed.indexOf("=");
+      if (eq === -1) continue;
+      const key = trimmed.slice(0, eq).trim();
+      let val = trimmed.slice(eq + 1).trim();
+      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+        val = val.slice(1, -1);
+      }
+      if (key && !process.env[key]) process.env[key] = val;
+    }
+  }
+}
+
+function escapeHtml(str = "") {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function safeUrl(url = "", { allowRelative = true } = {}) {
+  const value = String(url || "").trim();
+  if (!value) return "";
+  if (allowRelative && value.startsWith("/") && !value.startsWith("//")) return value;
+  try {
+    const parsed = new URL(value);
+    if (["https:", "http:", "mailto:"].includes(parsed.protocol)) return parsed.href;
+  } catch {
+    return "";
+  }
+  return "";
+}
+
+function slugify(text = "") {
+  return (
+    String(text)
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "secao"
+  );
+}
+
+function initialsFromName(name = "Reborn") {
+  const parts = String(name).trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "RB";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+function formatDatePt(iso) {
+  const date = new Date(iso || Date.now());
+  if (Number.isNaN(date.getTime())) return "2026";
+  return new Intl.DateTimeFormat("pt-BR", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "America/Sao_Paulo",
+  })
+    .format(date)
+    .replaceAll(" de ", " ")
+    .replace(".", "");
+}
+
+function formatIsoDate(iso) {
+  const date = new Date(iso || Date.now());
+  if (Number.isNaN(date.getTime())) return "2026-12-01";
+  return date.toISOString().slice(0, 10);
+}
+
+function sanityImageUrl(url, width = 1200) {
+  const clean = safeUrl(url);
+  if (!clean) return "/assets/images/blog/cover-fira-2026.svg";
+  if (!clean.includes("cdn.sanity.io")) return clean;
+  const sep = clean.includes("?") ? "&" : "?";
+  return `${clean}${sep}auto=format&fit=max&w=${width}&q=82`;
+}
+
+function parseInstagramUrl(rawUrl) {
+  const clean = safeUrl(rawUrl, { allowRelative: false });
+  if (!clean) return null;
+  const match = clean.match(/instagram\.com\/(?:[^/]+\/)?(p|reel|tv)\/([A-Za-z0-9_-]+)/i);
+  if (!match) return null;
+  const kind = match[1].toLowerCase();
+  const code = match[2];
+  return {
+    kind,
+    code,
+    canonicalUrl: `https://www.instagram.com/${kind}/${code}/`,
+    embedUrl: `https://www.instagram.com/${kind}/${code}/embed/captioned/`,
+    isReel: kind === "reel",
+  };
+}
+
+function parseYouTubeId(rawUrl) {
+  const clean = safeUrl(rawUrl, { allowRelative: false });
+  if (!clean) return null;
+  try {
+    const u = new URL(clean);
+    if (u.hostname.includes("youtu.be")) {
+      return u.pathname.replace("/", "").slice(0, 11) || null;
+    }
+    if (u.hostname.includes("youtube.com")) {
+      if (u.searchParams.get("v")) return u.searchParams.get("v").slice(0, 11);
+      const m = u.pathname.match(/\/(?:embed|shorts)\/([A-Za-z0-9_-]{11})/);
+      if (m) return m[1];
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function countWordsFromBody(body = []) {
+  let words = 0;
+  for (const block of body || []) {
+    if (block?._type === "block" && Array.isArray(block.children)) {
+      const text = block.children.map((c) => c.text || "").join(" ");
+      words += text.trim().split(/\s+/).filter(Boolean).length;
+    } else if (block?._type === "callout") {
+      words += `${block.title || ""} ${block.text || ""}`.trim().split(/\s+/).filter(Boolean).length;
+    } else if (block?._type === "codeBlock") {
+      words += 20;
+    }
+  }
+  return Math.max(1, Math.round(words / 190));
+}
+
+async function fetchSanityPosts() {
+  const projectId = (process.env.SANITY_PROJECT_ID || "z2dg2wz0").trim();
+  const dataset = (process.env.SANITY_DATASET || "production").trim();
+  const apiVersion = (process.env.SANITY_API_VERSION || "2025-01-01").trim();
+  const token = (process.env.SANITY_READ_TOKEN || "").trim();
+
+  if (!projectId || projectId === "COLOQUE_SEU_PROJECT_ID_AQUI") {
+    return { source: "seed", posts: BLOG_SEED_POSTS };
+  }
+
+  const groq = `*[_type == "post" && defined(slug.current)] | order(publishedAt desc) {
+    "slug": slug.current,
+    title,
+    featured,
+    pillar,
+    category,
+    level,
+    publishedAt,
+    excerpt,
+    tags,
+    "coverImage": {
+      "url": coverImage.asset->url,
+      "alt": coverImage.alt,
+      "caption": coverImage.caption
+    },
+    "author": author->{
+      name,
+      area,
+      role,
+      bio,
+      instagram,
+      "avatarUrl": avatar.asset->url
+    },
+    body[]{
+      ...,
+      _type == "image" => {
+        ...,
+        "url": asset->url
+      },
+      _type == "gallery" => {
+        ...,
+        images[]{
+          ...,
+          "url": asset->url
+        }
+      },
+      _type == "videoFile" => {
+        ...,
+        "videoUrl": video.asset->url,
+        "posterUrl": poster.asset->url
+      }
+    }
+  }`;
+
+  const endpoint = `https://${encodeURIComponent(projectId)}.apicdn.sanity.io/v${encodeURIComponent(apiVersion)}/data/query/${encodeURIComponent(dataset)}?query=${encodeURIComponent(groq)}`;
+  const headers = { Accept: "application/json" };
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  try {
+    const res = await fetch(endpoint, { headers });
+    if (!res.ok) {
+      console.warn(`[blog] Sanity retornou HTTP ${res.status}. Usando posts iniciais da Reborn.`);
+      return { source: "seed", posts: BLOG_SEED_POSTS };
+    }
+    const payload = await res.json();
+    const list = Array.isArray(payload?.result) ? payload.result : [];
+    if (list.length === 0) {
+      console.log("[blog] Sanity conectado, mas ainda sem posts publicados. Usando posts iniciais.");
+      return { source: "seed", posts: BLOG_SEED_POSTS };
+    }
+    console.log(`[blog] ${list.length} post(s) carregado(s) do Sanity (${projectId}/${dataset}).`);
+    return { source: "sanity", posts: list };
+  } catch (err) {
+    console.warn(`[blog] Falha ao consultar Sanity (${err.message}). Usando posts iniciais.`);
+    return { source: "seed", posts: BLOG_SEED_POSTS };
+  }
+}
+
+function normalizePost(raw) {
+  const categoryKey = CATEGORIES[raw.category] ? raw.category : "competicoes";
+  const categoryInfo = CATEGORIES[categoryKey];
+  const pillarKey = PILLARS[raw.pillar] ? raw.pillar : categoryInfo.pillar;
+  const levelKey = pillarKey === "academia" && LEVELS[raw.level] ? raw.level : null;
+  const authorName = raw.author?.name || "Equipe Reborn";
+  const coverUrl = safeUrl(raw.coverImage?.url) || "/assets/images/blog/cover-fira-2026.svg";
+
+  return {
+    slug: slugify(raw.slug || raw.title || "artigo"),
+    title: String(raw.title || "Sem título").trim(),
+    featured: Boolean(raw.featured),
+    pillar: pillarKey,
+    pillarLabel: PILLARS[pillarKey].label,
+    category: categoryKey,
+    categoryLabel: categoryInfo.label,
+    level: levelKey,
+    levelLabel: levelKey ? LEVELS[levelKey].label : null,
+    publishedAt: raw.publishedAt || new Date().toISOString(),
+    dateFormatted: formatDatePt(raw.publishedAt),
+    dateIso: formatIsoDate(raw.publishedAt),
+    readingMinutes: countWordsFromBody(raw.body),
+    excerpt: String(raw.excerpt || "").trim(),
+    coverImage: {
+      url: coverUrl,
+      alt: String(raw.coverImage?.alt || raw.title || "Capa do artigo Reborn").trim(),
+      caption: String(raw.coverImage?.caption || "").trim(),
+    },
+    author: {
+      name: authorName,
+      area: String(raw.author?.area || "Equipe Reborn").trim(),
+      role: String(raw.author?.role || "Integrante MOVIEMA · IEMA São Luís").trim(),
+      initials: raw.author?.initials || initialsFromName(authorName),
+      avatarUrl: safeUrl(raw.author?.avatarUrl || raw.author?.avatar?.url || ""),
+      bio: String(
+        raw.author?.bio ||
+          "Integrante da equipe de robótica Reborn (MOVIEMA / IEMA São Luís Centro), atuando em engenharia aplicada e divulgação científica."
+      ).trim(),
+      instagram: String(raw.author?.instagram || "@reborn.iemaslz").trim(),
+    },
+    tags: Array.isArray(raw.tags) ? raw.tags.map((t) => String(t).trim()).filter(Boolean) : [],
+    body: Array.isArray(raw.body) ? raw.body : [],
+  };
+}
+
+function renderSpans(block) {
+  const markDefs = new Map((block.markDefs || []).map((def) => [def._key, def]));
+  return (block.children || [])
+    .map((child) => {
+      let html = escapeHtml(child.text || "");
+      const marks = Array.isArray(child.marks) ? child.marks : [];
+      for (const mark of marks) {
+        if (mark === "strong") html = `<strong>${html}</strong>`;
+        else if (mark === "em") html = `<em>${html}</em>`;
+        else if (mark === "code") html = `<code class="prose-inline-code">${html}</code>`;
+        else if (markDefs.has(mark)) {
+          const def = markDefs.get(mark);
+          const href = safeUrl(def?.href || "");
+          if (href) {
+            const isExt = /^https?:/i.test(href);
+            html = `<a href="${escapeHtml(href)}"${isExt ? ' target="_blank" rel="noopener noreferrer"' : ""}>${html}</a>`;
+          }
+        }
+      }
+      return html;
+    })
+    .join("");
+}
+
+function renderPortableText(blocks = []) {
+  const toc = [];
+  const usedIds = new Map();
+  const out = [];
+  let listType = null;
+
+  const closeList = () => {
+    if (listType) {
+      out.push(listType === "number" ? "</ol>" : "</ul>");
+      listType = null;
+    }
+  };
+
+  const uniqueHeadingId = (text) => {
+    const base = slugify(text);
+    const count = usedIds.get(base) || 0;
+    usedIds.set(base, count + 1);
+    return count === 0 ? base : `${base}-${count + 1}`;
+  };
+
+  for (const block of blocks) {
+    if (!block || typeof block !== "object") continue;
+
+    if (block._type === "block") {
+      if (block.listItem) {
+        const nextType = block.listItem === "number" ? "number" : "bullet";
+        if (listType !== nextType) {
+          closeList();
+          out.push(nextType === "number" ? '<ol class="prose-list">' : '<ul class="prose-list">');
+          listType = nextType;
+        }
+        out.push(`<li>${renderSpans(block)}</li>`);
+        continue;
+      }
+
+      closeList();
+      const style = block.style || "normal";
+      const plainText = (block.children || []).map((c) => c.text || "").join("").trim();
+      const inner = renderSpans(block);
+
+      if (style === "h2" || style === "h3") {
+        const id = uniqueHeadingId(plainText);
+        toc.push({ id, text: plainText, level: style === "h3" ? 3 : 2 });
+        out.push(`<${style} id="${escapeHtml(id)}">${inner}</${style}>`);
+      } else if (style === "blockquote") {
+        out.push(`<blockquote class="prose-quote"><p>${inner}</p></blockquote>`);
+      } else if (inner.trim()) {
+        out.push(`<p>${inner}</p>`);
+      }
+      continue;
+    }
+
+    closeList();
+
+    if (block._type === "image") {
+      const src = sanityImageUrl(block.url, 1280);
+      const alt = escapeHtml(block.alt || "Imagem do artigo");
+      const caption = block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : "";
+      out.push(`
+        <figure class="prose-figure">
+          <button type="button" class="prose-figure-trigger" data-lightbox-src="${escapeHtml(src)}" data-lightbox-alt="${alt}" data-lightbox-caption="${escapeHtml(block.caption || "")}" aria-label="Ampliar imagem: ${alt}">
+            <img src="${escapeHtml(src)}" alt="${alt}" loading="lazy" decoding="async">
+          </button>
+          ${caption}
+        </figure>
+      `);
+      continue;
+    }
+
+    if (block._type === "gallery" && Array.isArray(block.images) && block.images.length > 0) {
+      const items = block.images
+        .map((img) => {
+          const src = sanityImageUrl(img.url, 960);
+          const fullSrc = sanityImageUrl(img.url, 1600);
+          const alt = escapeHtml(img.alt || "Foto da galeria Reborn");
+          const cap = escapeHtml(img.caption || "");
+          return `
+            <button type="button" class="prose-gallery-item" data-lightbox-src="${escapeHtml(fullSrc)}" data-lightbox-alt="${alt}" data-lightbox-caption="${cap}" aria-label="Ampliar foto: ${alt}">
+              <img src="${escapeHtml(src)}" alt="${alt}" loading="lazy" decoding="async">
+            </button>
+          `;
+        })
+        .join("");
+      const cap = block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : "";
+      out.push(`
+        <figure class="prose-gallery-wrap">
+          <div class="prose-gallery">${items}</div>
+          ${cap}
+        </figure>
+      `);
+      continue;
+    }
+
+    if (block._type === "instagramEmbed") {
+      const parsed = parseInstagramUrl(block.url);
+      if (parsed) {
+        const captionHtml = block.caption ? `<p class="embed-caption">${escapeHtml(block.caption)}</p>` : "";
+        out.push(`
+          <figure class="prose-embed prose-embed-instagram${parsed.isReel ? " is-reel" : ""}" data-instagram-embed data-embed-src="${escapeHtml(parsed.embedUrl)}" data-original-url="${escapeHtml(parsed.canonicalUrl)}">
+            <div class="embed-bar">
+              <span class="embed-badge">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                <span>Instagram · ${parsed.isReel ? "Reel" : "Publicação"}</span>
+              </span>
+              <a class="embed-external-link" href="${escapeHtml(parsed.canonicalUrl)}" target="_blank" rel="noopener noreferrer">
+                Abrir no Instagram<span class="sr-only"> (abre em nova aba)</span>
+              </a>
+            </div>
+            <div class="instagram-embed-slot" data-instagram-slot>
+              <div class="embed-skeleton" aria-live="polite">
+                <span class="embed-spinner" aria-hidden="true"></span>
+                <span>Carregando publicação do Instagram…</span>
+              </div>
+            </div>
+            ${captionHtml}
+          </figure>
+        `);
+      }
+      continue;
+    }
+
+    if (block._type === "youtubeEmbed") {
+      const videoId = parseYouTubeId(block.url);
+      if (videoId) {
+        const thumb = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+        const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
+        const captionHtml = block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : "";
+        out.push(`
+          <figure class="prose-embed prose-embed-youtube">
+            <div class="youtube-facade" data-youtube-embed="${escapeHtml(videoId)}">
+              <img src="${escapeHtml(thumb)}" alt="${escapeHtml(block.caption || "Vídeo do YouTube da equipe Reborn")}" loading="lazy" decoding="async">
+              <button type="button" class="youtube-play-btn" aria-label="Reproduzir vídeo do YouTube">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+                <span>Assistir vídeo</span>
+              </button>
+              <noscript><a href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a></noscript>
+            </div>
+            ${captionHtml}
+          </figure>
+        `);
+      }
+      continue;
+    }
+
+    if (block._type === "videoFile") {
+      const videoUrl = safeUrl(block.videoUrl);
+      if (videoUrl) {
+        const poster = block.posterUrl ? ` poster="${escapeHtml(sanityImageUrl(block.posterUrl, 1200))}"` : "";
+        const captionHtml = block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : "";
+        out.push(`
+          <figure class="prose-figure prose-video">
+            <video controls playsinline preload="metadata"${poster}>
+              <source src="${escapeHtml(videoUrl)}" type="video/mp4">
+              Seu navegador não suporta reprodução de vídeo.
+            </video>
+            ${captionHtml}
+          </figure>
+        `);
+      }
+      continue;
+    }
+
+    if (block._type === "callout") {
+      const tone = CALLOUT_LABELS[block.tone] ? block.tone : "dica";
+      out.push(`
+        <aside class="prose-callout prose-callout-${escapeHtml(tone)}">
+          <div class="prose-callout-head">
+            <span class="prose-callout-tag">${escapeHtml(CALLOUT_LABELS[tone])}</span>
+            <strong>${escapeHtml(block.title || "")}</strong>
+          </div>
+          <p>${escapeHtml(block.text || "")}</p>
+        </aside>
+      `);
+      continue;
+    }
+
+    if (block._type === "codeBlock") {
+      const lang = String(block.language || "text").toLowerCase();
+      const title = block.filename || lang.toUpperCase();
+      const code = String(block.code || "");
+      out.push(`
+        <div class="prose-code-block" data-code-block>
+          <div class="prose-code-bar">
+            <span class="prose-code-title">${escapeHtml(title)}</span>
+            <div class="prose-code-actions">
+              <span class="prose-code-lang">${escapeHtml(lang)}</span>
+              <button type="button" class="prose-code-copy" data-copy-code aria-label="Copiar código">Copiar</button>
+            </div>
+          </div>
+          <pre><code class="language-${escapeHtml(lang)}">${escapeHtml(code)}</code></pre>
+        </div>
+      `);
+    }
+  }
+
+  closeList();
+  return { html: out.join("\n"), toc };
+}
+
+function renderAuthorAvatar(author, sizeClass = "") {
+  if (author.avatarUrl) {
+    return `<img class="blog-avatar ${sizeClass}" src="${escapeHtml(sanityImageUrl(author.avatarUrl, 160))}" alt="${escapeHtml(author.name)}" width="40" height="40" loading="lazy" decoding="async">`;
+  }
+  return `<span class="blog-avatar blog-avatar-initials ${sizeClass}" aria-hidden="true">${escapeHtml(author.initials)}</span>`;
+}
+
+function renderMetaLine(post, { indexLabel = "", showFeatured = false } = {}) {
+  const parts = [];
+  if (indexLabel) parts.push(`<span class="blog-index-num">${escapeHtml(indexLabel)}</span>`);
+  if (showFeatured) parts.push(`<span class="blog-meta-featured">Destaque</span>`);
+  parts.push(`<span class="blog-meta-cat">${escapeHtml(post.categoryLabel)}</span>`);
+  if (post.levelLabel) {
+    parts.push(`<span class="blog-level-tag blog-level-${escapeHtml(post.level)}">${escapeHtml(post.levelLabel)}</span>`);
+  }
+  return `<div class="blog-meta-line">${parts.join('<span class="blog-meta-sep" aria-hidden="true">·</span>')}</div>`;
+}
+
+function renderHomePreviewHtml(posts) {
+  if (!posts.length) return "";
+  const featured = posts.find((p) => p.featured) || posts[0];
+  const secondary = posts.filter((p) => p.slug !== featured.slug).slice(0, 3);
+
+  const featuredHtml = `
+    <article class="blog-lead-story" data-reveal="up">
+      <a class="blog-lead-link" href="/blog/${escapeHtml(featured.slug)}">
+        <div class="blog-frame">
+          <img src="${escapeHtml(sanityImageUrl(featured.coverImage.url, 1200))}" alt="${escapeHtml(featured.coverImage.alt)}" width="1200" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="blog-lead-copy">
+          <div class="blog-lead-meta">
+            ${renderMetaLine(featured, { indexLabel: "01", showFeatured: true })}
+            <span class="blog-meta-mono">${escapeHtml(featured.dateFormatted)} · ${featured.readingMinutes} min</span>
+          </div>
+          <h3>${escapeHtml(featured.title)}</h3>
+          <p class="blog-lead-excerpt">${escapeHtml(featured.excerpt)}</p>
+          <div class="blog-lead-foot">
+            <span class="blog-byline-simple">${escapeHtml(featured.author.name)} · ${escapeHtml(featured.author.area)}</span>
+            <span class="blog-inline-cta">
+              Ler publicação
+              <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m0 0-4.2-4.2M15.5 10l-4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+    </article>
+  `;
+
+  const secondaryHtml = secondary
+    .map((post, idx) => {
+      const num = String(idx + 2).padStart(2, "0");
+      return `
+        <article class="blog-index-item" data-reveal="up" style="--stagger-i:${idx + 1}">
+          <a class="blog-index-link" href="/blog/${escapeHtml(post.slug)}">
+            <div class="blog-index-head">
+              ${renderMetaLine(post, { indexLabel: num })}
+              <span class="blog-meta-mono">${escapeHtml(post.dateFormatted)}</span>
+            </div>
+            <h3>${escapeHtml(post.title)}</h3>
+            <div class="blog-index-foot">
+              <span class="blog-meta-mono">${escapeHtml(post.author.name)} · ${post.readingMinutes} min</span>
+              <span class="blog-index-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+        </article>
+      `;
+    })
+    .join("\n");
+
+  return `
+    <div class="blog-editorial-split">
+      ${featuredHtml}
+      <div class="blog-editorial-index">
+        ${secondaryHtml}
+      </div>
+    </div>
+    <div class="blog-home-footer" data-reveal="up">
+      <div class="blog-home-tracks">
+        <a class="blog-track-link" href="/blog?pilar=noticias">Notícias &amp; Bastidores</a>
+        <span aria-hidden="true">·</span>
+        <a class="blog-track-link" href="/blog?categoria=viagem">Relatórios de Viagem</a>
+        <span aria-hidden="true">·</span>
+        <a class="blog-track-link" href="/blog?pilar=academia">Academia Reborn</a>
+      </div>
+      <a class="btn-primary btn-cinema" href="/blog">
+        <span>Explorar todo o blog</span>
+        <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m0 0-4.2-4.2M15.5 10l-4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  `.trim();
+}
+
+function renderSharedHead({ title, description, canonical, ogType = "website", ogImage, jsonLd }) {
+  const resolvedOgImage = ogImage.startsWith("http") ? ogImage : `${SITE_URL}${ogImage}`;
+  return `<!doctype html>
+<html lang="pt-BR" class="no-js" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="${escapeHtml(canonical)}">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:title" content="${escapeHtml(title)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:type" content="${escapeHtml(ogType)}">
+  <meta property="og:url" content="${escapeHtml(canonical)}">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Reborn">
+  <meta property="og:image" content="${escapeHtml(resolvedOgImage)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(title)}">
+  <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image" content="${escapeHtml(resolvedOgImage)}">
+  <meta name="theme-color" content="#0b0a09" id="meta-theme-color">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script src="/scripts/core/boot.js?v=${ASSET_VER}"></script>
+  <link rel="stylesheet" href="/styles/base/fonts.css?v=52">
+  <link rel="stylesheet" href="/styles/base/tokens.css?v=55">
+  <link rel="stylesheet" href="/styles/main.css?v=${ASSET_VER}">
+  <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2)}
+  </script>
+</head>`;
+}
+
+function renderSharedHeader({ isBlogActive = true } = {}) {
+  return `
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-pill">
+      <a class="brand" href="/">
+        <img src="/assets/images/instagram-avatar-source.jpg" alt="" width="32" height="32" decoding="async">
+        <span class="brand-text">
+          <strong>REBORN</strong>
+          <small>MOVIEMA, São Luís</small>
+        </span>
+        <span class="sr-only">, voltar ao início</span>
+      </a>
+
+      <nav id="nav-principal" class="header-nav" aria-label="Navegação principal">
+        <a href="/#projetos">Projetos</a>
+        <a href="/#equipe">Equipe</a>
+        <a href="/#trajetoria">Trajetória</a>
+        <a href="/#patrocinio">Patrocínio</a>
+        <a href="/blog"${isBlogActive ? ' class="is-current" aria-current="page"' : ""}>Blog</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn-quiet header-cta" href="https://ig.me/m/reborn.iemaslz" target="_blank" rel="noopener noreferrer">
+          Fale com a gente<span class="sr-only"> (abre em nova aba)</span>
+        </a>
+
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro" aria-pressed="false">
+          <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+          <svg class="theme-icon" data-icon="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+          <span class="sr-only">Tema</span>
+        </button>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu de navegação" hidden>
+    <nav aria-label="Navegação mobile">
+      <a href="/#projetos">Projetos</a>
+      <a href="/#equipe">Equipe</a>
+      <a href="/#trajetoria">Trajetória</a>
+      <a href="/#patrocinio">Patrocínio</a>
+      <a href="/blog"${isBlogActive ? ' aria-current="page"' : ""}>Blog e Notícias</a>
+    </nav>
+    <a class="btn-primary mobile-cta" href="https://ig.me/m/reborn.iemaslz" target="_blank" rel="noopener noreferrer">
+      Fale com a gente<span class="sr-only"> (abre em nova aba)</span>
+    </a>
+    <button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro" aria-pressed="false">
+      <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+      <svg class="theme-icon" data-icon="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+      <span data-theme-label>Tema escuro</span>
+    </button>
+  </div>`;
+}
+
+function renderSharedFooter() {
+  return `
+  <footer class="site-footer">
+    <div class="container container-wide">
+      <div class="footer-grid">
+        <div class="footer-col footer-col-brand">
+          <a class="footer-logo-lockup" href="/">
+            <img src="/icon-192.png" alt="Emblema da Reborn" width="64" height="64" decoding="async">
+            <span>
+              <strong>REBORN</strong>
+              <small>Equipe oficial MOVIEMA</small>
+            </span>
+          </a>
+          <p class="footer-desc">Robótica competitiva de São Luís (MA): engenharia, pesquisa aplicada e pódio nacional.</p>
+          <span class="footer-status">Campeã Nacional FIRA Brasil 2026</span>
+        </div>
+
+        <div class="footer-col footer-col-nav">
+          <h3 class="footer-heading">Navegação</h3>
+          <ul class="footer-links">
+            <li><a href="/">Início</a></li>
+            <li><a href="/#projetos">Projetos na bancada</a></li>
+            <li><a href="/#equipe">Equipe e disciplinas</a></li>
+            <li><a href="/#trajetoria">Trajetória 2025/2026</a></li>
+            <li><a href="/#patrocinio">Apoio e patrocínio</a></li>
+            <li><a href="/blog">Blog e notícias</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col-tracks">
+          <h3 class="footer-heading">Blog &amp; Academia</h3>
+          <ul class="footer-links">
+            <li><a href="/blog?categoria=competicoes">Competições e resultados</a></li>
+            <li><a href="/blog?categoria=viagem">Relatórios de viagem</a></li>
+            <li><a href="/blog?categoria=eventos">Eventos e treinos</a></li>
+            <li><a href="/blog?pilar=academia">Academia Reborn (Guias)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col-contact">
+          <h3 class="footer-heading">Contato e base</h3>
+          <ul class="footer-links">
+            <li><a href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">Instagram @reborn.iemaslz</a></li>
+            <li><a href="https://ig.me/m/reborn.iemaslz" target="_blank" rel="noopener noreferrer">Mensagem direta (DM)</a></li>
+            <li><span class="footer-meta-text">IEMA São Luís Centro, MOVIEMA</span></li>
+            <li><span class="footer-meta-text">São Luís, Maranhão, Brasil</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-wordmark-wrap" aria-hidden="true">
+        <div class="footer-wordmark" id="footer-wordmark">
+          <span class="wordmark-outline">REBORN</span>
+          <span class="wordmark-fill">REBORN</span>
+          <span class="wordmark-ember">REBORN</span>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <div class="footer-brand">
+          <span>© 2026 Reborn, MOVIEMA, IEMA São Luís Centro</span>
+        </div>
+        <div class="footer-bar-right">
+          <span class="footer-coords">02°31'S 44°18'W, São Luís</span>
+          <a class="inline-link footer-top" href="#topo">Voltar ao topo</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/scripts/blog.js?v=${ASSET_VER}"></script>
+</body>
+</html>`;
+}
+
+function renderBlogIndexPage(posts) {
+  const featured = posts.find((p) => p.featured) || posts[0];
+  const noticiasCount = posts.filter((p) => p.pillar === "noticias").length;
+  const academiaCount = posts.filter((p) => p.pillar === "academia").length;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: "Blog & Notícias · Reborn MOVIEMA",
+    description:
+      "Notícias da equipe de robótica Reborn, resultados de campeonatos, relatórios de viagem, eventos e guias educativos sobre robótica do básico ao avançado.",
+    url: `${SITE_URL}/blog`,
+    inLanguage: "pt-BR",
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+
+  const head = renderSharedHead({
+    title: "Blog & Notícias | Reborn · Robótica MOVIEMA",
+    description:
+      "Resultados de campeonatos, relatórios de viagem, treinos e Academia Reborn: guias educativos do básico ao avançado sobre robótica e competições.",
+    canonical: `${SITE_URL}/blog`,
+    ogImage: featured?.coverImage?.url || "/assets/images/phoenix-rest-dark.webp",
+    jsonLd,
+  });
+
+  const entriesHtml = posts
+    .map((post, idx) => {
+      const num = String(idx + 1).padStart(2, "0");
+      const searchBlob = [
+        post.title,
+        post.excerpt,
+        post.categoryLabel,
+        post.pillarLabel,
+        post.levelLabel || "",
+        post.author.name,
+        ...(post.tags || []),
+      ]
+        .join(" ")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+
+      return `
+        <article class="blog-grid-entry" data-blog-card
+          data-pillar="${escapeHtml(post.pillar)}"
+          data-category="${escapeHtml(post.category)}"
+          data-level="${escapeHtml(post.level || "")}"
+          data-search="${escapeHtml(searchBlob)}">
+          <a class="blog-grid-entry-link" href="/blog/${escapeHtml(post.slug)}">
+            <div class="blog-frame blog-frame-sm">
+              <img src="${escapeHtml(sanityImageUrl(post.coverImage.url, 880))}" alt="${escapeHtml(post.coverImage.alt)}" width="880" height="495" loading="lazy" decoding="async">
+            </div>
+            <div class="blog-entry-meta">
+              ${renderMetaLine(post, { indexLabel: num, showFeatured: post.featured })}
+              <span class="blog-meta-mono">${escapeHtml(post.dateFormatted)}</span>
+            </div>
+            <h2>${escapeHtml(post.title)}</h2>
+            <p class="blog-entry-excerpt">${escapeHtml(post.excerpt)}</p>
+            <div class="blog-entry-foot">
+              <span class="blog-meta-mono">${escapeHtml(post.author.name)} · ${post.readingMinutes} min</span>
+              <span class="blog-index-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+        </article>
+      `;
+    })
+    .join("\n");
+
+  const featuredBanner = featured
+    ? `
+      <section class="blog-spotlight-wrap" data-blog-spotlight>
+        <article class="blog-spotlight-entry">
+          <a class="blog-spotlight-link" href="/blog/${escapeHtml(featured.slug)}">
+            <div class="blog-frame">
+              <img src="${escapeHtml(sanityImageUrl(featured.coverImage.url, 1280))}" alt="${escapeHtml(featured.coverImage.alt)}" width="1280" height="720" loading="eager" decoding="async">
+            </div>
+            <div class="blog-spotlight-copy">
+              <div class="blog-lead-meta">
+                ${renderMetaLine(featured, { indexLabel: "01", showFeatured: true })}
+                <span class="blog-meta-mono">${escapeHtml(featured.dateFormatted)} · ${featured.readingMinutes} min</span>
+              </div>
+              <h2>${escapeHtml(featured.title)}</h2>
+              <p class="blog-spotlight-excerpt">${escapeHtml(featured.excerpt)}</p>
+              <div class="blog-lead-foot">
+                <span class="blog-byline-simple">${escapeHtml(featured.author.name)} · ${escapeHtml(featured.author.role)}</span>
+                <span class="blog-inline-cta">
+                  Ler publicação
+                  <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m0 0-4.2-4.2M15.5 10l-4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </article>
+      </section>
+    `
+    : "";
+
+  return `${head}
+<body class="blog-page">
+  <div id="topo"></div>
+  ${renderSharedHeader({ isBlogActive: true })}
+
+  <main id="conteudo" class="blog-main">
+    <section class="blog-hero">
+      <div class="container container-wide">
+        <nav class="blog-breadcrumb" aria-label="Navegação estrutural">
+          <a href="/">Início</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Blog &amp; Notícias</span>
+        </nav>
+
+        <div class="blog-hero-grid">
+          <div class="blog-hero-copy">
+            <p class="blog-eyebrow">DIÁRIO DE BANCADA · ACADEMIA REBORN</p>
+            <h1>Notícias da pista e guias de <span class="text-ember">robótica aplicada.</span></h1>
+            <p class="section-lead">Resultados de campeonatos, relatórios de viagem, agenda de treinos e conteúdos educativos — do zero aos algoritmos autônomos — escritos pelos integrantes da Reborn.</p>
+          </div>
+          <div class="blog-hero-metrics" aria-label="Resumo do acervo">
+            <div class="blog-metric">
+              <strong>${String(posts.length).padStart(2, "0")}</strong>
+              <span>Publicações</span>
+            </div>
+            <div class="blog-metric">
+              <strong>${String(noticiasCount).padStart(2, "0")}</strong>
+              <span>Notícias &amp; viagens</span>
+            </div>
+            <div class="blog-metric">
+              <strong>${String(academiaCount).padStart(2, "0")}</strong>
+              <span>Guias educativos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blog-catalog-section">
+      <div class="container container-wide">
+        <div class="blog-toolbar" role="region" aria-label="Busca e filtros do blog">
+          <div class="blog-toolbar-row">
+            <div class="blog-pillar-tabs" role="tablist" aria-label="Filtrar por seção">
+              <button type="button" class="team-filter-pill is-active" role="tab" aria-selected="true" data-filter-pillar="all">
+                <span>Tudo</span><span class="pill-count">${posts.length}</span>
+              </button>
+              <button type="button" class="team-filter-pill" role="tab" aria-selected="false" data-filter-pillar="noticias">
+                <span>Notícias</span><span class="pill-count">${noticiasCount}</span>
+              </button>
+              <button type="button" class="team-filter-pill" role="tab" aria-selected="false" data-filter-pillar="academia">
+                <span>Academia</span><span class="pill-count">${academiaCount}</span>
+              </button>
+            </div>
+
+            <div class="blog-toolbar-actions">
+              <label class="blog-search-box">
+                <span class="sr-only">Buscar artigos por título, tema ou autor</span>
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5" stroke-linecap="round"/></svg>
+                <input type="search" id="blog-search-input" placeholder="Buscar no acervo…" autocomplete="off">
+              </label>
+
+              <button type="button" class="blog-filter-trigger" id="blog-filter-toggle" aria-expanded="false" aria-controls="blog-filter-drawer">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3" stroke-linecap="round"/></svg>
+                <span>Filtros</span>
+                <span class="blog-filter-badge" id="blog-filter-badge" hidden>0</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="blog-filter-drawer" id="blog-filter-drawer" hidden>
+            <div class="blog-drawer-grid">
+              <div class="blog-drawer-group">
+                <span class="blog-drawer-label">Categoria</span>
+                <div class="blog-drawer-options">
+                  <button type="button" class="blog-option-btn is-active" data-filter-category="all">Todas</button>
+                  <button type="button" class="blog-option-btn" data-filter-category="competicoes" data-chip-pillar="noticias">Competições &amp; Resultados</button>
+                  <button type="button" class="blog-option-btn" data-filter-category="viagem" data-chip-pillar="noticias">Relatórios de Viagem</button>
+                  <button type="button" class="blog-option-btn" data-filter-category="eventos" data-chip-pillar="noticias">Eventos &amp; Treinos</button>
+                  <button type="button" class="blog-option-btn" data-filter-category="guia-competicoes" data-chip-pillar="academia">Guia de Competições</button>
+                  <button type="button" class="blog-option-btn" data-filter-category="robotica-pratica" data-chip-pillar="academia">Robótica na Prática</button>
+                </div>
+              </div>
+
+              <div class="blog-drawer-group" data-level-bar>
+                <span class="blog-drawer-label">Nível técnico (Academia Reborn)</span>
+                <div class="blog-drawer-options">
+                  <button type="button" class="blog-option-btn is-active" data-filter-level="all">Todos os níveis</button>
+                  <button type="button" class="blog-option-btn" data-filter-level="iniciante">Iniciante</button>
+                  <button type="button" class="blog-option-btn" data-filter-level="intermediario">Intermediário</button>
+                  <button type="button" class="blog-option-btn" data-filter-level="avancado">Avançado</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="blog-drawer-foot">
+              <button type="button" class="inline-link blog-drawer-reset" data-reset-filters>Limpar filtros</button>
+              <button type="button" class="btn-quiet" id="blog-filter-done">Aplicar e fechar</button>
+            </div>
+          </div>
+
+          <div class="blog-results-bar">
+            <p id="blog-results-count" aria-live="polite">Mostrando <strong>${posts.length}</strong> publicações</p>
+            <button type="button" id="blog-clear-filters" class="inline-link" hidden>Limpar filtros</button>
+          </div>
+        </div>
+
+        ${featuredBanner}
+
+        <div class="blog-catalog-grid" id="blog-catalog-grid">
+          ${entriesHtml}
+        </div>
+
+        <div class="blog-empty-state" id="blog-empty-state" hidden>
+          <h3>Nenhum artigo encontrado com esses filtros.</h3>
+          <p>Tente outro termo de busca ou volte para todas as categorias da Reborn.</p>
+          <button type="button" class="btn-ghost" data-reset-filters>Ver todos os artigos</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  ${renderSharedFooter()}`;
+}
+
+function renderArticlePage(post, allPosts) {
+  const { html: bodyHtml, toc } = renderPortableText(post.body);
+  const canonical = `${SITE_URL}/blog/${post.slug}`;
+  const shareText = encodeURIComponent(`${post.title} — Equipe Reborn`);
+  const shareUrl = encodeURIComponent(canonical);
+
+  const related = allPosts
+    .filter((p) => p.slug !== post.slug)
+    .sort((a, b) => {
+      const scoreA = (a.category === post.category ? 2 : 0) + (a.pillar === post.pillar ? 1 : 0);
+      const scoreB = (b.category === post.category ? 2 : 0) + (b.pillar === post.pillar ? 1 : 0);
+      return scoreB - scoreA;
+    })
+    .slice(0, 3);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.excerpt,
+        image: post.coverImage.url.startsWith("http") ? post.coverImage.url : `${SITE_URL}${post.coverImage.url}`,
+        datePublished: post.publishedAt,
+        dateModified: post.publishedAt,
+        inLanguage: "pt-BR",
+        mainEntityOfPage: canonical,
+        author: {
+          "@type": "Person",
+          name: post.author.name,
+        },
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        keywords: post.tags.join(", "),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Blog & Notícias", item: `${SITE_URL}/blog` },
+          { "@type": "ListItem", position: 3, name: post.title, item: canonical },
+        ],
+      },
+    ],
+  };
+
+  const head = renderSharedHead({
+    title: `${post.title} | Blog Reborn`,
+    description: post.excerpt,
+    canonical,
+    ogType: "article",
+    ogImage: sanityImageUrl(post.coverImage.url, 1200),
+    jsonLd,
+  });
+
+  const tocItemsHtml = toc
+    .map(
+      (item) =>
+        `<li class="toc-item toc-l${item.level}"><a href="#${escapeHtml(item.id)}" data-toc-link="${escapeHtml(item.id)}">${escapeHtml(item.text)}</a></li>`
+    )
+    .join("\n");
+
+  const inlineTocHtml =
+    toc.length >= 2
+      ? `
+        <details class="article-toc-inline">
+          <summary>Neste artigo (${toc.length} seções)</summary>
+          <ol class="toc-list">${tocItemsHtml}</ol>
+        </details>
+      `
+      : "";
+
+  const shareIconsHtml = `
+    <div class="article-share-icons" aria-label="Compartilhar artigo">
+      <a class="share-icon-btn" href="https://wa.me/?text=${shareText}%20${shareUrl}" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no WhatsApp" title="Compartilhar no WhatsApp">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M9.5 9.2c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.5.6c.5.9 1.3 1.7 2.2 2.2l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.4.8-.5.3-1.4.5-2.7 0-1.5-.6-3.4-2.5-4-4-.5-1.3-.3-2.2 0-2.7Z"/></svg>
+      </a>
+      <a class="share-icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no LinkedIn" title="Compartilhar no LinkedIn">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg>
+      </a>
+      <button type="button" class="share-icon-btn" data-copy-url="${escapeHtml(canonical)}" aria-label="Copiar link do artigo" title="Copiar link">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1.4l2.1-2.1a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.1-.4L4.8 12.7a5 5 0 0 0 7.1 7.1l1.2-1.2"/></svg>
+      </button>
+    </div>
+  `;
+
+  const tagsHtml = post.tags.length
+    ? `<div class="article-tags">${post.tags.map((t) => `<span class="article-tag">#${escapeHtml(t)}</span>`).join("")}</div>`
+    : "";
+
+  const relatedHtml = related.length
+    ? `
+      <section class="article-related-section">
+        <div class="container container-wide">
+          <div class="article-related-head">
+            <div>
+              <p class="blog-eyebrow">CONTINUE EXPLORANDO</p>
+              <h2>Outros artigos da Reborn</h2>
+            </div>
+            <a class="inline-link" href="/blog">Ver todo o blog →</a>
+          </div>
+          <div class="article-related-grid">
+            ${related
+              .map(
+                (item, idx) => `
+              <article class="blog-grid-entry">
+                <a class="blog-grid-entry-link" href="/blog/${escapeHtml(item.slug)}">
+                  <div class="blog-frame blog-frame-sm">
+                    <img src="${escapeHtml(sanityImageUrl(item.coverImage.url, 720))}" alt="${escapeHtml(item.coverImage.alt)}" width="720" height="405" loading="lazy" decoding="async">
+                  </div>
+                  <div class="blog-entry-meta">
+                    ${renderMetaLine(item, { indexLabel: String(idx + 1).padStart(2, "0") })}
+                    <span class="blog-meta-mono">${escapeHtml(item.dateFormatted)}</span>
+                  </div>
+                  <h3>${escapeHtml(item.title)}</h3>
+                  <div class="blog-entry-foot">
+                    <span class="blog-meta-mono">${item.readingMinutes} min de leitura</span>
+                    <span class="blog-index-arrow" aria-hidden="true">→</span>
+                  </div>
+                </a>
+              </article>
+            `
+              )
+              .join("\n")}
+          </div>
+        </div>
+      </section>
+    `
+    : "";
+
+  return `${head}
+<body class="blog-page article-page">
+  <div id="topo"></div>
+  <div class="reading-progress-track" aria-hidden="true">
+    <span class="reading-progress-bar" id="reading-progress-bar"></span>
+  </div>
+
+  ${renderSharedHeader({ isBlogActive: true })}
+
+  <main id="conteudo" class="blog-main">
+    <article class="article-shell">
+      <header class="article-header">
+        <div class="article-container article-container-wide">
+          <nav class="blog-breadcrumb" aria-label="Navegação estrutural">
+            <a href="/">Início</a>
+            <span aria-hidden="true">/</span>
+            <a href="/blog">Blog &amp; Notícias</a>
+            <span aria-hidden="true">/</span>
+            <a href="/blog?categoria=${escapeHtml(post.category)}">${escapeHtml(post.categoryLabel)}</a>
+          </nav>
+
+          <div class="article-header-inner">
+            ${renderMetaLine(post)}
+
+            <h1>${escapeHtml(post.title)}</h1>
+            <p class="article-excerpt">${escapeHtml(post.excerpt)}</p>
+
+            <div class="article-byline-bar">
+              <div class="blog-author-inline">
+                ${renderAuthorAvatar(post.author)}
+                <div>
+                  <strong>${escapeHtml(post.author.name)}</strong>
+                  <span>${escapeHtml(post.author.role)}</span>
+                </div>
+              </div>
+
+              <div class="article-byline-right">
+                <div class="article-byline-meta">
+                  <time datetime="${escapeHtml(post.dateIso)}">${escapeHtml(post.dateFormatted)}</time>
+                  <span aria-hidden="true">·</span>
+                  <span>${post.readingMinutes} min</span>
+                </div>
+                ${shareIconsHtml}
+              </div>
+            </div>
+          </div>
+
+          <figure class="article-cover">
+            <img src="${escapeHtml(sanityImageUrl(post.coverImage.url, 1440))}" alt="${escapeHtml(post.coverImage.alt)}" width="1440" height="810" loading="eager" decoding="async">
+            ${post.coverImage.caption ? `<figcaption>${escapeHtml(post.coverImage.caption)}</figcaption>` : ""}
+          </figure>
+        </div>
+      </header>
+
+      <div class="article-container article-container-reading">
+        ${inlineTocHtml}
+        <div class="article-prose">
+          ${bodyHtml}
+        </div>
+
+        <footer class="article-foot">
+          <div class="article-foot-meta">
+            ${tagsHtml}
+            ${shareIconsHtml}
+          </div>
+
+          <div class="article-author-band">
+            ${renderAuthorAvatar(post.author, "blog-avatar-lg")}
+            <div class="article-author-info">
+              <span class="article-side-label">Escrito por · ${escapeHtml(post.author.area)}</span>
+              <h3>${escapeHtml(post.author.name)}</h3>
+              <p>${escapeHtml(post.author.bio)}</p>
+            </div>
+          </div>
+
+          <div class="article-back-row">
+            <a class="inline-link" href="/blog">← Voltar para todos os artigos</a>
+          </div>
+        </footer>
+      </div>
+    </article>
+
+    ${relatedHtml}
+  </main>
+
+  <div class="blog-lightbox" id="blog-lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da imagem" hidden>
+    <button type="button" class="blog-lightbox-close" data-lightbox-close aria-label="Fechar imagem">✕</button>
+    <figure class="blog-lightbox-stage">
+      <img id="blog-lightbox-img" src="" alt="">
+      <figcaption id="blog-lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  ${renderSharedFooter()}`;
+}
+
+function updateHomeIndex(posts) {
+  const indexPath = path.join(ROOT, "index.html");
+  if (!fs.existsSync(indexPath)) return;
+  const html = fs.readFileSync(indexPath, "utf8");
+  const startMarker = "<!-- BLOG_HOME_START -->";
+  const endMarker = "<!-- BLOG_HOME_END -->";
+  const startIdx = html.indexOf(startMarker);
+  const endIdx = html.indexOf(endMarker);
+
+  if (startIdx === -1 || endIdx === -1) {
+    console.warn("[blog] Marcadores BLOG_HOME_START/END não encontrados em index.html.");
+    return;
+  }
+
+  const previewMarkup = renderHomePreviewHtml(posts);
+  const updated = `${html.slice(0, startIdx + startMarker.length)}\n        ${previewMarkup}\n        ${html.slice(endIdx)}`;
+  fs.writeFileSync(indexPath, updated, "utf8");
+  console.log("[blog] Prévia na Home (index.html) atualizada com 1 destaque + 3 matérias em índice aberto.");
+}
+
+function updateSitemap(posts) {
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = [
+    { loc: `${SITE_URL}/`, lastmod: today, changefreq: "weekly", priority: "1.0" },
+    { loc: `${SITE_URL}/blog`, lastmod: today, changefreq: "weekly", priority: "0.9" },
+    ...posts.map((post) => ({
+      loc: `${SITE_URL}/blog/${post.slug}`,
+      lastmod: post.dateIso || today,
+      changefreq: "monthly",
+      priority: "0.8",
+    })),
+  ];
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls
+  .map(
+    (u) => `  <url>
+    <loc>${escapeHtml(u.loc)}</loc>
+    <lastmod>${escapeHtml(u.lastmod)}</lastmod>
+    <changefreq>${u.changefreq}</changefreq>
+    <priority>${u.priority}</priority>
+  </url>`
+  )
+  .join("\n")}
+</urlset>
+`;
+
+  fs.writeFileSync(path.join(ROOT, "sitemap.xml"), xml, "utf8");
+  console.log(`[blog] sitemap.xml atualizado (${urls.length} URLs).`);
+}
+
+function writeBlogPages(posts) {
+  const blogDir = path.join(ROOT, "blog");
+  fs.mkdirSync(blogDir, { recursive: true });
+
+  const validSlugs = new Set(posts.map((p) => p.slug));
+  for (const entry of fs.readdirSync(blogDir, { withFileTypes: true })) {
+    if (entry.isDirectory() && !validSlugs.has(entry.name)) {
+      fs.rmSync(path.join(blogDir, entry.name), { recursive: true, force: true });
+    }
+  }
+
+  fs.writeFileSync(path.join(blogDir, "index.html"), renderBlogIndexPage(posts), "utf8");
+
+  for (const post of posts) {
+    const postDir = path.join(blogDir, post.slug);
+    fs.mkdirSync(postDir, { recursive: true });
+    fs.writeFileSync(path.join(postDir, "index.html"), renderArticlePage(post, posts), "utf8");
+  }
+
+  console.log(`[blog] Gerados /blog/index.html e ${posts.length} página(s) de artigo em /blog/<slug>/.`);
+}
+
+async function main() {
+  loadLocalEnv();
+  const { source, posts: rawPosts } = await fetchSanityPosts();
+  const posts = rawPosts
+    .map(normalizePost)
+    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+  writeBlogPages(posts);
+  updateHomeIndex(posts);
+  updateSitemap(posts);
+  console.log(`[blog] Build finalizado com sucesso (origem: ${source}).`);
+}
+
+main().catch((err) => {
+  console.error("[blog] Erro durante o build do blog:", err);
+  process.exit(1);
+});

@@ -1,0 +1,23 @@
+{
+  "name": "reborn-blog-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sanity Studio para o Blog & Notícias da equipe de robótica Reborn (MOVIEMA / IEMA São Luís)",
+  "scripts": {
+    "dev": "sanity dev",
+    "start": "sanity start",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "deploy-graphql": "sanity graphql deploy"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sanity": "^3.70.0",
+    "styled-components": "^6.1.15"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.7.2"
+  }
+}

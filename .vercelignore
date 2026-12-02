@@ -6,6 +6,7 @@
 .env
 .env.*
 docs
+studio
 security-audit-skill-main
 skills-lock.json
 Generated Video*.mp4
