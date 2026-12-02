@@ -967,7 +967,7 @@ function renderBlogIndexPage(posts) {
           <div class="blog-hero-copy">
             <p class="blog-eyebrow">DIÁRIO DE BANCADA · ACADEMIA REBORN</p>
             <h1>Notícias da pista e guias de <span class="text-ember">robótica aplicada.</span></h1>
-            <p class="section-lead">Resultados de campeonatos, relatórios de viagem, agenda de treinos e conteúdos educativos — do zero aos algoritmos autônomos — escritos pelos integrantes da Reborn.</p>
+            <p class="section-lead">Resultados de campeonatos, relatórios de viagem, agenda de treinos e conteúdos educativos, do zero aos algoritmos autônomos, escritos pelos integrantes da Reborn.</p>
           </div>
           <div class="blog-hero-metrics" aria-label="Resumo do acervo">
             <div class="blog-metric">
