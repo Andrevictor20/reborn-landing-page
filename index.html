@@ -31,7 +31,7 @@
   <script src="scripts/core/boot.js?v=55"></script>
   <link rel="stylesheet" href="styles/base/fonts.css?v=52">
   <link rel="stylesheet" href="styles/base/tokens.css?v=55">
-  <link rel="stylesheet" href="styles/main.css?v=64">
+  <link rel="stylesheet" href="styles/main.css?v=65">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -335,78 +335,54 @@
               <span class="border-beam" aria-hidden="true"></span>
               <div class="console-bar">
                 <span class="console-sys" id="project-console-id">SYS // autonomous_nav_26</span>
-                <span class="console-live">Telemetria</span>
+                <span class="console-live">Em ação</span>
               </div>
               <div class="console-stage">
                 <div class="console-grid-bg"></div>
-                <div class="project-art-panel is-active" data-panel="auto" data-sys="SYS // autonomous_nav_26" data-metric="PID + visão computacional, 60 fps">
-                  <svg class="telemetry-svg" viewBox="0 0 320 200" fill="none">
-                    <defs>
-                      <linearGradient id="lidarCone" x1="160" y1="100" x2="232" y2="54" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#c97a16" stop-opacity=".42"/>
-                        <stop offset="1" stop-color="#e03e1a" stop-opacity="0"/>
-                      </linearGradient>
-                    </defs>
-                    <circle cx="160" cy="100" r="82" stroke="#111317" stroke-opacity=".14"/>
-                    <circle cx="160" cy="100" r="56" stroke="#c97a16" stroke-opacity=".32"/>
-                    <circle cx="160" cy="100" r="30" stroke="#e03e1a" stroke-opacity=".42"/>
-                    <path d="M160 14v172M74 100h172" stroke="#111317" stroke-opacity=".1"/>
-                    <g class="lidar-sweep">
-                      <path d="M160 100 160 18A82 82 0 0 1 228 54Z" fill="url(#lidarCone)"/>
-                      <line x1="160" y1="100" x2="160" y2="18" stroke="#c97a16" stroke-width="1.8"/>
-                    </g>
-                    <g class="lidar-blip">
-                      <circle cx="204" cy="54" r="3.5" fill="#c97a16"/>
-                      <circle cx="212" cy="142" r="3.5" fill="#e03e1a"/>
-                    </g>
-                    <polygon points="160,86 174,100 160,114 146,100" fill="#fbfaf7" stroke="#111317" stroke-width="1.6"/>
-                    <circle cx="160" cy="100" r="3.5" fill="#e03e1a"/>
-                  </svg>
+                <div class="project-art-panel has-video is-active" data-panel="auto" data-sys="SYS // autonomous_nav_26" data-metric="PID + visão computacional, FIRA Brasil 2026">
+                  <video
+                    class="project-stage-video"
+                    data-src="assets/video/projects/carros-autonomos.mp4"
+                    poster="assets/video/projects/carros-autonomos-poster.webp"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    width="720"
+                    height="576"
+                  ></video>
                 </div>
 
-                <div class="project-art-panel" data-panel="rescue" data-sys="SYS // rescue_omr_lvl4" data-metric="Tração alto torque, arena de resgate">
-                  <svg class="telemetry-svg" viewBox="0 0 320 200" fill="none">
-                    <path d="M28 50h264M28 102h264M28 154h264M52 24v152M156 24v152M260 24v152" stroke="#111317" stroke-opacity=".08"/>
-                    <rect x="132" y="122" width="48" height="32" fill="#fbfaf7" stroke="#111317" stroke-opacity=".35"/>
-                    <rect x="64" y="48" width="44" height="32" fill="#fbfaf7" stroke="#111317" stroke-opacity=".35"/>
-                    <path class="rescue-route-flow" d="M52 154H104V102H208V50H264" stroke="#e03e1a" stroke-width="2" stroke-linecap="round"/>
-                    <circle cx="264" cy="50" r="5" fill="#e03e1a"/>
-                    <g class="rescue-rover">
-                      <rect x="-12" y="-12" width="24" height="24" rx="2" fill="#fbfaf7" stroke="#111317" stroke-width="1.6"/>
-                      <circle cx="0" cy="0" r="3.5" fill="#c97a16"/>
-                    </g>
-                  </svg>
+                <div class="project-art-panel has-video" data-panel="rescue" data-sys="SYS // rescue_omr_lvl4" data-metric="Tração alto torque, arena 2ª OMR">
+                  <video
+                    class="project-stage-video"
+                    data-src="assets/video/projects/resgate-autonomo.mp4"
+                    poster="assets/video/projects/resgate-autonomo-poster.webp"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    width="720"
+                    height="576"
+                  ></video>
                 </div>
 
-                <div class="project-art-panel" data-panel="drone" data-sys="SYS // aerial_rotor_exp" data-metric="Calibração de voo, multirotor autônomo">
-                  <svg class="telemetry-svg" viewBox="0 0 320 200" fill="none">
-                    <circle cx="160" cy="100" r="46" stroke="#111317" stroke-opacity=".12"/>
-                    <g class="drone-rig">
-                      <path d="M92 54 160 100 228 54M92 146 160 100 228 146" stroke="#111317" stroke-width="2" stroke-linecap="round" stroke-opacity=".85"/>
-                      <g class="drone-rotor cw r1">
-                        <circle cx="92" cy="54" r="18" stroke="#c97a16" stroke-opacity=".4"/>
-                        <path d="M73 54h38M92 35v38" stroke="#c97a16" stroke-width="2" stroke-linecap="round"/>
-                      </g>
-                      <g class="drone-rotor ccw r2">
-                        <circle cx="228" cy="54" r="18" stroke="#c97a16" stroke-opacity=".4"/>
-                        <path d="M209 54h38M228 35v38" stroke="#c97a16" stroke-width="2" stroke-linecap="round"/>
-                      </g>
-                      <g class="drone-rotor ccw r3">
-                        <circle cx="92" cy="146" r="18" stroke="#e03e1a" stroke-opacity=".4"/>
-                        <path d="M73 146h38M92 127v38" stroke="#e03e1a" stroke-width="2" stroke-linecap="round"/>
-                      </g>
-                      <g class="drone-rotor cw r4">
-                        <circle cx="228" cy="146" r="18" stroke="#e03e1a" stroke-opacity=".4"/>
-                        <path d="M209 146h38M228 127v38" stroke="#e03e1a" stroke-width="2" stroke-linecap="round"/>
-                      </g>
-                      <polygon points="160,76 180,92 174,120 146,120 140,92" fill="#fbfaf7" stroke="#111317" stroke-width="1.8"/>
-                      <circle cx="160" cy="100" r="5" fill="#c97a16"/>
-                    </g>
-                  </svg>
+                <div class="project-art-panel has-video" data-panel="drone" data-sys="SYS // aerial_rotor_exp" data-metric="Calibração em bancada, multirotor autônomo">
+                  <video
+                    class="project-stage-video"
+                    data-src="assets/video/projects/drones-autonomos.mp4"
+                    poster="assets/video/projects/drones-autonomos-poster.webp"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    width="720"
+                    height="576"
+                  ></video>
                 </div>
               </div>
               <div class="console-foot">
-                <span id="project-console-metric">PID + visão computacional, 60 fps</span>
+                <span id="project-console-metric">PID + visão computacional, FIRA Brasil 2026</span>
                 <span class="console-idx" id="project-console-idx">01 / 03</span>
               </div>
             </div>
@@ -414,31 +390,19 @@
 
           <div class="projects-steps">
             <article class="project-step magic-card is-active" data-project="auto" data-spotlight data-reveal="up" style="--stagger-i: 0" tabindex="0">
-              <div class="project-inline-stage" aria-hidden="true">
-                <div class="console-grid-bg"></div>
+              <div class="project-inline-stage has-video" aria-hidden="true">
                 <span class="project-inline-tag">autonomous_nav_26</span>
-                <svg class="telemetry-svg" viewBox="0 0 320 200" fill="none">
-                  <defs>
-                    <linearGradient id="lidarConeMob" x1="160" y1="100" x2="232" y2="54" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#c97a16" stop-opacity=".42"/>
-                      <stop offset="1" stop-color="#e03e1a" stop-opacity="0"/>
-                    </linearGradient>
-                  </defs>
-                  <circle cx="160" cy="100" r="82" stroke="#111317" stroke-opacity=".14"/>
-                  <circle cx="160" cy="100" r="56" stroke="#c97a16" stroke-opacity=".32"/>
-                  <circle cx="160" cy="100" r="30" stroke="#e03e1a" stroke-opacity=".42"/>
-                  <path d="M160 14v172M74 100h172" stroke="#111317" stroke-opacity=".1"/>
-                  <g class="lidar-sweep">
-                    <path d="M160 100 160 18A82 82 0 0 1 228 54Z" fill="url(#lidarConeMob)"/>
-                    <line x1="160" y1="100" x2="160" y2="18" stroke="#c97a16" stroke-width="1.8"/>
-                  </g>
-                  <g class="lidar-blip">
-                    <circle cx="204" cy="54" r="3.5" fill="#c97a16"/>
-                    <circle cx="212" cy="142" r="3.5" fill="#e03e1a"/>
-                  </g>
-                  <polygon points="160,86 174,100 160,114 146,100" fill="#fbfaf7" stroke="#111317" stroke-width="1.6"/>
-                  <circle cx="160" cy="100" r="3.5" fill="#e03e1a"/>
-                </svg>
+                <video
+                  class="project-stage-video"
+                  data-src="assets/video/projects/carros-autonomos.mp4"
+                  poster="assets/video/projects/carros-autonomos-poster.webp"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  width="720"
+                  height="576"
+                ></video>
               </div>
               <div class="project-step-top">
                 <p class="project-status">1º lugar, FIRA Brasil 2026</p>
@@ -454,27 +418,26 @@
             </article>
 
             <article class="project-step magic-card" data-project="rescue" data-spotlight data-reveal="up" style="--stagger-i: 1" tabindex="0">
-              <div class="project-inline-stage" aria-hidden="true">
-                <div class="console-grid-bg"></div>
+              <div class="project-inline-stage has-video" aria-hidden="true">
                 <span class="project-inline-tag">rescue_omr_lvl4</span>
-                <svg class="telemetry-svg" viewBox="0 0 320 200" fill="none">
-                  <path d="M28 50h264M28 102h264M28 154h264M52 24v152M156 24v152M260 24v152" stroke="#111317" stroke-opacity=".08"/>
-                  <rect x="132" y="122" width="48" height="32" fill="#fbfaf7" stroke="#111317" stroke-opacity=".35"/>
-                  <rect x="64" y="48" width="44" height="32" fill="#fbfaf7" stroke="#111317" stroke-opacity=".35"/>
-                  <path class="rescue-route-flow" d="M52 154H104V102H208V50H264" stroke="#e03e1a" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="264" cy="50" r="5" fill="#e03e1a"/>
-                  <g class="rescue-rover">
-                    <rect x="-12" y="-12" width="24" height="24" rx="2" fill="#fbfaf7" stroke="#111317" stroke-width="1.6"/>
-                    <circle cx="0" cy="0" r="3.5" fill="#c97a16"/>
-                  </g>
-                </svg>
+                <video
+                  class="project-stage-video"
+                  data-src="assets/video/projects/resgate-autonomo.mp4"
+                  poster="assets/video/projects/resgate-autonomo-poster.webp"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  width="720"
+                  height="576"
+                ></video>
               </div>
               <div class="project-step-top">
                 <p class="project-status">2º lugar na 2ª OMR, vaga MRC</p>
                 <span class="project-step-num">02</span>
               </div>
-              <h3>Resgate e Sumô</h3>
-              <p>Tração de alto torque para rampas, terreno irregular e impacto na arena de Sumô. Prata no Nível 4 da 2ª OMR com credencial oficial para o MRC Brasil e RoboSummit.</p>
+              <h3>Resgate Autônomo</h3>
+              <p>Tração de alto torque e sensores autônomos para superar obstáculos e executar resgate em arena. Prata no Nível 4 da 2ª OMR com credencial oficial para o MRC Brasil e RoboSummit.</p>
               <ul class="project-specs" aria-label="Especificações">
                 <li>Tração alto torque</li>
                 <li>Sensores autônomos</li>
@@ -483,33 +446,19 @@
             </article>
 
             <article class="project-step magic-card" data-project="drone" data-spotlight data-reveal="up" style="--stagger-i: 2" tabindex="0">
-              <div class="project-inline-stage" aria-hidden="true">
-                <div class="console-grid-bg"></div>
+              <div class="project-inline-stage has-video" aria-hidden="true">
                 <span class="project-inline-tag">aerial_rotor_exp</span>
-                <svg class="telemetry-svg" viewBox="0 0 320 200" fill="none">
-                  <circle cx="160" cy="100" r="46" stroke="#111317" stroke-opacity=".12"/>
-                  <g class="drone-rig">
-                    <path d="M92 54 160 100 228 54M92 146 160 100 228 146" stroke="#111317" stroke-width="2" stroke-linecap="round" stroke-opacity=".85"/>
-                    <g class="drone-rotor cw r1">
-                      <circle cx="92" cy="54" r="18" stroke="#c97a16" stroke-opacity=".4"/>
-                      <path d="M73 54h38M92 35v38" stroke="#c97a16" stroke-width="2" stroke-linecap="round"/>
-                    </g>
-                    <g class="drone-rotor ccw r2">
-                      <circle cx="228" cy="54" r="18" stroke="#c97a16" stroke-opacity=".4"/>
-                      <path d="M209 54h38M228 35v38" stroke="#c97a16" stroke-width="2" stroke-linecap="round"/>
-                    </g>
-                    <g class="drone-rotor ccw r3">
-                      <circle cx="92" cy="146" r="18" stroke="#e03e1a" stroke-opacity=".4"/>
-                      <path d="M73 146h38M92 127v38" stroke="#e03e1a" stroke-width="2" stroke-linecap="round"/>
-                    </g>
-                    <g class="drone-rotor cw r4">
-                      <circle cx="228" cy="146" r="18" stroke="#e03e1a" stroke-opacity=".4"/>
-                      <path d="M209 146h38M228 127v38" stroke="#e03e1a" stroke-width="2" stroke-linecap="round"/>
-                    </g>
-                    <polygon points="160,76 180,92 174,120 146,120 140,92" fill="#fbfaf7" stroke="#111317" stroke-width="1.8"/>
-                    <circle cx="160" cy="100" r="5" fill="#c97a16"/>
-                  </g>
-                </svg>
+                <video
+                  class="project-stage-video"
+                  data-src="assets/video/projects/drones-autonomos.mp4"
+                  poster="assets/video/projects/drones-autonomos-poster.webp"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  width="720"
+                  height="576"
+                ></video>
               </div>
               <div class="project-step-top">
                 <p class="project-status">Em testes de voo, 2026</p>
@@ -1378,7 +1327,7 @@
           <h3 class="footer-heading">Frentes técnicas</h3>
           <ul class="footer-links">
             <li><a href="#projetos">Carros Autônomos Pro</a></li>
-            <li><a href="#projetos">Resgate OMR Up e Sumô</a></li>
+            <li><a href="#projetos">Resgate Autônomo (OMR)</a></li>
             <li><a href="#projetos">Frente de Drones</a></li>
             <li><a href="#trajetoria">Rumo ao MRC Brasil 2026</a></li>
           </ul>
@@ -1416,6 +1365,6 @@
     </div>
   </footer>
 
-  <script type="module" src="scripts/main.js?v=63"></script>
+  <script type="module" src="scripts/main.js?v=65"></script>
 </body>
 </html>

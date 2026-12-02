@@ -73,10 +73,20 @@
 .console-sys { color: var(--reb-ink); font-weight: var(--reb-weight-medium); }
 .console-idx { color: var(--reb-ink-3); font-weight: var(--reb-weight-semibold); font-variant-numeric: tabular-nums; }
 .console-live { display: inline-flex; align-items: center; color: var(--reb-ink-3); font-family: var(--reb-font-text); font-weight: var(--reb-weight-medium); }
+.console-live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--reb-action);
+  margin-right: 7px;
+  flex-shrink: 0;
+}
 
 .console-stage {
   position: relative;
   flex: 1;
+  min-height: 0;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -93,10 +103,35 @@
 
 .project-art-panel {
   position: absolute; inset: 0; display: grid; place-items: center; padding: var(--reb-space-6);
-  opacity: 0; transform: scale(0.95); pointer-events: none;
+  opacity: 0; transform: scale(0.97); pointer-events: none;
   transition: opacity var(--reb-dur-3) var(--reb-ease-expo), transform var(--reb-dur-3) var(--reb-ease-expo);
 }
+.project-art-panel.has-video {
+  padding: 0;
+  display: block;
+  background: var(--reb-instrument);
+}
+.project-art-panel.has-video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 10, 9, 0.16) 0%,
+    transparent 18%,
+    transparent 82%,
+    rgba(11, 10, 9, 0.24) 100%
+  );
+}
 .project-art-panel.is-active { opacity: 1; transform: scale(1); }
+.project-stage-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
 .telemetry-svg { width: 100%; max-width: 440px; height: auto; filter: var(--reb-svg-drop); }
 
 .projects-steps {

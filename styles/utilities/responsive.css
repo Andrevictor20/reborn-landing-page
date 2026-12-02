@@ -90,6 +90,11 @@
     padding: 14px;
     margin-bottom: 18px;
   }
+  .project-inline-stage.has-video {
+    display: block;
+    height: 212px;
+    padding: 0;
+  }
   .project-inline-stage .telemetry-svg {
     position: relative;
     z-index: 2;
@@ -104,6 +109,14 @@
     font-size: 0.75rem;
     letter-spacing: 0.02em;
     color: var(--reb-ink-2);
+  }
+  .project-inline-stage.has-video .project-inline-tag {
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: rgba(11, 10, 9, 0.72);
+    color: #f5f2eb;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
   }
   .project-step-top,
   .project-step h3,

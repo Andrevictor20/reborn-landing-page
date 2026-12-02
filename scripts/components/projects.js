@@ -1,9 +1,30 @@
-// Projetos — Console sticky (desktop) + cards integrados com telemetria sob demanda (mobile)
-import { finePointerQuery } from "../core/env.js";
+// Projetos — Console sticky (desktop) + cards integrados com vídeos sob demanda (mobile)
+import { finePointerQuery, isReducedMotion } from "../core/env.js";
 
 const PROJECT_ORDER = ["auto", "rescue", "drone"];
 
+function hydrateVideo(video) {
+  if (!video || video.dataset.hydrated === "true") return;
+  const src = video.dataset.src;
+  if (!src) return;
+  video.src = src;
+  video.dataset.hydrated = "true";
+}
+
+function playVideo(video) {
+  if (!video || isReducedMotion()) return;
+  hydrateVideo(video);
+  const p = video.play();
+  if (p && typeof p.catch === "function") p.catch(() => {});
+}
+
+function pauseVideo(video) {
+  if (!video || video.paused) return;
+  video.pause();
+}
+
 export function initProjects() {
+  const projectsSection = document.getElementById("projetos");
   const projectsLayout = document.querySelector(".projects-layout");
   const projectSteps = [...document.querySelectorAll(".project-step")];
   const projectPanels = [...document.querySelectorAll(".project-art-panel")];
@@ -13,8 +34,40 @@ export function initProjects() {
 
   if (!projectSteps.length || !projectPanels.length) return;
 
+  let sectionVisible = false;
+  let activeKey = projectsLayout?.dataset.active || "auto";
+
+  const syncDesktopVideos = () => {
+    const isDesktop = window.innerWidth >= 1024;
+    projectPanels.forEach((panel) => {
+      const video = panel.querySelector("video.project-stage-video");
+      if (!video) return;
+      if (isDesktop && sectionVisible && panel.dataset.panel === activeKey) {
+        playVideo(video);
+      } else {
+        pauseVideo(video);
+      }
+    });
+  };
+
+  const syncMobileVideos = () => {
+    const isMobile = window.innerWidth < 1024;
+    projectSteps.forEach((step) => {
+      const video = step.querySelector(".project-inline-stage video.project-stage-video");
+      if (!video) return;
+      if (isMobile && step.classList.contains("is-in-view")) playVideo(video);
+      else pauseVideo(video);
+    });
+  };
+
+  window.addEventListener("resize", () => {
+    syncDesktopVideos();
+    syncMobileVideos();
+  });
+
   const setActiveProject = (key) => {
     if (!key || !projectsLayout) return;
+    activeKey = key;
     projectsLayout.dataset.active = key;
     projectSteps.forEach((step) => {
       step.classList.toggle("is-active", step.dataset.project === key);
@@ -31,6 +84,7 @@ export function initProjects() {
     if (consoleIdxEl && idx >= 0) {
       consoleIdxEl.textContent = `0${idx + 1} / 0${PROJECT_ORDER.length}`;
     }
+    syncDesktopVideos();
   };
 
   projectSteps.forEach((step) => {
@@ -49,6 +103,18 @@ export function initProjects() {
   });
 
   if ("IntersectionObserver" in window) {
+    // Observa visibilidade da seção #projetos para reproduzir/pausar vídeo desktop
+    if (projectsSection) {
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          sectionVisible = entries.some((entry) => entry.isIntersecting);
+          syncDesktopVideos();
+        },
+        { rootMargin: "120px 0px", threshold: 0.05 }
+      );
+      sectionObserver.observe(projectsSection);
+    }
+
     // Desktop: sincroniza console sticky conforme o scroll
     const desktopStepObserver = new IntersectionObserver(
       (entries) => {
@@ -59,20 +125,32 @@ export function initProjects() {
       },
       { rootMargin: "-38% 0px -42% 0px", threshold: 0 }
     );
-    // Mobile: ativa a telemetria inline apenas nos cards visíveis na tela
+
+    // Mobile: reproduz/pausa o vídeo inline conforme o card entra/sai da tela
     const mobileCardObserver = new IntersectionObserver(
       (entries) => {
+        const isMobile = window.innerWidth < 1024;
         for (const entry of entries) {
           entry.target.classList.toggle("is-in-view", entry.isIntersecting);
+          const inlineVideo = entry.target.querySelector(".project-inline-stage video.project-stage-video");
+          if (!inlineVideo) continue;
+          if (isMobile && entry.isIntersecting) {
+            playVideo(inlineVideo);
+          } else {
+            pauseVideo(inlineVideo);
+          }
         }
       },
       { threshold: 0.25 }
     );
+
     projectSteps.forEach((step) => {
       desktopStepObserver.observe(step);
       mobileCardObserver.observe(step);
     });
   } else {
+    sectionVisible = true;
     projectSteps.forEach((step) => step.classList.add("is-in-view"));
+    syncDesktopVideos();
   }
 }
