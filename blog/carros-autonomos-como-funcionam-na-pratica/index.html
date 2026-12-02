@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carros Autônomos na prática: da visão computacional com PID às arquiteturas mais precisas (SLAM, Stanley, MPC e IA) | Blog Reborn</title>
+  <meta name="description" content="Abra o capô de um carro autônomo de competição: entenda hardware, OpenCV e controle PID — e descubra como funcionam os carros autônomos que dispensam o PID usando SLAM/ROS 2, controladores geométricos e preditivos (Pure Pursuit, Stanley e MPC) e Deep Learning.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://reborniema.vercel.app/blog/carros-autonomos-como-funcionam-na-pratica">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://cdn.sanity.io" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.sanity.io">
+  <meta property="og:title" content="Carros Autônomos na prática: da visão computacional com PID às arquiteturas mais precisas (SLAM, Stanley, MPC e IA) | Blog Reborn">
+  <meta property="og:description" content="Abra o capô de um carro autônomo de competição: entenda hardware, OpenCV e controle PID — e descubra como funcionam os carros autônomos que dispensam o PID usando SLAM/ROS 2, controladores geométricos e preditivos (Pure Pursuit, Stanley e MPC) e Deep Learning.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://reborniema.vercel.app/blog/carros-autonomos-como-funcionam-na-pratica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Reborn">
+  <meta property="og:image" content="https://cdn.sanity.io/images/z2dg2wz0/production/7addb3d4934cf4224b42a6b627ce7b885c4520ec-1440x1920.webp?auto=format&amp;fit=max&amp;w=1200&amp;q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Carros Autônomos na prática: da visão computacional com PID às arquiteturas mais precisas (SLAM, Stanley, MPC e IA) | Blog Reborn">
+  <meta name="twitter:description" content="Abra o capô de um carro autônomo de competição: entenda hardware, OpenCV e controle PID — e descubra como funcionam os carros autônomos que dispensam o PID usando SLAM/ROS 2, controladores geométricos e preditivos (Pure Pursuit, Stanley e MPC) e Deep Learning.">
+  <meta name="twitter:image" content="https://cdn.sanity.io/images/z2dg2wz0/production/7addb3d4934cf4224b42a6b627ce7b885c4520ec-1440x1920.webp?auto=format&amp;fit=max&amp;w=1200&amp;q=80">
+  <meta name="theme-color" content="#0b0a09" id="meta-theme-color">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script src="/scripts/core/boot.js?v=68"></script>
+  <link rel="stylesheet" href="/styles/base/fonts.css?v=52">
+  <link rel="stylesheet" href="/styles/base/tokens.css?v=55">
+  <link rel="stylesheet" href="/styles/main.css?v=68">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Carros Autônomos na prática: da visão computacional com PID às arquiteturas mais precisas (SLAM, Stanley, MPC e IA)",
+      "description": "Abra o capô de um carro autônomo de competição: entenda hardware, OpenCV e controle PID — e descubra como funcionam os carros autônomos que dispensam o PID usando SLAM/ROS 2, controladores geométricos e preditivos (Pure Pursuit, Stanley e MPC) e Deep Learning.",
+      "image": "https://cdn.sanity.io/images/z2dg2wz0/production/7addb3d4934cf4224b42a6b627ce7b885c4520ec-1440x1920.webp",
+      "datePublished": "2026-11-19T16:00:00.000Z",
+      "dateModified": "2026-11-19T16:00:00.000Z",
+      "inLanguage": "pt-BR",
+      "mainEntityOfPage": "https://reborniema.vercel.app/blog/carros-autonomos-como-funcionam-na-pratica",
+      "author": {
+        "@type": "Person",
+        "name": "Isabella Adler"
+      },
+      "publisher": {
+        "@id": "https://reborniema.vercel.app/#organization"
+      },
+      "keywords": "Carros Autônomos, Visão Computacional, OpenCV, Controle PID, SLAM, MPC, Stanley, ROS 2"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://reborniema.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog & Notícias",
+          "item": "https://reborniema.vercel.app/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Carros Autônomos na prática: da visão computacional com PID às arquiteturas mais precisas (SLAM, Stanley, MPC e IA)",
+          "item": "https://reborniema.vercel.app/blog/carros-autonomos-como-funcionam-na-pratica"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="blog-page article-page">
+  <div id="topo"></div>
+  <div class="reading-progress-track" aria-hidden="true">
+    <span class="reading-progress-bar" id="reading-progress-bar"></span>
+  </div>
+
+  
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-pill">
+      <a class="brand" href="/">
+        <img src="/assets/images/instagram-avatar-source.jpg" alt="" width="32" height="32" decoding="async">
+        <span class="brand-text">
+          <strong>REBORN</strong>
+          <small>MOVIEMA, São Luís</small>
+        </span>
+        <span class="sr-only">, voltar ao início</span>
+      </a>
+
+      <nav id="nav-principal" class="header-nav" aria-label="Navegação principal">
+        <a href="/#projetos">Projetos</a>
+        <a href="/#equipe">Equipe</a>
+        <a href="/#trajetoria">Trajetória</a>
+        <a href="/#patrocinio">Patrocínio</a>
+        <a href="/blog" class="is-current" aria-current="page">Blog</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn-quiet header-cta" href="https://ig.me/m/reborn.iemaslz" target="_blank" rel="noopener noreferrer">
+          Fale com a gente<span class="sr-only"> (abre em nova aba)</span>
+        </a>
+
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro" aria-pressed="false">
+          <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+          <svg class="theme-icon" data-icon="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+          <span class="sr-only">Tema</span>
+        </button>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu de navegação" hidden>
+    <nav aria-label="Navegação mobile">
+      <a href="/#projetos">Projetos</a>
+      <a href="/#equipe">Equipe</a>
+      <a href="/#trajetoria">Trajetória</a>
+      <a href="/#patrocinio">Patrocínio</a>
+      <a href="/blog" aria-current="page">Blog e Notícias</a>
+    </nav>
+    <a class="btn-primary mobile-cta" href="https://ig.me/m/reborn.iemaslz" target="_blank" rel="noopener noreferrer">
+      Fale com a gente<span class="sr-only"> (abre em nova aba)</span>
+    </a>
+    <button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro" aria-pressed="false">
+      <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+      <svg class="theme-icon" data-icon="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+      <span data-theme-label>Tema escuro</span>
+    </button>
+  </div>
+
+  <main id="conteudo" class="blog-main">
+    <article class="article-shell">
+      <header class="article-header">
+        <div class="article-container article-container-wide">
+          <nav class="blog-breadcrumb" aria-label="Navegação estrutural">
+            <a href="/">Início</a>
+            <span aria-hidden="true">/</span>
+            <a href="/blog">Blog &amp; Notícias</a>
+            <span aria-hidden="true">/</span>
+            <a href="/blog?categoria=robotica-pratica">Robótica na Prática</a>
+          </nav>
+
+          <div class="article-header-inner">
+            <div class="blog-meta-line"><span class="blog-meta-cat">Robótica na Prática</span><span class="blog-meta-sep" aria-hidden="true">·</span><span class="blog-level-tag blog-level-intermediario">Intermediário</span></div>
+
+            <h1>Carros Autônomos na prática: da visão computacional com PID às arquiteturas mais precisas (SLAM, Stanley, MPC e IA)</h1>
+            <p class="article-excerpt">Abra o capô de um carro autônomo de competição: entenda hardware, OpenCV e controle PID — e descubra como funcionam os carros autônomos que dispensam o PID usando SLAM/ROS 2, controladores geométricos e preditivos (Pure Pursuit, Stanley e MPC) e Deep Learning.</p>
+
+            <div class="article-byline-bar">
+              <div class="blog-author-inline">
+                <span class="blog-avatar blog-avatar-initials " aria-hidden="true">IA</span>
+                <div>
+                  <strong>Isabella Adler</strong>
+                  <span>Editorial, Documentação &amp; Divulgação Científica · Reborn MOVIEMA</span>
+                </div>
+              </div>
+
+              <div class="article-byline-right">
+                <div class="article-byline-meta">
+                  <time datetime="2026-11-19">19 nov 2026</time>
+                  <span aria-hidden="true">·</span>
+                  <span>10 min</span>
+                </div>
+                
+    <div class="article-share-icons" aria-label="Compartilhar artigo">
+      <a class="share-icon-btn" href="https://wa.me/?text=Carros%20Aut%C3%B4nomos%20na%20pr%C3%A1tica%3A%20da%20vis%C3%A3o%20computacional%20com%20PID%20%C3%A0s%20arquiteturas%20mais%20precisas%20(SLAM%2C%20Stanley%2C%20MPC%20e%20IA)%20%E2%80%94%20Equipe%20Reborn%20https%3A%2F%2Freborniema.vercel.app%2Fblog%2Fcarros-autonomos-como-funcionam-na-pratica" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no WhatsApp" title="Compartilhar no WhatsApp">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M9.5 9.2c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.5.6c.5.9 1.3 1.7 2.2 2.2l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.4.8-.5.3-1.4.5-2.7 0-1.5-.6-3.4-2.5-4-4-.5-1.3-.3-2.2 0-2.7Z"/></svg>
+      </a>
+      <a class="share-icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Freborniema.vercel.app%2Fblog%2Fcarros-autonomos-como-funcionam-na-pratica" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no LinkedIn" title="Compartilhar no LinkedIn">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg>
+      </a>
+      <button type="button" class="share-icon-btn" data-copy-url="https://reborniema.vercel.app/blog/carros-autonomos-como-funcionam-na-pratica" aria-label="Copiar link do artigo" title="Copiar link">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1.4l2.1-2.1a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.1-.4L4.8 12.7a5 5 0 0 0 7.1 7.1l1.2-1.2"/></svg>
+      </button>
+    </div>
+  
+              </div>
+            </div>
+          </div>
+
+          <figure class="article-cover">
+            <img src="https://cdn.sanity.io/images/z2dg2wz0/production/7addb3d4934cf4224b42a6b627ce7b885c4520ec-1440x1920.webp?auto=format&amp;fit=max&amp;w=840&amp;q=78" srcset="https://cdn.sanity.io/images/z2dg2wz0/production/7addb3d4934cf4224b42a6b627ce7b885c4520ec-1440x1920.webp?auto=format&amp;fit=max&amp;w=480&amp;q=78 480w, https://cdn.sanity.io/images/z2dg2wz0/production/7addb3d4934cf4224b42a6b627ce7b885c4520ec-1440x1920.webp?auto=format&amp;fit=max&amp;w=840&amp;q=78 840w, https://cdn.sanity.io/images/z2dg2wz0/production/7addb3d4934cf4224b42a6b627ce7b885c4520ec-1440x1920.webp?auto=format&amp;fit=max&amp;w=1200&amp;q=78 1200w" sizes="(max-width: 768px) 94vw, 960px" alt="Close detalhado do carro autônomo da equipe Reborn sobre a pista oficial do FIRA Brasil 2026, exibindo computador embarcado, bateria LiPo, servo de direção e torre de câmera" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async">
+            <figcaption>Carro autônomo da Reborn em posição de teste sobre a pista oficial do FIRA Brasil 2026. Foto: Acervo Reborn (@reborn.iemaslz).</figcaption>
+          </figure>
+        </div>
+      </header>
+
+      <div class="article-container article-container-reading">
+        
+        <details class="article-toc-inline">
+          <summary>Neste artigo (15 seções)</summary>
+          <ol class="toc-list"><li class="toc-item toc-l2"><a href="#1-a-logica-de-malha-fechada-os-4-pilares-de-qualquer-carro-autonomo" data-toc-link="1-a-logica-de-malha-fechada-os-4-pilares-de-qualquer-carro-autonomo">1. A lógica de malha fechada: os 4 pilares de qualquer carro autônomo</a></li>
+<li class="toc-item toc-l2"><a href="#2-anatomia-do-hardware-embarcado-o-que-vai-dentro-do-chassi" data-toc-link="2-anatomia-do-hardware-embarcado-o-que-vai-dentro-do-chassi">2. Anatomia do hardware embarcado: o que vai dentro do chassi</a></li>
+<li class="toc-item toc-l3"><a href="#computador-embarcado-raspberry-pi-jetson" data-toc-link="computador-embarcado-raspberry-pi-jetson">Computador embarcado (Raspberry Pi / Jetson)</a></li>
+<li class="toc-item toc-l3"><a href="#a-importancia-geometrica-da-torre-de-camera" data-toc-link="a-importancia-geometrica-da-torre-de-camera">A importância geométrica da torre de câmera</a></li>
+<li class="toc-item toc-l3"><a href="#direcao-ackermann-vs-tracao-diferencial" data-toc-link="direcao-ackermann-vs-tracao-diferencial">Direção Ackermann vs. Tração Diferencial</a></li>
+<li class="toc-item toc-l3"><a href="#alimentacao-lipo-e-protecao-contra-quedas-de-tensao-brownout" data-toc-link="alimentacao-lipo-e-protecao-contra-quedas-de-tensao-brownout">Alimentação LiPo e proteção contra quedas de tensão (brownout)</a></li>
+<li class="toc-item toc-l2"><a href="#3-visao-computacional-com-opencv-como-o-carro-enxerga-a-pista" data-toc-link="3-visao-computacional-com-opencv-como-o-carro-enxerga-a-pista">3. Visão Computacional com OpenCV: como o carro enxerga a pista</a></li>
+<li class="toc-item toc-l2"><a href="#4-controle-classico-com-pid-simples-rapido-e-eficiente" data-toc-link="4-controle-classico-com-pid-simples-rapido-e-eficiente">4. Controle clássico com PID: simples, rápido e eficiente</a></li>
+<li class="toc-item toc-l2"><a href="#5-alem-do-pid-outros-tipos-de-carros-autonomos-ainda-mais-precisos" data-toc-link="5-alem-do-pid-outros-tipos-de-carros-autonomos-ainda-mais-precisos">5. Além do PID: outros tipos de carros autônomos ainda mais precisos</a></li>
+<li class="toc-item toc-l3"><a href="#a-carros-orientados-por-mapa-lidar-slam-ros-2" data-toc-link="a-carros-orientados-por-mapa-lidar-slam-ros-2">A) Carros orientados por mapa: LiDAR + SLAM + ROS 2</a></li>
+<li class="toc-item toc-l3"><a href="#b-controladores-geometricos-sem-pid-pure-pursuit-e-stanley" data-toc-link="b-controladores-geometricos-sem-pid-pure-pursuit-e-stanley">B) Controladores Geométricos sem PID: Pure Pursuit e Stanley</a></li>
+<li class="toc-item toc-l3"><a href="#c-controle-preditivo-por-modelo-mpc-model-predictive-control" data-toc-link="c-controle-preditivo-por-modelo-mpc-model-predictive-control">C) Controle Preditivo por Modelo — MPC (Model Predictive Control)</a></li>
+<li class="toc-item toc-l3"><a href="#d-direcao-neural-end-to-end-deep-learning-behavioral-cloning" data-toc-link="d-direcao-neural-end-to-end-deep-learning-behavioral-cloning">D) Direção Neural End-to-End (Deep Learning / Behavioral Cloning)</a></li>
+<li class="toc-item toc-l2"><a href="#6-da-teoria-para-o-asfalto-a-pista-construida-com-a-lara-league" data-toc-link="6-da-teoria-para-o-asfalto-a-pista-construida-com-a-lara-league">6. Da teoria para o asfalto: a pista construída com a LARA League</a></li>
+<li class="toc-item toc-l2"><a href="#como-dar-o-seu-primeiro-passo-hoje" data-toc-link="como-dar-o-seu-primeiro-passo-hoje">Como dar o seu primeiro passo hoje</a></li></ol>
+        </details>
+      
+        <div class="article-prose">
+          <p>Quando alguém observa um carro autônomo de competição percorrer uma pista cheia de faixas, curvas fechadas, cruzamentos, faixas de retenção e obstáculos sem nenhum controle remoto nas mãos dos alunos, a cena parece quase mágica. Mas, por dentro, um carro autônomo é pura engenharia de sistemas aplicada: sensores lendo o mundo físico, software interpretando dados em milissegundos e atuadores executando comandos precisos nas rodas.</p>
+<p>Neste guia completo da Academia Reborn, vamos explicar tanto o funcionamento prático do carro autônomo clássico de visão computacional + PID (como o que levamos ao título nacional no FIRA Brasil 2026) quanto os outros tipos de arquiteturas autônomas que vão além do PID — alcançando níveis ainda maiores de precisão em curvas, mapeamento e velocidade.</p>
+<h2 id="1-a-logica-de-malha-fechada-os-4-pilares-de-qualquer-carro-autonomo">1. A lógica de malha fechada: os 4 pilares de qualquer carro autônomo</h2>
+<p>Seja um protótipo de 30 centímetros numa pista universitária ou um veículo urbano em tamanho real, todo carro autônomo opera em malha fechada (closed-loop). Isso significa que ele não executa uma sequência decorada de comandos: ele observa o ambiente, calcula um desvio, age sobre a direção/velocidade e observa novamente o resultado — repetindo esse ciclo de 30 a 60 vezes por segundo.</p>
+<ul class="prose-list">
+<li><strong>01. Percepção: </strong>câmeras, LiDAR, encoders de roda, sensores ultrassônicos e unidades inerciais (IMU) capturam o estado do ambiente e do próprio veículo.</li>
+<li><strong>02. Processamento / Visão Computacional: </strong>transforma dados brutos (pixels ou nuvens de pontos) em informação útil — onde está o centro da faixa, a que distância está o obstáculo, qual é o ângulo da próxima curva.</li>
+<li><strong>03. Planejamento e Controle: </strong>uma máquina de estados gerencia as regras de trânsito (parar na faixa de retenção, esperar sinal, desviar, estacionar) enquanto um algoritmo de controle calcula exatamente quanto virar o volante e quanto acelerar.</li>
+<li><strong>04. Atuação Mecânica: </strong>sinais PWM comandam o servo motor da direção dianteira e o driver de potência (Ponte H ou ESC) que aciona o motor de tração.</li>
+</ul>
+
+        <figure class="prose-figure">
+          <button type="button" class="prose-figure-trigger" data-lightbox-src="https://cdn.sanity.io/images/z2dg2wz0/production/bab33be55bd887f59cbf18c5e13e9b8515ea81f1-1600x900.png?auto=format&amp;fit=max&amp;w=1440&amp;q=80" data-lightbox-alt="Diagrama técnico ilustrando as 4 etapas de um carro autônomo: Percepção, Segmentação OpenCV, Controle PID e Atuação em malha fechada" data-lightbox-caption="Arquitetura em malha fechada de um carro autônomo de competição. Ilustração técnica original: Equipe Reborn." aria-label="Ampliar imagem: Diagrama técnico ilustrando as 4 etapas de um carro autônomo: Percepção, Segmentação OpenCV, Controle PID e Atuação em malha fechada">
+            <img src="https://cdn.sanity.io/images/z2dg2wz0/production/bab33be55bd887f59cbf18c5e13e9b8515ea81f1-1600x900.png?auto=format&amp;fit=max&amp;w=760&amp;q=75" srcset="https://cdn.sanity.io/images/z2dg2wz0/production/bab33be55bd887f59cbf18c5e13e9b8515ea81f1-1600x900.png?auto=format&amp;fit=max&amp;w=480&amp;q=75 480w, https://cdn.sanity.io/images/z2dg2wz0/production/bab33be55bd887f59cbf18c5e13e9b8515ea81f1-1600x900.png?auto=format&amp;fit=max&amp;w=760&amp;q=75 760w, https://cdn.sanity.io/images/z2dg2wz0/production/bab33be55bd887f59cbf18c5e13e9b8515ea81f1-1600x900.png?auto=format&amp;fit=max&amp;w=1080&amp;q=75 1080w" sizes="(max-width: 768px) 94vw, 760px" alt="Diagrama técnico ilustrando as 4 etapas de um carro autônomo: Percepção, Segmentação OpenCV, Controle PID e Atuação em malha fechada" loading="lazy" decoding="async">
+          </button>
+          <figcaption>Arquitetura em malha fechada de um carro autônomo de competição. Ilustração técnica original: Equipe Reborn.</figcaption>
+        </figure>
+      
+<h2 id="2-anatomia-do-hardware-embarcado-o-que-vai-dentro-do-chassi">2. Anatomia do hardware embarcado: o que vai dentro do chassi</h2>
+<p>Na prática da bancada, um código brilhante não salva um hardware mal projetado. Cada peça física do carro autônomo influencia diretamente a estabilidade da direção:</p>
+<h3 id="computador-embarcado-raspberry-pi-jetson">Computador embarcado (Raspberry Pi / Jetson)</h3>
+<p>Diferente de robôs seguidores de linha simples que rodam apenas em Arduino, um carro autônomo baseado em câmera precisa processar dezenas de imagens por segundo. Por isso utilizamos computadores de placa única (como o Raspberry Pi, ou placas com GPU embarcada como a NVIDIA Jetson em projetos com redes neurais), rodando Linux, Python e OpenCV diretamente no veículo.</p>
+<h3 id="a-importancia-geometrica-da-torre-de-camera">A importância geométrica da torre de câmera</h3>
+<p>Se a câmera ficar rente ao chão, o carro só enxerga poucos centímetros à frente — quando percebe uma curva fechada, já é tarde demais para virar. Elevar a câmera em uma torre rígida e incliná-la com ângulo calculado amplia o campo de visão (horizonte de antecipação), permitindo iniciar a curva antes de tocar a linha externa.</p>
+<h3 id="direcao-ackermann-vs-tracao-diferencial">Direção Ackermann vs. Tração Diferencial</h3>
+<p>Enquanto robôs de resgate costumam usar tração diferencial (viram girando uma roda mais rápido que a outra), carros autônomos de pista geralmente adotam geometria Ackermann — semelhante à de um carro de rua, onde um servo motor de alto torque esterça as rodas dianteiras e o eixo traseiro entrega a tração. Isso oferece curvas mais limpas em velocidade, mas exige cuidado redobrado com folgas mecânicas nos braços de direção.</p>
+<h3 id="alimentacao-lipo-e-protecao-contra-quedas-de-tensao-brownout">Alimentação LiPo e proteção contra quedas de tensão (brownout)</h3>
+<p>Baterias LiPo entregam alta corrente com baixo peso, mas têm uma armadilha clássica: quando o motor de tração dá uma arrancada brusca ou o servo trava sob carga, a tensão cai momentaneamente. Se o Raspberry Pi dividir a mesma linha sem regulador dedicado (step-down/BEC bem dimensionado), o computador reinicia no meio da prova. Isolar energia lógica e energia de potência é regra básica de sobrevivência.</p>
+
+        <figure class="prose-figure">
+          <button type="button" class="prose-figure-trigger" data-lightbox-src="https://cdn.sanity.io/images/z2dg2wz0/production/edf21da8fe4cfcaeed44f9d4361b9e72aee70511-1440x1080.webp?auto=format&amp;fit=max&amp;w=1440&amp;q=80" data-lightbox-alt="Integrantes da Reborn ajustando a fiação, o chassi e o alinhamento da câmera do carro autônomo sobre a pista" data-lightbox-caption="Revisão mecânica, elétrica e de câmera na pista do FIRA Brasil 2026 antes das baterias oficiais. Foto: Acervo Reborn (@reborn.iemaslz)." aria-label="Ampliar imagem: Integrantes da Reborn ajustando a fiação, o chassi e o alinhamento da câmera do carro autônomo sobre a pista">
+            <img src="https://cdn.sanity.io/images/z2dg2wz0/production/edf21da8fe4cfcaeed44f9d4361b9e72aee70511-1440x1080.webp?auto=format&amp;fit=max&amp;w=760&amp;q=75" srcset="https://cdn.sanity.io/images/z2dg2wz0/production/edf21da8fe4cfcaeed44f9d4361b9e72aee70511-1440x1080.webp?auto=format&amp;fit=max&amp;w=480&amp;q=75 480w, https://cdn.sanity.io/images/z2dg2wz0/production/edf21da8fe4cfcaeed44f9d4361b9e72aee70511-1440x1080.webp?auto=format&amp;fit=max&amp;w=760&amp;q=75 760w, https://cdn.sanity.io/images/z2dg2wz0/production/edf21da8fe4cfcaeed44f9d4361b9e72aee70511-1440x1080.webp?auto=format&amp;fit=max&amp;w=1080&amp;q=75 1080w" sizes="(max-width: 768px) 94vw, 760px" alt="Integrantes da Reborn ajustando a fiação, o chassi e o alinhamento da câmera do carro autônomo sobre a pista" loading="lazy" decoding="async">
+          </button>
+          <figcaption>Revisão mecânica, elétrica e de câmera na pista do FIRA Brasil 2026 antes das baterias oficiais. Foto: Acervo Reborn (@reborn.iemaslz).</figcaption>
+        </figure>
+      
+<h2 id="3-visao-computacional-com-opencv-como-o-carro-enxerga-a-pista">3. Visão Computacional com OpenCV: como o carro enxerga a pista</h2>
+<p>Uma imagem HD crua contém milhões de números (R, G e B para cada pixel). Tentar analisar a imagem inteira desperdiça CPU e introduz ruído de tudo o que existe fora da pista. O pipeline clássico de visão computacional reduz esse problema em etapas cirúrgicas:</p>
+<ol class="prose-list">
+<li><strong>Região de Interesse (ROI): </strong>recortamos apenas a faixa inferior da imagem onde o tapete da pista está localizado, ignorando a plateia, cadeiras e o fundo do ginásio.</li>
+<li><strong>Suavização e conversão de espaço de cor: </strong>aplicamos filtro Gaussiano para remover ruído de granulação e convertemos a imagem para tons de cinza ou espaço HSV (que separa brilho de cor, ajudando muito quando há variação de luz).</li>
+<li><strong>Limiarização (Threshold) e máscara binária: </strong>separamos as faixas brancas (pixels 255) do asfalto preto (pixels 0). A partir dessa máscara limpa, localizamos a borda esquerda, a borda direita e padrões especiais como faixas de retenção e zebras de pedestres.</li>
+<li><strong>Cálculo do erro lateral e(t): </strong>medimos a distância horizontal entre o centro real das faixas e o centro da câmera. Se o valor for negativo, o carro está desviado para a direita e precisa corrigir para a esquerda — e vice-versa.</li>
+</ol>
+
+        <figure class="prose-figure">
+          <button type="button" class="prose-figure-trigger" data-lightbox-src="https://cdn.sanity.io/images/z2dg2wz0/production/73587aea17d0a9b26b2c38bbcf03bd9b477ecf6c-1440x1080.webp?auto=format&amp;fit=max&amp;w=1440&amp;q=80" data-lightbox-alt="Notebook exibindo o painel de visão computacional Piloto - URBANO da equipe Reborn com feed da câmera, máscara binária de faixas e parâmetros de calibração" data-lightbox-caption="Tela real do painel &#39;Piloto - URBANO&#39; da Reborn durante treinos em Conde (PB): vídeo ao vivo com detecção à esquerda, máscara binária à direita e telemetria de erro/limiar abaixo. Foto: Acervo Reborn (@reborn.iemaslz)." aria-label="Ampliar imagem: Notebook exibindo o painel de visão computacional Piloto - URBANO da equipe Reborn com feed da câmera, máscara binária de faixas e parâmetros de calibração">
+            <img src="https://cdn.sanity.io/images/z2dg2wz0/production/73587aea17d0a9b26b2c38bbcf03bd9b477ecf6c-1440x1080.webp?auto=format&amp;fit=max&amp;w=760&amp;q=75" srcset="https://cdn.sanity.io/images/z2dg2wz0/production/73587aea17d0a9b26b2c38bbcf03bd9b477ecf6c-1440x1080.webp?auto=format&amp;fit=max&amp;w=480&amp;q=75 480w, https://cdn.sanity.io/images/z2dg2wz0/production/73587aea17d0a9b26b2c38bbcf03bd9b477ecf6c-1440x1080.webp?auto=format&amp;fit=max&amp;w=760&amp;q=75 760w, https://cdn.sanity.io/images/z2dg2wz0/production/73587aea17d0a9b26b2c38bbcf03bd9b477ecf6c-1440x1080.webp?auto=format&amp;fit=max&amp;w=1080&amp;q=75 1080w" sizes="(max-width: 768px) 94vw, 760px" alt="Notebook exibindo o painel de visão computacional Piloto - URBANO da equipe Reborn com feed da câmera, máscara binária de faixas e parâmetros de calibração" loading="lazy" decoding="async">
+          </button>
+          <figcaption>Tela real do painel &#39;Piloto - URBANO&#39; da Reborn durante treinos em Conde (PB): vídeo ao vivo com detecção à esquerda, máscara binária à direita e telemetria de erro/limiar abaixo. Foto: Acervo Reborn (@reborn.iemaslz).</figcaption>
+        </figure>
+      
+
+        <aside class="prose-callout prose-callout-atencao">
+          <div class="prose-callout-head">
+            <span class="prose-callout-tag">Atenção Técnica</span>
+            <strong>Telemetria em tempo real só nos treinos!</strong>
+          </div>
+          <p>Um dashboard web via Wi-Fi como o &#39;Piloto - URBANO&#39; acima é um superpoder durante os treinos livres para calibrar o limiar de luz do ginásio em segundos. Na hora da bateria oficial, porém, a comunicação externa é desligada e toda a tomada de decisão roda 100% embarcada no carro.</p>
+        </aside>
+      
+<h2 id="4-controle-classico-com-pid-simples-rapido-e-eficiente">4. Controle clássico com PID: simples, rápido e eficiente</h2>
+<p>Com o erro lateral em mãos, precisamos decidir o ângulo do volante. Usar um <code class="prose-inline-code">if / else</code> simples faz o carro andar em zigue-zague. O <strong>Controlador PID (Proporcional, Integral e Derivativo)</strong> resolve esse problema somando três respostas complementares:</p>
+<ul class="prose-list">
+<li><strong>Termo Proporcional (Kp): </strong>quanto maior o erro agora, mais forte o volante vira. Sozinho, tende a fazer o carro oscilar em torno da linha central.</li>
+<li><strong>Termo Derivativo (Kd): </strong>observa o quão rápido o erro está crescendo ou diminuindo e funciona como um amortecedor, freando o volante antes que o carro passe do ponto.</li>
+<li><strong>Termo Integral (Ki): </strong>soma pequenos erros persistentes ao longo do tempo (útil se o eixo dianteiro tiver um leve desvio mecânico para um lado), mas precisa de limite (anti-windup) para não desestabilizar curvas fechadas.</li>
+</ul>
+
+        <div class="prose-code-block" data-code-block>
+          <div class="prose-code-bar">
+            <span class="prose-code-title">lane_pid_example.py</span>
+            <div class="prose-code-actions">
+              <span class="prose-code-lang">python</span>
+              <button type="button" class="prose-code-copy" data-copy-code aria-label="Copiar código">Copiar</button>
+            </div>
+          </div>
+          <pre><code class="language-python">import cv2
+import numpy as np
+
+class PIDController:
+    def __init__(self, kp: float, ki: float, kd: float, max_angle: float = 35.0):
+        self.kp, self.ki, self.kd = kp, ki, kd
+        self.max_angle = max_angle
+        self.integral = 0.0
+        self.prev_error = 0.0
+
+    def step(self, error: float, dt: float) -&gt; float:
+        if dt &lt;= 0:
+            return 0.0
+        self.integral = max(-50.0, min(50.0, self.integral + error * dt))
+        derivative = (error - self.prev_error) / dt
+        self.prev_error = error
+        cmd = (self.kp * error) + (self.ki * self.integral) + (self.kd * derivative)
+        return max(-self.max_angle, min(self.max_angle, cmd))
+
+def compute_lane_error(frame_bgr, threshold: int = 185) -&gt; float:
+    h, w = frame_bgr.shape[:2]
+    roi = frame_bgr[int(h * 0.62):int(h * 0.92), :]
+    gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
+    blur = cv2.GaussianBlur(gray, (5, 5), 0)
+    _, mask = cv2.threshold(blur, threshold, 255, cv2.THRESH_BINARY)
+
+    histogram = np.sum(mask &gt; 0, axis=0)
+    mid = w // 2
+    left_x = int(np.argmax(histogram[:mid]))
+    right_x = int(np.argmax(histogram[mid:])) + mid
+    lane_center = (left_x + right_x) / 2.0
+    return (lane_center - mid) / float(mid)</code></pre>
+        </div>
+      
+
+        <aside class="prose-callout prose-callout-dica">
+          <div class="prose-callout-head">
+            <span class="prose-callout-tag">Dica de Bancada</span>
+            <strong>Dica de Bancada: sintonia do PID passo a passo</strong>
+          </div>
+          <p>Zere Ki e Kd. Comece devagar e suba Kp até o carro conseguir completar as curvas principais mesmo oscilando de leve nas retas. Em seguida, adicione Kd aos poucos até a oscilação desaparecer. Só introduza um Ki mínimo se houver desvio constante nas retas.</p>
+        </aside>
+      
+<h2 id="5-alem-do-pid-outros-tipos-de-carros-autonomos-ainda-mais-precisos">5. Além do PID: outros tipos de carros autônomos ainda mais precisos</h2>
+<p>O PID é excelente para começar e muito competitivo em pistas bem demarcadas, mas ele tem uma limitação estrutural importante: o PID é puramente reativo. Ele não conhece a física do carro (distância entre eixos, limite de aderência dos pneus, velocidade instantânea) nem enxerga o formato completo da curva que vem 2 metros adiante. Se a velocidade dobra, os mesmos ganhos de PID podem deixar de funcionar.</p>
+<p>Por isso, em carros autônomos de nível avançado — tanto em divisões profissionais de competição quanto na indústria automotiva — existem arquiteturas que dispensam o PID tradicional e entregam uma precisão muito superior:</p>
+<h3 id="a-carros-orientados-por-mapa-lidar-slam-ros-2">A) Carros orientados por mapa: LiDAR + SLAM + ROS 2</h3>
+<p>Em vez de apenas reagir às faixas imediatas na frente da câmera, carros equipados com <strong>LiDAR (sensor a laser 360°), encoders de roda e IMU</strong> utilizam <strong>SLAM (Simultaneous Localization and Mapping)</strong> rodando sobre o framework <strong>ROS / ROS 2</strong>. O veículo constrói em tempo real um mapa geométrico da pista ou da sala enquanto calcula sua própria posição exata (coordenadas x, y e orientação) dentro desse mapa.</p>
+<p>Com um mapa conhecido e localização precisa, o carro planeja antecipadamente a trajetória ótima (pontos chamados de waypoints), calcula onde deve frear antes de uma curva fechada e desvia de obstáculos recalculando a rota inteira sem nunca se perder.</p>
+<h3 id="b-controladores-geometricos-sem-pid-pure-pursuit-e-stanley">B) Controladores Geométricos sem PID: Pure Pursuit e Stanley</h3>
+<p>Quando o carro conhece sua trajetória desejada (seja via SLAM ou por reconstrução da curvatura das faixas), ele pode abandonar o PID e usar controladores baseados na geometria real do veículo (modelo de bicicleta / Ackermann):</p>
+<ul class="prose-list">
+<li><strong>Pure Pursuit (Perseguição Pura): </strong>escolhe um ponto alvo na curva a uma distância fixa à frente (look-ahead distance) e calcula o arco geométrico exato para que o eixo traseiro passe sobre esse ponto. É extremamente suave em altas velocidades.</li>
+<li><strong>Controlador Stanley: </strong>ficou famoso ao vencer o DARPA Grand Challenge (a maior competição histórica de carros autônomos nos EUA). Ele combina diretamente dois erros físicos: o erro de orientação do carro em relação à tangente da pista (heading error) e o erro lateral medido no eixo dianteiro (cross-track error), ajustando automaticamente a agressividade da correção conforme a velocidade do carro!</li>
+</ul>
+
+        <div class="prose-code-block" data-code-block>
+          <div class="prose-code-bar">
+            <span class="prose-code-title">stanley_controller.py</span>
+            <div class="prose-code-actions">
+              <span class="prose-code-lang">python</span>
+              <button type="button" class="prose-code-copy" data-copy-code aria-label="Copiar código">Copiar</button>
+            </div>
+          </div>
+          <pre><code class="language-python">import math
+
+def stanley_steering(heading_error_rad: float, cross_track_error_m: float,
+                     velocity_mps: float, k_gain: float = 1.4,
+                     max_steer_rad: float = math.radians(32)) -&gt; float:
+    &quot;&quot;&quot;
+    Controlador geométrico Stanley (dispensa PID):
+    - heading_error_rad: diferença entre o ângulo do carro e o ângulo da faixa
+    - cross_track_error_m: distância lateral do eixo dianteiro até o centro da faixa
+    - velocity_mps: velocidade atual do carro (m/s)
+    &quot;&quot;&quot;
+    softening = 0.25  # evita divisão por zero em baixa velocidade
+    cross_track_term = math.atan2(k_gain * cross_track_error_m, velocity_mps + softening)
+    steer = heading_error_rad + cross_track_term
+    return max(-max_steer_rad, min(max_steer_rad, steer))</code></pre>
+        </div>
+      
+<h3 id="c-controle-preditivo-por-modelo-mpc-model-predictive-control">C) Controle Preditivo por Modelo — MPC (Model Predictive Control)</h3>
+<p>O MPC é hoje o padrão ouro de precisão em carros autônomos de corrida (como o circuito F1TENTH e veículos autônomos comerciais). Em vez de calcular apenas o próximo comando de volante, o MPC resolve a cada milissegundo um pequeno problema de otimização matemática: ele simula o comportamento físico do carro pelos próximos 10 a 30 instantes no futuro, respeitando limites de ângulo de direção, aceleração e derrapagem, e escolhe a sequência de comandos que minimiza o erro e maximiza a suavidade.</p>
+<h3 id="d-direcao-neural-end-to-end-deep-learning-behavioral-cloning">D) Direção Neural End-to-End (Deep Learning / Behavioral Cloning)</h3>
+<p>Outra abordagem moderna que dispensa completamente o PID — e até a programação manual de detecção de faixas — é treinar uma Rede Neural Convolucional (CNN), inspirada na arquitetura NVIDIA DAVE-2. A equipe pilota o carro manualmente dezenas de voltas gravando cada quadro da câmera junto com o ângulo real do volante. Depois do treinamento em PyTorch ou TensorFlow, a rede neural recebe a imagem crua da pista e prevê diretamente o ângulo exato de direção.</p>
+
+        <aside class="prose-callout prose-callout-dica">
+          <div class="prose-callout-head">
+            <span class="prose-callout-tag">Dica de Bancada</span>
+            <strong>Qual arquitetura escolher na sua equipe?</strong>
+          </div>
+          <p>• Visão OpenCV + PID: menor latência, roda até em Raspberry Pi leve e permite diagnóstico rápido na arena.
+• SLAM + ROS 2 + Stanley / Pure Pursuit: salto enorme de precisão em curvas e velocidade, pois considera a geometria real do carro.
+• MPC: máxima precisão em corridas de alta velocidade, exigindo modelagem física e boa capacidade de processamento.
+• Deep Learning End-to-End: lida muito bem com pistas cheias de placas e variações visuais, desde que você tenha um dataset variado e GPU embarcada.</p>
+        </aside>
+      
+<h2 id="6-da-teoria-para-o-asfalto-a-pista-construida-com-a-lara-league">6. Da teoria para o asfalto: a pista construída com a LARA League</h2>
+<p>Independentemente do algoritmo escolhido — PID, Stanley, MPC ou rede neural — existe uma verdade universal na robótica móvel: simuladores aceleram o desenvolvimento, mas é a pista física que revela os problemas reais. Em 2026, construímos nossa própria pista de testes em parceria com a <strong>LARA League</strong>, onde rodamos centenas de voltas calibrando sensores, testando novas estratégias de curva e validando o carro sob condições reais de atrito e luz.</p>
+
+          <figure class="prose-embed prose-embed-instagram is-reel">
+            <div class="embed-bar">
+              <span class="embed-badge">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                <span>@laraleague · Reel</span>
+              </span>
+              <a class="embed-external-link" href="https://www.instagram.com/reel/DbLaIipOWT9/" target="_blank" rel="noopener noreferrer">
+                Abrir no Instagram ↗<span class="sr-only"> (abre em nova aba)</span>
+              </a>
+            </div>
+            
+            <a class="instagram-card-media" href="https://www.instagram.com/reel/DbLaIipOWT9/" target="_blank" rel="noopener noreferrer" aria-label="Assistir Reel no Instagram (abre em nova aba)">
+              <img src="/assets/images/instagram/DbLaIipOWT9.webp" alt="Construção conjunta da pista de testes de Carros Autônomos entre Reborn e LARA League em São Luís." loading="lazy" decoding="async">
+              <span class="instagram-card-overlay" aria-hidden="true">
+                <span class="instagram-card-play">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+                  <span>Assistir Reel no Instagram</span>
+                </span>
+              </span>
+            </a>
+          
+            <figcaption class="embed-caption">Construção conjunta da pista de testes de Carros Autônomos entre Reborn e LARA League em São Luís.</figcaption>
+          </figure>
+        
+<h2 id="como-dar-o-seu-primeiro-passo-hoje">Como dar o seu primeiro passo hoje</h2>
+<p>Você não precisa esperar ter um LiDAR ou uma Jetson para começar a aprender veículos autônomos. Instale Python e OpenCV no seu computador, grave um vídeo de 20 segundos andando com o celular apontado para uma fita no chão e teste a máscara binária e o cálculo de erro lateral deste artigo. Quando você vê o algoritmo identificar sozinho o centro da pista na sua tela pela primeira vez, a engenharia ganha vida.</p>
+        </div>
+
+        <footer class="article-foot">
+          <div class="article-foot-meta">
+            <div class="article-tags"><span class="article-tag">#Carros Autônomos</span><span class="article-tag">#Visão Computacional</span><span class="article-tag">#OpenCV</span><span class="article-tag">#Controle PID</span><span class="article-tag">#SLAM</span><span class="article-tag">#MPC</span><span class="article-tag">#Stanley</span><span class="article-tag">#ROS 2</span></div>
+            
+    <div class="article-share-icons" aria-label="Compartilhar artigo">
+      <a class="share-icon-btn" href="https://wa.me/?text=Carros%20Aut%C3%B4nomos%20na%20pr%C3%A1tica%3A%20da%20vis%C3%A3o%20computacional%20com%20PID%20%C3%A0s%20arquiteturas%20mais%20precisas%20(SLAM%2C%20Stanley%2C%20MPC%20e%20IA)%20%E2%80%94%20Equipe%20Reborn%20https%3A%2F%2Freborniema.vercel.app%2Fblog%2Fcarros-autonomos-como-funcionam-na-pratica" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no WhatsApp" title="Compartilhar no WhatsApp">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M9.5 9.2c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.5.6c.5.9 1.3 1.7 2.2 2.2l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.4.8-.5.3-1.4.5-2.7 0-1.5-.6-3.4-2.5-4-4-.5-1.3-.3-2.2 0-2.7Z"/></svg>
+      </a>
+      <a class="share-icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Freborniema.vercel.app%2Fblog%2Fcarros-autonomos-como-funcionam-na-pratica" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no LinkedIn" title="Compartilhar no LinkedIn">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg>
+      </a>
+      <button type="button" class="share-icon-btn" data-copy-url="https://reborniema.vercel.app/blog/carros-autonomos-como-funcionam-na-pratica" aria-label="Copiar link do artigo" title="Copiar link">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1.4l2.1-2.1a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.1-.4L4.8 12.7a5 5 0 0 0 7.1 7.1l1.2-1.2"/></svg>
+      </button>
+    </div>
+  
+          </div>
+
+          <div class="article-author-band">
+            <span class="blog-avatar blog-avatar-initials blog-avatar-lg" aria-hidden="true">IA</span>
+            <div class="article-author-info">
+              <span class="article-side-label">Escrito por · Gestão</span>
+              <h3>Isabella Adler</h3>
+              <p>Integrante da equipe de robótica Reborn (IEMA São Luís Centro / MOVIEMA), dedicada à documentação técnica, relatos de expedições e divulgação científica de robótica aplicada.</p>
+            </div>
+          </div>
+
+          <div class="article-back-row">
+            <a class="inline-link" href="/blog">← Voltar para todos os artigos</a>
+          </div>
+        </footer>
+      </div>
+    </article>
+
+    
+      <section class="article-related-section">
+        <div class="container container-wide">
+          <div class="article-related-head">
+            <div>
+              <p class="blog-eyebrow">CONTINUE EXPLORANDO</p>
+              <h2>Outros artigos da Reborn</h2>
+            </div>
+            <a class="inline-link" href="/blog">Ver todo o blog →</a>
+          </div>
+          <div class="article-related-grid">
+            
+              <article class="blog-grid-entry">
+                <a class="blog-grid-entry-link" href="/blog/como-funciona-fira-brasil-competicoes-robotica">
+                  <div class="blog-frame blog-frame-sm">
+                    <img src="https://cdn.sanity.io/images/z2dg2wz0/production/f222bc54a103eafcf2f0973bc4181991706cd2cd-1440x1920.webp?auto=format&amp;fit=max&amp;w=600&amp;q=74" srcset="https://cdn.sanity.io/images/z2dg2wz0/production/f222bc54a103eafcf2f0973bc4181991706cd2cd-1440x1920.webp?auto=format&amp;fit=max&amp;w=360&amp;q=74 360w, https://cdn.sanity.io/images/z2dg2wz0/production/f222bc54a103eafcf2f0973bc4181991706cd2cd-1440x1920.webp?auto=format&amp;fit=max&amp;w=600&amp;q=74 600w, https://cdn.sanity.io/images/z2dg2wz0/production/f222bc54a103eafcf2f0973bc4181991706cd2cd-1440x1920.webp?auto=format&amp;fit=max&amp;w=800&amp;q=74 800w" sizes="(max-width: 767px) 94vw, 31vw" alt="Equipe Reborn reunida em volta do carro autônomo e notebook sobre a pista oficial da competição FIRA Brasil 2026" width="600" height="338" loading="lazy" decoding="async">
+                  </div>
+                  <div class="blog-entry-meta">
+                    <div class="blog-meta-line"><span class="blog-index-num">01</span><span class="blog-meta-sep" aria-hidden="true">·</span><span class="blog-meta-cat">Guia de Competições</span><span class="blog-meta-sep" aria-hidden="true">·</span><span class="blog-level-tag blog-level-iniciante">Iniciante</span></div>
+                    <span class="blog-meta-mono">12 nov 2026</span>
+                  </div>
+                  <h3>Como funciona o FIRA Brasil e as competições de robótica: guia completo do zero ao pódio</h3>
+                  <div class="blog-entry-foot">
+                    <span class="blog-meta-mono">6 min de leitura</span>
+                    <span class="blog-index-arrow" aria-hidden="true">→</span>
+                  </div>
+                </a>
+              </article>
+            
+
+              <article class="blog-grid-entry">
+                <a class="blog-grid-entry-link" href="/blog/viagem-fira-brasil-2026-conde-pb-resultados">
+                  <div class="blog-frame blog-frame-sm">
+                    <img src="https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp?auto=format&amp;fit=max&amp;w=600&amp;q=74" srcset="https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp?auto=format&amp;fit=max&amp;w=360&amp;q=74 360w, https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp?auto=format&amp;fit=max&amp;w=600&amp;q=74 600w, https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp?auto=format&amp;fit=max&amp;w=800&amp;q=74 800w" sizes="(max-width: 767px) 94vw, 31vw" alt="Equipe Reborn segurando a bandeira MOVIEMA, medalhas e o troféu de 1º lugar no palco da Final Nacional do FIRA Brasil 2026 em Conde (PB)" width="600" height="338" loading="lazy" decoding="async">
+                  </div>
+                  <div class="blog-entry-meta">
+                    <div class="blog-meta-line"><span class="blog-index-num">02</span><span class="blog-meta-sep" aria-hidden="true">·</span><span class="blog-meta-cat">Relatórios de Viagem</span></div>
+                    <span class="blog-meta-mono">24 nov 2026</span>
+                  </div>
+                  <h3>FIRA Brasil 2026 em Conde (PB): bastidores da viagem, título nacional e vaga para o Mundial na Malásia 2027</h3>
+                  <div class="blog-entry-foot">
+                    <span class="blog-meta-mono">7 min de leitura</span>
+                    <span class="blog-index-arrow" aria-hidden="true">→</span>
+                  </div>
+                </a>
+              </article>
+            
+
+              <article class="blog-grid-entry">
+                <a class="blog-grid-entry-link" href="/blog/2-omr-2026-credencial-mrc-brasil-e-drones">
+                  <div class="blog-frame blog-frame-sm">
+                    <img src="https://cdn.sanity.io/images/z2dg2wz0/production/438c42c73d5701e6b859de1003fb82b281082bf1-2160x1215.jpg?auto=format&amp;fit=max&amp;w=600&amp;q=74" srcset="https://cdn.sanity.io/images/z2dg2wz0/production/438c42c73d5701e6b859de1003fb82b281082bf1-2160x1215.jpg?auto=format&amp;fit=max&amp;w=360&amp;q=74 360w, https://cdn.sanity.io/images/z2dg2wz0/production/438c42c73d5701e6b859de1003fb82b281082bf1-2160x1215.jpg?auto=format&amp;fit=max&amp;w=600&amp;q=74 600w, https://cdn.sanity.io/images/z2dg2wz0/production/438c42c73d5701e6b859de1003fb82b281082bf1-2160x1215.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=74 800w" sizes="(max-width: 767px) 94vw, 31vw" alt="Equipe Reborn no palco da 2ª Olimpíada MovIEMA de Robótica 2026 celebrando o 2º lugar em Resgate OMR Up com a bandeira MOVIEMA" width="600" height="338" loading="lazy" decoding="async">
+                  </div>
+                  <div class="blog-entry-meta">
+                    <div class="blog-meta-line"><span class="blog-index-num">03</span><span class="blog-meta-sep" aria-hidden="true">·</span><span class="blog-meta-cat">Competições &amp; Resultados</span></div>
+                    <span class="blog-meta-mono">18 out 2026</span>
+                  </div>
+                  <h3>2ª OMR 2026, credencial para o MRC Brasil e a nova frente de Drones da Reborn</h3>
+                  <div class="blog-entry-foot">
+                    <span class="blog-meta-mono">5 min de leitura</span>
+                    <span class="blog-index-arrow" aria-hidden="true">→</span>
+                  </div>
+                </a>
+              </article>
+            
+          </div>
+        </div>
+      </section>
+    
+  </main>
+
+  <div class="blog-lightbox" id="blog-lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da imagem" hidden>
+    <button type="button" class="blog-lightbox-close" data-lightbox-close aria-label="Fechar imagem">✕</button>
+    <figure class="blog-lightbox-stage">
+      <img id="blog-lightbox-img" src="" alt="">
+      <figcaption id="blog-lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  
+  <footer class="site-footer">
+    <div class="container container-wide">
+      <div class="footer-grid">
+        <div class="footer-col footer-col-brand">
+          <a class="footer-logo-lockup" href="/">
+            <img src="/icon-192.png" alt="Emblema da Reborn" width="64" height="64" decoding="async">
+            <span>
+              <strong>REBORN</strong>
+              <small>Equipe oficial MOVIEMA</small>
+            </span>
+          </a>
+          <p class="footer-desc">Robótica competitiva de São Luís (MA): engenharia, pesquisa aplicada e pódio nacional.</p>
+          <span class="footer-status">Campeã Nacional FIRA Brasil 2026</span>
+        </div>
+
+        <div class="footer-col footer-col-nav">
+          <h3 class="footer-heading">Navegação</h3>
+          <ul class="footer-links">
+            <li><a href="/">Início</a></li>
+            <li><a href="/#projetos">Projetos na bancada</a></li>
+            <li><a href="/#equipe">Equipe e disciplinas</a></li>
+            <li><a href="/#trajetoria">Trajetória 2025/2026</a></li>
+            <li><a href="/#patrocinio">Apoio e patrocínio</a></li>
+            <li><a href="/blog">Blog e notícias</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col-tracks">
+          <h3 class="footer-heading">Blog &amp; Academia</h3>
+          <ul class="footer-links">
+            <li><a href="/blog?categoria=competicoes">Competições e resultados</a></li>
+            <li><a href="/blog?categoria=viagem">Relatórios de viagem</a></li>
+            <li><a href="/blog?categoria=eventos">Eventos e treinos</a></li>
+            <li><a href="/blog?pilar=academia">Academia Reborn (Guias)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col-contact">
+          <h3 class="footer-heading">Contato e base</h3>
+          <ul class="footer-links">
+            <li><a href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">Instagram @reborn.iemaslz</a></li>
+            <li><a href="https://ig.me/m/reborn.iemaslz" target="_blank" rel="noopener noreferrer">Mensagem direta (DM)</a></li>
+            <li><span class="footer-meta-text">IEMA São Luís Centro, MOVIEMA</span></li>
+            <li><span class="footer-meta-text">São Luís, Maranhão, Brasil</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-wordmark-wrap" aria-hidden="true">
+        <div class="footer-wordmark" id="footer-wordmark">
+          <span class="wordmark-outline">REBORN</span>
+          <span class="wordmark-fill">REBORN</span>
+          <span class="wordmark-ember">REBORN</span>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <div class="footer-brand">
+          <span>© 2026 Reborn, MOVIEMA, IEMA São Luís Centro</span>
+        </div>
+        <div class="footer-bar-right">
+          <span class="footer-coords">02°31'S 44°18'W, São Luís</span>
+          <button type="button" class="footer-cookie-trigger" data-open-cookie-settings>Cookies</button>
+          <a class="inline-link footer-top" href="#topo">Voltar ao topo</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/scripts/blog.js?v=68"></script>
+</body>
+</html>

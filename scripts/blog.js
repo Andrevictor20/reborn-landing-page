@@ -4,14 +4,14 @@ import { initTheme } from "./core/theme.js";
 import { initNavigation } from "./components/navigation.js";
 import { initSpotlight } from "./components/spotlight.js";
 import { initScrollChoreography } from "./components/scroll-choreography.js";
-import { initCookieConsent, hasExternalMediaConsent } from "./components/consent.js";
+import { initCookieConsent } from "./components/consent.js";
 
 initMotionClass();
 initTheme();
 initNavigation();
 initSpotlight();
 initScrollChoreography();
-const cookieConsent = initCookieConsent();
+initCookieConsent();
 
 function normalizeText(value = "") {
   return String(value)
@@ -230,132 +230,7 @@ function initReadingExperience() {
   }
 }
 
-// 3. Embeds do Instagram com pré-carregamento antecipado + respeito à LGPD + fallback anti-bloqueio
-function initInstagramEmbeds() {
-  const embeds = [...document.querySelectorAll("[data-instagram-embed]")];
-  if (!embeds.length) return;
-
-  const renderBlockedByConsent = (container) => {
-    const slot = container.querySelector("[data-instagram-slot]");
-    const originalUrl = container.dataset.originalUrl || container.dataset.embedSrc || "";
-    if (!slot) return;
-    const existingIframe = slot.querySelector("iframe");
-    if (existingIframe) existingIframe.remove();
-    container.dataset.mounted = "false";
-    slot.classList.remove("is-loaded");
-    slot.classList.add("is-timeout");
-    const skeleton = slot.querySelector(".embed-skeleton");
-    if (skeleton) {
-      skeleton.innerHTML = `
-        <p class="embed-fallback-msg">Mídias externas (Instagram) estão desativadas nas suas preferências de cookies.</p>
-        <div class="embed-fallback-actions">
-          <button type="button" class="btn-quiet" data-allow-media>Permitir e carregar post</button>
-          <a class="btn-quiet" href="${originalUrl}" target="_blank" rel="noopener noreferrer">Abrir no Instagram →</a>
-        </div>
-      `;
-      skeleton.querySelector("[data-allow-media]")?.addEventListener("click", () => {
-        cookieConsent.acceptMedia();
-      });
-    }
-  };
-
-  const mountEmbed = (container, forceReload = false) => {
-    if (!hasExternalMediaConsent()) {
-      renderBlockedByConsent(container);
-      return;
-    }
-    if (container.dataset.mounted === "true" && !forceReload) return;
-    container.dataset.mounted = "true";
-    const src = container.dataset.embedSrc;
-    const originalUrl = container.dataset.originalUrl || src;
-    const slot = container.querySelector("[data-instagram-slot]");
-    if (!src || !slot) return;
-
-    slot.classList.remove("is-loaded", "is-timeout");
-    const existingIframe = slot.querySelector("iframe");
-    if (existingIframe) existingIframe.remove();
-
-    const skeleton = slot.querySelector(".embed-skeleton");
-    if (skeleton) {
-      skeleton.innerHTML =
-        '<span class="embed-spinner" aria-hidden="true"></span><span>Carregando publicação do Instagram…</span>';
-    }
-
-    const iframe = document.createElement("iframe");
-    iframe.src = src;
-    iframe.title = "Publicação do Instagram da equipe Reborn";
-    iframe.allowFullscreen = true;
-    iframe.setAttribute("allowtransparency", "true");
-    iframe.setAttribute("scrolling", "no");
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-
-    let done = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      window.clearTimeout(timer);
-      slot.classList.remove("is-timeout");
-      slot.classList.add("is-loaded");
-    };
-
-    const timer = window.setTimeout(() => {
-      if (done) return;
-      slot.classList.add("is-timeout");
-      if (skeleton) {
-        skeleton.innerHTML = `
-          <p class="embed-fallback-msg">Seu navegador ou bloqueador impediu a prévia incorporada do Instagram.</p>
-          <div class="embed-fallback-actions">
-            <a class="btn-quiet" href="${originalUrl}" target="_blank" rel="noopener noreferrer">Ver publicação no Instagram →</a>
-            <button type="button" class="btn-quiet" data-retry-instagram>Tentar novamente</button>
-          </div>
-        `;
-        skeleton.querySelector("[data-retry-instagram]")?.addEventListener("click", () => {
-          mountEmbed(container, true);
-        });
-      }
-    }, 6500);
-
-    iframe.addEventListener("load", finish);
-    iframe.addEventListener("error", () => {
-      window.clearTimeout(timer);
-      slot.classList.add("is-timeout");
-    });
-
-    slot.appendChild(iframe);
-  };
-
-  window.addEventListener("reborn:consent-change", (e) => {
-    const allowed = Boolean(e?.detail?.media);
-    embeds.forEach((el) => {
-      if (allowed) mountEmbed(el, true);
-      else renderBlockedByConsent(el);
-    });
-  });
-
-  if (!hasExternalMediaConsent()) {
-    embeds.forEach(renderBlockedByConsent);
-    return;
-  }
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            mountEmbed(entry.target);
-            obs.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: "1200px 0px 1200px 0px", threshold: 0 }
-    );
-    embeds.forEach((el) => observer.observe(el));
-  } else {
-    embeds.forEach((el) => mountEmbed(el));
-  }
-}
-
-// 4. YouTube Lite Embed (carrega player só ao clicar)
+// 3. YouTube Lite Embed (carrega player só ao clicar)
 function initYouTubeEmbeds() {
   const facades = [...document.querySelectorAll("[data-youtube-embed]")];
   facades.forEach((box) => {
@@ -467,7 +342,6 @@ function initLightbox() {
 
 initBlogCatalog();
 initReadingExperience();
-initInstagramEmbeds();
 initYouTubeEmbeds();
 initCopyActions();
 initLightbox();

@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://reborniema.vercel.app";
-const ASSET_VER = "63";
+const ASSET_VER = "68";
 
 const PILLARS = {
   noticias: { label: "Notícias & Bastidores", short: "Notícias" },
@@ -138,15 +138,19 @@ function sanityResponsiveAttrs(url, widths = [480, 800, 1200], sizes = "(max-wid
 function parseInstagramUrl(rawUrl) {
   const clean = safeUrl(rawUrl, { allowRelative: false });
   if (!clean) return null;
-  const match = clean.match(/instagram\.com\/(?:[^/]+\/)?(p|reel|tv)\/([A-Za-z0-9_-]+)/i);
+  const match = clean.match(/instagram\.com\/(?:([A-Za-z0-9._]+)\/)?(p|reel|tv)\/([A-Za-z0-9_-]+)/i);
   if (!match) return null;
-  const kind = match[1].toLowerCase();
-  const code = match[2];
+  const rawHandle = match[1] && !["p", "reel", "tv"].includes(match[1].toLowerCase()) ? match[1] : "reborn.iemaslz";
+  const kind = match[2].toLowerCase();
+  const code = match[3];
+  const localThumbFile = path.join(ROOT, "assets", "images", "instagram", `${code}.webp`);
+  const localThumbUrl = fs.existsSync(localThumbFile) ? `/assets/images/instagram/${code}.webp` : null;
   return {
+    handle: rawHandle,
     kind,
     code,
     canonicalUrl: `https://www.instagram.com/${kind}/${code}/`,
-    embedUrl: `https://www.instagram.com/${kind}/${code}/embed/captioned/`,
+    localThumbUrl,
     isReel: kind === "reel",
   };
 }
@@ -428,25 +432,46 @@ function renderPortableText(blocks = []) {
     if (block._type === "instagramEmbed") {
       const parsed = parseInstagramUrl(block.url);
       if (parsed) {
-        const captionHtml = block.caption ? `<p class="embed-caption">${escapeHtml(block.caption)}</p>` : "";
+        const typeLabel = parsed.isReel ? "Reel" : "Publicação";
+        const ctaLabel = parsed.isReel ? "Assistir Reel no Instagram" : "Ver publicação no Instagram";
+        const captionText = block.caption || `${typeLabel} oficial de @${parsed.handle} no Instagram.`;
+        const mediaHtml = parsed.localThumbUrl
+          ? `
+            <a class="instagram-card-media" href="${escapeHtml(parsed.canonicalUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(ctaLabel)} (abre em nova aba)">
+              <img src="${escapeHtml(parsed.localThumbUrl)}" alt="${escapeHtml(captionText)}" loading="lazy" decoding="async">
+              <span class="instagram-card-overlay" aria-hidden="true">
+                <span class="instagram-card-play">
+                  ${
+                    parsed.isReel
+                      ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>'
+                      : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
+                  }
+                  <span>${escapeHtml(ctaLabel)}</span>
+                </span>
+              </span>
+            </a>
+          `
+          : `
+            <div class="instagram-card-fallback">
+              <p>${escapeHtml(captionText)}</p>
+              <a class="btn-quiet" href="${escapeHtml(parsed.canonicalUrl)}" target="_blank" rel="noopener noreferrer">
+                ${escapeHtml(ctaLabel)} →<span class="sr-only"> (abre em nova aba)</span>
+              </a>
+            </div>
+          `;
         out.push(`
-          <figure class="prose-embed prose-embed-instagram${parsed.isReel ? " is-reel" : ""}" data-instagram-embed data-embed-src="${escapeHtml(parsed.embedUrl)}" data-original-url="${escapeHtml(parsed.canonicalUrl)}">
+          <figure class="prose-embed prose-embed-instagram${parsed.isReel ? " is-reel" : ""}">
             <div class="embed-bar">
               <span class="embed-badge">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-                <span>Instagram · ${parsed.isReel ? "Reel" : "Publicação"}</span>
+                <span>@${escapeHtml(parsed.handle)} · ${typeLabel}</span>
               </span>
               <a class="embed-external-link" href="${escapeHtml(parsed.canonicalUrl)}" target="_blank" rel="noopener noreferrer">
-                Abrir no Instagram<span class="sr-only"> (abre em nova aba)</span>
+                Abrir no Instagram ↗<span class="sr-only"> (abre em nova aba)</span>
               </a>
             </div>
-            <div class="instagram-embed-slot" data-instagram-slot>
-              <div class="embed-skeleton" aria-live="polite">
-                <span class="embed-spinner" aria-hidden="true"></span>
-                <span>Carregando publicação do Instagram…</span>
-              </div>
-            </div>
-            ${captionHtml}
+            ${mediaHtml}
+            ${block.caption ? `<figcaption class="embed-caption">${escapeHtml(block.caption)}</figcaption>` : ""}
           </figure>
         `);
       }
@@ -651,11 +676,9 @@ function renderHomePreviewHtml(posts) {
   `.trim();
 }
 
-function renderSharedHead({ title, description, canonical, ogType = "website", ogImage, jsonLd, hasInstagram = false }) {
+function renderSharedHead({ title, description, canonical, ogType = "website", ogImage, jsonLd }) {
   const resolvedOgImage = ogImage.startsWith("http") ? ogImage : `${SITE_URL}${ogImage}`;
-  const igPreconnect = hasInstagram
-    ? `\n  <link rel="preconnect" href="https://www.instagram.com">\n  <link rel="dns-prefetch" href="https://static.cdninstagram.com">`
-    : "";
+  const igPreconnect = "";
   return `<!doctype html>
 <html lang="pt-BR" class="no-js" data-theme="dark">
 <head>
