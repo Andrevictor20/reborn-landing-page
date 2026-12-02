@@ -230,7 +230,7 @@ async function fetchSanityPosts() {
     }
   }`;
 
-  const endpoint = `https://${encodeURIComponent(projectId)}.apicdn.sanity.io/v${encodeURIComponent(apiVersion)}/data/query/${encodeURIComponent(dataset)}?query=${encodeURIComponent(groq)}`;
+  const endpoint = `https://${encodeURIComponent(projectId)}.api.sanity.io/v${encodeURIComponent(apiVersion)}/data/query/${encodeURIComponent(dataset)}?query=${encodeURIComponent(groq)}`;
   const headers = { Accept: "application/json" };
   if (token) headers.Authorization = `Bearer ${token}`;
 
