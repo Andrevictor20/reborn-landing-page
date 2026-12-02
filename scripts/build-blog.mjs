@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://reborniema.vercel.app";
-const ASSET_VER = "62";
+const ASSET_VER = "63";
 
 const PILLARS = {
   noticias: { label: "Notícias & Bastidores", short: "Notícias" },
@@ -819,6 +819,7 @@ function renderSharedFooter() {
         </div>
         <div class="footer-bar-right">
           <span class="footer-coords">02°31'S 44°18'W, São Luís</span>
+          <button type="button" class="footer-cookie-trigger" data-open-cookie-settings>Cookies</button>
           <a class="inline-link footer-top" href="#topo">Voltar ao topo</a>
         </div>
       </div>

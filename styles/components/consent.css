@@ -1,0 +1,119 @@
+/* ---------- Banner de Cookies & Privacidade (LGPD) ---------- */
+.cookie-banner {
+  position: fixed;
+  left: clamp(12px, 2vw, 24px);
+  right: clamp(12px, 2vw, 24px);
+  bottom: clamp(12px, 2vw, 24px);
+  z-index: 95;
+  max-width: 920px;
+  margin-inline: auto;
+  padding: 18px 22px;
+  border-radius: var(--reb-radius-md);
+  background: var(--reb-veil-strong);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid var(--reb-hairline-strong);
+  box-shadow: var(--reb-shadow-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  animation: cookieSlideUp 320ms var(--reb-ease-expo);
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+@keyframes cookieSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cookie-banner-copy {
+  flex: 1 1 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cookie-banner-eyebrow {
+  font-family: var(--reb-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--reb-ink-3);
+}
+
+.cookie-banner-copy p {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--reb-ink-2);
+}
+
+.cookie-banner-copy strong {
+  color: var(--reb-ink);
+  font-weight: var(--reb-weight-semibold);
+}
+
+.cookie-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cookie-btn-accept {
+  height: 42px;
+  padding: 0 20px;
+  font-size: 0.875rem;
+  border: 0;
+  cursor: pointer;
+}
+
+.cookie-btn-essential {
+  height: 42px;
+  padding: 0 16px;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.footer-cookie-trigger {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-family: var(--reb-font-text);
+  font-size: var(--reb-text-sm);
+  font-weight: var(--reb-weight-medium);
+  color: var(--reb-ink-2);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color var(--reb-dur-1) var(--reb-ease);
+}
+
+.footer-cookie-trigger:hover {
+  color: var(--reb-action);
+}
+
+@media (max-width: 767px) {
+  .cookie-banner {
+    padding: 16px;
+    gap: 14px;
+  }
+  .cookie-banner-actions {
+    width: 100%;
+  }
+  .cookie-btn-accept,
+  .cookie-btn-essential {
+    flex: 1 1 auto;
+  }
+}

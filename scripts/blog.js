@@ -4,12 +4,14 @@ import { initTheme } from "./core/theme.js";
 import { initNavigation } from "./components/navigation.js";
 import { initSpotlight } from "./components/spotlight.js";
 import { initScrollChoreography } from "./components/scroll-choreography.js";
+import { initCookieConsent, hasExternalMediaConsent } from "./components/consent.js";
 
 initMotionClass();
 initTheme();
 initNavigation();
 initSpotlight();
 initScrollChoreography();
+const cookieConsent = initCookieConsent();
 
 function normalizeText(value = "") {
   return String(value)
@@ -228,12 +230,40 @@ function initReadingExperience() {
   }
 }
 
-// 3. Embeds do Instagram com pré-carregamento antecipado + fallback anti-bloqueio
+// 3. Embeds do Instagram com pré-carregamento antecipado + respeito à LGPD + fallback anti-bloqueio
 function initInstagramEmbeds() {
   const embeds = [...document.querySelectorAll("[data-instagram-embed]")];
   if (!embeds.length) return;
 
+  const renderBlockedByConsent = (container) => {
+    const slot = container.querySelector("[data-instagram-slot]");
+    const originalUrl = container.dataset.originalUrl || container.dataset.embedSrc || "";
+    if (!slot) return;
+    const existingIframe = slot.querySelector("iframe");
+    if (existingIframe) existingIframe.remove();
+    container.dataset.mounted = "false";
+    slot.classList.remove("is-loaded");
+    slot.classList.add("is-timeout");
+    const skeleton = slot.querySelector(".embed-skeleton");
+    if (skeleton) {
+      skeleton.innerHTML = `
+        <p class="embed-fallback-msg">Mídias externas (Instagram) estão desativadas nas suas preferências de cookies.</p>
+        <div class="embed-fallback-actions">
+          <button type="button" class="btn-quiet" data-allow-media>Permitir e carregar post</button>
+          <a class="btn-quiet" href="${originalUrl}" target="_blank" rel="noopener noreferrer">Abrir no Instagram →</a>
+        </div>
+      `;
+      skeleton.querySelector("[data-allow-media]")?.addEventListener("click", () => {
+        cookieConsent.acceptMedia();
+      });
+    }
+  };
+
   const mountEmbed = (container, forceReload = false) => {
+    if (!hasExternalMediaConsent()) {
+      renderBlockedByConsent(container);
+      return;
+    }
     if (container.dataset.mounted === "true" && !forceReload) return;
     container.dataset.mounted = "true";
     const src = container.dataset.embedSrc;
@@ -293,6 +323,19 @@ function initInstagramEmbeds() {
 
     slot.appendChild(iframe);
   };
+
+  window.addEventListener("reborn:consent-change", (e) => {
+    const allowed = Boolean(e?.detail?.media);
+    embeds.forEach((el) => {
+      if (allowed) mountEmbed(el, true);
+      else renderBlockedByConsent(el);
+    });
+  });
+
+  if (!hasExternalMediaConsent()) {
+    embeds.forEach(renderBlockedByConsent);
+    return;
+  }
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
