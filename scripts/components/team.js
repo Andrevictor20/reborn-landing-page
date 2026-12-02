@@ -1,168 +1,101 @@
-// Equipe — Índice editorial (desktop) + Grade 2-col com Bottom Sheet nativo (mobile)
-import { finePointerQuery, isReducedMotion } from "../core/env.js";
-import { attachSwipe, centerHorizontalItem } from "../core/dom.js";
-import { TEAM_ROSTER } from "../data/team-roster.js";
+// Equipe — Slanted Horizontal Expanding Accordion (desktop) + Carrossel inclinado com swipe (mobile)
+import { finePointerQuery } from "../core/env.js";
+import { centerHorizontalItem } from "../core/dom.js";
 
 export function initTeam() {
-  const teamDirectory = document.getElementById("team-directory");
-  const teamRows = [...document.querySelectorAll(".team-row[data-member]")];
+  const viewport = document.getElementById("team-blades-viewport");
+  const blades = [...document.querySelectorAll(".team-blade[data-member]")];
   const filterPills = [...document.querySelectorAll(".team-filter-pill")];
-  const teamDirBtns = [...document.querySelectorAll("[data-team-dir]")];
-  const teamMobileStatus = document.getElementById("team-mobile-status");
-  const teamSheet = document.getElementById("team-preview-sheet");
-  const teamSheetBackdrop = document.getElementById("team-sheet-backdrop");
-  const teamSheetClose = document.getElementById("team-sheet-close");
-  const previewCard = document.getElementById("team-preview-card");
-  const previewNum = document.getElementById("team-preview-num");
-  const previewArea = document.getElementById("team-preview-area");
-  const previewAvatar = document.getElementById("team-preview-avatar");
-  const previewName = document.getElementById("team-preview-name");
-  const previewRole = document.getElementById("team-preview-role");
-  const previewQuote = document.getElementById("team-preview-quote");
-  const previewChips = document.getElementById("team-preview-chips");
+  const dirBtns = [...document.querySelectorAll("[data-team-dir]")];
+  const statusEl = document.getElementById("team-blades-status");
 
-  if (!teamDirectory || teamRows.length !== TEAM_ROSTER.length) return;
+  if (!viewport || !blades.length) return;
 
-  let activeMemberIdx = 0;
-  let swapTimer = 0;
-  let sheetOpen = false;
-  const teamSheetHome = teamSheet ? teamSheet.parentElement : null;
+  let activeIdx = 0;
+  let lastScrollAt = 0;
 
-  const closeTeamSheet = () => {
-    if (!sheetOpen || !teamSheet) return;
-    sheetOpen = false;
-    teamSheet.classList.remove("is-open");
-    document.body.style.overflow = "";
-  };
+  window.addEventListener("scroll", () => { lastScrollAt = performance.now(); }, { passive: true });
 
-  // Portal: move o Bottom Sheet para <body> em mobile (<1024px) para evitar aprisionamento por stacking contexts
-  const syncTeamSheetPortal = () => {
-    if (!teamSheet || !teamSheetHome) return;
-    if (window.innerWidth < 1024) {
-      if (teamSheet.parentElement !== document.body) {
-        document.body.appendChild(teamSheet);
-      }
-    } else {
-      if (sheetOpen) closeTeamSheet();
-      if (teamSheet.parentElement !== teamSheetHome) {
-        teamSheetHome.appendChild(teamSheet);
-      }
+  const getVisibleBlades = () => blades.filter((b) => !b.classList.contains("is-filtered-out"));
+
+  const updateStatus = () => {
+    const visible = getVisibleBlades();
+    const pos = Math.max(0, visible.findIndex((b) => Number(b.dataset.member) === activeIdx));
+    if (statusEl) {
+      statusEl.textContent = `${String(pos + 1).padStart(2, "0")} / ${String(visible.length || blades.length).padStart(2, "0")}`;
     }
   };
 
-  const getVisibleMemberIndices = () =>
-    teamRows
-      .filter((row) => !row.classList.contains("is-filtered-out"))
-      .map((row) => Number(row.dataset.member));
-
-  const openTeamSheet = () => {
-    if (!teamSheet || window.innerWidth >= 1024) return;
-    syncTeamSheetPortal();
-    sheetOpen = true;
-    teamSheet.classList.add("is-open");
-    document.body.style.overflow = "hidden";
-  };
-
-  const renderPreview = (idx, animate = true) => {
-    const person = TEAM_ROSTER[idx];
-    if (!person) return;
-
-    const visibleList = getVisibleMemberIndices();
-    const posInVisible = Math.max(0, visibleList.indexOf(idx));
-    const totalVisible = visibleList.length || TEAM_ROSTER.length;
-
-    const apply = () => {
-      if (previewCard) previewCard.style.setProperty("--card-accent", person.accent);
-      if (previewNum) previewNum.textContent = `${String(idx + 1).padStart(2, "0")} / ${TEAM_ROSTER.length}`;
-      if (teamMobileStatus) {
-        teamMobileStatus.textContent = `${String(posInVisible + 1).padStart(2, "0")} / ${String(totalVisible).padStart(2, "0")}`;
+  const selectBlade = (idx, { scrollIntoView = false } = {}) => {
+    activeIdx = idx;
+    blades.forEach((blade) => {
+      const match = Number(blade.dataset.member) === idx;
+      blade.classList.toggle("is-active", match);
+      blade.setAttribute("aria-pressed", String(match));
+      if (match && scrollIntoView && window.innerWidth < 1024) {
+        blade.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }
-      if (previewArea) previewArea.textContent = person.areaLabel;
-      if (previewAvatar) previewAvatar.textContent = person.initials;
-      if (previewName) previewName.textContent = person.name;
-      if (previewRole) previewRole.textContent = person.role;
-      if (previewQuote) previewQuote.textContent = person.quote;
-      if (previewChips) {
-        const nodes = person.chips.map((label) => {
-          const li = document.createElement("li");
-          li.textContent = label;
-          return li;
-        });
-        previewChips.replaceChildren(...nodes);
-      }
-    };
-
-    if (!animate || isReducedMotion() || !previewCard) {
-      apply();
-      return;
-    }
-
-    if (swapTimer) window.clearTimeout(swapTimer);
-    previewCard.classList.add("is-swapping");
-    swapTimer = window.setTimeout(() => {
-      apply();
-      previewCard.classList.remove("is-swapping");
-    }, 115);
-  };
-
-  const selectMemberRow = (idx, { animate = true, openSheet = false } = {}) => {
-    const changed = idx !== activeMemberIdx;
-    activeMemberIdx = idx;
-    teamRows.forEach((row) => {
-      const isMatch = Number(row.dataset.member) === idx;
-      row.classList.toggle("is-active", isMatch);
-      row.setAttribute("aria-current", isMatch ? "true" : "false");
     });
-    if (changed || !animate) renderPreview(idx, animate);
-    if (openSheet && window.innerWidth < 1024) openTeamSheet();
+    updateStatus();
   };
 
-  const stepMemberBy = (delta) => {
-    const visibleList = getVisibleMemberIndices();
-    if (!visibleList.length) return;
-    const pos = visibleList.indexOf(activeMemberIdx);
-    const nextPos = (pos + delta + visibleList.length) % visibleList.length;
-    selectMemberRow(visibleList[nextPos], { animate: true, openSheet: false });
+  const stepBy = (delta) => {
+    const visible = getVisibleBlades();
+    if (!visible.length) return;
+    const pos = visible.findIndex((b) => Number(b.dataset.member) === activeIdx);
+    const nextPos = (pos + delta + visible.length) % visible.length;
+    selectBlade(Number(visible[nextPos].dataset.member), { scrollIntoView: true });
   };
 
-  teamRows.forEach((row, i) => {
-    row.style.setProperty("--row-i", String(i));
-    const idx = Number(row.dataset.member);
-    row.addEventListener("click", () => selectMemberRow(idx, { animate: true, openSheet: true }));
-    row.addEventListener("focusin", () => {
-      if (window.innerWidth >= 1024) selectMemberRow(idx, { animate: true });
+  blades.forEach((blade) => {
+    const idx = Number(blade.dataset.member);
+    blade.addEventListener("click", () => selectBlade(idx, { scrollIntoView: true }));
+    blade.addEventListener("focusin", () => {
+      if (window.innerWidth >= 1024) selectBlade(idx);
     });
     if (finePointerQuery.matches) {
-      row.addEventListener("pointerenter", () => selectMemberRow(idx, { animate: true }));
+      blade.addEventListener("pointermove", (e) => {
+        if (window.innerWidth < 1024 || activeIdx === idx) return;
+        if (Math.abs(e.movementX) + Math.abs(e.movementY) < 2) return;
+        if (performance.now() - lastScrollAt < 250) return;
+        selectBlade(idx);
+      });
     }
+    blade.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepBy(1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepBy(-1);
+      }
+    });
   });
 
-  teamDirBtns.forEach((btn) => {
-    btn.addEventListener("click", () => stepMemberBy(Number(btn.dataset.teamDir) || 1));
+  dirBtns.forEach((btn) => {
+    btn.addEventListener("click", () => stepBy(Number(btn.dataset.teamDir) || 1));
   });
 
-  if (teamSheetBackdrop) teamSheetBackdrop.addEventListener("click", closeTeamSheet);
-  if (teamSheetClose) teamSheetClose.addEventListener("click", closeTeamSheet);
-
-  document.addEventListener("keydown", (e) => {
-    if (!sheetOpen) return;
-    if (e.key === "Escape") {
-      e.preventDefault();
-      closeTeamSheet();
-    } else if (e.key === "ArrowRight") {
-      stepMemberBy(1);
-    } else if (e.key === "ArrowLeft") {
-      stepMemberBy(-1);
-    }
-  });
-
-  window.addEventListener("resize", syncTeamSheetPortal, { passive: true });
-  syncTeamSheetPortal();
-
-  attachSwipe(previewCard, {
-    onNext: () => stepMemberBy(1),
-    onPrev: () => stepMemberBy(-1),
-  });
+  // Mobile: atualiza o card ativo/contador conforme o usuário arrasta para o lado
+  if ("IntersectionObserver" in window) {
+    const swipeObserver = new IntersectionObserver(
+      (entries) => {
+        if (window.innerWidth >= 1024) return;
+        let best = null;
+        for (const entry of entries) {
+          if (entry.isIntersecting && (!best || entry.intersectionRatio > best.intersectionRatio)) {
+            best = entry;
+          }
+        }
+        if (best) {
+          const idx = Number(best.target.dataset.member);
+          if (idx !== activeIdx) selectBlade(idx, { scrollIntoView: false });
+        }
+      },
+      { root: viewport, threshold: 0.6 }
+    );
+    blades.forEach((b) => swipeObserver.observe(b));
+  }
 
   filterPills.forEach((pill) => {
     pill.addEventListener("click", () => {
@@ -178,23 +111,26 @@ export function initTeam() {
 
       let firstVisibleIdx = -1;
       let activeStillVisible = false;
-      teamRows.forEach((row) => {
-        const match = area === "all" || row.dataset.area === area;
-        row.classList.toggle("is-filtered-out", !match);
-        const idx = Number(row.dataset.member);
+      blades.forEach((blade) => {
+        const match = area === "all" || blade.dataset.area === area;
+        blade.classList.toggle("is-filtered-out", !match);
+        const idx = Number(blade.dataset.member);
         if (match) {
           if (firstVisibleIdx === -1) firstVisibleIdx = idx;
-          if (idx === activeMemberIdx) activeStillVisible = true;
+          if (idx === activeIdx) activeStillVisible = true;
         }
       });
 
       if (!activeStillVisible && firstVisibleIdx !== -1) {
-        selectMemberRow(firstVisibleIdx, { animate: true });
+        selectBlade(firstVisibleIdx, { scrollIntoView: true });
       } else {
-        renderPreview(activeMemberIdx, false);
+        updateStatus();
+      }
+      if (window.innerWidth < 1024) {
+        viewport.scrollTo({ left: 0, behavior: "smooth" });
       }
     });
   });
 
-  renderPreview(0, false);
+  selectBlade(0);
 }

@@ -31,7 +31,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-sans-latin.woff2" crossorigin>
   <script src="scripts/core/boot.js?v=70"></script>
-  <link rel="stylesheet" href="styles/bundle.min.css?v=70">
+  <link rel="stylesheet" href="styles/bundle.min.css?v=71">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -499,150 +499,338 @@
           <button type="button" class="team-filter-pill" data-team-filter="gestao" role="tab" aria-selected="false">Gestão <span class="pill-count">02</span></button>
         </div>
 
-        <!-- Desktop: índice editorial + palco sticky · Mobile: grade compacta 2-col + Bottom Sheet nativo -->
-        <div class="team-directory" id="team-directory" data-reveal="up">
-          <div class="team-index" role="group" aria-label="Integrantes e orientadores da equipe Reborn">
-            <button type="button" class="team-row is-active is-mentor" data-member="0" data-area="orientacao" style="--row-accent: var(--reb-material-amber);">
-              <span class="team-row-badge" aria-hidden="true">WA</span>
-              <span class="team-row-idx">01</span>
-              <span class="team-row-name">Prof. Wanderson Aguiar</span>
-              <span class="team-row-role">Professor Orientador, Destaque FIRA 2026</span>
-              <span class="team-row-tag">Orientação</span>
-            </button>
+        <!-- Desktop: Slanted Horizontal Expanding Accordion · Mobile: Carrossel inclinado com swipe -->
+        <div class="team-blades-stage" id="team-blades-stage" data-reveal="up">
+          <div class="team-blades-viewport" id="team-blades-viewport">
+            <div class="team-blades-track" role="group" aria-label="Integrantes e orientadores da equipe Reborn">
+              <button type="button" class="team-blade is-active" data-member="0" data-area="orientacao" style="--blade-accent: var(--reb-material-amber);" aria-pressed="true">
+                <span class="team-blade-bg" aria-hidden="true"></span>
+                <span class="team-blade-inner">
+                  <span class="team-blade-spine" aria-hidden="true">
+                    <span class="team-blade-idx">01</span>
+                    <span class="team-blade-vertical-name">Prof. Wanderson Aguiar</span>
+                    <span class="team-blade-monogram-sm">WA</span>
+                  </span>
+                  <span class="team-blade-content">
+                    <span class="team-blade-top">
+                      <span class="team-blade-counter">01 / 12</span>
+                      <span class="team-blade-area">Orientação</span>
+                    </span>
+                    <span class="team-blade-identity">
+                      <span class="team-blade-avatar" aria-hidden="true">WA</span>
+                      <span class="team-blade-headings">
+                        <span class="team-blade-name">Prof. Wanderson Aguiar</span>
+                        <span class="team-blade-role">Professor Orientador, Destaque FIRA Brasil 2026</span>
+                      </span>
+                    </span>
+                    <span class="team-blade-quote">“Reconhecido como Professor Destaque do FIRA Brasil 2026, conduz a formação técnica, a pesquisa aplicada e a cultura de bancada da equipe.”</span>
+                    <span class="team-blade-chips"><span>Orientação Acadêmica</span><span>Robótica Competitiva</span><span>FIRA Brasil 2026</span></span>
+                  </span>
+                </span>
+              </button>
 
-            <button type="button" class="team-row is-mentor" data-member="1" data-area="orientacao" style="--row-accent: var(--reb-action);">
-              <span class="team-row-badge" aria-hidden="true">JN</span>
-              <span class="team-row-idx">02</span>
-              <span class="team-row-name">Coach José Nascimento</span>
-              <span class="team-row-role">Coach Técnico, MRC Brasil 2026</span>
-              <span class="team-row-tag">Orientação</span>
-            </button>
+              <button type="button" class="team-blade" data-member="1" data-area="orientacao" style="--blade-accent: var(--reb-action);" aria-pressed="false">
+                <span class="team-blade-bg" aria-hidden="true"></span>
+                <span class="team-blade-inner">
+                  <span class="team-blade-spine" aria-hidden="true">
+                    <span class="team-blade-idx">02</span>
+                    <span class="team-blade-vertical-name">Coach José Nascimento</span>
+                    <span class="team-blade-monogram-sm">JN</span>
+                  </span>
+                  <span class="team-blade-content">
+                    <span class="team-blade-top">
+                      <span class="team-blade-counter">02 / 12</span>
+                      <span class="team-blade-area">Orientação</span>
+                    </span>
+                    <span class="team-blade-identity">
+                      <span class="team-blade-avatar" aria-hidden="true">JN</span>
+                      <span class="team-blade-headings">
+                        <span class="team-blade-name">Coach José Nascimento</span>
+                        <span class="team-blade-role">Coach Técnico, Delegação MRC Brasil 2026</span>
+                      </span>
+                    </span>
+                    <span class="team-blade-quote">“Acompanha estratégia de arena, preparação de pista e tomada de decisão rápida em competições regionais e nacionais.”</span>
+                    <span class="team-blade-chips"><span>Estratégia de Arena</span><span>Mentoria de Pista</span><span>MRC Brasil 2026</span></span>
+                  </span>
+                </span>
+              </button>
 
-            <button type="button" class="team-row" data-member="2" data-area="software" style="--row-accent: var(--reb-action);">
-              <span class="team-row-badge" aria-hidden="true">LA</span>
-              <span class="team-row-idx">03</span>
-              <span class="team-row-name">Lucas Andrade</span>
-              <span class="team-row-role">Visão Computacional &amp; Navegação</span>
-              <span class="team-row-tag">Software &amp; IA</span>
-            </button>
+              <button type="button" class="team-blade" data-member="2" data-area="software" style="--blade-accent: var(--reb-action);" aria-pressed="false">
+                <span class="team-blade-bg" aria-hidden="true"></span>
+                <span class="team-blade-inner">
+                  <span class="team-blade-spine" aria-hidden="true">
+                    <span class="team-blade-idx">03</span>
+                    <span class="team-blade-vertical-name">Lucas Andrade</span>
+                    <span class="team-blade-monogram-sm">LA</span>
+                  </span>
+                  <span class="team-blade-content">
+                    <span class="team-blade-top">
+                      <span class="team-blade-counter">03 / 12</span>
+                      <span class="team-blade-area">Software &amp; IA</span>
+                    </span>
+                    <span class="team-blade-identity">
+                      <span class="team-blade-avatar" aria-hidden="true">LA</span>
+                      <span class="team-blade-headings">
+                        <span class="team-blade-name">Lucas Andrade</span>
+                        <span class="team-blade-role">Visão Computacional &amp; Navegação Autônoma</span>
+                      </span>
+                    </span>
+                    <span class="team-blade-quote">“Calibramos pipelines de visão em tempo real e controle PID para precisão milimétrica nas curvas do FIRA.”</span>
+                    <span class="team-blade-chips"><span>OpenCV &amp; Python</span><span>Controle PID</span><span>Telemetria</span></span>
+                  </span>
+                </span>
+              </button>
 
-            <button type="button" class="team-row" data-member="3" data-area="mecanica" style="--row-accent: var(--reb-material-amber);">
-              <span class="team-row-badge" aria-hidden="true">MV</span>
-              <span class="team-row-idx">04</span>
-              <span class="team-row-name">Marina Vasconcelos</span>
-              <span class="team-row-role">Chassi Modular &amp; CAD</span>
-              <span class="team-row-tag">Mecânica</span>
-            </button>
+              <button type="button" class="team-blade" data-member="3" data-area="mecanica" style="--blade-accent: var(--reb-material-amber);" aria-pressed="false">
+                <span class="team-blade-bg" aria-hidden="true"></span>
+                <span class="team-blade-inner">
+                  <span class="team-blade-spine" aria-hidden="true">
+                    <span class="team-blade-idx">04</span>
+                    <span class="team-blade-vertical-name">Marina Vasconcelos</span>
+                    <span class="team-blade-monogram-sm">MV</span>
+                  </span>
+                  <span class="team-blade-content">
+                    <span class="team-blade-top">
+                      <span class="team-blade-counter">04 / 12</span>
+                      <span class="team-blade-area">Mecânica</span>
+                    </span>
+                    <span class="team-blade-identity">
+                      <span class="team-blade-avatar" aria-hidden="true">MV</span>
+                      <span class="team-blade-headings">
+                        <span class="team-blade-name">Marina Vasconcelos</span>
+                        <span class="team-blade-role">Chassi Modular &amp; Modelagem CAD</span>
+                      </span>
+                    </span>
+                    <span class="team-blade-quote">“Cada peça do chassi nasce no CAD unindo leveza, resistência a impacto e manutenção rápida entre baterias.”</span>
+                    <span class="team-blade-chips"><span>SolidWorks / CAD</span><span>Impressão 3D</span><span>Usinagem</span></span>
+                  </span>
+                </span>
+              </button>
 
-            <button type="button" class="team-row" data-member="4" data-area="eletronica" style="--row-accent: var(--reb-action);">
-              <span class="team-row-badge" aria-hidden="true">RM</span>
-              <span class="team-row-idx">05</span>
-              <span class="team-row-name">Rafael Mendes</span>
-              <span class="team-row-role">Sistemas Embarcados &amp; PCB</span>
-              <span class="team-row-tag">Eletrônica</span>
-            </button>
+              <button type="button" class="team-blade" data-member="4" data-area="eletronica" style="--blade-accent: var(--reb-action);" aria-pressed="false">
+                <span class="team-blade-bg" aria-hidden="true"></span>
+                <span class="team-blade-inner">
+                  <span class="team-blade-spine" aria-hidden="true">
+                    <span class="team-blade-idx">05</span>
+                    <span class="team-blade-vertical-name">Rafael Mendes</span>
+                    <span class="team-blade-monogram-sm">RM</span>
+                  </span>
+                  <span class="team-blade-content">
+                    <span class="team-blade-top">
+                      <span class="team-blade-counter">05 / 12</span>
+                      <span class="team-blade-area">Eletrônica</span>
+                    </span>
+                    <span class="team-blade-identity">
+                      <span class="team-blade-avatar" aria-hidden="true">RM</span>
+                      <span class="team-blade-headings">
+                        <span class="team-blade-name">Rafael Mendes</span>
+                        <span class="team-blade-role">Sistemas Embarcados, Sensores &amp; Potência</span>
+                      </span>
+                    </span>
+                    <span class="team-blade-quote">“Projetamos placas próprias, sensores redundantes e distribuição limpa de energia sob carga máxima.”</span>
+                    <span class="team-blade-chips"><span>PCB &amp; MCU</span><span>Baterias LiPo</span><span>Sensores</span></span>
+                  </span>
+                </span>
+              </button>
 
-            <button type="button" class="team-row" data-member="5" data-area="gestao" style="--row-accent: var(--reb-material-amber);">
-              <span class="team-row-badge" aria-hidden="true">BC</span>
-              <span class="team-row-idx">06</span>
-              <span class="team-row-name">Beatriz Costa</span>
-              <span class="team-row-role">Coordenação &amp; Logística</span>
-              <span class="team-row-tag">Gestão</span>
-            </button>
+              <button type="button" class="team-blade" data-member="5" data-area="gestao" style="--blade-accent: var(--reb-material-amber);" aria-pressed="false">
+                <span class="team-blade-bg" aria-hidden="true"></span>
+                <span class="team-blade-inner">
+                  <span class="team-blade-spine" aria-hidden="true">
+                    <span class="team-blade-idx">06</span>
+                    <span class="team-blade-vertical-name">Beatriz Costa</span>
+                    <span class="team-blade-monogram-sm">BC</span>
+                  </span>
+                  <span class="team-blade-content">
+                    <span class="team-blade-top">
+                      <span class="team-blade-counter">06 / 12</span>
+                      <span class="team-blade-area">Gestão</span>
+                    </span>
+                    <span class="team-blade-identity">
+                      <span class="team-blade-avatar" aria-hidden="true">BC</span>
+                      <span class="team-blade-headings">
+                        <span class="team-blade-name">Beatriz Costa</span>
+                        <span class="team-blade-role">Coordenação de Temporada &amp; Logística</span>
+                      </span>
+                    </span>
+                    <span class="team-blade-quote">“Organizamos cronogramas, viagens de competição e a rotina da bancada ao longo de toda a temporada.”</span>
+                    <span class="team-blade-chips"><span>Planejamento</span><span>Expedições</span><span>Cronograma</span></span>
+                  </span>
+                </span>
+              </button>
 
-            <button type="button" class="team-row" data-member="6" data-area="software" style="--row-accent: var(--reb-action);">
-              <span class="team-row-badge" aria-hidden="true">TN</span>
-              <span class="team-row-idx">07</span>
-              <span class="team-row-name">Thiago Nogueira</span>
-              <span class="team-row-role">Controle de Voo &amp; Drones</span>
-              <span class="team-row-tag">Software &amp; IA</span>
-            </button>
+              <button type="button" class="team-blade" data-member="6" data-area="software" style="--blade-accent: var(--reb-action);" aria-pressed="false">
+                <span class="team-blade-bg" aria-hidden="true"></span>
+                <span class="team-blade-inner">
+                  <span class="team-blade-spine" aria-hidden="true">
+                    <span class="team-blade-idx">07</span>
+                    <span class="team-blade-vertical-name">Thiago Nogueira</span>
+                    <span class="team-blade-monogram-sm">TN</span>
+                  </span>
+                  <span class="team-blade-content">
+                    <span class="team-blade-top">
+                      <span class="team-blade-counter">07 / 12</span>
+                      <span class="team-blade-area">Software &amp; IA</span>
+                    </span>
+                    <span class="team-blade-identity">
+                      <span class="team-blade-avatar" aria-hidden="true">TN</span>
+                      <span class="team-blade-headings">
+                        <span class="team-blade-name">Thiago Nogueira</span>
+                        <span class="team-blade-role">Controle de Voo Autônomo &amp; Drones</span>
+                      </span>
+                    </span>
+                    <span class="team-blade-quote">“Refinamos controladoras de voo, fusão IMU e rotinas de decolagem autônoma nos testes de campo.”</span>
+                    <span class="team-blade-chips"><span>Controladora de Voo</span><span>Fusão IMU</span><span>Drones</span></span>
+                  </span>
+                </span>
+              </button>
 
-            <button type="button" class="team-row" data-member="7" data-area="mecanica" style="--row-accent: var(--reb-action);">
-              <span class="team-row-badge" aria-hidden="true">CR</span>
-              <span class="team-row-idx">08</span>
-              <span class="team-row-name">Camila Rocha</span>
-              <span class="team-row-role">Tração &amp; Robótica de Resgate</span>
-              <span class="team-row-tag">Mecânica</span>
-            </button>
+              <button type="button" class="team-blade" data-member="7" data-area="mecanica" style="--blade-accent: var(--reb-action);" aria-pressed="false">
+                <span class="team-blade-bg" aria-hidden="true"></span>
+                <span class="team-blade-inner">
+                  <span class="team-blade-spine" aria-hidden="true">
+                    <span class="team-blade-idx">08</span>
+                    <span class="team-blade-vertical-name">Camila Rocha</span>
+                    <span class="team-blade-monogram-sm">CR</span>
+                  </span>
+                  <span class="team-blade-content">
+                    <span class="team-blade-top">
+                      <span class="team-blade-counter">08 / 12</span>
+                      <span class="team-blade-area">Mecânica</span>
+                    </span>
+                    <span class="team-blade-identity">
+                      <span class="team-blade-avatar" aria-hidden="true">CR</span>
+                      <span class="team-blade-headings">
+                        <span class="team-blade-name">Camila Rocha</span>
+                        <span class="team-blade-role">Tração de Alto Torque &amp; Resgate</span>
+                      </span>
+                    </span>
+                    <span class="team-blade-quote">“Projetamos robôs preparados para rampas, terreno irregular e disputas intensas na arena da OMR.”</span>
+                    <span class="team-blade-chips"><span>Tração 4x4</span><span>Resgate OMR</span><span>Prototipagem</span></span>
+                  </span>
+                </span>
+              </button>
 
-            <button type="button" class="team-row" data-member="8" data-area="eletronica" style="--row-accent: var(--reb-action);">
-              <span class="team-row-badge" aria-hidden="true">GF</span>
-              <span class="team-row-idx">09</span>
-              <span class="team-row-name">Gabriel Ferreira</span>
-              <span class="team-row-role">Sensores Ópticos &amp; Potência</span>
-              <span class="team-row-tag">Eletrônica</span>
-            </button>
+              <button type="button" class="team-blade" data-member="8" data-area="eletronica" style="--blade-accent: var(--reb-action);" aria-pressed="false">
+                <span class="team-blade-bg" aria-hidden="true"></span>
+                <span class="team-blade-inner">
+                  <span class="team-blade-spine" aria-hidden="true">
+                    <span class="team-blade-idx">09</span>
+                    <span class="team-blade-vertical-name">Gabriel Ferreira</span>
+                    <span class="team-blade-monogram-sm">GF</span>
+                  </span>
+                  <span class="team-blade-content">
+                    <span class="team-blade-top">
+                      <span class="team-blade-counter">09 / 12</span>
+                      <span class="team-blade-area">Eletrônica</span>
+                    </span>
+                    <span class="team-blade-identity">
+                      <span class="team-blade-avatar" aria-hidden="true">GF</span>
+                      <span class="team-blade-headings">
+                        <span class="team-blade-name">Gabriel Ferreira</span>
+                        <span class="team-blade-role">Sensores Ópticos, Drivers &amp; Chicote Embarcado</span>
+                      </span>
+                    </span>
+                    <span class="team-blade-quote">“Cuidamos da integridade de sinais, drivers de alto torque e diagnóstico rápido na bancada.”</span>
+                    <span class="team-blade-chips"><span>Drivers Motor</span><span>Sensores IR</span><span>Soldagem SMD</span></span>
+                  </span>
+                </span>
+              </button>
 
-            <button type="button" class="team-row" data-member="9" data-area="software" style="--row-accent: var(--reb-material-amber);">
-              <span class="team-row-badge" aria-hidden="true">SA</span>
-              <span class="team-row-idx">10</span>
-              <span class="team-row-name">Sofia Almeida</span>
-              <span class="team-row-role">Telemetria, Firmware &amp; PID</span>
-              <span class="team-row-tag">Software &amp; IA</span>
-            </button>
+              <button type="button" class="team-blade" data-member="9" data-area="software" style="--blade-accent: var(--reb-material-amber);" aria-pressed="false">
+                <span class="team-blade-bg" aria-hidden="true"></span>
+                <span class="team-blade-inner">
+                  <span class="team-blade-spine" aria-hidden="true">
+                    <span class="team-blade-idx">10</span>
+                    <span class="team-blade-vertical-name">Sofia Almeida</span>
+                    <span class="team-blade-monogram-sm">SA</span>
+                  </span>
+                  <span class="team-blade-content">
+                    <span class="team-blade-top">
+                      <span class="team-blade-counter">10 / 12</span>
+                      <span class="team-blade-area">Software &amp; IA</span>
+                    </span>
+                    <span class="team-blade-identity">
+                      <span class="team-blade-avatar" aria-hidden="true">SA</span>
+                      <span class="team-blade-headings">
+                        <span class="team-blade-name">Sofia Almeida</span>
+                        <span class="team-blade-role">Telemetria, Firmware &amp; Simulação</span>
+                      </span>
+                    </span>
+                    <span class="team-blade-quote">“Desenvolvemos dashboards de telemetria em tempo real e testes simulados antes de cada bateria.”</span>
+                    <span class="team-blade-chips"><span>C++ / Firmware</span><span>Simulação</span><span>Logs de Pista</span></span>
+                  </span>
+                </span>
+              </button>
 
-            <button type="button" class="team-row" data-member="10" data-area="mecanica" style="--row-accent: var(--reb-action);">
-              <span class="team-row-badge" aria-hidden="true">MO</span>
-              <span class="team-row-idx">11</span>
-              <span class="team-row-name">Matheus Oliveira</span>
-              <span class="team-row-role">Estrutura de Impacto &amp; Sumô</span>
-              <span class="team-row-tag">Mecânica</span>
-            </button>
+              <button type="button" class="team-blade" data-member="10" data-area="mecanica" style="--blade-accent: var(--reb-action);" aria-pressed="false">
+                <span class="team-blade-bg" aria-hidden="true"></span>
+                <span class="team-blade-inner">
+                  <span class="team-blade-spine" aria-hidden="true">
+                    <span class="team-blade-idx">11</span>
+                    <span class="team-blade-vertical-name">Matheus Oliveira</span>
+                    <span class="team-blade-monogram-sm">MO</span>
+                  </span>
+                  <span class="team-blade-content">
+                    <span class="team-blade-top">
+                      <span class="team-blade-counter">11 / 12</span>
+                      <span class="team-blade-area">Mecânica</span>
+                    </span>
+                    <span class="team-blade-identity">
+                      <span class="team-blade-avatar" aria-hidden="true">MO</span>
+                      <span class="team-blade-headings">
+                        <span class="team-blade-name">Matheus Oliveira</span>
+                        <span class="team-blade-role">Estrutura de Impacto, Lâminas &amp; Sumô</span>
+                      </span>
+                    </span>
+                    <span class="team-blade-quote">“Otimizamos centro de gravidade, geometria de rampa e materiais resistentes para a arena de Sumô.”</span>
+                    <span class="team-blade-chips"><span>Arena Sumô</span><span>Manufatura 3D</span><span>CAD Estrutural</span></span>
+                  </span>
+                </span>
+              </button>
 
-            <button type="button" class="team-row" data-member="11" data-area="gestao" style="--row-accent: var(--reb-material-amber);">
-              <span class="team-row-badge" aria-hidden="true">LR</span>
-              <span class="team-row-idx">12</span>
-              <span class="team-row-name">Larissa Ribeiro</span>
-              <span class="team-row-role">Documentação &amp; Comunicação</span>
-              <span class="team-row-tag">Gestão</span>
-            </button>
-          </div>
-
-          <!-- Palco lateral sticky (desktop) / Bottom Sheet nativo (mobile) -->
-          <aside class="team-preview-wrap" id="team-preview-sheet" aria-live="polite">
-            <div class="team-sheet-backdrop" id="team-sheet-backdrop" aria-hidden="true"></div>
-            <div class="team-preview-card magic-card" id="team-preview-card" data-spotlight style="--card-accent: var(--reb-material-amber);">
-              <div class="team-sheet-bar">
-                <span class="team-sheet-handle" aria-hidden="true"></span>
-                <button type="button" class="team-sheet-close" id="team-sheet-close" aria-label="Fechar perfil">×</button>
-              </div>
-              <div class="team-preview-photo" id="team-preview-photo">
-                <div class="team-preview-grid" aria-hidden="true"></div>
-                <span class="viewfinder-corner tl" aria-hidden="true"></span>
-                <span class="viewfinder-corner tr" aria-hidden="true"></span>
-                <span class="viewfinder-corner bl" aria-hidden="true"></span>
-                <span class="viewfinder-corner br" aria-hidden="true"></span>
-                <div class="team-preview-top">
-                  <span class="team-preview-num" id="team-preview-num">01 / 12</span>
-                  <span class="team-preview-area" id="team-preview-area">Orientação</span>
-                </div>
-                <div class="team-preview-avatar" id="team-preview-avatar" aria-hidden="true">WA</div>
-                <div class="team-preview-silhouette" aria-hidden="true"></div>
-              </div>
-
-              <div class="team-preview-body" id="team-preview-body">
-                <h3 id="team-preview-name">Prof. Wanderson Aguiar</h3>
-                <p class="team-preview-role" id="team-preview-role">Professor Orientador, Destaque FIRA Brasil 2026</p>
-                <p class="team-preview-quote" id="team-preview-quote">“Reconhecido como Professor Destaque do FIRA Brasil 2026, conduz a formação técnica, a pesquisa aplicada e a cultura de bancada da equipe.”</p>
-                <ul class="team-card-chips" id="team-preview-chips" aria-label="Especialidades">
-                  <li>Orientação Acadêmica</li>
-                  <li>Robótica Competitiva</li>
-                  <li>FIRA Brasil 2026</li>
-                </ul>
-              </div>
-
-              <div class="team-mobile-nav" aria-label="Navegar entre integrantes">
-                <button type="button" class="mobile-pager-btn" data-team-dir="-1" aria-label="Integrante anterior">
-                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M12.5 5 7.5 10l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-                <span class="mobile-pager-hint" id="team-mobile-status">01 / 12</span>
-                <button type="button" class="mobile-pager-btn" data-team-dir="1" aria-label="Próximo integrante">
-                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M7.5 5 12.5 10l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-              </div>
+              <button type="button" class="team-blade" data-member="11" data-area="gestao" style="--blade-accent: var(--reb-material-amber);" aria-pressed="false">
+                <span class="team-blade-bg" aria-hidden="true"></span>
+                <span class="team-blade-inner">
+                  <span class="team-blade-spine" aria-hidden="true">
+                    <span class="team-blade-idx">12</span>
+                    <span class="team-blade-vertical-name">Larissa Ribeiro</span>
+                    <span class="team-blade-monogram-sm">LR</span>
+                  </span>
+                  <span class="team-blade-content">
+                    <span class="team-blade-top">
+                      <span class="team-blade-counter">12 / 12</span>
+                      <span class="team-blade-area">Gestão</span>
+                    </span>
+                    <span class="team-blade-identity">
+                      <span class="team-blade-avatar" aria-hidden="true">LR</span>
+                      <span class="team-blade-headings">
+                        <span class="team-blade-name">Larissa Ribeiro</span>
+                        <span class="team-blade-role">Documentação Técnica &amp; Comunicação</span>
+                      </span>
+                    </span>
+                    <span class="team-blade-quote">“Registramos o dia a dia na bancada, portfólios de engenharia e relatórios oficiais das competições.”</span>
+                    <span class="team-blade-chips"><span>Documentação</span><span>Comunicação</span><span>Portfólio</span></span>
+                  </span>
+                </span>
+              </button>
             </div>
-          </aside>
+          </div>
+          <div class="team-blades-bar">
+            <div class="team-blades-meta">
+              <span class="team-blades-status" id="team-blades-status">01 / 12</span>
+              <span class="team-blades-hint-desktop">Passe o mouse ou clique em uma lâmina</span>
+              <span class="team-blades-hint-mobile">Arraste para o lado para explorar →</span>
+            </div>
+            <div class="team-blades-nav" aria-label="Navegar entre integrantes">
+              <button type="button" class="team-nav-btn" data-team-dir="-1" aria-label="Integrante anterior">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M12.5 5 7.5 10l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="team-nav-btn" data-team-dir="1" aria-label="Próximo integrante">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M7.5 5 12.5 10l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- 4 Frentes Técnicas — Magic Bento Strip -->
@@ -1435,6 +1623,6 @@
     </div>
   </footer>
 
-  <script type="module" src="scripts/main.js?v=70"></script>
+  <script type="module" src="scripts/main.js?v=71"></script>
 </body>
 </html>

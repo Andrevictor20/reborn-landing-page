@@ -138,7 +138,7 @@
   }
   .project-specs li { font-size: 0.75rem; padding: 4px 10px; }
 
-  /* 2. EQUIPE — Filtros 1 linha + Grade Compacta 2 Colunas + Bottom Sheet Nativo (padrão iOS / Linear) */
+  /* 2. EQUIPE — Carrossel horizontal com cards inclinados (swipe nativo no mobile) */
   .team-filter-bar {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -151,159 +151,65 @@
   .team-filter-bar::-webkit-scrollbar { display: none; }
   .team-filter-pill { flex: 0 0 auto; height: 38px; padding: 0 14px; font-size: 0.8125rem; }
 
-  .team-directory { display: block; }
-  .team-index {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    border-top: 0;
+  .team-blades-stage {
+    --blade-skew: -5.5deg;
+    --blade-unskew: 5.5deg;
   }
-  .team-row {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 14px;
-    border: 1px solid var(--reb-hairline);
-    border-radius: 10px;
-    background: var(--reb-surface);
-    text-align: left;
+  .team-blades-viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 12px 26px 16px;
+    margin-inline: -20px;
+  }
+  .team-blades-viewport::-webkit-scrollbar { display: none; }
+  .team-blades-track {
+    height: auto;
+    width: max-content;
+    gap: 14px;
+  }
+  .team-blade,
+  .team-blade.is-active {
+    flex: 0 0 min(78vw, 316px);
     min-width: 0;
+    min-height: 356px;
+    scroll-snap-align: center;
+    background: var(--reb-surface);
   }
-  .team-row.is-active,
-  .team-row.is-mentor.is-active {
-    padding-left: 14px;
-    background: color-mix(in srgb, var(--reb-action) 8%, var(--reb-surface));
-    border-color: color-mix(in srgb, var(--reb-action) 55%, var(--reb-hairline));
-    border-left-color: color-mix(in srgb, var(--reb-action) 55%, var(--reb-hairline));
+  .team-blade-spine {
+    display: none;
   }
-  .team-row-badge {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 999px;
-    background: var(--reb-instrument);
-    border: 1.5px solid color-mix(in srgb, var(--row-accent, var(--reb-action)) 68%, var(--reb-hairline));
-    font-family: var(--reb-font-display);
-    font-size: 0.9rem;
-    font-weight: var(--reb-weight-bold);
-    letter-spacing: -0.02em;
-    color: var(--reb-ink);
-  }
-  .team-row-idx,
-  .team-row-role { display: none; }
-  .team-row-name {
-    font-size: 0.925rem;
-    line-height: 1.22;
-    white-space: normal;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .team-row-tag {
-    display: inline-block;
-    font-size: 0.75rem;
-    padding: 3px 8px;
-    margin-top: auto;
-  }
-  html.motion-ready .team-directory .team-row {
+  .team-blade-content,
+  .team-blade.is-active .team-blade-content {
+    position: relative;
+    inset: auto;
+    height: 100%;
     opacity: 1;
-    transform: none;
-  }
-
-  /* Bottom Sheet Nativo da Equipe */
-  .team-preview-wrap {
-    position: fixed;
-    inset: 0;
-    z-index: 90;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    pointer-events: none;
-    visibility: hidden;
-    transition: visibility 0s linear 340ms;
-  }
-  .team-preview-wrap.is-open {
     pointer-events: auto;
-    visibility: visible;
-    transition: visibility 0s linear 0s;
+    transform: none;
+    transition: none;
+    padding: 22px 26px;
+    gap: 14px;
   }
-  .team-sheet-backdrop {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: var(--reb-backdrop);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    opacity: 0;
-    transition: opacity 280ms var(--reb-ease);
-  }
-  .team-preview-wrap.is-open .team-sheet-backdrop { opacity: 1; }
-  .team-preview-card {
-    position: relative;
-    z-index: 2;
-    width: min(520px, 100%);
-    max-height: 90svh;
-    overflow-y: auto;
-    border-radius: 22px 22px 0 0;
-    border-bottom: 0;
-    box-shadow: var(--reb-shadow-sheet);
-    transform: translate3d(0, 104%, 0);
-    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .team-preview-wrap.is-open .team-preview-card {
-    transform: translate3d(0, 0, 0);
-  }
-  .team-sheet-bar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    z-index: 3;
-    min-height: 46px;
-    padding: 14px 16px 12px;
-    background: var(--reb-surface);
-    border-bottom: 1px solid var(--reb-hairline);
-  }
-  .team-sheet-handle {
-    width: 40px;
-    height: 4px;
-    border-radius: 99px;
-    background: var(--reb-hairline-strong);
-  }
-  .team-sheet-close {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 32px;
-    height: 32px;
-    border-radius: 999px;
-    border: 1px solid var(--reb-hairline);
-    background: var(--reb-surface);
-    color: var(--reb-ink);
+  .team-blade-avatar {
+    width: 54px;
+    height: 54px;
     font-size: 1.2rem;
-    line-height: 1;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
   }
-  .team-preview-photo { height: 148px; }
-  .team-preview-avatar { width: 72px; height: 72px; font-size: 1.5rem; margin-bottom: 10px; }
-  .team-preview-silhouette { width: 156px; height: 76px; bottom: -32px; }
-  .team-preview-body { padding: 16px 18px 18px; gap: 8px; }
-  .team-preview-body h3 { font-size: 1.3rem; }
-  .team-preview-quote { font-size: 0.875rem; line-height: 1.48; }
-  .team-mobile-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 18px max(14px, env(safe-area-inset-bottom, 12px));
-    border-top: 1px solid var(--reb-hairline);
-    background: var(--reb-surface);
+  .team-blade-name {
+    font-size: 1.28rem;
+  }
+  .team-blade-quote {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .team-blades-hint-desktop {
+    display: none;
+  }
+  .team-blades-hint-mobile {
+    display: inline;
   }
 
   /* 3. TRAJETÓRIA — Linha do Tempo Vertical Compacta estilo Linear Changelog (Accordion) */
