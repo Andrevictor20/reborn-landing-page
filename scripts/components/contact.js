@@ -1,5 +1,6 @@
 // Contato — Formulário acessível via /api/contact (Resend)
 import { isEn } from "../core/env.js";
+import { trackEvent } from "../core/analytics.js";
 
 export function initContact() {
   const form = document.getElementById("contact-form");
@@ -61,6 +62,7 @@ export function initContact() {
         p.classList.toggle("is-active", active);
         p.setAttribute("aria-pressed", String(active));
       });
+      trackEvent("contact_topic_select", { topic: value });
     });
   });
 
@@ -130,15 +132,19 @@ export function initContact() {
         });
         if (topicInput) topicInput.value = "patrocinio";
         setStatus(t.success, "success");
+        trackEvent("contact_submit", { topic: payload.topic, status: "success" });
       } else if (res.status === 429) {
         setStatus(data.error || t.rateLimit, "error");
+        trackEvent("contact_submit", { topic: payload.topic, status: "rate_limited" });
       } else if (res.status === 404 || res.status === 405 || res.status === 501) {
         setStatus(t.localPreview, "error");
       } else {
         setStatus(data.error || t.genericErr, "error");
+        trackEvent("contact_submit", { topic: payload.topic, status: "error" });
       }
     } catch {
       setStatus(t.offlineErr, "error");
+      trackEvent("contact_submit", { topic: payload.topic, status: "network_error" });
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;

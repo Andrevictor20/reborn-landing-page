@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://reborniema.vercel.app/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://reborniema.vercel.app/"/>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://reborniema.vercel.app/en</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://reborniema.vercel.app/"/>
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://reborniema.vercel.app/blog</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://reborniema.vercel.app/blog"/>
@@ -29,12 +29,48 @@
   </url>
   <url>
     <loc>https://reborniema.vercel.app/en/blog</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://reborniema.vercel.app/blog"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://reborniema.vercel.app/en/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://reborniema.vercel.app/blog"/>
+  </url>
+  <url>
+    <loc>https://reborniema.vercel.app/privacidade</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://reborniema.vercel.app/privacidade"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reborniema.vercel.app/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://reborniema.vercel.app/privacidade"/>
+  </url>
+  <url>
+    <loc>https://reborniema.vercel.app/en/privacy</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://reborniema.vercel.app/privacidade"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reborniema.vercel.app/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://reborniema.vercel.app/privacidade"/>
+  </url>
+  <url>
+    <loc>https://reborniema.vercel.app/termos</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://reborniema.vercel.app/termos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reborniema.vercel.app/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://reborniema.vercel.app/termos"/>
+  </url>
+  <url>
+    <loc>https://reborniema.vercel.app/en/terms</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://reborniema.vercel.app/termos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reborniema.vercel.app/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://reborniema.vercel.app/termos"/>
   </url>
   <url>
     <loc>https://reborniema.vercel.app/blog/viagem-fira-brasil-2026-conde-pb-resultados</loc>

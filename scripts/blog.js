@@ -1,6 +1,7 @@
 // Reborn — Ponto de entrada das páginas de Blog (/blog e /blog/<slug>)
 import { initMotionClass, isEn } from "./core/env.js";
 import { initTheme } from "./core/theme.js";
+import { initAnalytics, trackEvent } from "./core/analytics.js";
 import { initNavigation } from "./components/navigation.js";
 import { initSpotlight } from "./components/spotlight.js";
 import { initScrollChoreography } from "./components/scroll-choreography.js";
@@ -35,6 +36,7 @@ const T = en
 initMotionClass();
 initSkeletons();
 initTheme();
+initAnalytics();
 initNavigation();
 initSpotlight();
 initScrollChoreography();
@@ -180,11 +182,12 @@ function initBlogCatalog() {
     applyFilters();
   };
 
-  pillarTabs.forEach((tab) => {
+    pillarTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       state.pillar = tab.dataset.filterPillar || "all";
       state.category = "all";
       if (state.pillar === "noticias") state.level = "all";
+      trackEvent("blog_filter", { pillar: state.pillar });
       applyFilters();
     });
   });
@@ -272,6 +275,7 @@ function initYouTubeEmbeds() {
         if (openSettings) openSettings.click();
         return;
       }
+      trackEvent("youtube_play", { video_id: videoId });
       const iframe = document.createElement("iframe");
       iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
       iframe.title = T.ytTitle;

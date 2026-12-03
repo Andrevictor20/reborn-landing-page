@@ -1,4 +1,4 @@
-// Consentimento de Cookies & Privacidade (LGPD) — compartilhado entre Home e Blog
+// Consentimento de Cookies & Privacidade (LGPD) — compartilhado entre Home, Blog e Páginas Legais
 import { isEn } from "../core/env.js";
 
 const CONSENT_KEY = "reborn_cookie_consent_v1";
@@ -8,9 +8,21 @@ export function getCookieConsent() {
     const raw = localStorage.getItem(CONSENT_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    if (parsed && typeof parsed.media === "boolean") return parsed;
+    if (parsed && typeof parsed === "object" && typeof parsed.media === "boolean") {
+      return {
+        essential: true,
+        analytics: typeof parsed.analytics === "boolean" ? parsed.analytics : parsed.media,
+        media: parsed.media,
+        updatedAt: parsed.updatedAt || "",
+      };
+    }
   } catch {}
   return null;
+}
+
+export function hasAnalyticsConsent() {
+  const consent = getCookieConsent();
+  return Boolean(consent && consent.analytics === true);
 }
 
 export function hasExternalMediaConsent() {
@@ -20,10 +32,12 @@ export function hasExternalMediaConsent() {
   return consent ? consent.media !== false : true;
 }
 
-function saveConsent(mediaAllowed) {
+function saveConsent(allAllowed) {
+  const allowed = Boolean(allAllowed);
   const payload = {
     essential: true,
-    media: Boolean(mediaAllowed),
+    analytics: allowed,
+    media: allowed,
     updatedAt: new Date().toISOString(),
   };
   try {
@@ -50,7 +64,8 @@ function createBannerElement() {
     ? `
     <div class="cookie-banner-copy">
       <p>
-        We use cookies to remember your theme preference and load embedded videos on the blog.
+        We use essential storage (such as theme) and, with your permission, analytics cookies (Google Analytics) and embedded blog videos.
+        <a class="cookie-banner-link" href="/en/privacy">Privacy Policy</a>.
       </p>
     </div>
     <div class="cookie-banner-actions">
@@ -61,7 +76,8 @@ function createBannerElement() {
     : `
     <div class="cookie-banner-copy">
       <p>
-        Usamos cookies para lembrar sua preferência de tema e carregar vídeos incorporados no blog.
+        Usamos armazenamento essencial (como tema) e, com sua permissão, cookies de métricas (Google Analytics) e vídeos incorporados no blog.
+        <a class="cookie-banner-link" href="/privacidade">Política de Privacidade</a>.
       </p>
     </div>
     <div class="cookie-banner-actions">

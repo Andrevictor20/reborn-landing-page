@@ -6,11 +6,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { translatePostsToEn, EN_CALLOUT_LABELS } from "./translate-blog.mjs";
+import { writeLegalPages } from "./build-legal.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://reborniema.vercel.app";
-const ASSET_VER = "80";
+const DEFAULT_GTAG_ID = "G-71YMRJ5PK3";
+const ASSET_VER = "81";
 
 const BLOG_UI = {
   pt: {
@@ -116,6 +118,10 @@ const BLOG_UI = {
     footerContact: "Contato e base",
     footerDm: "Mensagem direta (DM)",
     footerLocation: "São Luís, Maranhão, Brasil",
+    privacyLabel: "Política de Privacidade",
+    termsLabel: "Termos de Uso",
+    privacyPath: "/privacidade",
+    termsPath: "/termos",
     backToTop: "Voltar ao topo",
   },
   en: {
@@ -221,6 +227,10 @@ const BLOG_UI = {
     footerContact: "Contact & lab",
     footerDm: "Direct message (DM)",
     footerLocation: "São Luís, Maranhão, Brazil",
+    privacyLabel: "Privacy Policy",
+    termsLabel: "Terms of Use",
+    privacyPath: "/en/privacy",
+    termsPath: "/en/terms",
     backToTop: "Back to top",
   },
 };
@@ -900,11 +910,13 @@ function renderSharedHead({ title, description, canonical, ogType = "website", o
   const resolvedOgImage = ogImage.startsWith("http") ? ogImage : `${SITE_URL}${ogImage}`;
   const ptUrl = `${SITE_URL}${ptPath}`;
   const enUrl = `${SITE_URL}${enPath}`;
+  const gaId = (process.env.GA_MEASUREMENT_ID || DEFAULT_GTAG_ID).trim();
+  const gaMeta = gaId ? `\n  <meta name="ga-measurement-id" content="${escapeHtml(gaId)}">` : `\n  <meta name="ga-measurement-id" content="">`;
   return `<!doctype html>
 <html lang="${ui.htmlLang}" class="no-js" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">${gaMeta}
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -1014,7 +1026,7 @@ function renderSharedHeader({ isBlogActive = true, lang = "pt", ptPath = "/blog"
   </div>`;
 }
 
-function renderSharedFooter(lang = "pt") {
+function renderSharedFooter(lang = "pt", { scriptSrc = `/scripts/blog.js?v=${ASSET_VER}` } = {}) {
   const ui = BLOG_UI[lang] || BLOG_UI.pt;
   const homePrefix = lang === "en" ? "/en" : "";
   return `
@@ -1058,6 +1070,7 @@ function renderSharedFooter(lang = "pt") {
         <div class="footer-col footer-col-contact">
           <h3 class="footer-heading">${escapeHtml(ui.footerContact)}</h3>
           <ul class="footer-links">
+            <li><a href="mailto:reborn.moviema@gmail.com">reborn.moviema@gmail.com</a></li>
             <li><a href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">Instagram @reborn.iemaslz</a></li>
             <li><a href="https://ig.me/m/reborn.iemaslz" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.footerDm)}</a></li>
             <li><span class="footer-meta-text">IEMA São Luís Centro, MOVIEMA</span></li>
@@ -1080,6 +1093,8 @@ function renderSharedFooter(lang = "pt") {
         </div>
         <div class="footer-bar-right">
           <span class="footer-coords">02°31'S 44°18'W, São Luís</span>
+          <a class="footer-legal-link" href="${ui.privacyPath}">${escapeHtml(ui.privacyLabel)}</a>
+          <a class="footer-legal-link" href="${ui.termsPath}">${escapeHtml(ui.termsLabel)}</a>
           <button type="button" class="footer-cookie-trigger" data-open-cookie-settings>Cookies</button>
           <a class="inline-link footer-top" href="#topo">${escapeHtml(ui.backToTop)}</a>
         </div>
@@ -1087,7 +1102,7 @@ function renderSharedFooter(lang = "pt") {
     </div>
   </footer>
 
-  <script type="module" src="/scripts/blog.js?v=${ASSET_VER}"></script>
+  <script type="module" src="${escapeHtml(scriptSrc)}"></script>
 </body>
 </html>`;
 }
@@ -1563,7 +1578,14 @@ function updateHomeIndex(posts, lang = "pt") {
   }
 
   const previewMarkup = renderHomePreviewHtml(posts, lang);
-  const updated = `${html.slice(0, startIdx + startMarker.length)}\n        ${previewMarkup}\n        ${html.slice(endIdx)}`;
+  let updated = `${html.slice(0, startIdx + startMarker.length)}\n        ${previewMarkup}\n        ${html.slice(endIdx)}`;
+  const gaId = (process.env.GA_MEASUREMENT_ID || DEFAULT_GTAG_ID).trim();
+  if (gaId) {
+    updated = updated.replace(
+      /<meta name="ga-measurement-id" content="[^"]*">/,
+      `<meta name="ga-measurement-id" content="${escapeHtml(gaId)}">`
+    );
+  }
   fs.writeFileSync(indexPath, updated, "utf8");
   console.log(`[blog] Prévia na Home (${path.relative(ROOT, indexPath)}) atualizada com 1 destaque + 3 matérias.`);
 }
@@ -1573,6 +1595,8 @@ function updateSitemap(posts) {
   const pairs = [
     { pt: `${SITE_URL}/`, en: `${SITE_URL}/en`, lastmod: today, changefreq: "weekly", priority: "1.0" },
     { pt: `${SITE_URL}/blog`, en: `${SITE_URL}/en/blog`, lastmod: today, changefreq: "weekly", priority: "0.9" },
+    { pt: `${SITE_URL}/privacidade`, en: `${SITE_URL}/en/privacy`, lastmod: today, changefreq: "yearly", priority: "0.4" },
+    { pt: `${SITE_URL}/termos`, en: `${SITE_URL}/en/terms`, lastmod: today, changefreq: "yearly", priority: "0.4" },
     ...posts.map((post) => ({
       pt: `${SITE_URL}/blog/${post.slug}`,
       en: `${SITE_URL}/en/blog/${post.slug}`,
@@ -1684,6 +1708,14 @@ async function main() {
 
   writeBlogPages(posts, "pt");
   writeBlogPages(enPosts, "en");
+  writeLegalPages(ROOT, {
+    SITE_URL,
+    ASSET_VER,
+    escapeHtml,
+    renderSharedHead,
+    renderSharedHeader,
+    renderSharedFooter,
+  });
   updateHomeIndex(posts, "pt");
   updateHomeIndex(enPosts, "en");
   updateSitemap(posts);

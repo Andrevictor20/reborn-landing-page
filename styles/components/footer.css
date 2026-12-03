@@ -236,5 +236,5 @@ html.motion-ready .footer-wordmark.is-animating .wordmark-ember {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px;
 }
 .footer-brand { display: flex; align-items: center; gap: 10px; font-family: var(--reb-font-text); font-size: 0.75rem; letter-spacing: 0; color: var(--reb-ink-2); }
-.footer-bar-right { display: flex; align-items: center; gap: 20px; }
+.footer-bar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .footer-coords { font-family: var(--reb-font-mono); font-size: 0.75rem; letter-spacing: 0.01em; color: var(--reb-ink-2); }
