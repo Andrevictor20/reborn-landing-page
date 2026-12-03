@@ -22,14 +22,14 @@ export const LEGAL_CONTENT = {
       cookieBtnLabel: "Gerenciar preferências de cookies",
       calloutTitle: "Identificação institucional",
       calloutBody:
-        "A Reborn é uma equipe estudantil de robótica competitiva sem fins lucrativos comerciais, vinculada ao IEMA (Instituto Estadual de Educação, Ciência e Tecnologia do Maranhão) — Unidade Plena São Luís Centro, por meio do projeto de extensão MOVIEMA, em São Luís (MA), Brasil.",
+        "A Reborn é uma equipe estudantil de robótica competitiva sem fins lucrativos comerciais, vinculada ao IEMA (Instituto Estadual de Educação, Ciência e Tecnologia do Maranhão), Unidade Plena São Luís Centro, por meio do projeto de extensão MOVIEMA, em São Luís (MA), Brasil.",
       sections: [
         {
           id: "controlador",
           heading: "1. Quem é responsável pelo site e canais de contato",
           paragraphs: [
             "O site reborniema.vercel.app é mantido pela equipe de robótica Reborn (IEMA São Luís Centro / MOVIEMA) com finalidade institucional, educacional e de divulgação científica e tecnológica.",
-            "Para dúvidas sobre privacidade, solicitações de acesso, correção ou exclusão de dados previstos na Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018), fale conosco pelos canais oficiais:",
+            "Para dúvidas sobre privacidade, solicitações de acesso, correção ou exclusão de dados previstos na Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018), fale conosco pelos canais oficiais:",
           ],
           list: [
             'E-mail de contato e atendimento LGPD: <a href="mailto:reborn.moviema@gmail.com">reborn.moviema@gmail.com</a>',
@@ -110,7 +110,7 @@ export const LEGAL_CONTENT = {
       cookieBtnLabel: "Manage cookie preferences",
       calloutTitle: "Institutional Identification",
       calloutBody:
-        "Reborn is a non-commercial student competitive robotics team affiliated with IEMA (Instituto Estadual de Educação, Ciência e Tecnologia do Maranhão) — São Luís Centro Campus, through the MOVIEMA extension project in São Luís (MA), Brazil.",
+        "Reborn is a non-commercial student competitive robotics team affiliated with IEMA (Instituto Estadual de Educação, Ciência e Tecnologia do Maranhão), São Luís Centro Campus, through the MOVIEMA extension project in São Luís (MA), Brazil.",
       sections: [
         {
           id: "controller",

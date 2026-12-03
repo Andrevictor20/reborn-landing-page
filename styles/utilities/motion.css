@@ -62,11 +62,6 @@ html.motion-ready body:not(.intro-active):not(.intro-handoff) .hero .scene-wrap 
   opacity: calc(1 - var(--hero-p, 0) * 0.45);
   will-change: transform, opacity;
 }
-html.motion-ready body:not(.intro-active) .hero .hero-scroll-cue {
-  opacity: clamp(0, calc(0.72 - var(--hero-p, 0) * 3.8), 0.72);
-  transform: translate3d(-50%, calc(var(--hero-p, 0) * 24px), 0);
-}
-
 /* Entradas coreografadas por seção (mask-glide + stagger + portal scale) */
 html.motion-ready [data-reveal="head"] .eyebrow,
 html.motion-ready [data-reveal="head"] h2,
@@ -113,39 +108,10 @@ html.motion-ready [data-reveal="scale"].is-revealed {
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* Onda suave nas 12 linhas do diretório da equipe ao entrar em cena (desktop) */
-@media (min-width: 1024px) {
-  html.motion-ready .team-directory .team-row {
-    opacity: 0;
-    transform: translate3d(-14px, 0, 0);
-  }
-  html.motion-ready .team-directory.is-revealed .team-row {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-    transition:
-      opacity 540ms var(--reb-ease-expo) calc(var(--row-i, 0) * 32ms),
-      transform 640ms var(--reb-ease-expo) calc(var(--row-i, 0) * 32ms),
-      background var(--reb-dur-2) var(--reb-ease),
-      border-color var(--reb-dur-2) var(--reb-ease);
-  }
-  html.motion-ready .team-directory .team-preview-card {
-    opacity: 0;
-    transform: translate3d(0, 26px, 0) scale(0.97);
-  }
-  html.motion-ready .team-directory.is-revealed .team-preview-card {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    transition:
-      opacity 780ms var(--reb-ease-expo) 140ms,
-      transform 880ms var(--reb-ease-expo) 140ms,
-      border-color 320ms var(--reb-ease);
-  }
-}
-
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .intro-stage, .intro-backdrop, .intro-video-wrap { display: none !important; }
-  .hero-ashes, .hero-scroll-cue { display: none; }
+  .hero-ashes { display: none; }
   .eyebrow-pulse, .hero-glow-primary, .scene-halo, .border-beam::before, .marquee-track, .route-arc-flow { animation: none !important; }
   .project-art-panel.is-active .lidar-sweep,
   .project-art-panel.is-active .drone-rotor.cw,

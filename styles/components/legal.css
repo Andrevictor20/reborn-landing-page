@@ -20,20 +20,15 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 18px;
-  font-family: var(--reb-font-mono);
-  font-size: var(--reb-text-xs);
+  gap: 6px 14px;
+  font-family: var(--reb-font-text);
+  font-size: var(--reb-text-sm);
   color: var(--reb-ink-2);
 }
 
 .legal-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 4px;
-  border: 1px solid color-mix(in srgb, var(--reb-action) 42%, var(--reb-hairline));
-  background: color-mix(in srgb, var(--reb-action) 8%, transparent);
-  color: var(--reb-ink);
+  font-weight: var(--reb-weight-semibold);
+  color: var(--reb-ink-3);
 }
 
 .legal-body-wrap {

@@ -149,8 +149,8 @@ test("páginas legais PT/EN existem, apontam para CSS bundle e possuem hreflang"
     const html = read(item.file);
     assert.match(html, new RegExp(`<html lang="${item.lang}"`));
     assert.match(html, new RegExp(`<link rel="canonical" href="${item.canonical}">`));
-    assert.match(html, /href="\/styles\/bundle\.min\.css\?v=81"/);
-    assert.match(html, /src="\/scripts\/legal\.js\?v=81"/);
+    assert.match(html, /href="\/styles\/bundle\.min\.css\?v=82"/);
+    assert.match(html, /src="\/scripts\/legal\.js\?v=82"/);
     assert.match(html, /data-open-cookie-settings/);
     assert.match(html, /reborn\.moviema@gmail\.com/);
   }

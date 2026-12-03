@@ -17,10 +17,9 @@
   .section-head-split { grid-template-columns: 1fr; gap: var(--reb-space-3); }
   .section-head-main, .section-head-split .section-lead { grid-column: 1 / -1; justify-self: start; }
 
-  .hero { min-height: 100svh; padding-top: 104px; padding-bottom: 56px; }
-  .hero-copy { grid-column: 1 / 13; }
-  .scene-wrap { grid-column: 1 / 13; width: min(68vw, 440px); justify-self: center; margin-top: 16px; }
-  .hero-scroll-cue { display: none; }
+  .hero { min-height: 100svh; padding-top: 100px; padding-bottom: 52px; }
+  .hero-copy { grid-column: 1 / 13; grid-row: 2; }
+  .scene-wrap { grid-column: 1 / 13; grid-row: 1; width: min(56vw, 320px); justify-self: center; margin-top: 0; margin-bottom: 8px; }
 
   .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat-cell:nth-child(odd) { padding-left: 0; border-left: 0; }
@@ -53,30 +52,31 @@
     text-align: center;
   }
 
-  /* 1. PROJETOS — Cards Cinematográficos Auto-Contidos em Fluxo Vertical (padrão Apple / Figure AI) */
+  /* 1. PROJETOS — Filetes abertos alinhados ao desktop */
   .projects-layout { display: block; }
   .projects-art-sticky { display: none; }
   .projects-steps {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 0;
   }
   .project-step {
     min-height: 0;
-    padding: 0 0 20px;
-    overflow: hidden;
-    border: 1px solid var(--reb-hairline-strong);
-    border-radius: 10px;
-    background: var(--reb-surface);
+    padding: 24px 0 28px;
+    overflow: visible;
+    border: 0;
+    border-top: 1px solid var(--reb-hairline);
+    border-radius: 0;
+    background: transparent;
     justify-content: flex-start;
   }
   .project-step:last-child {
-    border-bottom: 1px solid var(--reb-hairline-strong);
+    border-bottom: 1px solid var(--reb-hairline);
   }
   .project-step.is-in-view,
   .project-step.is-active {
-    background: var(--reb-surface);
-    border-color: color-mix(in srgb, var(--reb-action) 55%, var(--reb-hairline-strong));
+    background: transparent;
+    border-top-color: var(--reb-action);
   }
   .project-inline-stage {
     position: relative;
@@ -85,10 +85,11 @@
     width: 100%;
     height: 176px;
     background: var(--reb-instrument);
-    border-bottom: 1px solid var(--reb-hairline);
+    border: 1px solid var(--reb-hairline);
+    border-radius: 6px;
     overflow: hidden;
     padding: 14px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
   .project-inline-stage.has-video {
     display: block;
@@ -102,41 +103,26 @@
     max-width: 245px;
   }
   .project-inline-tag {
-    position: absolute;
-    top: 10px;
-    left: 14px;
-    z-index: 3;
-    font-family: var(--reb-font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.02em;
-    color: var(--reb-ink-2);
-  }
-  .project-inline-stage.has-video .project-inline-tag {
-    padding: 4px 8px;
-    border-radius: 4px;
-    background: var(--reb-media-scrim-strong);
-    color: var(--reb-media-ink);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    display: none;
   }
   .project-step-top,
   .project-step h3,
   .project-step p,
   .project-specs {
-    padding-inline: 18px;
+    padding-inline: 0;
   }
   .project-step-top { margin-bottom: 8px; }
   .project-step h3 { font-size: 1.35rem; margin-bottom: 8px; }
-  .project-step p { font-size: 0.925rem; line-height: 1.5; max-inline-size: none; }
+  .project-step p { font-size: var(--reb-text-md); line-height: 1.5; max-inline-size: none; }
   .project-specs {
-    margin-top: 14px;
-    padding-top: 12px;
+    margin-top: 12px;
+    padding-top: 10px;
     border-top: 1px solid var(--reb-hairline);
-    margin-inline: 18px;
+    margin-inline: 0;
     padding-inline: 0;
-    gap: 6px;
+    gap: 6px 10px;
   }
-  .project-specs li { font-size: 0.75rem; padding: 4px 10px; }
+  .project-specs li { font-size: var(--reb-text-sm); padding: 0; }
 
   /* 2. EQUIPE — Carrossel horizontal com cards inclinados (swipe nativo no mobile) */
   .team-filter-bar {
@@ -371,16 +357,14 @@
   html.no-js .header-nav { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
   html.no-js .menu-toggle { display: none; }
 
-  .hero { min-height: 100svh; padding-top: 84px; padding-bottom: 40px; }
-  .hero-grid { gap: 10px; }
-  .scene-wrap { order: -1; width: min(60vw, 240px); margin-top: 0; margin-bottom: -8px; }
-  .hero-copy h1 { margin-top: 8px; font-size: clamp(1.8rem, 7.4vw, 2.25rem); max-inline-size: 17ch; }
-  .hero-sub { margin-top: 10px; font-size: 0.9375rem; }
-  .hero-actions { margin-top: 16px; flex-direction: column; align-items: stretch; gap: 8px; }
-  .hero-actions .btn-primary, .hero-actions .btn-ghost { width: 100%; height: 46px; }
-  .hero-actions .inline-link { min-height: 38px; }
-  .hero-telemetry { margin-top: 18px; padding-top: 14px; gap: 10px 20px; }
-  .hero-telemetry-sep { display: none; }
+  .hero { min-height: 100svh; padding-top: 88px; padding-bottom: 40px; }
+  .hero-grid { gap: 12px; }
+  .hero-copy { grid-column: 1 / 13; grid-row: 2; }
+  .scene-wrap { grid-column: 1 / 13; grid-row: 1; justify-self: center; width: min(62vw, 250px); margin-top: 0; margin-bottom: -4px; }
+  .hero-copy h1 { margin-top: 4px; font-size: clamp(2rem, 8.2vw, 2.75rem); max-inline-size: 16ch; }
+  .hero-sub { margin-top: 12px; font-size: var(--reb-text-md); }
+  .hero-actions { margin-top: 18px; flex-direction: column; align-items: stretch; }
+  .hero-actions .btn-primary { width: 100%; height: 48px; }
 
   /* Números em grade 2x2 de filetes (sem cards cinzas) */
   .stats-band { padding-block: 0; }

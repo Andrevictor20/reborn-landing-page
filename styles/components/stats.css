@@ -44,29 +44,13 @@
     transform: scaleX(1);
   }
 }
-.stat-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-.stat-code {
-  font-family: var(--reb-font-mono);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-  color: var(--reb-ink-2);
-}
 .stat-badge {
   font-family: var(--reb-font-text);
-  font-size: 0.75rem;
-  font-weight: var(--reb-weight-medium);
+  font-size: var(--reb-text-sm);
+  font-weight: var(--reb-weight-semibold);
   letter-spacing: 0;
   color: var(--reb-ink-3);
-  padding: 0;
-  border: 0;
-  background: transparent;
+  margin-bottom: 2px;
 }
 .stat-num {
   font-family: var(--reb-font-display);
@@ -80,7 +64,7 @@
 }
 .stat-label {
   font-family: var(--reb-font-text);
-  font-size: 0.9375rem;
+  font-size: var(--reb-text-md);
   font-weight: var(--reb-weight-semibold);
   letter-spacing: -0.01em;
   color: var(--reb-ink);

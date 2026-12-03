@@ -69,7 +69,7 @@
 
 .brand-text small {
   font-family: var(--reb-font-text);
-  font-size: var(--reb-text-xs);
+  font-size: 0.8125rem;
   font-weight: var(--reb-weight-medium);
   letter-spacing: 0;
   color: var(--reb-ink-2);
@@ -167,10 +167,11 @@
   border-radius: var(--reb-radius-sm);
   border: 1px solid var(--reb-hairline-strong);
   background: transparent;
-  font-family: var(--reb-font-mono, var(--reb-font-text));
-  font-size: 0.75rem;
+  font-family: var(--reb-font-text);
+  font-size: 0.8125rem;
   font-weight: var(--reb-weight-semibold, 600);
-  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
 }
 
 .lang-switch a {

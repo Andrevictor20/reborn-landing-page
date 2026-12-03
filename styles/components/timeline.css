@@ -104,14 +104,10 @@
 
 .traj-stage-badge {
   font-family: var(--reb-font-text);
-  font-size: 0.75rem;
-  font-weight: var(--reb-weight-medium);
+  font-size: 0.8125rem;
+  font-weight: var(--reb-weight-semibold);
   letter-spacing: 0;
   color: var(--reb-ink-3);
-  padding: 3px 9px;
-  border-radius: 4px;
-  border: 1px solid var(--reb-hairline);
-  background: transparent;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -222,14 +218,10 @@ html.motion-ready .traj-slide:not(.is-active) {
 }
 .traj-photo-tag {
   font-family: var(--reb-font-text);
-  font-size: 0.75rem;
-  font-weight: var(--reb-weight-medium);
+  font-size: 0.8125rem;
+  font-weight: var(--reb-weight-semibold);
   letter-spacing: 0;
-  padding: 4px 11px;
-  border-radius: 4px;
-  border: 1px solid color-mix(in srgb, var(--slide-accent, var(--reb-action)) 46%, var(--reb-hairline));
-  background: color-mix(in srgb, var(--reb-instrument) 78%, transparent);
-  color: var(--reb-ink);
+  color: var(--reb-ink-3);
 }
 .traj-photo-year {
   font-family: var(--reb-font-display);

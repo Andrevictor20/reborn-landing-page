@@ -107,11 +107,11 @@ export function renderLegalPage(docType, lang, helpers) {
         </nav>
 
         <div class="legal-hero-copy">
-          <span class="eyebrow">${escapeHtml(doc.eyebrow)}</span>
           <h1>${doc.h1}</h1>
           <p class="blog-hero-lead">${escapeHtml(doc.lead)}</p>
           <div class="legal-meta-bar">
             <span class="legal-badge">${escapeHtml(doc.badgeLabel)}</span>
+            <span aria-hidden="true">·</span>
             <span>${escapeHtml(doc.updatedLabel)}</span>
           </div>
         </div>

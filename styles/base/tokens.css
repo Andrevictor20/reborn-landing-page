@@ -63,10 +63,10 @@
   --reb-hairline-inverse: rgba(246, 243, 236, 0.18);
 
   /* --- Tipografia --------------------------------------------------------- */
-  /* Self-hosted em site-v6/assets/fonts/ (fonts.css). Sem Google Fonts. */
+  /* Self-hosted em assets/fonts/ (fonts.css). Disciplina de 2 famílias. */
   --reb-font-display: "Archivo", "Archivo Fallback", "Helvetica Neue", Arial, sans-serif;
   --reb-font-text: "Instrument Sans", "Instrument Sans Fallback", "Helvetica Neue", Arial, sans-serif;
-  --reb-font-mono: "Spline Sans Mono", "Spline Sans Mono Fallback", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --reb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* font-stretch equivalente ao eixo wdth do Archivo (62%–125%). */
   --reb-display-stretch: 112%;
@@ -76,13 +76,13 @@
   --reb-weight-semibold: 600;
   --reb-weight-bold: 700;
 
-  --reb-text-2xs: 0.75rem;        /* 12px — piso funcional legível em todos os DPIs */
-  --reb-text-xs: 0.75rem;         /* 12px — mono/meta */
-  --reb-text-sm: 0.875rem;        /* 14px — meta, links inline */
-  --reb-text-base: 1rem;          /* 16px — UI */
-  --reb-text-md: 1.0625rem;       /* 17px — corpo padrão */
-  --reb-text-lg: 1.125rem;        /* 18px — lead curto */
-  --reb-text-xl: clamp(1.25rem, 1.13rem + 0.4vw, 1.5rem);   /* 20–24 */
+  --reb-text-2xs: 0.8125rem;      /* 13px — piso funcional legível */
+  --reb-text-xs: 0.8125rem;       /* 13px — meta compacta */
+  --reb-text-sm: 0.875rem;        /* 14px — degrau 1: meta, links inline */
+  --reb-text-base: 1rem;          /* 16px — controles UI */
+  --reb-text-md: 1.0625rem;       /* 17px — degrau 2: corpo padrão */
+  --reb-text-lg: 1.0625rem;       /* 17px — lead alinhado ao corpo */
+  --reb-text-xl: clamp(1.25rem, 1.13rem + 0.4vw, 1.5rem);   /* degrau 3: sub-headings */
   --reb-text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);      /* 24–32 */
   --reb-text-3xl: clamp(2rem, 1.55rem + 2.1vw, 3.25rem);    /* 32–52 */
   /* H1 medido no archivo-latin.woff2 (wdth 112, wght 700, tracking -0.035em):

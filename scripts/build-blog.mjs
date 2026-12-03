@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://reborniema.vercel.app";
 const DEFAULT_GTAG_ID = "G-71YMRJ5PK3";
-const ASSET_VER = "81";
+const ASSET_VER = "82";
 
 const BLOG_UI = {
   pt: {
@@ -789,10 +789,9 @@ function renderAuthorAvatar(author, sizeClass = "") {
   return `<span class="blog-avatar blog-avatar-initials ${sizeClass}" aria-hidden="true">${escapeHtml(author.initials)}</span>`;
 }
 
-function renderMetaLine(post, { indexLabel = "", showFeatured = false, lang = "pt" } = {}) {
+function renderMetaLine(post, { showFeatured = false, lang = "pt" } = {}) {
   const ui = BLOG_UI[lang] || BLOG_UI.pt;
   const parts = [];
-  if (indexLabel) parts.push(`<span class="blog-index-num">${escapeHtml(indexLabel)}</span>`);
   if (showFeatured) parts.push(`<span class="blog-meta-featured">${escapeHtml(ui.featured)}</span>`);
   parts.push(`<span class="blog-meta-cat">${escapeHtml(post.categoryLabel)}</span>`);
   if (post.levelLabel) {
@@ -1221,25 +1220,9 @@ function renderBlogIndexPage(posts, lang = "pt") {
           <span aria-current="page">${escapeHtml(ui.blogCrumb)}</span>
         </nav>
 
-        <div class="blog-hero-grid">
-          <div class="blog-hero-copy">
-            <h1>${ui.heroH1}</h1>
-            <p class="section-lead">${escapeHtml(ui.heroLead)}</p>
-          </div>
-          <div class="blog-hero-metrics" aria-label="${escapeHtml(ui.metricsAria)}">
-            <div class="blog-metric">
-              <strong>${String(posts.length).padStart(2, "0")}</strong>
-              <span>${escapeHtml(ui.metricPosts)}</span>
-            </div>
-            <div class="blog-metric">
-              <strong>${String(noticiasCount).padStart(2, "0")}</strong>
-              <span>${escapeHtml(ui.metricNews)}</span>
-            </div>
-            <div class="blog-metric">
-              <strong>${String(academiaCount).padStart(2, "0")}</strong>
-              <span>${escapeHtml(ui.metricGuides)}</span>
-            </div>
-          </div>
+        <div class="blog-hero-copy">
+          <h1>${ui.heroH1}</h1>
+          <p class="section-lead">${escapeHtml(ui.heroLead)}</p>
         </div>
       </div>
     </section>
@@ -1337,7 +1320,7 @@ function renderArticlePage(post, allPosts, lang = "pt") {
   const enPath = `/en/blog/${post.slug}`;
   const { html: bodyHtml, toc } = renderPortableText(post.body, lang);
   const canonical = `${SITE_URL}${baseBlog}/${post.slug}`;
-  const shareText = encodeURIComponent(`${post.title} — Reborn`);
+  const shareText = encodeURIComponent(`${post.title} | Reborn`);
   const shareUrl = encodeURIComponent(canonical);
 
   const related = allPosts
