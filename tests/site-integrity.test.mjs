@@ -198,11 +198,11 @@ test("bundle.min.css contém estilos legais, banner de consentimento, ignição 
   assert.equal(css.includes(".telemetry-thread"), false);
 });
 
-test("Home PT/EN possuem atmosfera fixa contínua, ?v=91 e zero fio condutor SVG", () => {
+test("Home PT/EN possuem atmosfera fixa contínua, ?v=92 e zero fio condutor SVG", () => {
   for (const file of ["index.html", "en/index.html"]) {
     const html = read(file);
     assert.match(html, /boot\.js\?v=87/);
-    assert.match(html, /bundle\.min\.css\?v=91/);
+    assert.match(html, /bundle\.min\.css\?v=92/);
     assert.match(html, /scripts\/main\.js\?v=89/);
     assert.match(html, /<canvas id="hero-ashes" class="hero-ashes" aria-hidden="true"><\/canvas>/);
     assert.equal(html.includes("mobile-lang-switch"), false);
@@ -452,4 +452,17 @@ test("Equipe alinha ordem 01–05 entre pílulas, robô CAD, diretório e transi
   const css = read("styles/bundle.min.css");
   assert.match(css, /scroll-snap-type:x mandatory/);
   assert.match(css, /\.team-mobile-pager\{display:flex;/);
+});
+
+test("build-blog.mjs delega bundle CSS para build-css.mjs e gera bundle.min.css sem @import pendente", async () => {
+  const buildBlogSrc = read("scripts/build-blog.mjs");
+  assert.match(buildBlogSrc, /import\s*\{\s*buildCssBundle\s*\}\s*from\s*"\.\/build-css\.mjs"/);
+  assert.equal(buildBlogSrc.includes("function buildCssBundle()"), false, "Não deve manter duplicata quebrada de buildCssBundle em build-blog.mjs");
+
+  const { buildCssBundle } = await import(`../scripts/build-css.mjs?t=${Date.now() + 6}`);
+  const bundle = buildCssBundle();
+  assert.equal(bundle.includes("@import"), false, "bundle.min.css jamais pode conter @import não resolvido");
+  assert.match(bundle, /^\/\* Hallmark[^\n]*\*\/\n@layer reset,base,components,utilities;@layer base\{/);
+  assert.match(bundle, /@layer components\{[\s\S]*\.intro-curtain\{/);
+  assert.match(bundle, /@layer utilities\{[\s\S]*\.section-projects,\.section-traj,\.section-team\{/);
 });

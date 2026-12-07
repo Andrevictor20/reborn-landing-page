@@ -69,17 +69,26 @@ function minifyCss(input) {
   return out.trim();
 }
 
-const chunks = ["/* Hallmark · built: the project · redesign: polish · modes: light+dark */\n"];
-chunks.push("@layer reset,base,components,utilities;");
+export function buildCssBundle() {
+  const chunks = ["/* Hallmark · built: the project · redesign: polish · modes: light+dark */\n"];
+  chunks.push("@layer reset,base,components,utilities;");
 
-for (const { file, layer } of CSS_FILES) {
-  let raw = fs.readFileSync(path.join(ROOT, file), "utf8");
-  raw = raw.replaceAll("../../assets/fonts/", "/assets/fonts/");
-  const min = minifyCss(raw);
-  chunks.push(`@layer ${layer}{${min}}`);
+  for (const { file, layer } of CSS_FILES) {
+    let raw = fs.readFileSync(path.join(ROOT, file), "utf8");
+    raw = raw.replaceAll("../../assets/fonts/", "/assets/fonts/");
+    raw = raw.replace(/url\(\s*(['"]?)(?:\.\.\/)+assets\//g, "url($1/assets/");
+    const min = minifyCss(raw);
+    chunks.push(`@layer ${layer}{${min}}`);
+  }
+
+  const bundle = chunks.join("");
+  const outPath = path.join(ROOT, "styles/bundle.min.css");
+  fs.writeFileSync(outPath, bundle, "utf8");
+  console.log(`Generated ${path.relative(ROOT, outPath)} (${(Buffer.byteLength(bundle) / 1024).toFixed(1)} KB)`);
+  return bundle;
 }
 
-const bundle = chunks.join("");
-const outPath = path.join(ROOT, "styles/bundle.min.css");
-fs.writeFileSync(outPath, bundle, "utf8");
-console.log(`Generated ${path.relative(ROOT, outPath)} (${(Buffer.byteLength(bundle) / 1024).toFixed(1)} KB)`);
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectRun) {
+  buildCssBundle();
+}

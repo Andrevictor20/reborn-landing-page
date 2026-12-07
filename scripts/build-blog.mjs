@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { translatePostsToEn, EN_CALLOUT_LABELS } from "./translate-blog.mjs";
 import { writeLegalPages } from "./build-legal.mjs";
+import { buildCssBundle } from "./build-css.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -1632,47 +1633,6 @@ function writeBlogPages(posts, lang = "pt") {
 
   const prefix = lang === "en" ? "/en/blog" : "/blog";
   console.log(`[blog] Gerados ${prefix}/index.html e ${posts.length} página(s) de artigo em ${prefix}/<slug>/.`);
-}
-
-function buildCssBundle() {
-  const stylesDir = path.join(ROOT, "styles");
-  const entryFiles = [
-    path.join(stylesDir, "base", "fonts.css"),
-    path.join(stylesDir, "base", "tokens.css"),
-    path.join(stylesDir, "main.css"),
-  ];
-
-  const resolveFile = (filePath, seen = new Set()) => {
-    const abs = path.resolve(filePath);
-    if (seen.has(abs) || !fs.existsSync(abs)) return "";
-    seen.add(abs);
-    const dir = path.dirname(abs);
-    let css = fs.readFileSync(abs, "utf8");
-    // Reescreve caminhos relativos de assets (ex: ../../assets/fonts/ -> /assets/fonts/)
-    css = css.replace(/url\(\s*(['"]?)(?:\.\.\/)+assets\//g, "url($1/assets/");
-    // Resolve @import recursivamente preservando ordem de cascata
-    css = css.replace(/@import\s+url\((['"]?)([^)'"]+)\1\)\s*;/g, (_, _q, relPath) => {
-      return resolveFile(path.resolve(dir, relPath), seen);
-    });
-    return css;
-  };
-
-  const seen = new Set();
-  const raw = entryFiles.map((f) => resolveFile(f, seen)).join("\n");
-  // Minificação segura (remove comentários e espaços redundantes sem quebrar calc() ou strings)
-  const minified = raw
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .replace(/\r?\n+/g, "\n")
-    .replace(/[ \t]+/g, " ")
-    .replace(/\s*([{}:;,])\s*/g, "$1")
-    .replace(/;}/g, "}")
-    .replace(/\n+/g, "")
-    .trim();
-
-  const stamp = "/* Hallmark · built: the project · redesign: polish · modes: light+dark */\n";
-  const outPath = path.join(stylesDir, "bundle.min.css");
-  fs.writeFileSync(outPath, stamp + minified + "\n", "utf8");
-  console.log(`[blog] CSS bundle gerado: styles/bundle.min.css (${(Buffer.byteLength(stamp + minified) / 1024).toFixed(1)} KiB).`);
 }
 
 async function main() {
