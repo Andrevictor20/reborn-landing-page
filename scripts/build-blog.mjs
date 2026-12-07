@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://reborniema.vercel.app";
 const DEFAULT_GTAG_ID = "G-71YMRJ5PK3";
-const ASSET_VER = "82";
+const ASSET_VER = "83";
 
 const BLOG_UI = {
   pt: {
@@ -1013,10 +1013,6 @@ function renderSharedHeader({ isBlogActive = true, lang = "pt", ptPath = "/blog"
     <a class="btn-primary mobile-cta" href="${homePrefix}/#contato">
       ${escapeHtml(ui.ctaLabel)}
     </a>
-    <nav class="lang-switch mobile-lang-switch" aria-label="${escapeHtml(ui.langLabel)}">
-      <a href="${escapeHtml(ptPath)}" lang="pt-BR" hreflang="pt-BR"${lang === "pt" ? ' aria-current="page"' : ""}>PT</a>
-      <a href="${escapeHtml(enPath)}" lang="en" hreflang="en"${lang === "en" ? ' aria-current="page"' : ""}>EN</a>
-    </nav>
     <button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle aria-label="${escapeHtml(ui.themeAria)}" aria-pressed="false">
       <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
       <svg class="theme-icon" data-icon="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
@@ -1069,7 +1065,7 @@ function renderSharedFooter(lang = "pt", { scriptSrc = `/scripts/blog.js?v=${ASS
         <div class="footer-col footer-col-contact">
           <h3 class="footer-heading">${escapeHtml(ui.footerContact)}</h3>
           <ul class="footer-links">
-            <li><a href="mailto:reborn.moviema@gmail.com">reborn.moviema@gmail.com</a></li>
+            <li><a href="mailto:reborniemaslz@gmail.com">reborniemaslz@gmail.com</a></li>
             <li><a href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">Instagram @reborn.iemaslz</a></li>
             <li><a href="https://ig.me/m/reborn.iemaslz" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.footerDm)}</a></li>
             <li><span class="footer-meta-text">IEMA São Luís Centro, MOVIEMA</span></li>

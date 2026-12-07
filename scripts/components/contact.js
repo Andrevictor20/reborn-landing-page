@@ -53,17 +53,27 @@ export function initContact() {
     statusEl.dataset.state = type;
   };
 
+  const selectTopic = (value, { track = false } = {}) => {
+    const targetPill = topicPills.find((p) => p.dataset.contactTopic === value) || topicPills[0];
+    if (!targetPill) return;
+    const resolved = targetPill.dataset.contactTopic || "patrocinio";
+    if (topicInput) topicInput.value = resolved;
+    topicPills.forEach((p) => {
+      const active = p === targetPill;
+      p.classList.toggle("is-active", active);
+      p.setAttribute("aria-pressed", String(active));
+    });
+    if (track) trackEvent("contact_topic_select", { topic: resolved });
+  };
+
   topicPills.forEach((pill) => {
     pill.addEventListener("click", () => {
-      const value = pill.dataset.contactTopic || "patrocinio";
-      if (topicInput) topicInput.value = value;
-      topicPills.forEach((p) => {
-        const active = p === pill;
-        p.classList.toggle("is-active", active);
-        p.setAttribute("aria-pressed", String(active));
-      });
-      trackEvent("contact_topic_select", { topic: value });
+      selectTopic(pill.dataset.contactTopic || "patrocinio", { track: true });
     });
+  });
+
+  window.addEventListener("reborn:select-contact-topic", (e) => {
+    if (e.detail?.topic) selectTopic(e.detail.topic, { track: true });
   });
 
   form.addEventListener("submit", async (e) => {

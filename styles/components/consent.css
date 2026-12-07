@@ -1,13 +1,12 @@
-/* ---------- Banner de Cookies & Privacidade (LGPD) ---------- */
+/* ---------- Banner de Cookies & Privacidade (LGPD — compacto e não-obstrutivo) ---------- */
 .cookie-banner {
   position: fixed;
-  left: clamp(12px, 2vw, 24px);
-  right: clamp(12px, 2vw, 24px);
-  bottom: clamp(12px, 2vw, 24px);
+  left: auto;
+  right: clamp(14px, 2vw, 24px);
+  bottom: clamp(14px, 2vw, 24px);
   z-index: 95;
-  max-width: 920px;
-  margin-inline: auto;
-  padding: 18px 22px;
+  width: min(440px, calc(100% - 28px));
+  padding: 16px 18px;
   border-radius: var(--reb-radius-md);
   background: var(--reb-veil-strong);
   backdrop-filter: blur(18px) saturate(1.25);
@@ -15,10 +14,9 @@
   border: 1px solid var(--reb-hairline-strong);
   box-shadow: var(--reb-shadow-2);
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 24px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
   animation: cookieSlideUp 320ms var(--reb-ease-expo);
 }
 
@@ -38,15 +36,14 @@
 }
 
 .cookie-banner-copy {
-  flex: 1 1 340px;
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
 .cookie-banner-copy p {
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: 0.8125rem;
+  line-height: 1.48;
   color: var(--reb-ink-2);
 }
 
@@ -55,33 +52,41 @@
   font-weight: var(--reb-weight-semibold);
 }
 
+.cookie-banner-link {
+  color: var(--reb-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .cookie-banner-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 8px;
   flex-shrink: 0;
 }
 
 .cookie-btn-accept {
-  min-height: 44px;
-  padding: 0 20px;
-  font-size: 0.875rem;
+  min-block-size: 44px;
+  padding: 8px 18px;
+  font-size: 0.8125rem;
   border: 0;
   cursor: pointer;
 }
 
 .cookie-btn-essential {
-  min-height: 44px;
-  padding: 0 16px;
-  font-size: 0.875rem;
+  min-block-size: 44px;
+  padding: 8px 14px;
+  font-size: 0.8125rem;
   cursor: pointer;
 }
 
 .footer-cookie-trigger {
   border: 0;
   background: transparent;
-  padding: 0;
+  padding: 6px 0;
+  min-block-size: 32px;
   font-family: var(--reb-font-text);
   font-size: var(--reb-text-sm);
   font-weight: var(--reb-weight-medium);
@@ -98,11 +103,16 @@
 
 @media (max-width: 767px) {
   .cookie-banner {
-    padding: 16px;
-    gap: 14px;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    width: auto;
+    padding: 14px;
+    gap: 10px;
   }
   .cookie-banner-actions {
     width: 100%;
+    justify-content: stretch;
   }
   .cookie-btn-accept,
   .cookie-btn-essential {

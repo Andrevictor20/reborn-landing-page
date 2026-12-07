@@ -47,34 +47,77 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
+    pointer-events: auto;
   }
   .rail-nav li {
     position: relative;
     display: grid;
     place-items: center;
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
     font-family: var(--reb-font-mono);
     font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.02em;
     color: var(--reb-ink-2);
     opacity: 0.52;
-    transition: opacity var(--reb-dur-2) var(--reb-ease), color var(--reb-dur-2) var(--reb-ease), transform var(--reb-dur-2) var(--reb-ease);
+    transition: opacity var(--reb-dur-2) var(--reb-ease), color var(--reb-dur-2) var(--reb-ease), transform var(--reb-dur-2) var(--reb-ease-expo);
+  }
+  .rail-nav li a {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 4px;
+  }
+  .rail-nav li a::before {
+    content: attr(data-label);
+    position: absolute;
+    left: calc(100% + 14px);
+    top: 50%;
+    transform: translate(-6px, -50%);
+    padding: 4px 10px;
+    border-radius: var(--reb-radius-xs);
+    background: var(--reb-veil-strong);
+    border: 1px solid var(--reb-hairline-strong);
+    color: var(--reb-ink);
+    font-family: var(--reb-font-text);
+    font-size: 0.75rem;
+    font-weight: var(--reb-weight-medium);
+    letter-spacing: 0;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: var(--reb-shadow-1);
+    transition: opacity 220ms var(--reb-ease), transform 260ms var(--reb-ease-expo);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .rail-nav li:hover {
+      opacity: 1;
+      color: var(--reb-ink);
+    }
+    .rail-nav li:hover a::before,
+    .rail-nav li a:focus-visible::before {
+      opacity: 1;
+      transform: translate(0, -50%);
+    }
   }
   .rail-nav li.is-active {
     opacity: 1;
     color: var(--reb-action);
-    transform: scale(1.12);
+    transform: scale(1.16);
   }
   .rail-nav li.is-active::after {
     content: "";
     position: absolute;
-    right: -12px;
-    width: 6px;
+    right: -10px;
+    width: 8px;
     height: 1.5px;
     background: var(--reb-action);
+    box-shadow: 0 0 10px color-mix(in oklab, var(--reb-action) 65%, transparent);
   }
   .rail-progress-track {
     width: 2px;
@@ -88,9 +131,23 @@
     display: block;
     width: 100%;
     height: 100%;
-    background: linear-gradient(180deg, var(--reb-material-amber), var(--reb-action));
+    background: linear-gradient(180deg var(--in-oklab), var(--reb-material-amber), var(--reb-action));
     transform-origin: top;
     transform: scaleY(0);
     transition: transform 90ms linear;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+      @keyframes railScrollProgress {
+        from { transform: scaleY(0); }
+        to { transform: scaleY(1); }
+      }
+      .rail-progress-bar {
+        transition: none;
+        animation: railScrollProgress auto linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0% 100%;
+      }
+    }
   }
 }

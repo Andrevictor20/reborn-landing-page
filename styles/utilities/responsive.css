@@ -1,9 +1,139 @@
+/* ---------- Desktop >= 1024px — Enquadramento Cinematográfico Híbrido (100svh) ---------- */
+@media (min-width: 1024px) {
+  .section-team,
+  .section-support,
+  .blog-home-section {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: calc(var(--reb-header-h) + var(--reb-header-offset) + clamp(22px, 2.8vh, 42px));
+    padding-bottom: clamp(28px, 4vh, 52px);
+    scroll-margin-top: 0;
+  }
+  .section-team .section-head,
+  .section-support .section-head,
+  .blog-home-section .section-head {
+    margin-bottom: clamp(18px, 2.6vh, 34px);
+  }
+}
+
+/* Desktop >= 1024px (sem reduced-motion): Projetos, Equipe & Trajetória com palco fixo 100svh e transição por scroll */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .section-projects,
+  .section-traj,
+  .section-team {
+    height: var(--stage-runway, auto);
+    padding-block: 0;
+    scroll-margin-top: 0;
+    overflow: visible;
+    display: block;
+  }
+  .section-projects > .container,
+  .section-traj > .container,
+  .section-team > .container {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(var(--reb-header-h) + var(--reb-header-offset) + clamp(18px, 2.4vh, 32px));
+    padding-bottom: clamp(20px, 2.8vh, 34px);
+  }
+  .section-projects .section-head,
+  .section-traj .section-head,
+  .section-team .section-head {
+    flex-shrink: 0;
+    margin-bottom: clamp(14px, 2vh, 24px);
+  }
+  .section-team .team-sys-toolbar,
+  .section-team .team-footer-strip {
+    flex-shrink: 0;
+  }
+  .section-team .team-blueprint-layout {
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+  }
+  .section-team .team-blueprint-stage,
+  .section-team .team-subsystem-panel {
+    min-height: 0;
+  }
+  .section-team .team-blueprint-canvas {
+    min-height: 0;
+  }
+  .section-team .team-operators-list {
+    overflow-y: auto;
+    min-height: 0;
+  }
+  .section-team .team-full-directory {
+    position: absolute;
+    left: var(--reb-gutter);
+    right: var(--reb-gutter);
+    bottom: clamp(58px, 7vh, 84px);
+    max-height: 58svh;
+    overflow-y: auto;
+    z-index: 12;
+    margin-top: 0;
+    box-shadow: var(--reb-shadow-2);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .projects-layout,
+  .traj-grid {
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+  }
+  .projects-art-sticky,
+  .route-map {
+    position: relative;
+    top: auto;
+    height: 100%;
+    min-height: 0;
+  }
+  .telemetry-console,
+  .route-map-frame {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .traj-stage-viewport {
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .projects-steps-viewport,
+  .timeline-wrap {
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, var(--reb-mask-opaque) 3%, var(--reb-mask-opaque) 88%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, var(--reb-mask-opaque) 3%, var(--reb-mask-opaque) 88%, transparent 100%);
+  }
+  .projects-steps,
+  .timeline {
+    will-change: transform;
+    padding-bottom: 32px;
+  }
+  .project-step {
+    min-height: clamp(240px, 34svh, 330px);
+    padding-block: clamp(22px, 2.4vh, 32px);
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .section-traj .timeline-item {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
 /* ---------- Desktop médio 1024–1279 ---------- */
 @media (max-width: 1279px) {
-  .team-pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .team-pillar:nth-child(odd) { padding-left: 0; border-left: 0; }
-  .team-pillar:nth-child(even) { padding-right: 0; border-left: 1px solid var(--reb-hairline); }
-  .team-pillar:nth-child(n+3) { border-top: 1px solid var(--reb-hairline); }
   .supporters-sponsors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .supporters-sponsors .supporter-item:nth-child(odd) { padding-left: 0; border-left: 0; }
   .supporters-sponsors .supporter-item:nth-child(even) { padding-right: 0; border-left: 1px solid var(--reb-hairline); }
@@ -43,6 +173,7 @@
     transition: background var(--reb-dur-1) var(--reb-ease), border-color var(--reb-dur-1) var(--reb-ease), transform var(--reb-dur-1) var(--reb-ease);
   }
   .mobile-pager-btn:active { transform: scale(0.94); border-color: var(--reb-action); }
+  .mobile-pager-btn:disabled { opacity: 0.35; pointer-events: none; }
   .mobile-pager-hint {
     font-family: var(--reb-font-mono);
     font-size: 0.75rem;
@@ -70,6 +201,7 @@
     background: transparent;
     justify-content: flex-start;
   }
+  .project-step::after { display: none; }
   .project-step:last-child {
     border-bottom: 1px solid var(--reb-hairline);
   }
@@ -124,81 +256,7 @@
   }
   .project-specs li { font-size: var(--reb-text-sm); padding: 0; }
 
-  /* 2. EQUIPE — Carrossel horizontal com cards inclinados (swipe nativo no mobile) */
-  .team-filter-bar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 8px;
-    margin-bottom: 16px;
-    padding: 0 28px 4px 0;
-    -webkit-mask-image: linear-gradient(90deg, var(--reb-mask-opaque) 86%, transparent 100%);
-    mask-image: linear-gradient(90deg, var(--reb-mask-opaque) 86%, transparent 100%);
-  }
-  .team-filter-bar::-webkit-scrollbar { display: none; }
-  .team-filter-pill { flex: 0 0 auto; min-height: 44px; padding: 0 16px; font-size: 0.8125rem; }
-
-  .team-blades-stage {
-    --blade-skew: -5.5deg;
-    --blade-unskew: 5.5deg;
-  }
-  .team-blades-viewport {
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding: 12px 26px 16px;
-    margin-inline: -20px;
-  }
-  .team-blades-viewport::-webkit-scrollbar { display: none; }
-  .team-blades-track {
-    height: auto;
-    width: max-content;
-    gap: 14px;
-  }
-  .team-blade,
-  .team-blade.is-active {
-    flex: 0 0 min(78vw, 316px);
-    min-width: 0;
-    min-height: 356px;
-    scroll-snap-align: center;
-    background: var(--reb-surface);
-  }
-  .team-blade-spine {
-    display: none;
-  }
-  .team-blade-content,
-  .team-blade.is-active .team-blade-content {
-    position: relative;
-    inset: auto;
-    height: 100%;
-    opacity: 1;
-    pointer-events: auto;
-    transform: none;
-    transition: none;
-    padding: 22px 26px;
-    gap: 14px;
-  }
-  .team-blade-avatar {
-    width: 54px;
-    height: 54px;
-    font-size: 1.2rem;
-  }
-  .team-blade-name {
-    font-size: 1.28rem;
-  }
-  .team-blade-quote {
-    font-size: 0.88rem;
-    line-height: 1.5;
-  }
-  .team-blades-hint-desktop {
-    display: none;
-  }
-  .team-blades-hint-mobile {
-    display: inline;
-  }
+  /* 2. EQUIPE — Regras responsivas (<1024px e <768px) vivem em components/team.css */
 
   /* 3. TRAJETÓRIA — Linha do Tempo Vertical Compacta estilo Linear Changelog (Accordion) */
   .traj-grid { display: block; }
@@ -266,7 +324,7 @@
     overflow: hidden;
     padding: 0;
     border-radius: 6px;
-    border: 1px solid color-mix(in srgb, var(--slide-accent, var(--reb-action)) 36%, var(--reb-hairline));
+    border: 1px solid color-mix(in oklab, var(--slide-accent, var(--reb-action)) 36%, var(--reb-hairline));
     background: var(--reb-instrument);
   }
   .timeline-inline-media {
@@ -327,32 +385,18 @@
     --reb-section-y: 3.5rem;
     --reb-section-head-y: 1.75rem;
   }
-  .intro-stage {
-    align-content: start;
-    justify-items: center;
-    padding: max(42px, env(safe-area-inset-top, 32px) + 22px) 24px 32px;
+  .intro-curtain-surface {
+    padding: max(20px, env(safe-area-inset-top, 16px) + 8px) 20px max(24px, env(safe-area-inset-bottom, 16px) + 12px);
   }
-  .intro-brand {
-    align-items: center;
-    text-align: center;
-    gap: 8px;
-  }
-  .intro-logo { width: 52px; height: 52px; }
-  .intro-video { object-fit: contain; object-position: 50% 56%; }
-  .intro-video-wrap.is-leaving {
-    -webkit-mask-image: radial-gradient(ellipse 68% 46% at 50% 56%, var(--reb-mask-opaque) 54%, transparent 95%);
-    mask-image: radial-gradient(ellipse 68% 46% at 50% 56%, var(--reb-mask-opaque) 54%, transparent 95%);
-  }
-  .intro-skip {
-    right: 50%;
-    transform: translateX(50%);
-    bottom: max(22px, env(safe-area-inset-bottom, 16px) + 12px);
-  }
+  .intro-hud-top { font-size: 0.6875rem; }
+  .intro-phoenix-svg { width: min(56vw, 210px); }
+  .intro-wordmark { font-size: clamp(2.15rem, 12vw, 3.2rem); }
+  .intro-tagline { font-size: 0.6875rem; }
   .header-pill { width: calc(100% - 24px); height: 56px; padding: 0 6px 0 10px; }
   .brand img { width: 34px; height: 34px; }
   .header-nav, .header-cta, .header-actions .theme-toggle { display: none; }
   .menu-toggle { display: flex; }
-  .mobile-theme-toggle { width: 100%; height: 44px; margin-top: 8px; }
+  .mobile-theme-toggle { width: 100%; height: 44px; flex-shrink: 0; }
   html.no-js .header-pill { height: auto; flex-wrap: wrap; padding: 10px 14px; border-radius: var(--reb-radius-lg); }
   html.no-js .header-nav { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
   html.no-js .menu-toggle { display: none; }
@@ -364,7 +408,8 @@
   .hero-copy h1 { margin-top: 4px; font-size: clamp(2rem, 8.2vw, 2.75rem); max-inline-size: 16ch; }
   .hero-sub { margin-top: 12px; font-size: var(--reb-text-md); }
   .hero-actions { margin-top: 18px; flex-direction: column; align-items: stretch; }
-  .hero-actions .btn-primary { width: 100%; height: 48px; }
+  .hero-actions .btn-primary { width: 100%; min-block-size: 48px; }
+  .hero-scroll-cue { display: none; }
 
   /* Números em grade 2x2 de filetes (sem cards cinzas) */
   .stats-band { padding-block: 0; }
@@ -376,12 +421,7 @@
   .stat-label { font-size: 0.8125rem; }
   .stat-sub { font-size: 0.8125rem; line-height: 1.4; }
 
-  /* 4 Disciplinas em grade 2x2 de filetes */
-  .team-pillars-bento { margin-top: var(--reb-space-6); }
-  .team-pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
-  .team-pillar { padding: 18px 14px; gap: 6px; }
-  .team-pillar h3 { font-size: 1.08rem; }
-  .team-pillar p { font-size: 0.8125rem; line-height: 1.42; }
+  /* Equipe mobile <768px gerenciado em components/team.css */
 
   .support-grid { grid-template-columns: 1fr; gap: 0; }
   .support-col { padding: 24px 0; gap: 10px; border-left: 0; }

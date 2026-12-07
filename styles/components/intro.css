@@ -1,106 +1,453 @@
-/* ---------- 1. Hero & Intro cinematográfico ---------- */
-:root { --intro-leaving-dur: 1050ms; }
-.intro-backdrop {
-  position: fixed; inset: 0; z-index: 54; pointer-events: none;
-  background: var(--reb-field);
-  opacity: 1;
-  transition: opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.intro-backdrop[hidden] { display: none; }
-.intro-backdrop.is-leaving { opacity: 0; }
-.intro-backdrop.is-skipping { transition: opacity 420ms var(--reb-ease); opacity: 0; }
+/* ---------- 1. Hero & Intro 2D cinematográfico (Ascensão da Fênix + Cortina Curva Contínua) ---------- */
+:root { --intro-leaving-dur: 1080ms; }
 
-/* Camada de vídeo no nível raiz de <body> com mix-blend-mode direto sobre a página (ZERO quadrado!) */
-.intro-video-wrap {
-  position: fixed; inset: 0; z-index: 55;
+/* Bloqueio síncrono pré-pintura (zero flash da Hero no F5 / Ctrl+Shift+R) */
+html.intro-pending .intro-curtain { display: block; }
+html.intro-pending .intro-curtain-surface { opacity: 1; }
+html.intro-pending .site-header,
+html.intro-pending .hero .hero-copy,
+html.intro-pending .hero .scene-wrap,
+html.intro-pending .numbers-section,
+html.intro-pending .hero .hero-scroll-cue {
+  opacity: 0;
   pointer-events: none;
-  mix-blend-mode: screen;
-  will-change: transform, opacity;
-  transform: translate3d(0, 0, 0) scale(1);
-  opacity: 1;
-  transition:
-    transform 1050ms cubic-bezier(0.19, 1, 0.22, 1),
-    opacity 540ms cubic-bezier(0.32, 0.72, 0, 1);
 }
-html[data-theme="light"] .intro-video-wrap { mix-blend-mode: multiply; }
-.intro-video-wrap[hidden] { display: none; }
-.intro-video-wrap.is-leaving {
-  -webkit-mask-image: radial-gradient(ellipse 48% 66% at 68% 48%, var(--reb-mask-opaque) 56%, transparent 95%);
-  mask-image: radial-gradient(ellipse 48% 66% at 68% 48%, var(--reb-mask-opaque) 56%, transparent 95%);
+
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 56;
+  pointer-events: none;
+  overflow: visible;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
 }
-.intro-video-wrap.is-fading { opacity: 0; }
-.intro-video-wrap.is-skipping {
-  transition: opacity 380ms var(--reb-ease), transform 420ms var(--reb-ease);
-  transform: scale(0.96);
+.intro-curtain[hidden] { display: none; }
+.intro-curtain.is-leaving {
+  transition: transform var(--intro-leaving-dur) cubic-bezier(0.76, 0, 0.24, 1);
+  transform: translate3d(0, -124%, 0);
+}
+.intro-curtain.is-skipping {
+  transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1), opacity 320ms var(--reb-ease);
+  transform: translate3d(0, -110%, 0);
   opacity: 0;
 }
-.intro-video {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; pointer-events: none;
+
+.intro-curtain-surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--reb-field);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(22px, 3.2vw, 40px) clamp(20px, 4vw, 52px);
 }
 
-.intro-stage {
-  position: fixed; inset: 0; z-index: 56; pointer-events: none;
-  display: grid; align-content: end; justify-items: start;
-  padding: 24px clamp(20px, 4vw, 48px) clamp(24px, 4vw, 44px);
-  background: transparent;
+.intro-curtain-aura {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 44% at 50% 48%, var(--reb-halo-ember) 0%, var(--reb-glow-amber) 36%, transparent 70%);
+  opacity: 0;
+  transform: translate3d(0, 48px, 0) scale(0.64);
+  will-change: transform, opacity;
 }
-.intro-stage[hidden] { display: none; }
+.intro-curtain.is-ready .intro-curtain-aura {
+  animation: introAuraRise 1300ms cubic-bezier(0.16, 1, 0.3, 1) 40ms forwards;
+}
 
-.intro-brand {
-  position: relative; z-index: 2;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
-  text-align: left; transform: translate3d(0, 0, 0);
-  transition: opacity 520ms var(--reb-ease), transform 620ms var(--reb-ease-expo);
+.intro-curtain-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--reb-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--reb-grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(circle at 50% 47%, var(--reb-mask-opaque) 10%, transparent 64%);
+  mask-image: radial-gradient(circle at 50% 47%, var(--reb-mask-opaque) 10%, transparent 64%);
+  opacity: 0;
 }
-.intro-stage.is-leaving .intro-brand,
-.intro-stage.is-skipping .intro-brand { opacity: 0; transform: translate3d(0, -14px, 0); }
-.intro-logo { width: 48px; height: 48px; border-radius: var(--reb-radius-pill); border: 1px solid var(--reb-hairline); object-fit: cover; }
-.intro-wordmark {
-  font-family: var(--reb-font-display); font-size: clamp(1.75rem, 3.2vw, 2.75rem);
-  font-weight: var(--reb-weight-bold); font-stretch: var(--reb-display-stretch-wide);
-  letter-spacing: -0.04em; line-height: 0.94; color: var(--reb-ink);
+.intro-curtain.is-ready .intro-curtain-grid {
+  animation: introGridFade 900ms var(--reb-ease-expo) 80ms forwards;
 }
-.intro-sub { font-family: var(--reb-font-text); font-size: 0.875rem; font-weight: var(--reb-weight-medium); letter-spacing: 0; color: var(--reb-ink-3); }
-.intro-progress { width: 148px; height: 2px; margin-top: 4px; background: var(--reb-hairline); overflow: hidden; border-radius: 1px; }
+
+/* Faíscas ascendentes sutis (100% GPU, CSS puro) */
+.intro-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.intro-spark {
+  position: absolute;
+  left: var(--sx, 50%);
+  top: 66%;
+  width: var(--sz, 2.5px);
+  height: var(--sz, 2.5px);
+  border-radius: 999px;
+  background: var(--reb-material-amber);
+  box-shadow: 0 0 10px 2px var(--reb-halo-ember);
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(0.6);
+  will-change: transform, opacity;
+}
+.intro-curtain.is-ready .intro-spark {
+  animation: introSparkRise var(--st, 1.5s) cubic-bezier(0.22, 1, 0.36, 1) var(--sd, 0.1s) forwards;
+}
+
+/* Telemetria sutil nas extremidades */
+.intro-hud-top,
+.intro-hud-bottom {
+  position: relative;
+  z-index: 2;
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.intro-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--reb-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--reb-tracking-mono);
+  text-transform: uppercase;
+  color: var(--reb-ink-3);
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+}
+.intro-curtain.is-ready .intro-hud-top {
+  animation: introHudTopIn 640ms var(--reb-ease-expo) 120ms forwards;
+}
+.intro-hud-tag { white-space: nowrap; }
+
+.intro-hud-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+}
+.intro-curtain.is-ready .intro-hud-bottom {
+  animation: introHudBottomIn 640ms var(--reb-ease-expo) 160ms forwards;
+}
+
+.intro-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.intro-counter {
+  font-family: var(--reb-font-mono);
+  font-size: 0.75rem;
+  font-weight: var(--reb-weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.16em;
+  color: var(--reb-ink-2);
+}
+.intro-progress {
+  width: min(220px, 50vw);
+  height: 1px;
+  background: var(--reb-hairline);
+  overflow: hidden;
+  border-radius: 1px;
+}
 .intro-progress span {
-  display: block; width: 100%; height: 100%;
-  background: linear-gradient(90deg, var(--reb-material-amber), var(--reb-action));
-  transform-origin: left; transform: scaleX(0);
-  animation: introLoad var(--intro-dur, 3.1s) linear forwards;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg var(--in-oklab), var(--reb-material-amber), var(--reb-action));
+  transform-origin: left;
+  transform: scaleX(0);
 }
-.intro-skip {
-  position: fixed; right: clamp(20px, 4vw, 48px); bottom: clamp(20px, 4vw, 40px); z-index: 3;
-  pointer-events: auto; display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; padding: 0 18px; border-radius: var(--reb-radius-pill);
-  border: 1px solid var(--reb-hairline-strong); background: var(--reb-veil);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  color: var(--reb-ink); font-family: var(--reb-font-text); font-size: var(--reb-text-sm);
-  font-weight: var(--reb-weight-medium); letter-spacing: 0;
-  cursor: pointer;
-  transition: background var(--reb-dur-1) var(--reb-ease), border-color var(--reb-dur-1) var(--reb-ease), opacity 340ms var(--reb-ease);
+.intro-curtain.is-ready .intro-progress span {
+  animation: introLoad var(--intro-dur, 1760ms) cubic-bezier(0.25, 0.85, 0.32, 1) forwards;
 }
-.intro-stage.is-leaving .intro-skip,
-.intro-stage.is-skipping .intro-skip { opacity: 0; pointer-events: none; }
-@media (hover: hover) and (pointer: fine) {
-  .intro-skip:hover { background: var(--reb-ink); color: var(--reb-on-ink); border-color: var(--reb-ink); }
-}
-@keyframes introLoad { to { transform: scaleX(1); } }
 
-/* Estados de abertura/entrada do Hero (sem dupla fênix: .scene-wrap só acende após o FLIP encaixar) */
-html.motion-ready body.intro-active .site-header { opacity: 0; transform: translate3d(0, -10px, 0); pointer-events: none; }
-html.motion-ready body.intro-active .hero .hero-copy { opacity: 0; transform: translate3d(0, 20px, 0); pointer-events: none; }
-html.motion-ready body.intro-active .numbers-section { opacity: 0; transform: translate3d(0, 18px, 0); pointer-events: none; }
+/* Centro: Fênix fiel à Hero ascendendo + Wordmark REBORN cinético */
+.intro-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.4vw, 14px);
+  text-align: center;
+  transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.intro-curtain.is-leaving .intro-center {
+  opacity: 0;
+  transform: translate3d(0, -76px, 0) scale(1.045);
+}
+.intro-curtain.is-leaving .intro-hud-top,
+.intro-curtain.is-leaving .intro-hud-bottom {
+  opacity: 0;
+  transform: translate3d(0, -24px, 0);
+}
+
+.intro-phoenix-emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translate3d(0, 62px, 0) scale(0.88);
+  will-change: transform, opacity;
+}
+.intro-curtain.is-ready .intro-phoenix-emblem {
+  animation: introPhoenixAscend 1760ms cubic-bezier(0.16, 1, 0.3, 1) 40ms forwards;
+}
+
+.intro-flare {
+  position: absolute;
+  left: 50%;
+  top: 76%;
+  width: min(72vw, 420px);
+  height: 1px;
+  transform: translate(-50%, -50%) scaleX(0);
+  opacity: 0;
+  background: linear-gradient(
+    90deg var(--in-oklab),
+    transparent 0%,
+    var(--reb-material-amber) 24%,
+    var(--reb-action) 50%,
+    var(--reb-material-amber) 76%,
+    transparent 100%
+  );
+  box-shadow: 0 0 20px 2px var(--reb-glow-ember);
+}
+.intro-curtain.is-ready .intro-flare {
+  animation: introFlareSweep 920ms cubic-bezier(0.16, 1, 0.3, 1) 120ms forwards;
+}
+
+.intro-phoenix-svg {
+  width: clamp(190px, 24vw, 272px);
+  height: auto;
+  overflow: visible;
+  filter: var(--reb-scene-drop);
+}
+
+.intro-phx-fill {
+  fill: rgba(54, 58, 66, 0.86);
+  opacity: 0;
+}
+html[data-theme="light"] .intro-phx-fill {
+  fill: rgba(44, 48, 56, 0.88);
+}
+.intro-curtain.is-ready .intro-phx-fill {
+  animation: introPhxFillIn 760ms var(--reb-ease-expo) 420ms forwards;
+}
+
+.intro-phx-tail-fill {
+  fill: url(#intro-phx-tail);
+  opacity: 0;
+}
+.intro-curtain.is-ready .intro-phx-tail-fill {
+  animation: introPhxTailIn 640ms var(--reb-ease-expo) 520ms forwards;
+}
+
+.intro-phx-outline {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+.intro-curtain.is-ready .intro-phx-outline {
+  animation: introStrokeDraw 980ms cubic-bezier(0.22, 1, 0.36, 1) 80ms forwards;
+}
+
+.intro-phx-claw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+.intro-curtain.is-ready .intro-phx-claw {
+  animation: introStrokeDraw 620ms cubic-bezier(0.22, 1, 0.36, 1) 460ms forwards;
+}
+
+.intro-phx-trace {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+.intro-curtain.is-ready .intro-phx-t1 { animation: introStrokeDraw 640ms cubic-bezier(0.22, 1, 0.36, 1) 480ms forwards; }
+.intro-curtain.is-ready .intro-phx-t2 { animation: introStrokeDraw 620ms cubic-bezier(0.22, 1, 0.36, 1) 560ms forwards; }
+.intro-curtain.is-ready .intro-phx-t3 { animation: introStrokeDraw 420ms cubic-bezier(0.22, 1, 0.36, 1) 640ms forwards; }
+.intro-curtain.is-ready .intro-phx-t4 { animation: introStrokeDraw 680ms cubic-bezier(0.22, 1, 0.36, 1) 620ms forwards; }
+.intro-curtain.is-ready .intro-phx-t5 { animation: introStrokeDraw 580ms cubic-bezier(0.22, 1, 0.36, 1) 700ms forwards; }
+.intro-curtain.is-ready .intro-phx-t6 { animation: introStrokeDraw 480ms cubic-bezier(0.22, 1, 0.36, 1) 780ms forwards; }
+.intro-curtain.is-ready .intro-phx-t7 { animation: introStrokeDraw 460ms cubic-bezier(0.22, 1, 0.36, 1) 820ms forwards; }
+
+.intro-phx-node {
+  fill: var(--reb-material-amber);
+  stroke: var(--reb-field);
+  stroke-width: 1.1;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+}
+.intro-curtain.is-ready .intro-phx-node {
+  animation: introNodePop 360ms var(--reb-ease-spring) 960ms forwards;
+}
+
+.intro-phx-eye {
+  fill: #ffe28a;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px var(--reb-action));
+}
+.intro-curtain.is-ready .intro-phx-eye {
+  animation: introEyeIgnite 440ms var(--reb-ease-expo) 880ms forwards;
+}
+
+.intro-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--reb-font-display);
+  font-size: clamp(2.4rem, 5.6vw, 4.75rem);
+  font-weight: var(--reb-weight-bold);
+  line-height: 0.92;
+  letter-spacing: 0.06em;
+  color: var(--reb-ink);
+  margin-top: -6px;
+}
+.intro-curtain.is-ready .intro-wordmark {
+  animation: introWordTracking 860ms cubic-bezier(0.16, 1, 0.3, 1) 360ms forwards;
+}
+.intro-char-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.07em;
+}
+.intro-char {
+  display: inline-block;
+  font-stretch: 86%;
+  transform: translate3d(0, 114%, 0);
+  will-change: transform;
+}
+.intro-curtain.is-ready .intro-char {
+  animation: introCharRise 680ms cubic-bezier(0.16, 1, 0.3, 1) calc(340ms + var(--char-i, 0) * 44ms) forwards;
+}
+
+.intro-tagline {
+  overflow: hidden;
+  font-family: var(--reb-font-mono);
+  font-size: 0.75rem;
+  font-weight: var(--reb-weight-medium);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--reb-ink-3);
+}
+.intro-tagline span {
+  display: block;
+  opacity: 0;
+  transform: translate3d(0, 100%, 0);
+}
+.intro-curtain.is-ready .intro-tagline span {
+  animation: introTagRise 620ms var(--reb-ease-expo) 640ms forwards;
+}
+
+/* Curva SVG orgânica ampla + brilho atmosférico na borda inferior (transição suave contínua) */
+.intro-curtain-curve {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: clamp(96px, 20vh, 210px);
+  pointer-events: none;
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+  filter: drop-shadow(0 28px 42px var(--reb-glow-ember));
+}
+.intro-curve-fill { fill: var(--reb-field); }
+.intro-curtain.is-leaving .intro-curtain-curve {
+  animation: introCurveFlex var(--intro-leaving-dur) cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes introAuraRise {
+  0% { opacity: 0; transform: translate3d(0, 48px, 0) scale(0.64); }
+  55% { opacity: 1; transform: translate3d(0, -4px, 0) scale(1.04); }
+  100% { opacity: 0.92; transform: translate3d(0, -10px, 0) scale(1); }
+}
+@keyframes introGridFade {
+  to { opacity: 0.5; }
+}
+@keyframes introSparkRise {
+  0% { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.5); }
+  22% { opacity: 0.9; }
+  75% { opacity: 0.55; }
+  100% { opacity: 0; transform: translate3d(0, -210px, 0) scale(1.1); }
+}
+@keyframes introHudTopIn {
+  to { opacity: 0.84; transform: translate3d(0, 0, 0); }
+}
+@keyframes introHudBottomIn {
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes introPhoenixAscend {
+  0% { opacity: 0; transform: translate3d(0, 62px, 0) scale(0.88); }
+  22% { opacity: 1; }
+  68% { opacity: 1; transform: translate3d(0, -2px, 0) scale(1); }
+  100% { opacity: 1; transform: translate3d(0, -12px, 0) scale(1.015); }
+}
+@keyframes introFlareSweep {
+  0% { transform: translate(-50%, -50%) scaleX(0); opacity: 0; }
+  36% { transform: translate(-50%, -50%) scaleX(1); opacity: 0.88; }
+  100% { transform: translate(-50%, -50%) scaleX(0.3); opacity: 0; }
+}
+@keyframes introPhxFillIn {
+  to { opacity: 0.92; }
+}
+@keyframes introPhxTailIn {
+  to { opacity: 0.88; }
+}
+@keyframes introStrokeDraw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes introNodePop {
+  0% { opacity: 0; transform: scale(0); }
+  70% { opacity: 1; transform: scale(1.32); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes introEyeIgnite {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes introWordTracking {
+  to { letter-spacing: -0.04em; }
+}
+@keyframes introCharRise {
+  0% { transform: translate3d(0, 114%, 0); font-stretch: 86%; }
+  100% { transform: translate3d(0, 0, 0); font-stretch: var(--reb-display-stretch-wide); }
+}
+@keyframes introTagRise {
+  to { opacity: 0.9; transform: translate3d(0, 0, 0); }
+}
+@keyframes introLoad {
+  to { transform: scaleX(1); }
+}
+@keyframes introCurveFlex {
+  0% { transform: scaleY(0); }
+  45% { transform: scaleY(1); }
+  100% { transform: scaleY(0); }
+}
+
+/* Estados de entrada contínua da Hero sincronizados com a ascensão da cortina */
+html.motion-ready body.intro-active .site-header { opacity: 0; transform: translate3d(0, -18px, 0); pointer-events: none; }
+html.motion-ready body.intro-active .hero .hero-copy { opacity: 0; transform: translate3d(0, 44px, 0); pointer-events: none; }
+html.motion-ready body.intro-active .numbers-section { opacity: 0; transform: translate3d(0, 32px, 0); pointer-events: none; }
 html.motion-ready body.intro-active .hero .hero-scroll-cue { opacity: 0; pointer-events: none; }
-html.motion-ready body.intro-active .hero .scene-wrap,
-html.motion-ready body.intro-handoff .hero .scene-wrap { opacity: 0; transform: translate3d(0, 0, 0) scale(1); }
+html.motion-ready body.intro-active .hero .scene-wrap { opacity: 0; transform: translate3d(0, 68px, 0) scale(0.92); }
 
 .site-header, .numbers-section {
-  transition: opacity 720ms var(--reb-ease-expo), transform 760ms var(--reb-ease-expo);
+  transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1), transform 960ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.hero .hero-copy {
-  transition: opacity 640ms var(--reb-ease-expo), transform 700ms var(--reb-ease-expo);
+body.intro-active .hero .hero-copy,
+body.intro-handoff .hero .hero-copy {
+  transition: opacity 940ms cubic-bezier(0.16, 1, 0.3, 1), transform 1020ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.hero .scene-wrap {
-  transition: opacity 540ms cubic-bezier(0.32, 0.72, 0, 1), transform 580ms var(--reb-ease-expo);
+body.intro-active .hero .scene-wrap,
+body.intro-handoff .hero .scene-wrap {
+  transition: opacity 1020ms cubic-bezier(0.16, 1, 0.3, 1), transform 1120ms cubic-bezier(0.16, 1, 0.3, 1);
 }

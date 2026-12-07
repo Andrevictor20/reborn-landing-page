@@ -101,19 +101,48 @@ export function initCookieConsent() {
     banner.hidden = false;
   };
 
-  // Na Home, o banner só aparece depois que a intro termina (ou é pulada).
+  // Exibe o banner sem bloquear a 1ª dobra: após a intro, aguarda a 1ª rolagem (>=140px) ou 4,5s.
   const introRunning = () =>
     document.body.classList.contains("intro-active") || document.body.classList.contains("intro-handoff");
 
+  let scheduledReveal = false;
+  const scheduleBannerReveal = () => {
+    if (scheduledReveal || getCookieConsent()) return;
+    scheduledReveal = true;
+    let revealed = false;
+    let fallbackTimer = 0;
+
+    const revealNow = () => {
+      if (revealed || getCookieConsent()) return;
+      revealed = true;
+      if (fallbackTimer && typeof window.clearTimeout === "function") {
+        window.clearTimeout(fallbackTimer);
+      }
+      if (typeof window.removeEventListener === "function") {
+        window.removeEventListener("scroll", onFirstScroll);
+      }
+      show();
+    };
+
+    const onFirstScroll = () => {
+      if ((window.scrollY || 0) >= 140) revealNow();
+    };
+
+    if (typeof window.addEventListener === "function") {
+      window.addEventListener("scroll", onFirstScroll, { passive: true });
+    }
+    fallbackTimer = window.setTimeout(revealNow, 4500);
+  };
+
   const showAfterIntro = () => {
     if (!introRunning()) {
-      window.setTimeout(show, 900);
+      scheduleBannerReveal();
       return;
     }
     const observer = new MutationObserver(() => {
       if (introRunning()) return;
       observer.disconnect();
-      window.setTimeout(show, 900);
+      scheduleBannerReveal();
     });
     observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
   };

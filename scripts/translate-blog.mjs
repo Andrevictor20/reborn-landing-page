@@ -227,7 +227,7 @@ async function translateSingleMyMemory(text) {
   const chunks = splitForMyMemory(text, 450);
   const translatedChunks = [];
   for (const chunk of chunks) {
-    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=pt-BR|en&de=reborn.moviema@gmail.com`;
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=pt-BR|en&de=reborniemaslz@gmail.com`;
     const res = await fetch(url, { headers: { "User-Agent": "RebornBlogBuilder/1.0" } });
     if (!res.ok) throw new Error(`MyMemory HTTP ${res.status}`);
     const data = await res.json();

@@ -23,7 +23,7 @@ export function initNavigation() {
   };
 
   if ("IntersectionObserver" in window) {
-    const trackedSections = ["inicio", "projetos", "equipe", "trajetoria", "patrocinio", "blog"]
+    const trackedSections = ["inicio", "projetos", "equipe", "trajetoria", "patrocinio", "blog", "contato"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
@@ -55,6 +55,7 @@ export function initNavigation() {
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", isEn() ? "Open menu" : "Abrir menu");
     document.body.style.overflow = "";
+    window.dispatchEvent(new CustomEvent("reborn:scroll-lock", { detail: { locked: false } }));
     if (restoreFocus) menuToggle.focus();
   };
 
@@ -63,6 +64,7 @@ export function initNavigation() {
     menuToggle.setAttribute("aria-expanded", "true");
     menuToggle.setAttribute("aria-label", isEn() ? "Close menu" : "Fechar menu");
     document.body.style.overflow = "hidden";
+    window.dispatchEvent(new CustomEvent("reborn:scroll-lock", { detail: { locked: true } }));
     const first = getFocusables()[0];
     if (first) first.focus();
   };

@@ -1,5 +1,7 @@
 /* ---------- Seções padrão & cabeçalhos widescreen ---------- */
 .section { padding-block: var(--reb-section-y); position: relative; }
+.section > .container,
+.site-footer > .container { position: relative; z-index: 3; }
 section[id] { scroll-margin-top: 84px; }
 .project-inline-stage,
 .team-row-badge,

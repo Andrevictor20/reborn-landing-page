@@ -1,12 +1,35 @@
-/* ---------- Rodapé arquitetônico ---------- */
+/* ---------- Rodapé arquitetônico (fusão contínua com #contato) ---------- */
 .site-footer {
-  border-top: 1px solid var(--reb-hairline);
-  background: linear-gradient(180deg, var(--reb-field-sunken) 0%, var(--reb-field) 58%);
-  padding-top: clamp(48px, 5.5vw, 72px);
+  border-top: 0;
+  background: linear-gradient(
+    180deg var(--in-oklab),
+    transparent 0%,
+    color-mix(in oklab, var(--reb-field-sunken) 78%, transparent) 18%,
+    var(--reb-field) 64%
+  );
+  padding-top: clamp(44px, 5vw, 72px);
   padding-bottom: 36px;
   position: relative;
-  z-index: 1;
   overflow: clip;
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(var(--reb-container-wide), 92vw);
+  height: 1px;
+  background: linear-gradient(
+    90deg var(--in-oklab),
+    transparent 0%,
+    color-mix(in oklab, var(--reb-hairline) 65%, transparent) 18%,
+    color-mix(in oklab, var(--reb-material-amber) 42%, var(--reb-hairline)) 50%,
+    color-mix(in oklab, var(--reb-hairline) 65%, transparent) 82%,
+    transparent 100%
+  );
+  opacity: 0.72;
+  pointer-events: none;
 }
 .footer-grid {
   display: grid;
@@ -151,51 +174,79 @@
 }
 .wordmark-fill {
   color: var(--reb-ink);
-  clip-path: inset(0 0 0 0);
 }
 .wordmark-ember {
   color: var(--reb-action);
-  clip-path: inset(0 100% 0 0);
   opacity: 0;
 }
 html.motion-ready .footer-wordmark .wordmark-fill {
-  clip-path: inset(0 100% 0 0);
+  --wf-pos: calc(var(--footer-reveal, 0) * 114%);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    var(--reb-mask-opaque) 0%,
+    var(--reb-mask-opaque) max(0%, calc(var(--wf-pos) - 14%)),
+    transparent var(--wf-pos)
+  );
+  mask-image: linear-gradient(
+    90deg,
+    var(--reb-mask-opaque) 0%,
+    var(--reb-mask-opaque) max(0%, calc(var(--wf-pos) - 14%)),
+    transparent var(--wf-pos)
+  );
 }
-html.motion-ready .footer-wordmark.is-animating .wordmark-fill {
-  animation: wordmarkReveal 1.6s var(--reb-ease-expo) 1 forwards;
-  will-change: clip-path;
+html.motion-ready .footer-wordmark .wordmark-ember {
+  --we-pos: calc(var(--footer-reveal, 0) * 114%);
+  opacity: calc(min(1, var(--footer-reveal, 0) * 4) * (1 - max(0, (var(--footer-reveal, 0) - 0.92) * 12.5)));
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent max(0%, calc(var(--we-pos) - 22%)),
+    var(--reb-mask-opaque) max(0%, calc(var(--we-pos) - 7%)),
+    transparent calc(var(--we-pos) + 4%)
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent max(0%, calc(var(--we-pos) - 22%)),
+    var(--reb-mask-opaque) max(0%, calc(var(--we-pos) - 7%)),
+    transparent calc(var(--we-pos) + 4%)
+  );
 }
-html.motion-ready .footer-wordmark.is-animating .wordmark-ember {
-  animation: wordmarkEmberReveal 1.6s var(--reb-ease-expo) 1 forwards;
-  will-change: clip-path, opacity;
+html.motion-ready .footer-wordmark.is-ignited .wordmark-ember {
+  animation: wordmarkEmberGlow 1.3s var(--reb-ease-expo) 1 forwards;
 }
 
-@keyframes wordmarkReveal {
+@keyframes wordmarkEmberGlow {
   0% {
-    clip-path: inset(0 100% 0 0);
+    opacity: 0.9;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, var(--reb-mask-opaque) 18%, transparent 42%);
+    mask-image: linear-gradient(90deg, transparent 0%, var(--reb-mask-opaque) 18%, transparent 42%);
+  }
+  55% {
+    opacity: 0.72;
+    -webkit-mask-image: linear-gradient(90deg, transparent 58%, var(--reb-mask-opaque) 82%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 58%, var(--reb-mask-opaque) 82%, transparent 100%);
   }
   100% {
-    clip-path: inset(0 0% 0 0);
+    opacity: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 90%, transparent 100%);
   }
 }
-
-@keyframes wordmarkEmberReveal {
-  0% {
-    clip-path: inset(0 100% 0 0);
-    opacity: 0;
-  }
-  25% {
-    clip-path: inset(0 70% 0 0);
-    opacity: 0.95;
-  }
-  85% {
-    clip-path: inset(0 0% 0 88%);
-    opacity: 0.95;
-  }
-  100% {
-    clip-path: inset(0 0% 0 100%);
-    opacity: 0;
-  }
+.footer-motion-toggle {
+  border: 0;
+  background: transparent;
+  padding: 6px 0;
+  min-block-size: 32px;
+  font-family: var(--reb-font-text);
+  font-size: var(--reb-text-sm);
+  font-weight: var(--reb-weight-medium);
+  color: var(--reb-ink-2);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color var(--reb-dur-1) var(--reb-ease);
+}
+.footer-motion-toggle:hover {
+  color: var(--reb-action);
 }
 .footer-bar {
   margin-top: 28px;

@@ -1,12 +1,31 @@
-// Intro cinematográfica (~4.9s) + Match-Cut FLIP sem quadrado + handoff para a Fênix WebGL
-import { root, motionQuery, isReducedMotion, currentTheme, INTRO_SEEN_KEY } from "../core/env.js";
+// Intro 2D cinematográfica (~2.8s): ascensão da Fênix de circuitos + cortina curva contínua
+import { root, motionQuery, isReducedMotion, INTRO_SEEN_KEY } from "../core/env.js";
 
-export function initIntro({ onReducedMotion } = {}) {
-  const introBackdrop = document.getElementById("intro-backdrop");
-  const introVideoWrap = document.getElementById("intro-video-wrap");
-  const introStage = document.getElementById("intro-stage");
-  const introVideo = document.getElementById("intro-video");
-  const introSkipBtn = document.getElementById("intro-skip");
+const INTRO_HOLD_MS = 1760;
+const INTRO_EXIT_MS = 1160;
+
+export function getNavigationType() {
+  try {
+    const entry = window.performance?.getEntriesByType?.("navigation")?.[0];
+    return entry?.type || "";
+  } catch {
+    return "";
+  }
+}
+
+export function shouldRunIntro({ navType = "", seen = false, force = false, hash = "", reducedMotion = false } = {}) {
+  if (reducedMotion) return false;
+  const hasDeepHash = Boolean(hash) && hash !== "#inicio";
+  if (hasDeepHash) return false;
+  if (force) return true;
+  if (navType === "reload") return true;
+  if (navType === "back_forward") return false;
+  return !seen;
+}
+
+export function initIntro({ onReducedMotion, onPhoenixReady } = {}) {
+  const introCurtain = document.getElementById("intro-curtain");
+  const introCounter = document.getElementById("intro-counter");
   const heroAshesCanvas = document.getElementById("hero-ashes");
   const sceneWrap = document.querySelector(".scene-wrap");
   const sceneCanvas = document.getElementById("scene");
@@ -25,7 +44,6 @@ export function initIntro({ onReducedMotion } = {}) {
   })();
 
   const hasSeenIntro = () => {
-    if (forceIntroReplay) return false;
     try {
       return sessionStorage.getItem(INTRO_SEEN_KEY) === "1";
     } catch {
@@ -37,6 +55,11 @@ export function initIntro({ onReducedMotion } = {}) {
     try {
       sessionStorage.setItem(INTRO_SEEN_KEY, "1");
     } catch {}
+  };
+
+  const clearPendingFlag = () => {
+    root.classList.remove("intro-pending");
+    delete root.dataset.introPending;
   };
 
   const setSceneError = () => {
@@ -53,7 +76,7 @@ export function initIntro({ onReducedMotion } = {}) {
     phoenixBooted = true;
     phoenixBootPromise = (async () => {
       try {
-        const { initPhoenix } = await import("./phoenix.js?v=54");
+        const { initPhoenix } = await import("./phoenix.js?v=83");
         if (typeof initPhoenix !== "function") {
           setSceneError();
           return null;
@@ -68,6 +91,7 @@ export function initIntro({ onReducedMotion } = {}) {
           },
           onError: setSceneError,
         });
+        onPhoenixReady?.(phoenixHandle);
         return phoenixHandle;
       } catch {
         setSceneError();
@@ -77,81 +101,50 @@ export function initIntro({ onReducedMotion } = {}) {
     return phoenixBootPromise;
   };
 
-  function computeIntroFlip() {
-    if (!introVideo || !sceneWrap) return null;
-    const vw = window.innerWidth || 1280;
-    const vh = window.innerHeight || 720;
-    const target = sceneWrap.getBoundingClientRect();
-    if (!target.width || !target.height) return null;
-
-    const targetCy = target.top + target.height * 0.5;
-    if (targetCy > vh * 0.94 || target.bottom < 0) return null;
-
-    const videoAspect = 16 / 9;
-    const viewAspect = vw / vh;
-    const isContain = window.innerWidth < 768;
-
-    let drawW;
-    let drawH;
-    let offX;
-    let offY;
-
-    if (isContain) {
-      if (viewAspect > videoAspect) {
-        drawH = vh;
-        drawW = vh * videoAspect;
-      } else {
-        drawW = vw;
-        drawH = vw / videoAspect;
-      }
-      offX = (vw - drawW) * 0.5;
-      offY = (vh - drawH) * 0.56;
-    } else {
-      if (viewAspect > videoAspect) {
-        drawW = vw;
-        drawH = vw / videoAspect;
-      } else {
-        drawH = vh;
-        drawW = vh * videoAspect;
-      }
-      offX = (vw - drawW) * 0.5;
-      offY = (vh - drawH) * 0.5;
-    }
-
-    const fx = offX + drawW * 0.7022;
-    const fy = offY + drawH * 0.4632;
-    const fSize = drawH * (2560 / 2160);
-
-    const tx = target.left + target.width * 0.5;
-    const ty = targetCy;
-    const scale = Math.max(0.32, Math.min(1.65, target.width / Math.max(fSize, 1)));
-
-    return { fx, fy, tx, ty, dx: tx - fx, dy: ty - fy, scale };
-  }
-
   const shouldPlayIntro = Boolean(
-    introStage && introVideoWrap && introVideo && sceneWrap && !isReducedMotion() && !window.location.hash && !hasSeenIntro()
+    introCurtain &&
+      sceneWrap &&
+      shouldRunIntro({
+        navType: getNavigationType(),
+        seen: hasSeenIntro(),
+        force: forceIntroReplay,
+        hash: window.location.hash || "",
+        reducedMotion: isReducedMotion(),
+      })
   );
   let introDone = !shouldPlayIntro;
   let introTimer = 0;
-  let introWatchRaf = 0;
+  let counterRaf = 0;
 
   function hideIntroLayers() {
-    if (introVideo) introVideo.pause();
-    if (introBackdrop) introBackdrop.hidden = true;
-    if (introVideoWrap) {
-      introVideoWrap.hidden = true;
-      introVideoWrap.style.transform = "";
-      introVideoWrap.style.transformOrigin = "";
-    }
-    if (introStage) introStage.hidden = true;
+    document.body.classList.remove("intro-handoff");
+    if (introCurtain) introCurtain.hidden = true;
   }
 
-  function revealHeroEntered({ holdScene = false } = {}) {
+  function revealHeroEntered({ handoff = false } = {}) {
+    clearPendingFlag();
     document.body.classList.remove("intro-active");
-    if (holdScene) document.body.classList.add("intro-handoff");
+    if (handoff) document.body.classList.add("intro-handoff");
     else document.body.classList.remove("intro-handoff");
     document.body.classList.add("hero-entered");
+  }
+
+  function startCounter(durationMs) {
+    if (!introCounter) return;
+    const start = window.performance?.now?.() ?? Date.now();
+    const tick = (now) => {
+      if (introDone) return;
+      const elapsed = Math.max(0, (now || Date.now()) - start);
+      const t = Math.min(1, elapsed / durationMs);
+      // Curva exponencial suave que acelera e desacelera em 100
+      const eased = 1 - Math.pow(1 - t, 3);
+      const value = Math.round(eased * 100);
+      introCounter.textContent = String(value).padStart(2, "0");
+      if (t < 1) {
+        counterRaf = window.requestAnimationFrame(tick);
+      }
+    };
+    counterRaf = window.requestAnimationFrame(tick);
   }
 
   function finishIntro({ skip = false } = {}) {
@@ -163,34 +156,26 @@ export function initIntro({ onReducedMotion } = {}) {
       window.clearTimeout(introTimer);
       introTimer = 0;
     }
-    if (introWatchRaf) {
-      window.cancelAnimationFrame(introWatchRaf);
-      introWatchRaf = 0;
+    if (counterRaf) {
+      window.cancelAnimationFrame(counterRaf);
+      counterRaf = 0;
     }
+    if (introCounter) introCounter.textContent = "100";
+
     window.removeEventListener("scroll", onIntroSkip);
-    window.removeEventListener("pointerdown", onIntroSkip);
     window.removeEventListener("keydown", onIntroKey);
-    if (introSkipBtn) introSkipBtn.removeEventListener("click", onIntroSkip);
-    if (introVideo) {
-      introVideo.removeEventListener("ended", onIntroEnded);
-      introVideo.removeEventListener("loadedmetadata", onIntroMetadata);
-    }
 
     const boot = bootPhoenix();
 
-    if (!introStage || !introVideoWrap) {
-      revealHeroEntered({ holdScene: false });
+    if (!introCurtain) {
+      revealHeroEntered();
       boot.then((h) => h?.playFromStart?.());
       return;
     }
 
-    const flip = !skip ? computeIntroFlip() : null;
-
-    if (skip || !flip) {
-      introBackdrop?.classList.add("is-skipping");
-      introVideoWrap.classList.add("is-skipping");
-      introStage.classList.add("is-skipping");
-      revealHeroEntered({ holdScene: false });
+    if (skip) {
+      introCurtain.classList.add("is-skipping");
+      revealHeroEntered({ handoff: true });
       boot.then((h) => {
         h?.playFromStart?.();
         h?.triggerBurst?.();
@@ -199,32 +184,20 @@ export function initIntro({ onReducedMotion } = {}) {
       return;
     }
 
-    introVideoWrap.style.transformOrigin = `${flip.fx.toFixed(1)}px ${flip.fy.toFixed(1)}px`;
-    void introVideoWrap.offsetWidth;
-
-    introBackdrop?.classList.add("is-leaving");
-    introStage.classList.add("is-leaving");
-    introVideoWrap.classList.add("is-leaving");
-    introVideoWrap.style.transform = `translate3d(${flip.dx.toFixed(1)}px, ${flip.dy.toFixed(1)}px, 0) scale(${flip.scale.toFixed(4)})`;
+    introCurtain.classList.add("is-leaving");
 
     window.setTimeout(() => {
-      revealHeroEntered({ holdScene: true });
+      revealHeroEntered({ handoff: true });
+    }, 180);
+
+    window.setTimeout(() => {
       boot.then((h) => {
         h?.playFromStart?.();
-        h?.triggerBurst?.(flip.tx, flip.ty);
+        h?.triggerBurst?.();
       });
-    }, 260);
+    }, 360);
 
-    window.setTimeout(() => {
-      document.body.classList.remove("intro-handoff");
-      introVideoWrap.classList.add("is-fading");
-    }, 760);
-
-    window.setTimeout(hideIntroLayers, 1380);
-  }
-
-  function onIntroEnded() {
-    finishIntro({ skip: false });
+    window.setTimeout(hideIntroLayers, INTRO_EXIT_MS);
   }
 
   function onIntroSkip() {
@@ -232,66 +205,32 @@ export function initIntro({ onReducedMotion } = {}) {
   }
 
   function onIntroKey(e) {
-    if (e.key === "Escape" || e.key === " " || e.key === "Enter") {
-      e.preventDefault();
+    if (e.key === "Escape") {
       finishIntro({ skip: true });
     }
   }
 
-  const INTRO_PLAYBACK_RATE = 1.55;
-
-  function onIntroMetadata() {
-    if (!introVideo || !Number.isFinite(introVideo.duration) || introVideo.duration <= 0) return;
-    const effectiveDur = introVideo.duration / INTRO_PLAYBACK_RATE;
-    if (introStage) introStage.style.setProperty("--intro-dur", `${effectiveDur.toFixed(2)}s`);
-    if (introTimer) window.clearTimeout(introTimer);
-    introTimer = window.setTimeout(() => finishIntro({ skip: false }), Math.round((effectiveDur + 0.45) * 1000));
-  }
-
-  function watchIntroProgress() {
-    if (introDone || !introVideo) return;
-    if (Number.isFinite(introVideo.duration) && introVideo.duration > 2) {
-      if (introVideo.duration - introVideo.currentTime <= 0.85) {
-        finishIntro({ skip: false });
-        return;
-      }
-    }
-    introWatchRaf = window.requestAnimationFrame(watchIntroProgress);
-  }
-
   if (shouldPlayIntro) {
     document.body.classList.add("intro-active");
-    if (introBackdrop) introBackdrop.hidden = false;
-    introVideoWrap.hidden = false;
-    introStage.hidden = false;
+    introCurtain.hidden = false;
+    introCurtain.style.setProperty("--intro-dur", `${INTRO_HOLD_MS}ms`);
+    clearPendingFlag();
 
-    const introSrc = currentTheme() === "light" ? introVideo.dataset.srcLight : introVideo.dataset.srcDark;
-    if (introSrc) {
-      introVideo.src = introSrc;
-      introVideo.load();
-    }
-    introVideo.playbackRate = INTRO_PLAYBACK_RATE;
-    introVideo.addEventListener("loadedmetadata", onIntroMetadata, { once: true });
-    introVideo.addEventListener("ended", onIntroEnded, { once: true });
-    introVideo
-      .play()
-      .then(() => {
-        introVideo.playbackRate = INTRO_PLAYBACK_RATE;
-        introWatchRaf = window.requestAnimationFrame(watchIntroProgress);
-      })
-      .catch(() => finishIntro({ skip: true }));
+    window.requestAnimationFrame(() => {
+      if (introDone) return;
+      introCurtain.classList.add("is-ready");
+      startCounter(INTRO_HOLD_MS - 40);
+    });
 
     window.setTimeout(() => {
       if (!phoenixBooted) bootPhoenix();
-    }, 240);
+    }, 140);
 
-    if (introSkipBtn) introSkipBtn.addEventListener("click", onIntroSkip);
     window.addEventListener("scroll", onIntroSkip, { passive: true, once: true });
-    window.addEventListener("pointerdown", onIntroSkip, { passive: true, once: true });
     window.addEventListener("keydown", onIntroKey);
-    introTimer = window.setTimeout(() => finishIntro({ skip: false }), 3600);
+    introTimer = window.setTimeout(() => finishIntro({ skip: false }), INTRO_HOLD_MS);
   } else {
-    revealHeroEntered({ holdScene: false });
+    revealHeroEntered();
     const schedulePhoenix = () => {
       if ("requestIdleCallback" in window) {
         window.requestIdleCallback(() => bootPhoenix(), { timeout: 600 });

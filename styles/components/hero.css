@@ -20,13 +20,13 @@
 .hero-vignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 62%, var(--reb-field) 100%);
+  background: linear-gradient(180deg var(--in-oklab), transparent 54%, color-mix(in oklab, var(--reb-field) 82%, transparent) 100%);
 }
 
-.hero-ashes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.hero-ashes { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 .hero-grid {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--reb-grid-gap);
@@ -59,9 +59,62 @@
   align-items: center;
 }
 .hero-actions .btn-primary {
-  height: 50px;
-  padding: 0 26px;
+  min-block-size: 50px;
+  padding: 12px 26px;
   font-size: var(--reb-text-base);
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(16px, 3vh, 28px);
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--reb-ink-2);
+  font-family: var(--reb-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  transition: color var(--reb-dur-2) var(--reb-ease), opacity var(--reb-dur-2) var(--reb-ease);
+}
+.hero-scroll-cue:hover {
+  color: var(--reb-action);
+  opacity: 1;
+}
+.hero-scroll-line {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 30px;
+  background: var(--reb-hairline-strong);
+  overflow: hidden;
+}
+.hero-scroll-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 14px;
+  background: linear-gradient(180deg var(--in-oklab), transparent, var(--reb-action));
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scroll-line::after {
+    animation: heroCueSlide 2.2s var(--reb-ease-expo) infinite;
+  }
+}
+@keyframes heroCueSlide {
+  0% { transform: translateY(-100%); opacity: 0; }
+  30% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(230%); opacity: 0; }
 }
 
 .scene-wrap {
@@ -98,7 +151,7 @@
 .scene-poster-light { display: none; }
 html[data-theme="light"] .scene-poster-dark { display: none; }
 html[data-theme="light"] .scene-poster-light { display: block; }
-.scene-wrap canvas { opacity: 0; background: transparent; will-change: transform; transition: opacity 280ms var(--reb-ease); }
+.scene-wrap canvas { opacity: 0; background: transparent; transition: opacity 280ms var(--reb-ease); }
 .scene-poster { opacity: 1; transition: opacity 280ms var(--reb-ease); }
 .scene-wrap.scene-live canvas { opacity: 1; }
 .scene-wrap.scene-live .scene-poster { opacity: 0; }

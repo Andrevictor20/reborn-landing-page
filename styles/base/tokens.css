@@ -7,6 +7,14 @@
 
 :root {
   color-scheme: light dark;
+  --in-oklab: ;
+  --scroll-vel: 0;
+  --atmo-ember: 0.28;
+  --atmo-amber: 0.18;
+  --atmo-x: 52%;
+  --atmo-y: 26%;
+  --atmo-cool: 0.04;
+  --atmo-wash: 0.08;
 
   /* --- Campo e superfícies (Porcelana quente & grafite carbono) ----------- */
   --reb-field: #f6f3ec;           /* fundo único da página */
@@ -51,6 +59,7 @@
   --reb-action: #c43610;          /* 5.1:1 sobre o campo */
   --reb-action-hover: #a92d0c;
   --reb-action-press: #8f250a;
+  --reb-on-action: #fbf9f4;       /* 5.4:1 sobre --reb-action (light) */
   --reb-focus: #c43610;
 
   /* --- Materiais (nunca texto) -------------------------------------------- */
@@ -127,8 +136,8 @@
   --reb-gutter: clamp(1.25rem, 3.2vw, 3.25rem);
   --reb-grid-columns: 12;
   --reb-grid-gap: clamp(1rem, 1.8vw, 1.75rem);
-  --reb-section-y: clamp(4.5rem, 8.2vw, 8rem);
-  --reb-section-head-y: clamp(2.5rem, 4.5vw, 4rem);
+  --reb-section-y: clamp(3.5rem, 6.2vw, 6.25rem);
+  --reb-section-head-y: clamp(2.1rem, 3.8vw, 3.35rem);
   --reb-header-h: 52px;
   --reb-header-offset: 12px;
   --reb-sticky-top: 88px;
@@ -170,8 +179,8 @@
   --reb-focus-offset: 3px;
 
   /* --- Textura ------------------------------------------------------------ */
-  --reb-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-  --reb-grain-opacity: 0.035;
+  --reb-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  --reb-grain-opacity: 0.022;
 
   /* --- Camadas ------------------------------------------------------------ */
   --reb-z-raised: 10;
@@ -181,13 +190,16 @@
   --reb-z-skip: 90;
 }
 
-/* Tokens de degradação: nenhum componente precisa de valores próprios. */
+/* Suporte progressivo à interpolação perceptual in oklab em gradientes */
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+/* Degradação suave para movimento reduzido: mantém transições não-espaciais confortáveis e remove deslocamentos */
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --reb-dur-1: 1ms;
-    --reb-dur-2: 1ms;
-    --reb-dur-3: 1ms;
-    --reb-dur-4: 1ms;
     --reb-stagger: 0ms;
     --reb-reveal-shift: 0px;
     --reb-reveal-scale: 1;
@@ -220,6 +232,7 @@ html[data-theme="dark"] {
   --reb-action: #f25c30;
   --reb-action-hover: #ff774f;
   --reb-action-press: #ff9270;
+  --reb-on-action: #0b0a09;       /* 6.1:1 sobre --reb-action (dark) */
   --reb-focus: #f25c30;
   --reb-ink-hover: #e5ddd1;
   --reb-ink-press: #cfc5b7;
@@ -238,13 +251,20 @@ html[data-theme="dark"] {
   --reb-card-border: rgba(245, 236, 224, 0.11);
   --reb-card-border-hover: rgba(242, 92, 48, 0.48);
   --reb-wordmark-stroke: rgba(245, 236, 224, 0.20);
-  --reb-shadow-1: none;
-  --reb-shadow-2: none;
-  --reb-shadow-btn: none;
-  --reb-shadow-btn-hover: none;
+  --reb-shadow-1: 0 2px 6px rgba(0, 0, 0, 0.36),
+                  0 14px 32px -18px rgba(0, 0, 0, 0.62),
+                  inset 0 1px 0 rgba(255, 245, 232, 0.07);
+  --reb-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.42),
+                  0 28px 64px -24px rgba(0, 0, 0, 0.78),
+                  inset 0 1px 0 rgba(255, 245, 232, 0.10);
+  --reb-shadow-btn: 0 10px 26px -12px rgba(0, 0, 0, 0.68),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --reb-shadow-btn-hover: 0 16px 34px -12px rgba(242, 92, 48, 0.34),
+                          0 10px 24px -10px rgba(0, 0, 0, 0.72);
   --reb-shadow-sheet: 0 -18px 48px -12px rgba(4, 3, 2, 0.64);
-  --reb-shadow-header: none;
-  --reb-scene-drop: drop-shadow(0 20px 38px rgba(4, 3, 2, 0.42));
-  --reb-svg-drop: drop-shadow(0 10px 24px rgba(4, 3, 2, 0.28));
-  --reb-bevel: inset 0 1px 0 rgba(255, 245, 232, 0.06);
+  --reb-shadow-header: 0 14px 36px -20px rgba(0, 0, 0, 0.75),
+                       inset 0 1px 0 rgba(255, 245, 232, 0.09);
+  --reb-scene-drop: drop-shadow(0 24px 44px rgba(4, 3, 2, 0.56));
+  --reb-svg-drop: drop-shadow(0 12px 28px rgba(4, 3, 2, 0.36));
+  --reb-bevel: inset 0 1px 0 rgba(255, 245, 232, 0.10);
 }

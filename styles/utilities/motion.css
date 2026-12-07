@@ -1,138 +1,479 @@
-/* ---------- Coreografia cinematográfica de transições entre seções ---------- */
+/* ---------- Palco atmosférico contínuo 100% GPU-compositado (0 repaint, 0 recalc no :root) ---------- */
+.cinema-atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: clip;
+  contain: strict;
+}
+.cinema-atmosphere::before,
+.cinema-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: -24%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.cinema-atmosphere::before {
+  background: radial-gradient(
+    ellipse 52% 44% at 50% 42%,
+    color-mix(in oklab, var(--reb-action) 20%, transparent) 0%,
+    color-mix(in oklab, var(--reb-material-amber) 10%, transparent) 40%,
+    transparent 72%
+  );
+  opacity: var(--atmo-ember, 0.28);
+  transform: translate3d(var(--atmo-tx, 0px), calc(var(--atmo-ty, 0px) + var(--scroll-vel, 0) * -22px), 0);
+}
+.cinema-atmosphere::after {
+  background: radial-gradient(
+    ellipse 48% 42% at 50% 56%,
+    color-mix(in oklab, var(--reb-material-amber) 18%, transparent) 0%,
+    color-mix(in oklab, var(--reb-action) 6%, transparent) 44%,
+    transparent 74%
+  );
+  opacity: var(--atmo-amber, 0.18);
+  transform: translate3d(calc(var(--atmo-tx, 0px) * -0.85), calc(var(--atmo-ty, 0px) * -0.75 + var(--scroll-vel, 0) * 16px), 0);
+}
+html[data-theme="light"] .cinema-atmosphere::before {
+  opacity: calc(var(--atmo-ember, 0.28) * 0.56);
+}
+html[data-theme="light"] .cinema-atmosphere::after {
+  opacity: calc(var(--atmo-amber, 0.18) * 0.48);
+}
+
+/* ---------- Costura invisível de capítulo (pulso de horizonte sem vales vazios) ---------- */
 .section-bridge {
   position: relative;
   width: 100%;
-  height: 2px;
+  min-block-size: clamp(36px, 3.8vw, 52px);
+  margin-block: clamp(-18px, -1.6vw, -8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   pointer-events: none;
   z-index: 3;
   overflow: visible;
+  isolation: isolate;
 }
-.section-bridge::after {
+.section-bridge::before {
   content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: clamp(140px, 16vw, 220px);
+  transform: translateY(-50%);
+  background: radial-gradient(
+    ellipse 58% 48% at 50% 50%,
+    color-mix(in oklab, var(--reb-glow-ember) 72%, transparent) 0%,
+    color-mix(in oklab, var(--reb-glow-amber) 42%, transparent) 40%,
+    transparent 74%
+  );
+  opacity: 0;
+  transition: opacity 720ms var(--reb-ease-expo), transform 820ms var(--reb-ease-expo);
+}
+.section-bridge[data-chapter]::after {
+  content: attr(data-chapter);
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(1100px, 84vw);
-  height: 140px;
-  transform: translate(-50%, -50%) scale(0.75);
-  background: radial-gradient(ellipse at center, var(--reb-glow-ember) 0%, var(--reb-glow-amber) 32%, transparent 72%);
-  filter: blur(42px);
-  opacity: 0;
-  transition: opacity 1100ms var(--reb-ease-expo), transform 1200ms var(--reb-ease-expo);
+  transform: translate3d(-50%, -50%, 0);
+  font-family: var(--reb-font-display);
+  font-size: clamp(3.4rem, 7vw, 6.2rem);
+  font-weight: var(--reb-weight-bold);
+  font-stretch: var(--reb-display-stretch-wide);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: var(--reb-ink);
+  opacity: 0.025;
+  user-select: none;
+  z-index: 0;
 }
-.section-bridge.is-in::after {
-  opacity: 0.52;
-  transform: translate(-50%, -50%) scale(1);
+html[data-theme="light"] .section-bridge[data-chapter]::after {
+  opacity: 0.038;
+}
+.section-bridge.is-in::before {
+  opacity: 0.54;
 }
 .bridge-beam {
+  position: relative;
+  z-index: 2;
   display: block;
   width: min(var(--reb-container-wide), 92vw);
   height: 1px;
   margin-inline: auto;
   background: linear-gradient(
-    90deg,
+    90deg var(--in-oklab),
     transparent 0%,
-    var(--reb-hairline) 14%,
-    color-mix(in srgb, var(--reb-material-amber) 72%, var(--reb-hairline)) 42%,
+    var(--reb-hairline) 10%,
+    color-mix(in oklab, var(--reb-material-amber) 66%, var(--reb-hairline)) 38%,
     var(--reb-action) 50%,
-    color-mix(in srgb, var(--reb-material-amber) 72%, var(--reb-hairline)) 58%,
-    var(--reb-hairline) 86%,
+    color-mix(in oklab, var(--reb-material-amber) 66%, var(--reb-hairline)) 62%,
+    var(--reb-hairline) 90%,
     transparent 100%
   );
   transform-origin: center;
 }
-html.motion-ready .bridge-beam {
-  transform: scaleX(0);
+.bridge-beam::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(96px, 15vw, 220px);
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg var(--in-oklab),
+    transparent 0%,
+    var(--reb-material-amber) 32%,
+    var(--reb-action) 50%,
+    var(--reb-material-amber) 68%,
+    transparent 100%
+  );
+  box-shadow: 0 0 22px 2px color-mix(in oklab, var(--reb-action) 52%, transparent);
+  transform: translate(-50%, -50%) scaleX(0.4);
   opacity: 0;
-  transition: transform 1050ms var(--reb-ease-expo), opacity 700ms var(--reb-ease);
+  transition: transform 640ms var(--reb-ease-expo), opacity 520ms var(--reb-ease);
 }
-html.motion-ready .section-bridge.is-in .bridge-beam {
-  transform: scaleX(1);
-  opacity: 0.92;
+.bridge-label {
+  position: relative;
+  z-index: 2;
+  font-family: var(--reb-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--reb-ink-3);
+  opacity: 0.8;
+  user-select: none;
 }
 
-/* Profundidade e recede suave do Hero durante o scroll (após saída da intro) */
-html.motion-ready body:not(.intro-active) .hero .hero-copy {
-  transform: translate3d(0, calc(var(--hero-p, 0) * 52px), 0);
-  opacity: calc(1 - var(--hero-p, 0) * 0.68);
-  will-change: transform, opacity;
+/* Pulso sutil ao concluir rolagem programática até uma seção (scrollend) */
+@keyframes targetArrivePulse {
+  0% { opacity: 0.72; transform: translate3d(0, 6px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-html.motion-ready body:not(.intro-active):not(.intro-handoff) .hero .scene-wrap {
-  transform: translate3d(0, calc(var(--hero-p, 0) * -28px), 0) scale(calc(1 - var(--hero-p, 0) * 0.06));
-  opacity: calc(1 - var(--hero-p, 0) * 0.45);
-  will-change: transform, opacity;
-}
-/* Entradas coreografadas por seção (mask-glide + stagger + portal scale) */
-html.motion-ready [data-reveal="head"] .eyebrow,
-html.motion-ready [data-reveal="head"] h2,
-html.motion-ready [data-reveal="head"] .section-lead {
-  opacity: 0;
-  transform: translate3d(0, 26px, 0);
-  clip-path: inset(0 0 22% 0);
-  transition:
-    opacity 780ms var(--reb-ease-expo),
-    transform 860ms var(--reb-ease-expo),
-    clip-path 860ms var(--reb-ease-expo);
-}
-html.motion-ready [data-reveal="head"] h2 { transition-delay: 80ms; }
-html.motion-ready [data-reveal="head"] .section-lead { transition-delay: 160ms; }
-html.motion-ready [data-reveal="head"].is-revealed .eyebrow,
-html.motion-ready [data-reveal="head"].is-revealed h2,
-html.motion-ready [data-reveal="head"].is-revealed .section-lead {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  clip-path: inset(0 0 0% 0);
+@media (prefers-reduced-motion: no-preference) {
+  .is-target-pulse {
+    animation: targetArrivePulse 520ms var(--reb-ease-expo) both;
+  }
 }
 
-html.motion-ready [data-reveal="up"] {
-  opacity: 0;
-  transform: translate3d(0, 32px, 0) scale(0.985);
-  transition:
-    opacity 740ms var(--reb-ease-expo) calc(var(--stagger-i, 0) * 85ms),
-    transform 820ms var(--reb-ease-expo) calc(var(--stagger-i, 0) * 85ms);
-}
-html.motion-ready [data-reveal="up"].is-revealed {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+/* Profundidade e recede contínuo do Hero durante o scroll (plano-sequência sem double-damping) */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready body:not(.intro-active):not(.intro-handoff) .hero .hero-copy {
+    transform: translate3d(0, calc(var(--hero-p, 0) * 64px), 0) scale(calc(1 - var(--hero-p, 0) * 0.05));
+    opacity: calc(1 - var(--hero-p, 0) * 0.68);
+  }
+  html.motion-ready body:not(.intro-active):not(.intro-handoff) .hero .scene-wrap {
+    transform: translate3d(0, calc(var(--hero-p, 0) * -42px), 0) scale(calc(1 + var(--hero-p, 0) * 0.075));
+    opacity: calc(1 - var(--hero-p, 0) * 0.42);
+  }
+  html.motion-ready body:not(.intro-active) .hero-scroll-cue {
+    opacity: calc(max(0, 1 - var(--hero-p, 0) * 4));
+    transform: translate3d(-50%, calc(var(--hero-p, 0) * 24px), 0);
+  }
+  html.motion-ready body:not(.intro-active) .numbers-section .stats-band {
+    transform: translate3d(0, calc((1 - min(1, var(--hero-p, 0) * 2.4)) * 22px), 0);
+  }
 }
 
-html.motion-ready [data-reveal="scale"] {
-  opacity: 0;
-  transform: translate3d(0, 28px, 0) scale(0.955);
-  transition:
-    opacity 840ms var(--reb-ease-expo),
-    transform 960ms var(--reb-ease-expo);
+/* ---------- Coreografia Bidirecional Nível Estúdio (CSS Scroll-Driven Animations) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes sdaBridgeHalo {
+      entry 0% { opacity: 0; transform: translateY(-50%) scale(0.65); }
+      cover 48% { opacity: 0.82; transform: translateY(-50%) scale(1.06); }
+      exit 90% { opacity: 0.08; transform: translateY(-50%) scale(0.82); }
+    }
+    @keyframes sdaBridgeGhost {
+      entry 0% { opacity: 0; transform: translate3d(-50%, calc(-50% + 46px), 0) scale(0.92); }
+      cover 46% { opacity: 0.055; transform: translate3d(-50%, -50%, 0) scale(1); }
+      exit 95% { opacity: 0; transform: translate3d(-50%, calc(-50% - 46px), 0) scale(1.06); }
+    }
+    @keyframes sdaBridgeBeam {
+      entry 0% { transform: scaleX(0.06); opacity: 0.08; }
+      cover 42% { transform: scaleX(1); opacity: 0.96; }
+      cover 64% { transform: scaleX(1); opacity: 0.94; }
+      exit 92% { transform: scaleX(0.18); opacity: 0.1; }
+    }
+    @keyframes sdaBridgeSweep {
+      entry 0% { left: 12%; transform: translate(-50%, -50%) scaleX(0.35); opacity: 0; }
+      cover 24% { opacity: 1; transform: translate(-50%, -50%) scaleX(1); }
+      cover 76% { opacity: 1; transform: translate(-50%, -50%) scaleX(1); }
+      exit 95% { left: 88%; transform: translate(-50%, -50%) scaleX(0.35); opacity: 0; }
+    }
+    @keyframes sdaBridgeLabel {
+      entry 0% { opacity: 0; transform: translate3d(0, 18px, 0); letter-spacing: 0.28em; }
+      cover 42% { opacity: 0.88; transform: translate3d(0, 0, 0); letter-spacing: 0.16em; }
+      cover 66% { opacity: 0.84; transform: translate3d(0, 0, 0); letter-spacing: 0.16em; }
+      exit 92% { opacity: 0.08; transform: translate3d(0, -16px, 0); letter-spacing: 0.24em; }
+    }
+    @keyframes sdaHeadlineCurtain {
+      entry 0% { opacity: 0; transform: translate3d(0, 40px, 0) scale(0.98); clip-path: inset(0 0 100% 0); }
+      cover 26% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(0 0 0% 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(0 0 0% 0); }
+    }
+    @keyframes sdaLeadDrift {
+      entry 0% { opacity: 0; transform: translate3d(0, 34px, 0); }
+      cover 30% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes sdaWaveUp {
+      entry 0% { opacity: 0.06; transform: translate3d(0, 38px, 0) scale(0.965); }
+      cover 24% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes sdaStageDepth {
+      entry 0% { opacity: 0.14; transform: translate3d(0, 44px, 0) scale(0.965); }
+      cover 26% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes sdaTimelineGlide {
+      entry 0% { opacity: 0.18; transform: translate3d(-16px, 28px, 0); }
+      cover 24% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes sdaStepFocus {
+      entry 0% { opacity: 0.28; transform: translate3d(0, 32px, 0); }
+      cover 22% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes sdaMediaParallax {
+      entry 0% { transform: scale(1.1) translate3d(0, -5%, 0); }
+      exit 100% { transform: scale(1.03) translate3d(0, 5%, 0); }
+    }
+    @keyframes sdaColLeft {
+      entry 0% { opacity: 0.1; transform: translate3d(-20px, 32px, 0); }
+      cover 26% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes sdaColRight {
+      entry 0% { opacity: 0.1; transform: translate3d(20px, 42px, 0); }
+      cover 30% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    html.motion-ready .section-bridge {
+      view-timeline: --bridge-tl block;
+    }
+    html.motion-ready .section-bridge::before {
+      transition: none;
+      animation: sdaBridgeHalo auto linear both;
+      animation-timeline: --bridge-tl;
+    }
+    html.motion-ready .section-bridge[data-chapter]::after {
+      animation: sdaBridgeGhost auto linear both;
+      animation-timeline: --bridge-tl;
+    }
+    html.motion-ready .section-bridge .bridge-beam {
+      transition: none;
+      animation: sdaBridgeBeam auto linear both;
+      animation-timeline: --bridge-tl;
+    }
+    html.motion-ready .section-bridge .bridge-beam::after {
+      transition: none;
+      animation: sdaBridgeSweep auto linear both;
+      animation-timeline: --bridge-tl;
+    }
+    html.motion-ready .section-bridge .bridge-label {
+      transition: none;
+      animation: sdaBridgeLabel auto linear both;
+      animation-timeline: --bridge-tl;
+    }
+
+    html.motion-ready [data-reveal="head"] h2 {
+      animation: sdaHeadlineCurtain auto linear both;
+      animation-timeline: view(block);
+    }
+    html.motion-ready [data-reveal="head"] .section-lead {
+      animation: sdaLeadDrift auto linear both;
+      animation-timeline: view(block);
+    }
+
+    html.motion-ready .stat-cell,
+    html.motion-ready .team-pillar,
+    html.motion-ready .support-col,
+    html.motion-ready .supporter-item,
+    html.motion-ready .blog-index-item,
+    html.motion-ready .footer-col {
+      animation: sdaWaveUp auto linear both;
+      animation-timeline: view(block);
+    }
+    html.motion-ready .stat-cell:nth-child(2),
+    html.motion-ready .team-pillar:nth-child(2),
+    html.motion-ready .support-col:nth-child(2),
+    html.motion-ready .supporter-item:nth-child(2),
+    html.motion-ready .blog-index-item:nth-child(2),
+    html.motion-ready .footer-col:nth-child(2) {
+      animation-range: entry 4% exit 96%;
+    }
+    html.motion-ready .stat-cell:nth-child(3),
+    html.motion-ready .team-pillar:nth-child(3),
+    html.motion-ready .support-col:nth-child(3),
+    html.motion-ready .supporter-item:nth-child(3),
+    html.motion-ready .blog-index-item:nth-child(3),
+    html.motion-ready .footer-col:nth-child(3) {
+      animation-range: entry 9% exit 98%;
+    }
+    html.motion-ready .stat-cell:nth-child(4),
+    html.motion-ready .team-pillar:nth-child(4),
+    html.motion-ready .supporter-item:nth-child(4),
+    html.motion-ready .footer-col:nth-child(4) {
+      animation-range: entry 14% exit 100%;
+    }
+
+    html.motion-ready .project-step {
+      animation: sdaStepFocus auto linear both;
+      animation-timeline: view(block);
+    }
+    html.motion-ready .telemetry-console,
+    html.motion-ready .team-blueprint-stage,
+    html.motion-ready .route-map-frame {
+      animation: sdaStageDepth auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 22%;
+    }
+    html.motion-ready .blog-lead-story .blog-frame img {
+      animation: sdaMediaParallax auto linear both;
+      animation-timeline: view(block);
+    }
+
+    html.motion-ready .team-tracks-bar {
+      animation: sdaLeadDrift auto linear both;
+      animation-timeline: view(block);
+    }
+    html.motion-ready .timeline-item {
+      opacity: 1;
+      transform: none;
+      animation: sdaTimelineGlide auto linear both;
+      animation-timeline: view(block);
+    }
+    html.motion-ready .blog-lead-story,
+    html.motion-ready .contact-intro-col {
+      animation: sdaColLeft auto linear both;
+      animation-timeline: view(block);
+    }
+    html.motion-ready .contact-form-col {
+      animation: sdaColRight auto linear both;
+      animation-timeline: view(block);
+    }
+
+    html.motion-ready [data-reveal="up"],
+    html.motion-ready [data-reveal="scale"],
+    html.motion-ready .reveal-item {
+      opacity: 1;
+    }
+  }
 }
-html.motion-ready [data-reveal="scale"].is-revealed {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+
+/* ---------- Fallback bidirecional (IntersectionObserver) quando SDA não suportado ---------- */
+@supports not ((animation-timeline: view()) and (animation-range: entry)) {
+  html.motion-ready .bridge-beam {
+    transform: scaleX(0.08);
+    opacity: 0;
+    transition: transform var(--reb-dur-4) var(--reb-ease-expo), opacity var(--reb-dur-3) var(--reb-ease);
+  }
+  html.motion-ready .bridge-label {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+    transition: opacity var(--reb-dur-3) var(--reb-ease-expo) 90ms, transform var(--reb-dur-4) var(--reb-ease-expo) 90ms;
+  }
+  html.motion-ready .section-bridge.is-in .bridge-beam {
+    transform: scaleX(1);
+    opacity: 0.94;
+  }
+  html.motion-ready .section-bridge.is-in .bridge-beam::after {
+    transform: translate(-50%, -50%) scaleX(1);
+    opacity: 1;
+  }
+  html.motion-ready .section-bridge.is-in .bridge-label {
+    opacity: 0.82;
+    transform: translate3d(0, 0, 0);
+  }
+
+  html.motion-ready [data-reveal="head"] .eyebrow,
+  html.motion-ready [data-reveal="head"] h2,
+  html.motion-ready [data-reveal="head"] .section-lead {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    clip-path: inset(0 0 30% 0);
+    transition:
+      opacity var(--reb-dur-4) var(--reb-ease-expo),
+      transform var(--reb-dur-4) var(--reb-ease-expo),
+      clip-path var(--reb-dur-4) var(--reb-ease-expo);
+  }
+  html.motion-ready [data-reveal="head"] h2 { transition-delay: var(--reb-stagger); }
+  html.motion-ready [data-reveal="head"] .section-lead { transition-delay: calc(var(--reb-stagger) * 2); }
+  html.motion-ready [data-reveal="head"].is-revealed .eyebrow,
+  html.motion-ready [data-reveal="head"].is-revealed h2,
+  html.motion-ready [data-reveal="head"].is-revealed .section-lead {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0% 0);
+  }
+
+  html.motion-ready [data-reveal="up"] {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.975);
+    transition:
+      opacity var(--reb-dur-3) var(--reb-ease-expo) calc(var(--stagger-i, 0) * var(--reb-stagger)),
+      transform var(--reb-dur-4) var(--reb-ease-expo) calc(var(--stagger-i, 0) * var(--reb-stagger));
+  }
+  html.motion-ready [data-reveal="up"].is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  html.motion-ready [data-reveal="scale"] {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.96);
+    transition:
+      opacity var(--reb-dur-4) var(--reb-ease-expo),
+      transform var(--reb-dur-4) var(--reb-ease-expo);
+  }
+  html.motion-ready [data-reveal="scale"].is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* ---------- Pausa manual de animações contínuas (WCAG 2.2.2) ---------- */
+html.ambient-paused .hero-ashes,
+html.ambient-paused .cinema-atmosphere {
+  opacity: 0.35;
+}
+html.ambient-paused .border-beam::before,
+html.ambient-paused .hero-scroll-line::after,
+html.ambient-paused .bp-zone .bp-trace {
+  animation-play-state: paused !important;
 }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .intro-stage, .intro-backdrop, .intro-video-wrap { display: none !important; }
+  .intro-curtain { display: none !important; }
   .hero-ashes { display: none; }
-  .eyebrow-pulse, .hero-glow-primary, .scene-halo, .border-beam::before, .marquee-track, .route-arc-flow { animation: none !important; }
-  .project-art-panel.is-active .lidar-sweep,
-  .project-art-panel.is-active .drone-rotor.cw,
-  .project-art-panel.is-active .drone-rotor.ccw,
-  .project-art-panel.is-active .rescue-route-flow,
-  .project-art-panel.is-active .rescue-rover { animation: none; }
-  .lidar-sweep { transform: rotate(45deg); }
-  .rescue-rover { transform: translate(264px, 50px); }
-  .wordmark-fill { clip-path: inset(0 0 0 0) !important; animation: none !important; }
+  .cinema-atmosphere { opacity: 0.45; }
+  .cinema-atmosphere::before, .cinema-atmosphere::after { transform: none !important; }
+  .eyebrow-pulse, .hero-glow-primary, .scene-halo, .border-beam::before, .marquee-track, .route-arc-flow, .hero-scroll-line::after,
+  .bp-zone .bp-trace { animation: none !important; }
+  .wordmark-fill { clip-path: none !important; -webkit-mask-image: none !important; mask-image: none !important; animation: none !important; }
   .wordmark-ember { display: none !important; }
   .timeline-progress { transform: scaleY(1); }
-  .bridge-beam { transform: scaleX(1) !important; opacity: 0.7 !important; }
-  .section-bridge::after { display: none; }
-  .hero .hero-copy, .hero .scene-wrap, .team-atmosphere,
-  .reveal-hero,
-  [data-reveal], [data-reveal] .eyebrow, [data-reveal] h2, [data-reveal] .section-lead,
-  .team-directory .team-row, .team-directory .team-preview-card {
+  .bridge-beam { transform: scaleX(1) !important; opacity: 0.72 !important; animation: none !important; }
+  .bridge-beam::after { opacity: 0.85 !important; left: 50% !important; transform: translate(-50%, -50%) scaleX(1) !important; animation: none !important; }
+  .bridge-label { opacity: 0.78 !important; transform: none !important; animation: none !important; }
+  .section-bridge::before { opacity: 0.35 !important; animation: none !important; }
+  .section-bridge[data-chapter]::after { opacity: 0.04 !important; transform: translate3d(-50%, -50%, 0) !important; animation: none !important; }
+  .hero .hero-copy, .hero .scene-wrap, .hero-scroll-cue, .numbers-section .stats-band, .team-atmosphere,
+  .reveal-hero, .stat-cell, .team-pillar, .support-col, .supporter-item, .blog-index-item, .footer-col,
+  .project-step, .telemetry-console, .blog-lead-story, .blog-lead-story .blog-frame img,
+  .team-tracks-bar, .team-blueprint-stage, .team-subsystem-panel, .route-map-frame, .timeline-item, .contact-intro-col, .contact-form-col,
+  [data-reveal], [data-reveal] .eyebrow, [data-reveal] h2, [data-reveal] .section-lead {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
-    transition: none !important;
     animation: none !important;
   }
   .scene-video { display: none !important; }

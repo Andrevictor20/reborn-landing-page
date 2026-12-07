@@ -398,7 +398,7 @@
   }
   .blog-index-link:hover {
     border-left-color: var(--reb-action);
-    background: linear-gradient(90deg, color-mix(in srgb, var(--reb-action) 8%, transparent) 0%, transparent 92%);
+    background: linear-gradient(90deg, color-mix(in oklab, var(--reb-action) 8%, transparent) 0%, transparent 92%);
     transform: translateX(4px);
   }
   .blog-index-link:hover .blog-index-num {
@@ -551,7 +551,7 @@
 .blog-filter-trigger.has-active {
   border-color: var(--reb-action);
   color: var(--reb-ink);
-  background: color-mix(in srgb, var(--reb-action) 10%, transparent);
+  background: color-mix(in oklab, var(--reb-action) 10%, transparent);
 }
 
 .blog-filter-badge {
@@ -758,7 +758,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .blog-grid-entry:hover {
-    background: linear-gradient(180deg, color-mix(in srgb, var(--reb-action) 5%, transparent) 0%, transparent 100%);
+    background: linear-gradient(180deg, color-mix(in oklab, var(--reb-action) 5%, transparent) 0%, transparent 100%);
   }
   .blog-grid-entry:hover::after {
     transform: scaleX(1);
@@ -947,7 +947,7 @@
 .share-icon-btn.is-copied {
   color: var(--reb-action);
   border-color: var(--reb-action);
-  background: color-mix(in srgb, var(--reb-action) 8%, transparent);
+  background: color-mix(in oklab, var(--reb-action) 8%, transparent);
 }
 
 .article-cover {
@@ -1056,7 +1056,7 @@
 }
 
 .article-prose p {
-  color: color-mix(in srgb, var(--reb-ink) 92%, var(--reb-ink-2));
+  color: color-mix(in oklab, var(--reb-ink) 92%, var(--reb-ink-2));
 }
 
 .article-prose a {
@@ -1098,17 +1098,17 @@
 /* Caixas de destaque no estilo timeline-highlight */
 .prose-callout {
   padding: 18px 20px;
-  border-top: 1px solid color-mix(in srgb, var(--reb-material-amber) 45%, var(--reb-hairline));
+  border-top: 1px solid color-mix(in oklab, var(--reb-material-amber) 45%, var(--reb-hairline));
   border-bottom: 1px solid var(--reb-hairline);
   border-left: 2px solid var(--reb-material-amber);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--reb-material-amber) 8%, transparent) 0%, transparent 92%);
+  background: linear-gradient(90deg, color-mix(in oklab, var(--reb-material-amber) 8%, transparent) 0%, transparent 92%);
 }
 
 .prose-callout-resultado,
 .prose-callout-atencao {
-  border-top-color: color-mix(in srgb, var(--reb-action) 50%, var(--reb-hairline));
+  border-top-color: color-mix(in oklab, var(--reb-action) 50%, var(--reb-hairline));
   border-left-color: var(--reb-action);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--reb-action) 9%, transparent) 0%, transparent 92%);
+  background: linear-gradient(90deg, color-mix(in oklab, var(--reb-action) 9%, transparent) 0%, transparent 92%);
 }
 
 .prose-callout-head {

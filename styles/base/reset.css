@@ -8,6 +8,16 @@ html {
   overflow-x: clip;
   scrollbar-color: var(--reb-hairline-strong) var(--reb-field);
 }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+html.lenis.lenis-stopped {
+  overflow: clip;
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -31,10 +41,10 @@ body::before {
   position: fixed;
   inset: 0;
   background-image: var(--reb-grain);
-  opacity: var(--reb-grain-opacity);
-  mix-blend-mode: multiply;
+  opacity: 0.02;
   pointer-events: none;
-  z-index: 100;
+  z-index: 90;
+  contain: strict;
 }
 
 img, svg { display: block; max-width: 100%; }

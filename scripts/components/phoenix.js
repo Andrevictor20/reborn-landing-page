@@ -455,8 +455,17 @@ function createLivingPhoenixWebGL(canvas) {
   };
 }
 
+const DEFAULT_ATMOSPHERE = {
+  opacity: 1,
+  emberWeight: 1,
+  streakAllowed: 1,
+  windX: 0,
+  marginBias: 0,
+  heatPulse: 0.2,
+};
+
 // ---------- Motor de Cinzas 3D & Faíscas com Curl Noise ----------
-function createParticle(width, height, anchor, isLight, opts = {}) {
+function createParticle(width, height, anchor, isLight, opts = {}, atmo = DEFAULT_ATMOSPHERE) {
   const {
     initial = false,
     burst = false,
@@ -464,23 +473,28 @@ function createParticle(width, height, anchor, isLight, opts = {}) {
     burstY = height * 0.5,
   } = opts;
 
-  const fromPhoenix = !burst && anchor.valid && Math.random() < 0.48;
+  const fromPhoenix = !burst && anchor.valid && atmo.marginBias < 0.35 && Math.random() < 0.48 * (1 - atmo.marginBias);
   const depth = burst
     ? 0.5 + Math.random() * 0.5
     : Math.pow(Math.random(), 1.35) * 0.72 + 0.28;
 
   const roll = Math.random();
+  const streakProb = 0.26 * atmo.streakAllowed * atmo.emberWeight;
+  const emberProb = 0.34 * atmo.emberWeight + atmo.heatPulse * 0.14;
   const kind = burst
     ? roll < 0.56
       ? "streak"
       : roll < 0.84
       ? "ember"
       : "ash"
-    : roll < 0.26
+    : roll < streakProb
     ? "streak"
-    : roll < 0.60
+    : roll < streakProb + emberProb
     ? "ember"
     : "ash";
+
+  const useMargin = !burst && !fromPhoenix && atmo.marginBias > 0.08 && Math.random() < Math.min(0.92, atmo.marginBias);
+  const sideBand = width >= 1280 ? width * 0.19 : width * 0.15;
 
   let x;
   let y;
@@ -489,12 +503,16 @@ function createParticle(width, height, anchor, isLight, opts = {}) {
     x = burstX + (Math.random() - 0.5) * spread;
     y = burstY + (Math.random() - 0.5) * spread;
   } else if (initial) {
-    x = fromPhoenix
-      ? anchor.cx + (Math.random() - 0.5) * anchor.w * 1.1
-      : Math.random() * width;
-    y = fromPhoenix
-      ? anchor.cy + (Math.random() - 0.5) * anchor.h * 1.05
-      : Math.random() * height;
+    if (fromPhoenix) {
+      x = anchor.cx + (Math.random() - 0.5) * anchor.w * 1.1;
+      y = anchor.cy + (Math.random() - 0.5) * anchor.h * 1.05;
+    } else if (useMargin) {
+      x = Math.random() < 0.5 ? Math.random() * sideBand : width - Math.random() * sideBand;
+      y = Math.random() * height;
+    } else {
+      x = Math.random() * width;
+      y = Math.random() * height;
+    }
   } else if (fromPhoenix) {
     // Emite ao longo das asas e da cauda da fênix
     const zone = Math.random();
@@ -513,6 +531,11 @@ function createParticle(width, height, anchor, isLight, opts = {}) {
       x = anchor.left + anchor.w * (0.28 + Math.random() * 0.24);
       y = anchor.top + anchor.h * (0.22 + Math.random() * 0.42);
     }
+  } else if (useMargin) {
+    x = Math.random() < 0.5 ? Math.random() * sideBand : width - Math.random() * sideBand;
+    y = atmo.marginBias > 0.35 && Math.random() < 0.45
+      ? Math.random() * height
+      : height + 8 + Math.random() * 44;
   } else {
     x = Math.random() * (width + 120) - 60;
     y = height + 8 + Math.random() * 44;
@@ -575,7 +598,7 @@ function createParticle(width, height, anchor, isLight, opts = {}) {
     vRoll: (Math.random() - 0.5) * 2.3,
     flickerFreq: 5.5 + Math.random() * 9.0,
     flickerPhase: Math.random() * Math.PI * 2,
-    warmRim: fromPhoenix || Math.random() < 0.28,
+    warmRim: fromPhoenix || Math.random() < 0.28 + atmo.heatPulse * 0.45,
     baseAlpha:
       kind === "ash"
         ? (isLight ? 0.24 : 0.22) + Math.random() * 0.24
@@ -599,6 +622,8 @@ export async function initPhoenix(
     playFromStart: () => {},
     triggerBurst: () => {},
     triggerGesture: () => {},
+    setAtmosphereProfile: () => {},
+    setPaused: () => {},
   };
 
   const prefersReduced =
@@ -622,7 +647,8 @@ export async function initPhoenix(
 
   let disposed = false;
   let running = false;
-  let visible = true;
+  let userPaused = false;
+  let sceneVisible = true;
   let rafId = 0;
   let lastNow = 0;
   // Seed aleatória inicial para cada visita começar numa fase orgânica única
@@ -631,6 +657,8 @@ export async function initPhoenix(
   let particles = [];
   let intersectionObserver = null;
   let resizeObserver = null;
+
+  const atmosphere = { ...DEFAULT_ATMOSPHERE };
 
   // Física de mola para gestos majestosos orgânicos (abertura de asas em intervalos aleatórios ou interação)
   let gesturePos = 0;
@@ -645,6 +673,7 @@ export async function initPhoenix(
 
   const sceneSize = { width: 0, height: 0, dpr: 1 };
   const ashesSize = { width: 0, height: 0, dpr: 1 };
+  const phoenixAnchorBase = { left: 0, top: 0, w: 0, h: 0, valid: false };
   const phoenixAnchor = { left: 0, top: 0, cx: 0, cy: 0, w: 0, h: 0, valid: false };
   const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
   const curlTmp = { x: 0, y: 0 };
@@ -704,24 +733,41 @@ export async function initPhoenix(
   };
   uploadThemeImage();
 
+  const updateAnchorForScroll = () => {
+    if (!phoenixAnchorBase.valid || !sceneVisible) {
+      phoenixAnchor.valid = false;
+      return;
+    }
+    const sy = window.scrollY || 0;
+    phoenixAnchor.left = phoenixAnchorBase.left;
+    phoenixAnchor.top = phoenixAnchorBase.top - sy;
+    phoenixAnchor.cx = phoenixAnchor.left + phoenixAnchorBase.w * 0.5;
+    phoenixAnchor.cy = phoenixAnchor.top + phoenixAnchorBase.h * 0.5;
+    phoenixAnchor.w = phoenixAnchorBase.w;
+    phoenixAnchor.h = phoenixAnchorBase.h;
+    phoenixAnchor.valid = true;
+  };
+
   const syncAnchor = () => {
     if (!heroAshesCanvas || !wrap) {
+      phoenixAnchorBase.valid = false;
       phoenixAnchor.valid = false;
       return;
     }
     const heroRect = heroAshesCanvas.getBoundingClientRect();
     const wrapRect = wrap.getBoundingClientRect();
     if (!heroRect.width || !wrapRect.width) {
+      phoenixAnchorBase.valid = false;
       phoenixAnchor.valid = false;
       return;
     }
-    phoenixAnchor.left = wrapRect.left - heroRect.left;
-    phoenixAnchor.top = wrapRect.top - heroRect.top;
-    phoenixAnchor.cx = phoenixAnchor.left + wrapRect.width * 0.5;
-    phoenixAnchor.cy = phoenixAnchor.top + wrapRect.height * 0.5;
-    phoenixAnchor.w = wrapRect.width;
-    phoenixAnchor.h = wrapRect.height;
-    phoenixAnchor.valid = true;
+    const sy = window.scrollY || 0;
+    phoenixAnchorBase.left = wrapRect.left - heroRect.left;
+    phoenixAnchorBase.top = wrapRect.top - heroRect.top + sy;
+    phoenixAnchorBase.w = wrapRect.width;
+    phoenixAnchorBase.h = wrapRect.height;
+    phoenixAnchorBase.valid = true;
+    updateAnchorForScroll();
   };
 
   const syncAllSizes = () => {
@@ -753,7 +799,7 @@ export async function initPhoenix(
       const w = rect.width || heroAshesCanvas.clientWidth;
       const h = rect.height || heroAshesCanvas.clientHeight;
       if (w && h) {
-        const dpr = Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.75);
+        const dpr = Math.min(devicePixelRatio || 1, mobile ? 1 : 1.15);
         ashesSize.width = w;
         ashesSize.height = h;
         ashesSize.dpr = dpr;
@@ -894,13 +940,16 @@ export async function initPhoenix(
   };
 
   // ---------- Loop de Partículas (Cinzas 3D + Faíscas com Velocity Streaks) ----------
-  const targetParticleCount = () => (IS_MOBILE_QUERY() ? 66 : 134);
+  const targetParticleCount = () => {
+    const base = IS_MOBILE_QUERY() ? 66 : 134;
+    return Math.max(18, Math.round(base * (0.4 + 0.6 * atmosphere.opacity)));
+  };
 
   const ensureParticles = (width, height) => {
     const desired = targetParticleCount();
     const light = isLightTheme();
     while (particles.length < desired) {
-      particles.push(createParticle(width, height, phoenixAnchor, light, { initial: true }));
+      particles.push(createParticle(width, height, phoenixAnchor, light, { initial: true }, atmosphere));
     }
     if (particles.length > desired) {
       particles.length = desired;
@@ -912,13 +961,28 @@ export async function initPhoenix(
     const { width, height } = ashesSize;
     if (!width || !height) return;
 
+    heroAshesCtx.clearRect(0, 0, width, height);
+    if (atmosphere.opacity <= 0.015) return;
+
     ensureParticles(width, height);
     const light = isLightTheme();
     const bank = light ? spriteBankLight : spriteBankDark;
 
-    heroAshesCtx.clearRect(0, 0, width, height);
-
     const wingPush = Math.max(0, gesturePos);
+    const globalOpacity = atmosphere.opacity;
+    const windX = atmosphere.windX;
+    const marginBias = atmosphere.marginBias;
+    const applyMarginFade = marginBias > 0.25 && width >= 1024;
+    const leftBand = width * 0.20;
+    const rightBand = width * 0.80;
+    const fadeSpan = Math.max(1, width * 0.14);
+
+    const calcMarginFade = (px, isBurst) => {
+      if (isBurst || !applyMarginFade || px <= leftBand || px >= rightBand) return 1;
+      const distToEdge = Math.min(px - leftBand, rightBand - px) / fadeSpan;
+      const centerWeight = distToEdge < 1 ? distToEdge : 1;
+      return 1 - marginBias * 0.84 * centerWeight;
+    };
 
     const updateList = (list, isBurstList) => {
       for (let i = list.length - 1; i >= 0; i--) {
@@ -935,14 +999,14 @@ export async function initPhoenix(
           if (isBurstList) {
             list.splice(i, 1);
           } else {
-            list[i] = createParticle(width, height, phoenixAnchor, light, { initial: false });
+            list[i] = createParticle(width, height, phoenixAnchor, light, { initial: false }, atmosphere);
           }
           continue;
         }
 
         curlField(p.x, p.y, elapsed, curlTmp);
         const turbStrength = p.kind === "ash" ? 42 : p.kind === "ember" ? 54 : 68;
-        p.vx += curlTmp.x * turbStrength * p.depth * dt;
+        p.vx += (curlTmp.x * turbStrength + windX) * p.depth * dt;
         p.vy += (curlTmp.y * turbStrength * 0.55 - (p.kind === "ash" ? 7 : 18)) * dt;
 
         if (phoenixAnchor.valid) {
@@ -999,7 +1063,13 @@ export async function initPhoenix(
         const prog = p.life / p.maxLife;
         const fadeIn = Math.min(1, prog / 0.14);
         const fadeOut = prog > 0.65 ? Math.max(0, 1 - (prog - 0.65) / 0.35) : 1;
-        const alpha = p.baseAlpha * fadeIn * fadeOut * (0.55 + p.depth * 0.45);
+        const alpha =
+          p.baseAlpha *
+          fadeIn *
+          fadeOut *
+          (0.55 + p.depth * 0.45) *
+          globalOpacity *
+          calcMarginFade(p.x, p.burst);
         if (alpha <= 0.01) continue;
 
         const sx = Math.cos(p.pitch);
@@ -1049,7 +1119,10 @@ export async function initPhoenix(
         const fadeIn = Math.min(1, prog / (p.burst ? 0.08 : 0.12));
         const fadeOut = Math.pow(Math.max(0, 1 - prog), 1.35);
         const flicker = 0.72 + 0.28 * Math.sin(elapsed * p.flickerFreq + p.flickerPhase);
-        const alpha = Math.min(1, p.baseAlpha * fadeIn * fadeOut * flicker);
+        const alpha = Math.min(
+          1,
+          p.baseAlpha * fadeIn * fadeOut * flicker * globalOpacity * calcMarginFade(p.x, p.burst)
+        );
         if (alpha <= 0.015) continue;
 
         const tempIdx = Math.min(3, Math.floor(p.colorIdx * 0.45 + prog * 3.1));
@@ -1091,6 +1164,9 @@ export async function initPhoenix(
   };
 
   // ---------- Loop Principal 60fps ----------
+  const isAmbientActive = () =>
+    Boolean(heroAshesCanvas && heroAshesCtx && (atmosphere.opacity > 0.015 || burstParticles.length > 0));
+
   const stop = () => {
     running = false;
     if (rafId) {
@@ -1099,14 +1175,33 @@ export async function initPhoenix(
     }
   };
 
+  let lastAshesDraw = 0;
+
   const tick = (now) => {
     if (!running || disposed || document.hidden) return;
+    const ambientOn = isAmbientActive();
+    if (!sceneVisible && !ambientOn) {
+      stop();
+      return;
+    }
+
     const dt = lastNow ? Math.min((now - lastNow) / 1000, 0.05) : 0.016;
     lastNow = now;
     elapsed += dt;
 
-    renderLivingPhoenix(dt, false);
-    updateAndDrawParticles(dt);
+    updateAnchorForScroll();
+    if (sceneVisible) {
+      renderLivingPhoenix(dt, false);
+      if (ambientOn) {
+        updateAndDrawParticles(dt);
+        lastAshesDraw = now;
+      }
+    } else if (ambientOn && now - lastAshesDraw >= 32) {
+      // Fora do Hero, limita as cinzas atmosféricas a ~30fps para liberar GPU/compositor ao scroll
+      const ashesDt = lastAshesDraw ? Math.min((now - lastAshesDraw) / 1000, 0.064) : dt;
+      updateAndDrawParticles(ashesDt);
+      lastAshesDraw = now;
+    }
 
     pointer.vx *= 0.85;
     pointer.vy *= 0.85;
@@ -1115,19 +1210,52 @@ export async function initPhoenix(
   };
 
   function start() {
-    if (disposed || running || !visible || document.hidden || prefersReduced || reducedMotionQuery.matches) return;
+    if (
+      disposed ||
+      running ||
+      userPaused ||
+      document.hidden ||
+      prefersReduced ||
+      reducedMotionQuery.matches ||
+      (!sceneVisible && !isAmbientActive())
+    ) {
+      return;
+    }
     running = true;
     lastNow = 0;
     rafId = requestAnimationFrame(tick);
   }
 
+  const setPaused = (paused) => {
+    userPaused = Boolean(paused);
+    if (userPaused) {
+      stop();
+    } else if (sceneVisible || isAmbientActive()) {
+      start();
+    }
+  };
+
+  const setAtmosphereProfile = (next = {}) => {
+    if (typeof next.opacity === "number") atmosphere.opacity = Math.max(0, Math.min(1, next.opacity));
+    if (typeof next.emberWeight === "number") atmosphere.emberWeight = Math.max(0, Math.min(1, next.emberWeight));
+    if (typeof next.streakAllowed === "number") atmosphere.streakAllowed = Math.max(0, Math.min(1, next.streakAllowed));
+    if (typeof next.windX === "number") atmosphere.windX = Math.max(-60, Math.min(60, next.windX));
+    if (typeof next.marginBias === "number") atmosphere.marginBias = Math.max(0, Math.min(1, next.marginBias));
+    if (typeof next.heatPulse === "number") atmosphere.heatPulse = Math.max(0, Math.min(1, next.heatPulse));
+
+    if (!isAmbientActive() && heroAshesCtx) {
+      heroAshesCtx.clearRect(0, 0, ashesSize.width, ashesSize.height);
+    }
+    if (sceneVisible || isAmbientActive()) start();
+    else stop();
+  };
+
   // ---------- Eventos e Interatividade ----------
   const onPointerMove = (e) => {
     if (!heroAshesCanvas || !finePointerQuery.matches) return;
-    const rect = heroAshesCanvas.getBoundingClientRect();
-    const nx = e.clientX - rect.left;
-    const ny = e.clientY - rect.top;
-    if (nx < 0 || ny < 0 || nx > rect.width || ny > rect.height) {
+    const nx = e.clientX;
+    const ny = e.clientY;
+    if (nx < 0 || ny < 0 || nx > ashesSize.width || ny > ashesSize.height) {
       pointer.active = false;
       return;
     }
@@ -1267,22 +1395,22 @@ export async function initPhoenix(
   onReady?.();
 
   if (prefersReduced) {
-    return { dispose, playFromStart, triggerBurst, triggerGesture };
+    return { dispose, playFromStart, triggerBurst, triggerGesture, setAtmosphereProfile, setPaused };
   }
 
   if ("IntersectionObserver" in window) {
     intersectionObserver = new IntersectionObserver(
       (entries) => {
-        visible = entries[0]?.isIntersecting ?? true;
-        if (visible) start();
+        sceneVisible = entries[0]?.isIntersecting ?? true;
+        if (sceneVisible || isAmbientActive()) start();
         else stop();
       },
-      { threshold: 0.04 }
+      { rootMargin: "80px 0px", threshold: 0.02 }
     );
-    intersectionObserver.observe(heroAshesCanvas || wrap || canvas);
+    intersectionObserver.observe(wrap || canvas);
   }
 
   start();
 
-  return { dispose, playFromStart, triggerBurst, triggerGesture };
+  return { dispose, playFromStart, triggerBurst, triggerGesture, setAtmosphereProfile, setPaused };
 }

@@ -32,7 +32,7 @@ export const LEGAL_CONTENT = {
             "Para dúvidas sobre privacidade, solicitações de acesso, correção ou exclusão de dados previstos na Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018), fale conosco pelos canais oficiais:",
           ],
           list: [
-            'E-mail de contato e atendimento LGPD: <a href="mailto:reborn.moviema@gmail.com">reborn.moviema@gmail.com</a>',
+            'E-mail de contato e atendimento LGPD: <a href="mailto:reborniemaslz@gmail.com">reborniemaslz@gmail.com</a>',
             'Formulário oficial do site: <a href="/#contato">reborniema.vercel.app/#contato</a>',
             'Instagram oficial: <a href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">@reborn.iemaslz</a>',
           ],
@@ -87,7 +87,7 @@ export const LEGAL_CONTENT = {
           heading: "5. Segurança, retenção e seus direitos na LGPD",
           paragraphs: [
             "Todo o tráfego ocorre exclusivamente sobre HTTPS com HSTS, política restritiva de Content Security Policy (CSP), proteção contra clickjacking e isolamento de origem. As mensagens encaminhadas por e-mail são mantidas apenas pelo tempo necessário para tratar o contato ou parceria institucional.",
-            "Nos termos do art. 18 da LGPD, você pode solicitar a confirmação da existência de tratamento, acesso aos dados, correção, eliminação ou revogação do consentimento a qualquer momento enviando um e-mail para reborn.moviema@gmail.com ou pelo botão de preferências de cookies abaixo.",
+            "Nos termos do art. 18 da LGPD, você pode solicitar a confirmação da existência de tratamento, acesso aos dados, correção, eliminação ou revogação do consentimento a qualquer momento enviando um e-mail para reborniemaslz@gmail.com ou pelo botão de preferências de cookies abaixo.",
           ],
         },
       ],
@@ -120,7 +120,7 @@ export const LEGAL_CONTENT = {
             "If you have questions about privacy or wish to exercise your data rights (access, correction, deletion, or consent withdrawal), please contact us via:",
           ],
           list: [
-            'Privacy & general contact email: <a href="mailto:reborn.moviema@gmail.com">reborn.moviema@gmail.com</a>',
+            'Privacy & general contact email: <a href="mailto:reborniemaslz@gmail.com">reborniemaslz@gmail.com</a>',
             'Website contact form: <a href="/en/#contato">reborniema.vercel.app/en/#contato</a>',
             'Official Instagram: <a href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">@reborn.iemaslz</a>',
           ],
@@ -175,7 +175,7 @@ export const LEGAL_CONTENT = {
           heading: "5. Security, retention, and your rights",
           paragraphs: [
             "All connections are enforced over HTTPS with HSTS, strict Content Security Policy (CSP), anti-clickjacking headers, and referrer protection. Contact emails are retained only as long as needed to handle your inquiry.",
-            "You may request access, correction, deletion, or withdraw consent at any time by emailing reborn.moviema@gmail.com or using the cookie preferences button below.",
+            "You may request access, correction, deletion, or withdraw consent at any time by emailing reborniemaslz@gmail.com or using the cookie preferences button below.",
           ],
         },
       ],
@@ -243,7 +243,7 @@ export const LEGAL_CONTENT = {
           heading: "5. Alterações, legislação aplicável e contato",
           paragraphs: [
             "Estes Termos podem ser atualizados a qualquer momento para refletir melhorias no site ou mudanças regulatórias. A versão vigente permanece sempre acessível nesta URL.",
-            "Estes Termos são regidos pelas leis da República Federativa do Brasil. Em caso de dúvidas, escreva para reborn.moviema@gmail.com ou utilize nosso formulário em /#contato.",
+            "Estes Termos são regidos pelas leis da República Federativa do Brasil. Em caso de dúvidas, escreva para reborniemaslz@gmail.com ou utilize nosso formulário em /#contato.",
           ],
         },
       ],
@@ -307,7 +307,7 @@ export const LEGAL_CONTENT = {
           heading: "5. Updates, governing law, and contact",
           paragraphs: [
             "We may update these Terms at any time to reflect site improvements or legal updates. The current version is always published at this URL.",
-            "These Terms are governed by the laws of the Federative Republic of Brazil. For inquiries, contact reborn.moviema@gmail.com or use /en/#contato.",
+            "These Terms are governed by the laws of the Federative Republic of Brazil. For inquiries, contact reborniemaslz@gmail.com or use /en/#contato.",
           ],
         },
       ],

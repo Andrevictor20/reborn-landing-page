@@ -72,7 +72,7 @@
   font-size: 0.78rem;
   font-weight: var(--reb-weight-semibold);
   color: var(--reb-ink-2);
-  background: color-mix(in srgb, var(--reb-ink) 3%, transparent);
+  background: color-mix(in oklab, var(--reb-ink) 3%, transparent);
 }
 
 .legal-table tbody tr:last-child td {
