@@ -691,3 +691,47 @@ test("troca de idiomas ocorre in-place sem reload do início com animação suav
   assert.match(txJs, /syncDomSubtree/);
   assert.match(txJs, /reborn:lang/);
 });
+
+test("Placares de conquistas, parcerias e copy geral alinhados ao Dossiê Oficial em PT e EN", () => {
+  const ptHtml = read("index.html");
+  const enHtml = read("en/index.html");
+
+  // 4 placares resumidos cobrindo FIRA Brasil, RoboWorld Cup & Summit (7 pódios), TJR Nacional e OMR 2026
+  for (const html of [ptHtml, enHtml]) {
+    assert.match(html, /data-stat-value="1"/);
+    assert.match(html, /data-stat-value="7"/);
+    assert.match(html, /data-stat-value="2"/);
+    assert.match(html, /RoboWorld Cup &amp; Summit/);
+    assert.match(html, /TJR/);
+    assert.match(html, /OMR 2026/);
+  }
+
+  // Copy de parcerias alinhada ao dossiê (PT e EN)
+  assert.match(ptHtml, /parcerias que transformam realidades/);
+  assert.match(ptHtml, /Materiais, equipamentos e tecnologia/);
+  assert.match(ptHtml, /Impacto STEM e responsabilidade social/);
+  assert.match(enHtml, /partnerships that transform lives/);
+  assert.match(enHtml, /Materials, equipment &amp; technology/);
+  assert.match(enHtml, /STEM talent &amp; social responsibility/);
+
+  // Sem resquícios óbvios de português na página em inglês (JSON-LD FAQ, timeline e parceiros)
+  assert.equal(enHtml.includes("Quem é a equipe de robótica Reborn"), false);
+  assert.equal(enHtml.includes("Standings Nível 4 e Bootcamp LARA"), false);
+  assert.equal(enHtml.includes("2º lugar Resgate OMR Up e MRC Credential"), false);
+  assert.equal(enHtml.includes("Preparação MRC Brazil"), false);
+});
+
+test("Patrocínio padroniza hover entre fileiras superior/inferior e integra botão de pausa ao Design System", () => {
+  const css = read("styles/bundle.min.css");
+  assert.match(css, /\.supporter-item::after\{[^}]*top:0;[^}]*height:2px/);
+  assert.equal(css.includes(".supporters-institutional .supporter-item{min-height:124px"), false, "Fileira inferior não deve divergir da superior");
+  assert.match(css, /\.supporters-motion-toggle\{[^}]*min-block-size:36px;[^}]*border-radius:var\(--reb-radius-sm\)/);
+  assert.match(css, /html\[data-theme="dark"\] \.supporter-item:hover \.supporter-logo\{/);
+
+  for (const file of ["index.html", "en/index.html"]) {
+    const html = read(file);
+    assert.match(html, /class="supporters-motion-icon supporters-motion-icon-pause"/);
+    assert.match(html, /class="supporters-motion-icon supporters-motion-icon-play"/);
+    assert.equal(html.includes("supporters-motion-dot"), false, `${file} não deve manter ponto solto no botão de pausa`);
+  }
+});

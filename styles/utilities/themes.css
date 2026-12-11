@@ -18,6 +18,13 @@ html[data-theme="dark"] .supporter-logo {
   mix-blend-mode: screen;
   opacity: 0.92;
 }
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .supporter-item:hover .supporter-logo {
+    opacity: 1;
+    filter: grayscale(1) invert(1) brightness(1.26) contrast(1.45);
+    transform: translate3d(0, -2px, 0);
+  }
+}
 
 /* ---------- Forced Colors Mode (Windows High Contrast) ---------- */
 @media (forced-colors: active) {

@@ -1,6 +1,6 @@
 # Reborn — Equipe de Robótica (MOVIEMA · São Luís, MA)
 
-> A Reborn é uma equipe de robótica de São Luís (Maranhão, Brasil), formada por estudantes e profissionais vinculados ao IEMA São Luís Centro por meio do projeto de extensão MOVIEMA. Em 2026, conquistou o 1º lugar nacional em Carros Autônomos Pro (Liga Universitária) no FIRA Brasil (Conde, PB) e o 2º lugar em Resgate OMR Up (Nível 4) na 2ª OMR com credencial oficial para o MRC Brasil 2026.
+> A Liga Universitária Reborn é uma equipe de robótica oriunda de escola pública de São Luís (Maranhão, Brasil), formada por universitários e ex-alunos vinculados ao IEMA São Luís Centro por meio do projeto MOVIEMA (que forma cerca de 500 estudantes). Além de títulos no FIRA Brasil (2023, 2025 e 2026), 7 pódios na RoboWorld Cup & Summit (Coreia 2019, 2021, Alemanha 2023 e Brasil 2024), 1º lugar no TJR Etapa Nacional e 2º lugar em Resgate na OMR 2026, desenvolve projetos de tecnologia sustentável e impacto social e educacional rumo ao Mundial 2027.
 
 ## Resumo Rápido
 - **Nome:** Reborn (também registrada como REBORN MOVIEMA, Reborn SLZ 02 e Liga Universitária Reborn)
@@ -52,5 +52,5 @@
 - **17–19 nov. 2026 — [FIRA Brasil Nacional 2026 — Resultado Oficial](https://www.firabrasil.com/_files/ugd/fb1f15_c33a450e99ff41b784e9733cc8df1d7c.pdf):** 1º lugar em Carros Autônomos Pro (Liga Universitária) em Conde (PB) como Reborn SLZ 02, dobradinha com a parceira OXYBOTS (2º) e **Professor Destaque do FIRA Brasil 2026** (Prof. Wanderson Aguiar).
 - **Próximos eventos:** Participação credenciada no **MRC Brasil** e **RoboSummit** (vagas obtidas na 2ª OMR) e estreia da frente de **Drones** em competições na próxima temporada.
 
-## Como Apoiar a Equipe
-Empresas, instituições e mentores podem apoiar a equipe com **peças e componentes**, **inscrições e viagem** ou **softwares, usinagem e mentoria técnica**, entrando em contato pelo Instagram [@reborn.iemaslz](https://ig.me/m/reborn.iemaslz).
+## Como Apoiar a Equipe (Parcerias Estratégicas — Dossiê Oficial)
+A Reborn busca parcerias estratégicas que compartilhem nossa visão de usar a tecnologia para promover educação, sustentabilidade e inclusão — viabilizando **materiais, equipamentos e manutenção tecnológica**, **inscrições e transporte** para competições regionais, nacionais e internacionais (como o **RoboWorld Cup & Summit 2027**), além de fortalecer a imagem institucional, ações de responsabilidade social e aproximação com jovens talentos STEM. Contato: **reborniemaslz@gmail.com** ou Instagram [@reborn.iemaslz](https://ig.me/m/reborn.iemaslz).
