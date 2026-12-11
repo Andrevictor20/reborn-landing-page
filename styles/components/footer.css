@@ -170,6 +170,7 @@
 .wordmark-ember {
   position: absolute;
   inset: 0;
+  width: 100%;
   pointer-events: none;
 }
 .wordmark-fill {
@@ -193,6 +194,7 @@
 }
 .wordmark-char {
   display: inline-block;
+  backface-visibility: hidden;
   transform: translate3d(0, 108%, 0);
   transition: transform var(--reb-dur-4) var(--reb-ease-expo) calc(var(--char-i, 0) * 52ms);
 }

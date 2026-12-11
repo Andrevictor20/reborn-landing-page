@@ -190,6 +190,13 @@
   }
 
   /* 1. PROJETOS — Trilho horizontal integrado à página (pinned no scroll vertical, com fallback snap em reduced-motion) */
+  .section-projects > .container {
+    height: auto;
+    min-height: 100svh;
+  }
+  .projects-layout {
+    justify-content: flex-start;
+  }
   .projects-rail-bar {
     gap: 8px 14px;
     padding-bottom: 10px;
@@ -236,7 +243,7 @@
   .project-inline-stage {
     width: 100%;
     aspect-ratio: 16 / 10;
-    max-height: 30svh;
+    max-height: 24svh;
     border-radius: var(--reb-radius-sm);
     margin-bottom: 0;
   }
@@ -476,5 +483,5 @@
 
   .join-banner-inner { padding: 0; }
   .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .footer-wordmark { font-size: 3.75rem; }
+  .footer-wordmark { font-size: clamp(2.75rem, 15vw, 3.75rem); }
 }
