@@ -1,36 +1,14 @@
 // Reborn — Ponto de entrada modular (ES Modules nativos)
 import { initMotionClass } from "./core/env.js";
 import { initTheme } from "./core/theme.js?v=2";
-import { initAnalytics } from "./core/analytics.js";
 import { initNavigation } from "./components/navigation.js";
-import { initSpotlight } from "./components/spotlight.js";
-import { initSupporters } from "./components/supporters.js";
-import { initCustomCursor } from "./components/custom-cursor.js";
-import { initStats } from "./components/stats.js";
-import { initProjects } from "./components/projects.js";
-import { initTeam } from "./components/team.js?v=89";
-import { initTimeline } from "./components/timeline.js";
 import { initScrollChoreography } from "./components/scroll-choreography.js";
 import { initStageTransitions } from "./components/stage.js";
 import { initIntro } from "./components/intro.js?v=86";
-import { initCookieConsent } from "./components/consent.js";
-import { initContact } from "./components/contact.js";
-import { initSkeletons } from "./components/skeleton.js";
-import { initPageTransitions } from "./components/page-transitions.js?v=2";
 
 initMotionClass();
-initPageTransitions();
-initSkeletons();
 initTheme();
-initAnalytics();
 initNavigation();
-initSpotlight();
-initSupporters();
-initCustomCursor();
-initStats();
-initProjects();
-initTeam();
-initTimeline();
 
 const { updateScrollMetrics, setPhoenixHandle } = initScrollChoreography();
 const stageHandle = initStageTransitions();
@@ -41,5 +19,24 @@ initIntro({
     stageHandle?.setPhoenixHandle?.(handle);
   },
 });
-initCookieConsent();
-initContact();
+
+const scheduleIdle = typeof window.requestIdleCallback === "function"
+  ? (cb) => window.requestIdleCallback(cb, { timeout: 1200 })
+  : (cb) => window.setTimeout(cb, 120);
+
+scheduleIdle(() => {
+  Promise.all([
+    import("./components/page-transitions.js?v=2").then((m) => m.initPageTransitions()),
+    import("./components/skeleton.js").then((m) => m.initSkeletons()),
+    import("./core/analytics.js").then((m) => m.initAnalytics()),
+    import("./components/spotlight.js").then((m) => m.initSpotlight()),
+    import("./components/supporters.js").then((m) => m.initSupporters()),
+    import("./components/custom-cursor.js").then((m) => m.initCustomCursor()),
+    import("./components/stats.js").then((m) => m.initStats()),
+    import("./components/projects.js").then((m) => m.initProjects()),
+    import("./components/team.js?v=89").then((m) => m.initTeam()),
+    import("./components/timeline.js").then((m) => m.initTimeline()),
+    import("./components/consent.js").then((m) => m.initCookieConsent()),
+    import("./components/contact.js").then((m) => m.initContact()),
+  ]).catch(() => {});
+});
