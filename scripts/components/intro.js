@@ -222,7 +222,13 @@ export function initIntro({ onReducedMotion, onPhoenixReady } = {}) {
     clearPendingFlag();
 
     if (introVideo) {
-      const videoSrc = currentTheme() === "light" ? introVideo.dataset.srcLight : introVideo.dataset.srcDark;
+      const isDesktop = typeof window.matchMedia === "function"
+        ? window.matchMedia("(min-width: 769px)").matches
+        : window.innerWidth > 768;
+      const isLight = currentTheme() === "light";
+      const videoSrc = isDesktop
+        ? (isLight ? (introVideo.dataset.srcLight4k || introVideo.dataset.srcLight) : (introVideo.dataset.srcDark4k || introVideo.dataset.srcDark))
+        : (isLight ? introVideo.dataset.srcLight : introVideo.dataset.srcDark);
       const markVideoReady = () => introCurtain.classList.add("is-video-ready");
       if (videoSrc) {
         introVideo.src = videoSrc;
