@@ -155,6 +155,10 @@ export function initTimeline() {
 
     timelineList.style.transform = `translate3d(0, ${-clampedY.toFixed(1)}px, 0)`;
     timelineWrap.style.setProperty("--reb-timeline", progress.toFixed(4));
+    if (photoStack) {
+      const photoPy = (progress - 0.5) * -18;
+      photoStack.style.setProperty("--traj-photo-py", `${photoPy.toFixed(1)}px`);
+    }
 
     const focusLine = viewportH * (0.18 + progress * 0.64);
     let closestIdx = activeTrajIdx;

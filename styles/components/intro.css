@@ -1,5 +1,5 @@
 /* ---------- 1. Hero & Intro 2D cinematográfico (Ascensão da Fênix + Cortina Curva Contínua) ---------- */
-:root { --intro-leaving-dur: 1080ms; }
+:root { --intro-leaving-dur: 1200ms; }
 
 /* Bloqueio síncrono pré-pintura (zero flash da Hero no F5 / Ctrl+Shift+R) */
 html.intro-pending .intro-curtain { display: block; }
@@ -7,8 +7,7 @@ html.intro-pending .intro-curtain-surface { opacity: 1; }
 html.intro-pending .site-header,
 html.intro-pending .hero .hero-copy,
 html.intro-pending .hero .scene-wrap,
-html.intro-pending .numbers-section,
-html.intro-pending .hero .hero-scroll-cue {
+html.intro-pending .numbers-section {
   opacity: 0;
   pointer-events: none;
 }
@@ -18,18 +17,17 @@ html.intro-pending .hero .hero-scroll-cue {
   inset: 0;
   z-index: 56;
   pointer-events: none;
-  overflow: visible;
-  transform: translate3d(0, 0, 0);
-  will-change: transform;
+  overflow: hidden;
+  opacity: 1;
+  will-change: opacity;
 }
 .intro-curtain[hidden] { display: none; }
 .intro-curtain.is-leaving {
-  transition: transform var(--intro-leaving-dur) cubic-bezier(0.76, 0, 0.24, 1);
-  transform: translate3d(0, -124%, 0);
+  transition: opacity var(--intro-leaving-dur) cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
 }
 .intro-curtain.is-skipping {
-  transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1), opacity 320ms var(--reb-ease);
-  transform: translate3d(0, -110%, 0);
+  transition: opacity 380ms var(--reb-ease);
   opacity: 0;
 }
 
@@ -52,7 +50,6 @@ html.intro-pending .hero .hero-scroll-cue {
     radial-gradient(ellipse 46% 44% at 50% 48%, var(--reb-halo-ember) 0%, var(--reb-glow-amber) 36%, transparent 70%);
   opacity: 0;
   transform: translate3d(0, 48px, 0) scale(0.64);
-  will-change: transform, opacity;
 }
 .intro-curtain.is-ready .intro-curtain-aura {
   animation: introAuraRise 1300ms cubic-bezier(0.16, 1, 0.3, 1) 40ms forwards;
@@ -88,12 +85,11 @@ html.intro-pending .hero .hero-scroll-cue {
   top: 66%;
   width: var(--sz, 2.5px);
   height: var(--sz, 2.5px);
-  border-radius: 999px;
+  border-radius: var(--reb-radius-pill);
   background: var(--reb-material-amber);
   box-shadow: 0 0 10px 2px var(--reb-halo-ember);
   opacity: 0;
   transform: translate3d(0, 0, 0) scale(0.6);
-  will-change: transform, opacity;
 }
 .intro-curtain.is-ready .intro-spark {
   animation: introSparkRise var(--st, 1.5s) cubic-bezier(0.22, 1, 0.36, 1) var(--sd, 0.1s) forwards;
@@ -112,7 +108,7 @@ html.intro-pending .hero .hero-scroll-cue {
   justify-content: space-between;
   gap: 16px;
   font-family: var(--reb-font-mono);
-  font-size: 0.75rem;
+  font-size: var(--reb-text-2xs);
   letter-spacing: var(--reb-tracking-mono);
   text-transform: uppercase;
   color: var(--reb-ink-3);
@@ -123,6 +119,64 @@ html.intro-pending .hero .hero-scroll-cue {
   animation: introHudTopIn 640ms var(--reb-ease-expo) 120ms forwards;
 }
 .intro-hud-tag { white-space: nowrap; }
+
+.intro-skip {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 36px;
+  padding: 6px 14px;
+  font-family: var(--reb-font-mono);
+  font-size: var(--reb-text-2xs);
+  font-weight: var(--reb-weight-medium);
+  letter-spacing: var(--reb-tracking-mono);
+  text-transform: uppercase;
+  color: var(--reb-ink-2);
+  background: color-mix(in oklab, var(--reb-field) 56%, transparent);
+  border: 1px solid var(--reb-hairline-strong);
+  border-radius: var(--reb-radius-pill);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--reb-dur-2) var(--reb-ease),
+              border-color var(--reb-dur-2) var(--reb-ease),
+              background var(--reb-dur-2) var(--reb-ease),
+              transform var(--reb-dur-1) var(--reb-ease);
+}
+.intro-skip svg {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--reb-dur-2) var(--reb-ease-spring);
+}
+.intro-skip:active {
+  transform: translateY(1px);
+}
+.intro-skip:focus-visible {
+  outline: 2px solid var(--reb-action);
+  outline-offset: 3px;
+}
+.intro-curtain.is-leaving .intro-skip,
+.intro-curtain.is-skipping .intro-skip {
+  pointer-events: none;
+}
+@media (pointer: coarse) {
+  .intro-skip {
+    min-block-size: 44px;
+    padding: 8px 16px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .intro-skip:hover {
+    color: var(--reb-ink);
+    border-color: var(--reb-action);
+    background: color-mix(in oklab, var(--reb-surface) 78%, transparent);
+  }
+  .intro-skip:hover svg {
+    transform: translateX(3px);
+  }
+}
 
 .intro-hud-bottom {
   display: flex;
@@ -143,7 +197,7 @@ html.intro-pending .hero .hero-scroll-cue {
 }
 .intro-counter {
   font-family: var(--reb-font-mono);
-  font-size: 0.75rem;
+  font-size: var(--reb-text-2xs);
   font-weight: var(--reb-weight-medium);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.16em;
@@ -154,7 +208,7 @@ html.intro-pending .hero .hero-scroll-cue {
   height: 1px;
   background: var(--reb-hairline);
   overflow: hidden;
-  border-radius: 1px;
+  border-radius: var(--reb-radius-xs);
 }
 .intro-progress span {
   display: block;
@@ -180,14 +234,71 @@ html.intro-pending .hero .hero-scroll-cue {
   text-align: center;
   transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+.intro-center.intro-center-video {
+  justify-content: flex-end;
+  padding-bottom: clamp(16px, 3vh, 36px);
+}
+.intro-video-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.intro-video-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--reb-field) 22%, transparent) 0%,
+    transparent 24%,
+    transparent 70%,
+    color-mix(in oklab, var(--reb-field) 56%, transparent) 100%
+  );
+}
+.intro-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (orientation: portrait) {
+  .intro-video {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  }
+}
+html[data-theme="light"] .intro-video {
+  mix-blend-mode: multiply;
+}
+.intro-curtain.is-video-ready .intro-video {
+  opacity: 1;
+}
+.intro-curtain.is-leaving .intro-video {
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1), transform 1300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 .intro-curtain.is-leaving .intro-center {
   opacity: 0;
-  transform: translate3d(0, -76px, 0) scale(1.045);
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .intro-curtain.is-leaving .intro-hud-top,
 .intro-curtain.is-leaving .intro-hud-bottom {
   opacity: 0;
-  transform: translate3d(0, -24px, 0);
+  transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .intro-phoenix-emblem {
@@ -196,7 +307,6 @@ html.intro-pending .hero .hero-scroll-cue {
   place-items: center;
   opacity: 0;
   transform: translate3d(0, 62px, 0) scale(0.88);
-  will-change: transform, opacity;
 }
 .intro-curtain.is-ready .intro-phoenix-emblem {
   animation: introPhoenixAscend 1760ms cubic-bezier(0.16, 1, 0.3, 1) 40ms forwards;
@@ -323,7 +433,6 @@ html[data-theme="light"] .intro-phx-fill {
   display: inline-block;
   font-stretch: 86%;
   transform: translate3d(0, 114%, 0);
-  will-change: transform;
 }
 .intro-curtain.is-ready .intro-char {
   animation: introCharRise 680ms cubic-bezier(0.16, 1, 0.3, 1) calc(340ms + var(--char-i, 0) * 44ms) forwards;
@@ -332,7 +441,7 @@ html[data-theme="light"] .intro-phx-fill {
 .intro-tagline {
   overflow: hidden;
   font-family: var(--reb-font-mono);
-  font-size: 0.75rem;
+  font-size: var(--reb-text-2xs);
   font-weight: var(--reb-weight-medium);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -357,12 +466,12 @@ html[data-theme="light"] .intro-phx-fill {
   pointer-events: none;
   transform-origin: top center;
   transform: scaleY(0);
-  will-change: transform;
   filter: drop-shadow(0 28px 42px var(--reb-glow-ember));
 }
 .intro-curve-fill { fill: var(--reb-field); }
 .intro-curtain.is-leaving .intro-curtain-curve {
-  animation: introCurveFlex var(--intro-leaving-dur) cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  opacity: 0;
+  animation: none;
 }
 
 @keyframes introAuraRise {
@@ -433,21 +542,20 @@ html[data-theme="light"] .intro-phx-fill {
   100% { transform: scaleY(0); }
 }
 
-/* Estados de entrada contínua da Hero sincronizados com a ascensão da cortina */
-html.motion-ready body.intro-active .site-header { opacity: 0; transform: translate3d(0, -18px, 0); pointer-events: none; }
-html.motion-ready body.intro-active .hero .hero-copy { opacity: 0; transform: translate3d(0, 44px, 0); pointer-events: none; }
-html.motion-ready body.intro-active .numbers-section { opacity: 0; transform: translate3d(0, 32px, 0); pointer-events: none; }
-html.motion-ready body.intro-active .hero .hero-scroll-cue { opacity: 0; pointer-events: none; }
-html.motion-ready body.intro-active .hero .scene-wrap { opacity: 0; transform: translate3d(0, 68px, 0) scale(0.92); }
+/* Estados de entrada contínua da Hero (crossfade suave sem deslocamento vertical brusco) */
+html.motion-ready body.intro-active .site-header { opacity: 0; pointer-events: none; }
+html.motion-ready body.intro-active .hero .hero-copy { opacity: 0; transform: translate3d(0, 14px, 0); pointer-events: none; }
+html.motion-ready body.intro-active .numbers-section { opacity: 0; transform: translate3d(0, 14px, 0); pointer-events: none; }
+html.motion-ready body.intro-active .hero .scene-wrap { opacity: 0; transform: scale(0.97); }
 
 .site-header, .numbers-section {
-  transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1), transform 960ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 body.intro-active .hero .hero-copy,
 body.intro-handoff .hero .hero-copy {
-  transition: opacity 940ms cubic-bezier(0.16, 1, 0.3, 1), transform 1020ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 960ms cubic-bezier(0.22, 1, 0.36, 1), transform 1060ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 body.intro-active .hero .scene-wrap,
 body.intro-handoff .hero .scene-wrap {
-  transition: opacity 1020ms cubic-bezier(0.16, 1, 0.3, 1), transform 1120ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 1160ms cubic-bezier(0.22, 1, 0.36, 1), transform 1260ms cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -34,7 +34,7 @@
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     font-family: var(--reb-font-text);
-    font-size: 0.75rem;
+    font-size: var(--reb-text-2xs);
     letter-spacing: 0;
     color: var(--reb-ink-2);
     opacity: 0.72;
@@ -57,7 +57,7 @@
     width: 28px;
     height: 28px;
     font-family: var(--reb-font-mono);
-    font-size: 0.75rem;
+    font-size: var(--reb-text-2xs);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.02em;
     color: var(--reb-ink-2);
@@ -71,7 +71,7 @@
     height: 100%;
     color: inherit;
     text-decoration: none;
-    border-radius: 4px;
+    border-radius: var(--reb-radius-xs);
   }
   .rail-nav li a::before {
     content: attr(data-label);
@@ -85,14 +85,14 @@
     border: 1px solid var(--reb-hairline-strong);
     color: var(--reb-ink);
     font-family: var(--reb-font-text);
-    font-size: 0.75rem;
+    font-size: var(--reb-text-2xs);
     font-weight: var(--reb-weight-medium);
     letter-spacing: 0;
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;
     box-shadow: var(--reb-shadow-1);
-    transition: opacity 220ms var(--reb-ease), transform 260ms var(--reb-ease-expo);
+    transition: opacity var(--reb-dur-2) var(--reb-ease), transform var(--reb-dur-2) var(--reb-ease-expo);
   }
   @media (hover: hover) and (pointer: fine) {
     .rail-nav li:hover {
@@ -123,7 +123,7 @@
     width: 2px;
     height: 160px;
     background: var(--reb-hairline);
-    border-radius: 99px;
+    border-radius: var(--reb-radius-pill);
     overflow: hidden;
     position: relative;
   }

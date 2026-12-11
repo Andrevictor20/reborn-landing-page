@@ -17,10 +17,11 @@
   --atmo-wash: 0.08;
 
   /* --- Campo e superfícies (Porcelana quente & grafite carbono) ----------- */
-  --reb-field: #f6f3ec;           /* fundo único da página */
-  --reb-field-sunken: #ede7dc;    /* poço tonal: faixa de números e bandas */
-  --reb-instrument: #ebe4d7;      /* visor embutido de telemetria e acervo */
-  --reb-surface: #fbf9f4;         /* superfície elevada */
+  --reb-field: #f8f4ea;           /* fundo único da página */
+  --reb-field-sunken: #eee5d3;    /* poço tonal: faixa de números e bandas */
+  --reb-chapter-warm: #f1e8d4;    /* atmosfera quente arena / trajetória */
+  --reb-instrument: #eee5d3;      /* visor embutido de telemetria e acervo */
+  --reb-surface: #fffdf8;         /* superfície elevada */
   --reb-surface-elevated: #ffffff;
   --reb-surface-glass: rgba(251, 249, 244, 0.78);
   --reb-veil: rgba(246, 243, 236, 0.88);        /* header em pílula, estado topo */
@@ -55,11 +56,14 @@
   --reb-ink-hover: #26221e;
   --reb-ink-press: #0c0b09;
 
-  /* --- Ação --------------------------------------------------------------- */
+  /* --- Ação e acentos semânticos ----------------------------------------- */
   --reb-action: #c43610;          /* 5.1:1 sobre o campo */
-  --reb-action-hover: #a92d0c;
+  --reb-action-hover: #a92d0c;    /* 6.3:1 sobre o campo */
   --reb-action-press: #8f250a;
   --reb-on-action: #fbf9f4;       /* 5.4:1 sobre --reb-action (light) */
+  --reb-accent-action: var(--reb-action);
+  --reb-accent-live: var(--reb-material-fire);
+  --reb-accent-link: var(--reb-action-hover);
   --reb-focus: #c43610;
 
   /* --- Materiais (nunca texto) -------------------------------------------- */
@@ -72,10 +76,10 @@
   --reb-hairline-inverse: rgba(246, 243, 236, 0.18);
 
   /* --- Tipografia --------------------------------------------------------- */
-  /* Self-hosted em assets/fonts/ (fonts.css). Disciplina de 2 famílias. */
+  /* Self-hosted em assets/fonts/ (fonts.css). Disciplina de 3 famílias. */
   --reb-font-display: "Archivo", "Archivo Fallback", "Helvetica Neue", Arial, sans-serif;
   --reb-font-text: "Instrument Sans", "Instrument Sans Fallback", "Helvetica Neue", Arial, sans-serif;
-  --reb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --reb-font-mono: "Spline Sans Mono", "Spline Sans Mono Fallback", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* font-stretch equivalente ao eixo wdth do Archivo (62%–125%). */
   --reb-display-stretch: 112%;
@@ -96,7 +100,7 @@
   --reb-text-3xl: clamp(2rem, 1.55rem + 2.1vw, 3.25rem);    /* 32–52 */
   /* H1 medido no archivo-latin.woff2 (wdth 112, wght 700, tracking -0.035em):
      a 84px o par de linhas fecha em 889/891px; 82px é o teto de segurança
-     para 2 linhas numa coluna de 900px. Ver §3 do design-system-v6.md. */
+     para 2 linhas numa coluna de 900px. Ver /design-system. */
   --reb-text-4xl: clamp(2.6rem, 1.35rem + 4.35vw, 5.25rem);    /* 42–84; impacto cinematográfico widescreen */
   --reb-text-5xl: clamp(3.5rem, 17.5vw, 18.5rem);              /* wordmark monumental edge-to-edge */
   --reb-measure-h1: 880px;
@@ -143,11 +147,13 @@
   --reb-sticky-top: 88px;
 
   /* --- Raios -------------------------------------------------------------- */
+  --reb-radius-none: 0;           /* filetes abertos e divisores */
   --reb-radius-xs: 3px;           /* emblemas, micro-tags */
-  --reb-radius-sm: 6px;           /* botões */
+  --reb-radius-sm: 6px;           /* botões, frames editoriais */
   --reb-radius-md: 12px;          /* cards cinematográficos */
   --reb-radius-lg: 18px;          /* painéis, palco da equipe, menu mobile */
-  --reb-radius-pill: 999px;       /* header e pills */
+  --reb-radius-pill: 999px;       /* chips e pílulas */
+  --reb-radius-circle: 50%;       /* avatares e indicadores circulares */
 
   /* --- Sombras tingidas (calor, não azul) --------------------------------- */
   --reb-shadow-1: 0 1px 2px rgba(17, 19, 23, 0.05),
@@ -170,6 +176,9 @@
   --reb-dur-2: 260ms;             /* hover, menu */
   --reb-dur-3: 480ms;             /* reveal */
   --reb-dur-4: 780ms;             /* entrada do hero, wordmark, transições cinematográficas */
+  --reb-dur-5: 1080ms;            /* assentamento de mídia e cortina */
+  --reb-gradient-brand: linear-gradient(90deg var(--in-oklab), var(--reb-material-amber), var(--reb-action));
+  --reb-gradient-wordmark: linear-gradient(90deg var(--in-oklab), var(--reb-ink), var(--reb-action));
   --reb-stagger: 70ms;
   --reb-reveal-shift: 14px;
   --reb-reveal-scale: 0.985;
@@ -219,11 +228,12 @@
 /* Tema escuro cinematográfico (obsidiana carbono quente + cobre/âmbar + brasa da Fênix) */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --reb-field: #0b0a09;
-  --reb-field-sunken: #100e0c;
-  --reb-instrument: #070605;
-  --reb-surface: #141210;
-  --reb-surface-elevated: #1b1815;
+  --reb-field: #050505;
+  --reb-field-sunken: #0a0908;
+  --reb-chapter-warm: #0d0a08;
+  --reb-instrument: #020202;
+  --reb-surface: #0d0c0b;
+  --reb-surface-elevated: #151311;
   --reb-surface-glass: rgba(20, 18, 16, 0.82);
   --reb-backdrop: rgba(6, 5, 4, 0.78);
   --reb-ink: #f5f1ea;
@@ -233,6 +243,9 @@ html[data-theme="dark"] {
   --reb-action-hover: #ff774f;
   --reb-action-press: #ff9270;
   --reb-on-action: #0b0a09;       /* 6.1:1 sobre --reb-action (dark) */
+  --reb-accent-action: var(--reb-action);
+  --reb-accent-live: var(--reb-action);
+  --reb-accent-link: var(--reb-action);
   --reb-focus: #f25c30;
   --reb-ink-hover: #e5ddd1;
   --reb-ink-press: #cfc5b7;

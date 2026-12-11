@@ -101,48 +101,30 @@ export function initCookieConsent() {
     banner.hidden = false;
   };
 
-  // Exibe o banner sem bloquear a 1ª dobra: após a intro, aguarda a 1ª rolagem (>=140px) ou 4,5s.
+  // Exibe o banner logo após o término da intro (ou na entrada, se a intro não estiver ativa).
   const introRunning = () =>
     document.body.classList.contains("intro-active") || document.body.classList.contains("intro-handoff");
 
   let scheduledReveal = false;
-  const scheduleBannerReveal = () => {
+  const scheduleBannerReveal = (delayMs = 350) => {
     if (scheduledReveal || getCookieConsent()) return;
     scheduledReveal = true;
-    let revealed = false;
-    let fallbackTimer = 0;
-
-    const revealNow = () => {
-      if (revealed || getCookieConsent()) return;
-      revealed = true;
-      if (fallbackTimer && typeof window.clearTimeout === "function") {
-        window.clearTimeout(fallbackTimer);
+    window.setTimeout(() => {
+      if (!getCookieConsent() && !introRunning()) {
+        show();
       }
-      if (typeof window.removeEventListener === "function") {
-        window.removeEventListener("scroll", onFirstScroll);
-      }
-      show();
-    };
-
-    const onFirstScroll = () => {
-      if ((window.scrollY || 0) >= 140) revealNow();
-    };
-
-    if (typeof window.addEventListener === "function") {
-      window.addEventListener("scroll", onFirstScroll, { passive: true });
-    }
-    fallbackTimer = window.setTimeout(revealNow, 4500);
+    }, delayMs);
   };
 
   const showAfterIntro = () => {
     if (!introRunning()) {
-      scheduleBannerReveal();
+      scheduleBannerReveal(450);
       return;
     }
     const observer = new MutationObserver(() => {
       if (introRunning()) return;
       observer.disconnect();
-      scheduleBannerReveal();
+      scheduleBannerReveal(350);
     });
     observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
   };

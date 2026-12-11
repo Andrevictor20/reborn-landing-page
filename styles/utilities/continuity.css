@@ -1,0 +1,124 @@
+/* ---------- Continuidade entre capítulos (scroll-driven, compositor-only) ----------
+   Apenas opacity/transform em wrappers internos; nunca em .cinema-chapter,
+   para não quebrar os palcos sticky (Projetos) nem position: fixed. */
+
+:root {
+  --reb-continuity-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: exit 0% exit 100%)) {
+    /* 1. Hero se dissolve em profundidade enquanto a próxima seção sobe */
+    html.motion-ready .hero-copy,
+    html.motion-ready .hero-actions {
+      animation: rebHeroExit linear both;
+      animation-timeline: view(block);
+      animation-range: exit 0% exit 85%;
+    }
+
+    /* 1b. A fênix se dissolve em brasa (só opacity/filter: não altera o rect usado pelo âncora do WebGL) */
+    html.motion-ready .scene-wrap {
+      animation: rebPhoenixExit linear both;
+      animation-timeline: view(block);
+      animation-range: exit 10% exit 95%;
+    }
+    html.motion-ready .scene-halo {
+      animation: rebHaloBloom linear both;
+      animation-timeline: view(block);
+      animation-range: exit 0% exit 80%;
+    }
+
+    /* 2. Seção de números emerge por baixo do hero (sem corte seco) */
+    html.motion-ready .numbers-section > * {
+      animation: rebChapterEnter linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 55%;
+    }
+
+    /* 4. Profundidade na saída: o cabeçalho do capítulo recua e esmaece enquanto o próximo chega */
+    html.motion-ready .section-team .section-head-main,
+    html.motion-ready .section-support .section-head-main,
+    html.motion-ready .blog-home-section .section-head-main {
+      animation: rebHeadExit linear both;
+      animation-timeline: view(block);
+      animation-range: exit 0% exit 60%;
+    }
+
+    /* 3. Costura luminosa no topo de cada capítulo: linha que se desenha ao entrar */
+    html.motion-ready .cinema-chapter {
+      position: relative;
+    }
+    html.motion-ready .cinema-chapter::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: min(72vw, 880px);
+      height: 1px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, var(--reb-ember, #ff6a2b), transparent);
+      transform-origin: center;
+      animation: rebSeam linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes rebHeroExit {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -34px, 0) scale(0.982);
+  }
+}
+
+@keyframes rebPhoenixExit {
+  to {
+    opacity: 0;
+    filter: blur(4px) brightness(1.18);
+  }
+}
+
+@keyframes rebHaloBloom {
+  50% {
+    opacity: 0.92;
+    transform: scale(1.18);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.52);
+  }
+}
+
+@keyframes rebChapterEnter {
+  from {
+    opacity: 0.28;
+    transform: translate3d(0, 32px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes rebHeadExit {
+  to {
+    opacity: 0.35;
+    transform: translate3d(0, -18px, 0) scale(0.99);
+  }
+}
+
+@keyframes rebSeam {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.05);
+  }
+  to {
+    opacity: 0.7;
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-chapter::before { display: none; }
+}

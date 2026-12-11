@@ -158,6 +158,7 @@ uniform float uHeadAngle;
 uniform float uTailAngle;
 uniform vec2 uLook;
 uniform float uSurge;
+uniform float uFlight;
 
 varying vec2 vUv;
 varying float vEnergyWeight;
@@ -172,8 +173,11 @@ void main() {
   vec2 uv = aUv;
   vec2 p = uv;
 
-  // Âncora firme das patas (y > 0.71, x < 0.49 fica 100% plantado no chão)
-  float footAnchor = 1.0 - smoothstep(0.64, 0.76, uv.y) * (1.0 - smoothstep(0.45, 0.56, uv.x));
+  // Âncora firme das patas em repouso; solta e recolhe as garras durante o voo
+  float footMask = smoothstep(0.64, 0.76, uv.y) * (1.0 - smoothstep(0.45, 0.56, uv.x));
+  float footAnchor = mix(1.0 - footMask, 1.0, uFlight);
+  p.x += 0.032 * uFlight * footMask;
+  p.y -= 0.042 * uFlight * footMask;
 
   // 1. Respiração orgânica do tórax e elevação suave do corpo superior
   vec2 chestCenter = vec2(0.36, 0.56);
@@ -244,6 +248,10 @@ void main() {
 
   vUv = uv;
   vEnergyWeight = clamp(wingRMask + wingLMask * 0.8 + tailMask * 0.6 + chestMask * 0.8, 0.0, 1.0);
+
+  // Inclinação aerodinâmica do corpo em posição de voo (mergulho suave para frente/cima)
+  vec2 flightPivot = vec2(0.40, 0.52);
+  p = mix(p, flightPivot + rot2d(p - flightPivot, -0.16 * uFlight), smoothstep(0.0, 0.45, uFlight));
 
   // Converte [0..1] para clip-space [-1..1] (Y invertido porque UV.y=0 é topo)
   vec2 clip = vec2(p.x * 2.0 - 1.0, 1.0 - p.y * 2.0);
@@ -389,6 +397,7 @@ function createLivingPhoenixWebGL(canvas) {
     uTailAngle: gl.getUniformLocation(prog, "uTailAngle"),
     uLook: gl.getUniformLocation(prog, "uLook"),
     uSurge: gl.getUniformLocation(prog, "uSurge"),
+    uFlight: gl.getUniformLocation(prog, "uFlight"),
   };
 
   const tex = gl.createTexture();
@@ -440,6 +449,7 @@ function createLivingPhoenixWebGL(canvas) {
       gl.uniform1f(locs.uTailAngle, u.tailAngle);
       gl.uniform2f(locs.uLook, u.lookX, u.lookY);
       gl.uniform1f(locs.uSurge, u.surge);
+      gl.uniform1f(locs.uFlight, u.flight || 0.0);
       gl.drawElements(gl.TRIANGLES, mesh.indices.length, gl.UNSIGNED_SHORT, 0);
     },
     dispose() {
@@ -623,6 +633,8 @@ export async function initPhoenix(
     triggerBurst: () => {},
     triggerGesture: () => {},
     setAtmosphereProfile: () => {},
+    setFlightState: () => {},
+    emitFlightSparks: () => {},
     setPaused: () => {},
   };
 
@@ -670,6 +682,10 @@ export async function initPhoenix(
 
   let lookX = 0;
   let lookY = 0;
+  let flightAmount = 0;
+  let flightTarget = 0;
+  let flightVelocity = 0;
+  let flightPhase = 0;
 
   const sceneSize = { width: 0, height: 0, dpr: 1 };
   const ashesSize = { width: 0, height: 0, dpr: 1 };
@@ -682,7 +698,7 @@ export async function initPhoenix(
   let webgl = createLivingPhoenixWebGL(canvas);
   let fallbackCtx = webgl ? null : canvas.getContext("2d");
 
-  const useSmallAsset = IS_MOBILE_QUERY() || !webgl;
+  const useSmallAsset = !webgl || (IS_MOBILE_QUERY() && (devicePixelRatio || 1) < 1.5);
   const darkAssetUrl = new URL(
     useSmallAsset ? "../../assets/images/phoenix-rest-dark-720.webp" : "../../assets/images/phoenix-rest-dark.webp?v=43",
     import.meta.url
@@ -777,7 +793,7 @@ export async function initPhoenix(
       const w = rect.width || canvas.clientWidth;
       const h = rect.height || canvas.clientHeight;
       if (w && h) {
-        const dpr = Math.min(devicePixelRatio || 1, mobile ? 1.75 : 2);
+        const dpr = Math.min(devicePixelRatio || 1, mobile ? 2 : 2.5);
         sceneSize.width = w;
         sceneSize.height = h;
         sceneSize.dpr = dpr;
@@ -858,6 +874,7 @@ export async function initPhoenix(
           lookX: 0,
           lookY: 0,
           surge: 0,
+          flight: 0,
         });
       } else if (fallbackCtx) {
         const img = getPhoenixImage();
@@ -900,18 +917,26 @@ export async function initPhoenix(
     lookX += (targetLookX - lookX) * Math.min(1, dt * 3.8);
     lookY += (targetLookY - lookY) * Math.min(1, dt * 3.8);
 
+    // Suaviza transição entre repouso e posição de voo + cadência natural de batida de asas
+    flightAmount += (flightTarget - flightAmount) * Math.min(1, dt * 10.0);
+    if (flightAmount > 0.008) {
+      flightPhase += dt * (15.5 + Math.min(1.8, Math.abs(flightVelocity)) * 8.5);
+    }
+    const beat = flightAmount > 0.008 ? Math.sin(flightPhase) + 0.28 * Math.sin(flightPhase * 2.0) : 0;
+
     // Ondas aperiódicas independentes para cada região anatômica
-    const breath = aperiodic(elapsed * 0.92, 0.0);
-    const wingIdle = aperiodic(elapsed * 1.08, 13.7) * 0.085;
-    const backWingIdle = aperiodic(elapsed * 0.98, 29.4) * 0.072;
-    const headIdle = aperiodic(elapsed * 0.64, 51.2) * 0.048;
+    const breath = aperiodic(elapsed * 0.92, 0.0) + beat * 0.32 * flightAmount;
+    const wingIdle = aperiodic(elapsed * 1.08, 13.7) * 0.085 * (1 - flightAmount * 0.5);
+    const backWingIdle = aperiodic(elapsed * 0.98, 29.4) * 0.072 * (1 - flightAmount * 0.5);
+    const headIdle = aperiodic(elapsed * 0.64, 51.2) * 0.048 * (1 - flightAmount * 0.5);
     const tailIdle = aperiodic(elapsed * 1.24, 77.9) * 0.068;
 
-    // Abertura majestosa: asa principal abre para cima/trás (-rad), asa traseira acompanha em contra-ângulo (+rad)
-    const wingAngle = wingIdle - gesturePos * 0.145;
-    const backWingAngle = backWingIdle + gesturePos * 0.115;
-    const headAngle = headIdle + gesturePos * 0.032;
-    const tailAngle = tailIdle + gesturePos * 0.065;
+    // Abertura majestosa + batida de asas realista em voo (downstroke forte, upstroke suave)
+    const wingAngle = wingIdle - gesturePos * 0.145 + (-0.32 + beat * 0.44) * flightAmount;
+    const backWingAngle = backWingIdle + gesturePos * 0.115 + (0.24 - beat * 0.34) * flightAmount;
+    const headAngle = headIdle + gesturePos * 0.032 - 0.06 * flightAmount;
+    const tailAngle = tailIdle + gesturePos * 0.065 + (beat * 0.14 + 0.08) * flightAmount;
+    const surgeEff = Math.min(1, surgeEnergy + flightAmount * 0.32);
 
     if (webgl) {
       webgl.render({
@@ -924,7 +949,8 @@ export async function initPhoenix(
         tailAngle,
         lookX,
         lookY,
-        surge: surgeEnergy,
+        surge: surgeEff,
+        flight: flightAmount,
       });
     } else if (fallbackCtx) {
       const img = getPhoenixImage();
@@ -1319,6 +1345,13 @@ export async function initPhoenix(
     renderLivingPhoenix(0, true);
   };
 
+  const setFlightState = (amount, velocity = 0) => {
+    if (prefersReduced || reducedMotionQuery.matches) return;
+    flightTarget = Math.max(0, Math.min(1, Number(amount) || 0));
+    flightVelocity = Number(velocity) || 0;
+    if (flightTarget > 0.008) start();
+  };
+
   const playFromStart = () => {
     if (prefersReduced || reducedMotionQuery.matches) return;
     // Ao pousar da intro, dispara um leve pulso energético vivo nos circuitos
@@ -1347,6 +1380,35 @@ export async function initPhoenix(
         })
       );
     }
+  };
+
+  const emitFlightSparks = ({ x, y, vx = 0, vy = 0, scale = 1, count = 2, downstroke = 0 } = {}) => {
+    if (prefersReduced || reducedMotionQuery.matches || !heroAshesCanvas || userPaused) return;
+    if (burstParticles.length >= 136) return;
+    const { width, height } = ashesSize;
+    if (!width || !height) return;
+
+    const light = isLightTheme();
+    const speed = Math.hypot(vx, vy) || 1;
+    const backX = -vx / speed;
+    const backY = -vy / speed;
+    const spread = Math.max(12, 86 * scale);
+    const n = Math.min(count, 136 - burstParticles.length);
+
+    for (let i = 0; i < n; i++) {
+      const p = createParticle(width, height, phoenixAnchor, light, {
+        burst: true,
+        burstX: x + (Math.random() - 0.5) * spread + backX * spread * 0.25,
+        burstY: y + (Math.random() - 0.5) * spread * 0.65 + backY * spread * 0.25,
+      });
+      const wakeSpd = 38 + Math.random() * 88 + downstroke * 62;
+      p.vx = backX * wakeSpd + (Math.random() - 0.5) * 42;
+      p.vy = backY * wakeSpd + downstroke * 28 + (Math.random() - 0.5) * 34;
+      p.maxLife = 0.55 + Math.random() * 0.65;
+      p.size *= 0.68 + Math.min(0.45, scale * 0.45);
+      burstParticles.push(p);
+    }
+    start();
   };
 
   const dispose = () => {
@@ -1395,7 +1457,7 @@ export async function initPhoenix(
   onReady?.();
 
   if (prefersReduced) {
-    return { dispose, playFromStart, triggerBurst, triggerGesture, setAtmosphereProfile, setPaused };
+    return { dispose, playFromStart, triggerBurst, triggerGesture, setAtmosphereProfile, setFlightState, emitFlightSparks, setPaused };
   }
 
   if ("IntersectionObserver" in window) {
@@ -1412,5 +1474,5 @@ export async function initPhoenix(
 
   start();
 
-  return { dispose, playFromStart, triggerBurst, triggerGesture, setAtmosphereProfile, setPaused };
+  return { dispose, playFromStart, triggerBurst, triggerGesture, setAtmosphereProfile, setFlightState, emitFlightSparks, setPaused };
 }

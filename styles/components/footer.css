@@ -59,7 +59,7 @@
 .footer-logo-lockup img {
   width: 64px;
   height: 64px;
-  border-radius: 10px;
+  border-radius: var(--reb-radius-sm);
   border: 1px solid var(--reb-hairline-strong);
   object-fit: cover;
 }
@@ -77,7 +77,7 @@
 }
 .footer-logo-lockup small {
   font-family: var(--reb-font-text);
-  font-size: 0.8125rem;
+  font-size: var(--reb-text-2xs);
   font-weight: var(--reb-weight-medium);
   letter-spacing: 0;
   color: var(--reb-ink-3);
@@ -126,10 +126,10 @@
   right: 0;
   bottom: 0;
   height: 1.5px;
-  background: var(--reb-action);
+  background: var(--reb-gradient-brand);
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform 280ms var(--reb-ease-expo);
+  transition: transform var(--reb-dur-2) var(--reb-ease-expo);
 }
 .footer-meta-text {
   font-size: var(--reb-text-sm);
@@ -173,7 +173,38 @@
   pointer-events: none;
 }
 .wordmark-fill {
-  color: var(--reb-ink);
+  background: var(--reb-gradient-wordmark);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.wordmark-fill .wordmark-char {
+  background: var(--reb-gradient-wordmark);
+  background-size: 600% 100%;
+  background-position: calc(var(--char-i, 0) * 20%) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.wordmark-char-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.wordmark-char {
+  display: inline-block;
+  transform: translate3d(0, 108%, 0);
+  transition: transform var(--reb-dur-4) var(--reb-ease-expo) calc(var(--char-i, 0) * 52ms);
+}
+.footer-wordmark:not(.is-split-ready) .wordmark-char,
+.footer-wordmark.is-char-entered .wordmark-char {
+  transform: translate3d(0, 0, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-char {
+    transform: none !important;
+    transition: none !important;
+  }
 }
 .wordmark-ember {
   color: var(--reb-action);
@@ -254,6 +285,6 @@ html.motion-ready .footer-wordmark.is-ignited .wordmark-ember {
   border-top: 1px solid var(--reb-hairline);
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px;
 }
-.footer-brand { display: flex; align-items: center; gap: 10px; font-family: var(--reb-font-text); font-size: 0.75rem; letter-spacing: 0; color: var(--reb-ink-2); }
+.footer-brand { display: flex; align-items: center; gap: 10px; font-family: var(--reb-font-text); font-size: var(--reb-text-2xs); letter-spacing: 0; color: var(--reb-ink-2); }
 .footer-bar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .footer-coords { font-family: var(--reb-font-text); font-size: var(--reb-text-xs); font-variant-numeric: tabular-nums; color: var(--reb-ink-2); }

@@ -1,151 +1,268 @@
-/* ---------- 3. Projetos — Console de Telemetria + Spotlight Cards ---------- */
-.projects-layout {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--reb-grid-gap);
-  align-items: start;
-}
-.projects-art-sticky {
-  grid-column: 1 / 8;
-  position: sticky;
-  top: var(--reb-sticky-top);
-}
-.telemetry-console {
-  position: relative;
-  height: clamp(520px, calc(100dvh - var(--reb-sticky-top) - 32px), 780px);
-  border-radius: var(--reb-radius-md);
-  background: var(--reb-instrument);
-  color: var(--reb-ink);
-  border: 1px solid var(--reb-hairline-strong);
-  box-shadow: var(--reb-shadow-2);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  contain: layout style paint;
-}
-
-/* Magic UI Border Beam adaptado em CSS puro */
-.border-beam {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  pointer-events: none;
-  z-index: 4;
-  -webkit-mask: linear-gradient(var(--reb-mask-cutout) 0 0) content-box, linear-gradient(var(--reb-mask-cutout) 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  overflow: hidden;
-}
-.border-beam::before {
-  content: "";
-  position: absolute;
-  inset: -45%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg 260deg,
-    var(--reb-material-amber) 295deg,
-    var(--reb-action) 330deg,
-    transparent 360deg
+/* ---------- 3. Projetos — Trilho Horizontal Integrado à Página (Desktop Pinned + Mobile Snap) ---------- */
+.section-projects {
+  background: linear-gradient(
+    180deg var(--in-oklab),
+    transparent 0%,
+    color-mix(in oklab, var(--reb-field-sunken) 78%, var(--reb-field)) 16%,
+    color-mix(in oklab, var(--reb-field-sunken) 78%, var(--reb-field)) 84%,
+    transparent 100%
   );
-  animation-play-state: paused;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .border-beam::before {
-    animation: beamRotate 6.5s linear infinite;
-    animation-play-state: paused;
-  }
-  .projects-art-sticky.is-onscreen .border-beam::before {
-    animation-play-state: running;
-  }
-}
-@keyframes beamRotate {
-  to { transform: rotate(360deg); }
 }
 
-.console-bar,
-.console-foot {
-  position: relative;
-  z-index: 2;
+/* Barra superior integrada de controle e progresso do trilho */
+.projects-rail-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 14px 20px;
-  font-family: var(--reb-font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  color: var(--reb-ink-2);
-  background: transparent;
+  gap: 12px 24px;
+  padding-bottom: 14px;
+  margin-bottom: clamp(16px, 2.2vh, 26px);
+  border-bottom: 1px solid var(--reb-hairline);
 }
-.console-bar { border-bottom: 1px solid var(--reb-hairline); }
-.console-foot { border-top: 1px solid var(--reb-hairline); }
-.console-sys { color: var(--reb-ink); font-weight: var(--reb-weight-medium); }
-.console-idx { color: var(--reb-ink-3); font-weight: var(--reb-weight-semibold); font-variant-numeric: tabular-nums; }
-.console-live { display: inline-flex; align-items: center; color: var(--reb-ink-3); font-family: var(--reb-font-text); font-weight: var(--reb-weight-medium); }
-.console-live::before {
+.projects-rail-chips {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  overscroll-behavior-x: contain;
+}
+.projects-rail-chips::-webkit-scrollbar { display: none; }
+
+.project-rail-chip {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-block-size: 36px;
+  padding: 6px 2px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--reb-ink-2);
+  font-family: var(--reb-font-text);
+  font-size: var(--reb-text-sm);
+  font-weight: var(--reb-weight-medium);
+  cursor: pointer;
+  scroll-snap-align: start;
+  touch-action: manipulation;
+  transition: color var(--reb-dur-2) var(--reb-ease);
+}
+.project-rail-chip::after {
   content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--reb-action);
-  margin-right: 7px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-bottom: 2px solid var(--reb-action);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 360ms var(--reb-ease-expo), opacity 240ms var(--reb-ease);
+}
+.project-chip-num {
+  font-family: var(--reb-font-mono);
+  font-size: var(--reb-text-2xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--reb-ink-3);
+  transition: color var(--reb-dur-2) var(--reb-ease);
+}
+.project-rail-chip.is-active,
+.project-rail-chip[aria-selected="true"] {
+  color: var(--reb-ink);
+}
+.project-rail-chip.is-active .project-chip-num,
+.project-rail-chip[aria-selected="true"] .project-chip-num {
+  color: var(--reb-action);
+}
+.project-rail-chip.is-active::after,
+.project-rail-chip[aria-selected="true"]::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-rail-chip:not(.is-active):hover {
+    color: var(--reb-ink);
+  }
+}
+
+.projects-rail-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
   flex-shrink: 0;
 }
-
-.console-stage {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  place-items: center;
+.projects-progress-rail {
+  width: clamp(72px, 8vw, 128px);
+  height: 2px;
+  background: var(--reb-hairline-strong);
+  border-radius: var(--reb-radius-pill);
   overflow: hidden;
+  position: relative;
 }
-.console-grid-bg {
+.projects-progress-fill {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(to right, var(--reb-grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--reb-grid-line) 1px, transparent 1px);
-  background-size: 36px 36px;
-  opacity: 0.9;
+  background: var(--reb-gradient-brand);
+  transform-origin: left center;
+  transform: scaleX(0.333);
+  transition: transform 180ms var(--reb-ease);
+}
+.console-idx {
+  font-family: var(--reb-font-mono);
+  font-size: var(--reb-text-2xs);
+  color: var(--reb-ink-3);
+  font-weight: var(--reb-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.projects-rail-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.projects-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--reb-radius-pill);
+  border: 1px solid var(--reb-hairline-strong);
+  background: color-mix(in oklab, var(--reb-surface) 72%, transparent);
+  color: var(--reb-ink);
+  font-size: 1.125rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color var(--reb-dur-2) var(--reb-ease), background var(--reb-dur-2) var(--reb-ease), transform var(--reb-dur-1) var(--reb-ease-spring);
+}
+.projects-nav-btn:hover {
+  border-color: var(--reb-action);
+  background: color-mix(in oklab, var(--reb-action) 12%, var(--reb-surface));
+}
+.projects-nav-btn:active {
+  transform: scale(0.93);
 }
 
-.project-art-panel {
-  position: absolute; inset: 0; display: grid; place-items: center; padding: var(--reb-space-6);
-  opacity: 0; transform: scale(1.04); pointer-events: none;
-  clip-path: inset(12% 0 0 0);
+/* Trilho horizontal integrado à página */
+.projects-layout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.projects-steps-viewport {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: manipulation;
+}
+.projects-steps-viewport::-webkit-scrollbar { display: none; }
+.projects-steps-viewport:focus-visible {
+  outline: var(--reb-focus-width) solid var(--reb-focus);
+  outline-offset: var(--reb-focus-offset);
+  border-radius: var(--reb-radius-sm);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .projects-steps-viewport {
+    scroll-behavior: smooth;
+  }
+}
+
+.projects-steps {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: clamp(20px, 3vw, 48px);
+  padding-bottom: 4px;
+  will-change: transform;
+}
+
+.project-step {
+  position: relative;
+  flex: 0 0 clamp(660px, 74vw, 1020px);
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(22px, 3vw, 44px);
+  align-items: center;
+  padding: clamp(22px, 2.8vh, 34px) 0 clamp(18px, 2.4vh, 28px);
+  border-radius: var(--reb-radius-none);
+  background: transparent;
+  color: var(--reb-ink);
+  border: 0;
+  border-top: 1px solid var(--reb-hairline);
+  cursor: pointer;
+  opacity: 0.48;
+  transform: scale(0.975);
   transition:
-    opacity 440ms var(--reb-ease-expo),
-    transform 680ms var(--reb-ease-expo),
-    clip-path 560ms var(--reb-ease-expo);
+    opacity 420ms var(--reb-ease-expo),
+    transform 520ms var(--reb-ease-expo),
+    border-color var(--reb-dur-2) var(--reb-ease);
 }
-.projects-layout[data-dir="prev"] .project-art-panel:not(.is-active) {
-  clip-path: inset(0 0 12% 0);
+.project-step::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: linear-gradient(90deg var(--in-oklab), var(--reb-material-amber), var(--reb-action));
+  transform-origin: left center;
+  transform: scaleX(var(--step-progress, 0));
+  opacity: 0.25;
+  transition: opacity var(--reb-dur-2) var(--reb-ease);
 }
-.project-art-panel.has-video {
-  padding: 0;
+.project-step.is-active {
+  opacity: 1;
+  transform: scale(1);
+  border-top-color: color-mix(in oklab, var(--reb-action) 42%, var(--reb-hairline));
+  box-shadow: none;
+}
+.project-step.is-active::after {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-step:not(.is-active):hover {
+    opacity: 0.78;
+  }
+}
+
+/* Mídia integrada ao slide (moldura sutil fundida ao tom da página, sem sombra pesada) */
+.project-inline-stage {
   display: block;
-  background: var(--reb-instrument);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--reb-radius-sm);
+  overflow: hidden;
+  background: color-mix(in oklab, var(--reb-field-sunken) 85%, var(--reb-field));
+  border: 1px solid var(--reb-hairline);
+  box-shadow: none;
+  contain: layout style paint;
 }
-.project-art-panel.has-video::after {
+.project-inline-stage::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    var(--reb-media-scrim-top) 0%,
-    transparent 18%,
-    transparent 82%,
-    var(--reb-media-scrim-bottom) 100%
-  );
-}
-.project-art-panel.is-active {
-  opacity: 1;
-  transform: scale(1);
-  clip-path: inset(0 0 0 0);
-  z-index: 2;
+  background:
+    radial-gradient(ellipse 92% 88% at 50% 50%, transparent 58%, color-mix(in oklab, var(--reb-field-sunken) 48%, transparent) 100%),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--reb-field-sunken) 22%, transparent) 0%,
+      transparent 22%,
+      transparent 72%,
+      color-mix(in oklab, var(--reb-field-sunken) 52%, transparent) 100%
+    );
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--reb-ink) 8%, transparent);
 }
 .project-stage-video {
   width: 100%;
@@ -153,75 +270,50 @@
   object-fit: cover;
   object-position: center;
   display: block;
+  filter: contrast(1.03) saturate(0.94);
+  transition: transform 680ms var(--reb-ease-expo), filter 420ms var(--reb-ease);
 }
-.telemetry-svg { width: 100%; max-width: 440px; height: auto; filter: var(--reb-svg-drop); }
+@media (hover: hover) and (pointer: fine) {
+  .project-step:hover .project-stage-video {
+    transform: scale(1.025);
+    filter: contrast(1.04) saturate(1);
+  }
+}
 
-.projects-steps-viewport {
-  grid-column: 8 / 13;
-  min-width: 0;
-}
-.projects-steps {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-.project-step {
-  position: relative;
-  padding: clamp(28px, 3vw, 40px) clamp(18px, 2.2vw, 28px) clamp(28px, 3vw, 40px) clamp(22px, 2.6vw, 32px);
-  border-radius: 0;
-  background: transparent;
-  color: var(--reb-ink);
-  border: 0;
-  border-top: 1px solid var(--reb-hairline);
-  min-height: clamp(340px, 50svh, 520px);
+.project-step-body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  cursor: pointer;
-  transition: border-color var(--reb-dur-2) var(--reb-ease), background var(--reb-dur-2) var(--reb-ease);
-}
-.project-step::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(180deg var(--in-oklab), var(--reb-material-amber), var(--reb-action));
-  transform-origin: top center;
-  transform: scaleY(var(--step-progress, 0));
-  opacity: 0.32;
-  transition: opacity var(--reb-dur-2) var(--reb-ease);
-}
-.project-step.is-active::after {
-  opacity: 1;
-}
-.project-step:last-child {
-  border-bottom: 1px solid var(--reb-hairline);
-}
-.project-step.is-active {
-  background: linear-gradient(180deg var(--in-oklab), color-mix(in oklab, var(--reb-action) 6%, transparent) 0%, transparent 100%);
-  border-top-color: var(--reb-action);
-  box-shadow: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .project-step:not(.is-active):hover {
-    background: linear-gradient(180deg var(--in-oklab), color-mix(in oklab, var(--reb-ink) 3%, transparent) 0%, transparent 100%);
-  }
+  min-width: 0;
 }
 .project-step-top {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 14px;
   margin-bottom: var(--reb-space-3);
 }
-.project-status {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--reb-font-text); font-size: var(--reb-text-sm); font-weight: var(--reb-weight-semibold);
-  letter-spacing: 0; color: var(--reb-ink-3);
+.project-step-idx {
+  font-family: var(--reb-font-mono);
+  font-size: var(--reb-text-2xs);
+  font-weight: var(--reb-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--reb-action);
+  letter-spacing: 0.06em;
 }
-.project-step.is-active .project-status { color: var(--reb-ink); }
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--reb-font-text);
+  font-size: var(--reb-text-sm);
+  font-weight: var(--reb-weight-semibold);
+  letter-spacing: 0;
+  color: var(--reb-ink-3);
+}
+.project-step.is-active .project-status {
+  color: var(--reb-ink);
+}
 .project-step h3 {
   margin-bottom: var(--reb-space-3);
   transition: color var(--reb-dur-2) var(--reb-ease);
@@ -231,11 +323,15 @@
     color: var(--reb-action);
   }
 }
-.project-step p { color: var(--reb-ink-2); max-inline-size: 58ch; }
+.project-step p {
+  color: var(--reb-ink-2);
+  max-inline-size: 52ch;
+}
 .project-specs {
   list-style: none;
-  padding: 0;
-  margin-top: var(--reb-space-4);
+  padding: var(--reb-space-3) 0 0;
+  margin-top: var(--reb-space-5);
+  border-top: 1px solid var(--reb-hairline);
   display: flex;
   flex-wrap: wrap;
   align-items: center;

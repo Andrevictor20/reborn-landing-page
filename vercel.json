@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "echo 'No root dependencies needed'",
-  "buildCommand": "node scripts/build-blog.mjs",
+  "buildCommand": "node scripts/build-css.mjs && node scripts/build-blog.mjs",
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,

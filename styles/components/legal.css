@@ -69,7 +69,7 @@
 
 .legal-table th {
   font-family: var(--reb-font-mono);
-  font-size: 0.78rem;
+  font-size: var(--reb-text-2xs);
   font-weight: var(--reb-weight-semibold);
   color: var(--reb-ink-2);
   background: color-mix(in oklab, var(--reb-ink) 3%, transparent);
@@ -124,7 +124,7 @@
 
 .contact-legal-note {
   margin-top: 10px;
-  font-size: 0.8125rem;
+  font-size: var(--reb-text-2xs);
   line-height: 1.5;
   color: var(--reb-ink-3);
 }

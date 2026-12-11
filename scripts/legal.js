@@ -5,8 +5,10 @@ import { initAnalytics } from "./core/analytics.js";
 import { initNavigation } from "./components/navigation.js";
 import { initScrollChoreography } from "./components/scroll-choreography.js";
 import { initCookieConsent } from "./components/consent.js";
+import { initPageTransitions } from "./components/page-transitions.js";
 
 initMotionClass();
+initPageTransitions();
 initTheme();
 initAnalytics();
 initNavigation();

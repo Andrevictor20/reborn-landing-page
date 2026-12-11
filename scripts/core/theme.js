@@ -18,7 +18,7 @@ export function initTheme() {
       if (label) label.textContent = nextLabel;
     });
     if (themeMeta) {
-      themeMeta.setAttribute("content", theme === "light" ? "#f6f3ec" : "#0b0a09");
+      themeMeta.setAttribute("content", theme === "light" ? "#f8f4ea" : "#050505");
     }
   };
 

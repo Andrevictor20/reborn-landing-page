@@ -34,8 +34,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spline-sans-mono-latin.woff2" crossorigin>
+  <link rel="expect" href="#conteudo" blocking="render">
   <script src="/scripts/core/boot.js?v=83"></script>
-  <link rel="stylesheet" href="/styles/bundle.min.css?v=83">
+  <link rel="stylesheet" href="/styles/bundle.min.css?v=aca80c26">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -72,11 +74,12 @@
         <a href="/en/#trajetoria">Timeline</a>
         <a href="/en/#patrocinio">Sponsors</a>
         <a href="/en/blog">Blog</a>
+        <a href="/en/#contato">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn-quiet header-cta" href="/en/#contato">
-          Sponsor or contact
+        <a class="btn-quiet header-cta" href="/en/#contato" data-contact-preset="patrocinio">
+          Sponsor
         </a>
 
         <nav class="lang-switch" aria-label="Language">
@@ -104,9 +107,10 @@
       <a href="/en/#trajetoria">Timeline</a>
       <a href="/en/#patrocinio">Sponsors</a>
       <a href="/en/blog">Blog &amp; News</a>
+      <a href="/en/#contato">Contact</a>
     </nav>
-    <a class="btn-primary mobile-cta" href="/en/#contato">
-      Sponsor or contact
+    <a class="btn-primary mobile-cta" href="/en/#contato" data-contact-preset="patrocinio">
+      Sponsor
     </a>
     <button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
       <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
@@ -217,11 +221,11 @@
         </div>
 
         <div class="footer-col footer-col-tracks">
-          <h3 class="footer-heading">Blog &amp; Academy</h3>
+          <h3 class="footer-heading">Tracks &amp; Blog</h3>
           <ul class="footer-links">
-            <li><a href="/en/blog?categoria=competicoes">Competitions &amp; Results</a></li>
-            <li><a href="/en/blog?categoria=viagem">Travel Reports</a></li>
-            <li><a href="/en/blog?categoria=eventos">Events &amp; Training</a></li>
+            <li><a href="/en/#projetos">Autonomous Cars Pro</a></li>
+            <li><a href="/en/#projetos">Autonomous Rescue &amp;amp; Drones</a></li>
+            <li><a href="/en/blog?pilar=noticias">News &amp; Lab Logs</a></li>
             <li><a href="/en/blog?pilar=academia">Reborn Academy</a></li>
           </ul>
         </div>

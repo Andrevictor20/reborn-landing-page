@@ -30,4 +30,5 @@
 /* Utilitários, responsividade, movimento e overrides de tema */
 @import url("./utilities/responsive.css") layer(utilities);
 @import url("./utilities/motion.css") layer(utilities);
+@import url("./utilities/stage.css") layer(utilities);
 @import url("./utilities/themes.css") layer(utilities);

@@ -34,8 +34,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spline-sans-mono-latin.woff2" crossorigin>
+  <link rel="expect" href="#conteudo" blocking="render">
   <script src="/scripts/core/boot.js?v=83"></script>
-  <link rel="stylesheet" href="/styles/bundle.min.css?v=83">
+  <link rel="stylesheet" href="/styles/bundle.min.css?v=aca80c26">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -111,11 +113,12 @@
         <a href="/en/#trajetoria">Timeline</a>
         <a href="/en/#patrocinio">Sponsors</a>
         <a href="/en/blog" class="is-current" aria-current="page">Blog</a>
+        <a href="/en/#contato">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn-quiet header-cta" href="/en/#contato">
-          Sponsor or contact
+        <a class="btn-quiet header-cta" href="/en/#contato" data-contact-preset="patrocinio">
+          Sponsor
         </a>
 
         <nav class="lang-switch" aria-label="Language">
@@ -143,9 +146,10 @@
       <a href="/en/#trajetoria">Timeline</a>
       <a href="/en/#patrocinio">Sponsors</a>
       <a href="/en/blog" aria-current="page">Blog &amp; News</a>
+      <a href="/en/#contato">Contact</a>
     </nav>
-    <a class="btn-primary mobile-cta" href="/en/#contato">
-      Sponsor or contact
+    <a class="btn-primary mobile-cta" href="/en/#contato" data-contact-preset="patrocinio">
+      Sponsor
     </a>
     <button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
       <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
@@ -211,8 +215,23 @@
         </div>
       </header>
 
-      <div class="article-container article-container-reading">
+      <div class="article-container article-container-reading has-toc-aside">
         
+        <aside class="article-toc-aside" aria-label="In this article">
+          <div class="article-toc-sticky">
+            <span class="article-side-label">In this article</span>
+            <ol class="toc-list"><li class="toc-item toc-l2"><a href="#1-competing-at-home-three-intense-days-at-the-2nd-omr-2026" data-toc-link="1-competing-at-home-three-intense-days-at-the-2nd-omr-2026">1. Competing at home: three intense days at the 2nd OMR 2026</a></li>
+<li class="toc-item toc-l2"><a href="#2-inside-the-omr-up-rescue-and-sumo-challenges" data-toc-link="2-inside-the-omr-up-rescue-and-sumo-challenges">2. Inside the OMR Up Rescue and Sumo challenges</a></li>
+<li class="toc-item toc-l3"><a href="#omr-up-rescue-level-4-precision-over-real-obstacles" data-toc-link="omr-up-rescue-level-4-precision-over-real-obstacles">OMR Up Rescue (Level 4): precision over real obstacles</a></li>
+<li class="toc-item toc-l3"><a href="#robot-sumo-torque-center-of-gravity-and-split-second-detection" data-toc-link="robot-sumo-torque-center-of-gravity-and-split-second-detection">Robot Sumo: torque, center of gravity, and split-second detection</a></li>
+<li class="toc-item toc-l2"><a href="#3-official-credential-earned-for-mrc-brazil-2026" data-toc-link="3-official-credential-earned-for-mrc-brazil-2026">3. Official Credential earned for MRC Brazil 2026</a></li>
+<li class="toc-item toc-l2"><a href="#4-from-ground-robots-to-the-air-launching-reborn-s-drones-division" data-toc-link="4-from-ground-robots-to-the-air-launching-reborn-s-drones-division">4. From ground robots to the air: launching Reborn’s Drones division</a></li>
+<li class="toc-item toc-l2"><a href="#5-a-multi-track-team-with-open-doors" data-toc-link="5-a-multi-track-team-with-open-doors">5. A multi-track team with open doors</a></li></ol>
+          </div>
+        </aside>
+      
+        <div class="article-reading-main">
+          
         <details class="article-toc-inline">
           <summary>In this article (7 sections)</summary>
           <ol class="toc-list"><li class="toc-item toc-l2"><a href="#1-competing-at-home-three-intense-days-at-the-2nd-omr-2026" data-toc-link="1-competing-at-home-three-intense-days-at-the-2nd-omr-2026">1. Competing at home: three intense days at the 2nd OMR 2026</a></li>
@@ -224,8 +243,8 @@
 <li class="toc-item toc-l2"><a href="#5-a-multi-track-team-with-open-doors" data-toc-link="5-a-multi-track-team-with-open-doors">5. A multi-track team with open doors</a></li></ol>
         </details>
       
-        <div class="article-prose">
-          <p>In May 2026, when we unveiled Reborn’s new visual identity, our goal was clear: stop competing on a single track and build a student engineering lab in São Luís capable of competing in Rescue, Sumo, Autonomous Cars, and—for the first time—Drones.</p>
+          <div class="article-prose">
+            <p>In May 2026, when we unveiled Reborn’s new visual identity, our goal was clear: stop competing on a single track and build a student engineering lab in São Luís capable of competing in Rescue, Sumo, Autonomous Cars, and—for the first time—Drones.</p>
 <p>That shift came to life in two defining mid-season chapters: our campaign at the <strong>2nd MovIEMA Robotics Olympiad (OMR 2026)</strong>, held from <strong>May 28 to 30, 2026 at Golden Shopping Calhau in São Luís</strong>, and bringing our <strong>Drones division</strong>off the drawing board into hands-on assembly and test flights.</p>
 
         <aside class="prose-callout prose-callout-resultado">
@@ -342,9 +361,9 @@
       
 <h2 id="5-a-multi-track-team-with-open-doors">5. A multi-track team with open doors</h2>
 <p>Looking at everything we achieved in 2026—combining the <strong>2nd OMR</strong>, the <strong>MRC Brazil credential</strong>, our new <strong>Drones</strong> division, and the <strong>FIRA Brazil national title</strong>—shows how far Reborn has grown alongside partners like <strong>SKA, Oxygeni Hub, Fundação Sousândrade, LARA League, MOVIEMA, and IEMA</strong>. Students interested in seeing our lab routine and companies looking to back our upcoming builds can reach out directly on Instagram @reborn.iemaslz.</p>
-        </div>
+          </div>
 
-        <footer class="article-foot">
+          <footer class="article-foot">
           <div class="article-foot-meta">
             <div class="article-tags"><span class="article-tag">#2nd OMR 2026</span><span class="article-tag">#OMR Up Rescue</span><span class="article-tag">#MRC Brazil 2026</span><span class="article-tag">#Drones</span><span class="article-tag">#Robot Sumo</span></div>
             
@@ -374,7 +393,8 @@
           <div class="article-back-row">
             <a class="inline-link" href="/en/blog">← Back to all articles</a>
           </div>
-        </footer>
+          </footer>
+        </div>
       </div>
     </article>
 
@@ -485,11 +505,11 @@
         </div>
 
         <div class="footer-col footer-col-tracks">
-          <h3 class="footer-heading">Blog &amp; Academy</h3>
+          <h3 class="footer-heading">Tracks &amp; Blog</h3>
           <ul class="footer-links">
-            <li><a href="/en/blog?categoria=competicoes">Competitions &amp; Results</a></li>
-            <li><a href="/en/blog?categoria=viagem">Travel Reports</a></li>
-            <li><a href="/en/blog?categoria=eventos">Events &amp; Training</a></li>
+            <li><a href="/en/#projetos">Autonomous Cars Pro</a></li>
+            <li><a href="/en/#projetos">Autonomous Rescue &amp;amp; Drones</a></li>
+            <li><a href="/en/blog?pilar=noticias">News &amp; Lab Logs</a></li>
             <li><a href="/en/blog?pilar=academia">Reborn Academy</a></li>
           </ul>
         </div>

@@ -1,4 +1,5 @@
 // Gera styles/bundle.min.css a partir dos módulos em styles/ na ordem exata de cascata
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,6 +31,8 @@ const CSS_FILES = [
   { file: "styles/components/skeleton.css", layer: "components" },
   { file: "styles/utilities/responsive.css", layer: "utilities" },
   { file: "styles/utilities/motion.css", layer: "utilities" },
+  { file: "styles/utilities/continuity.css", layer: "utilities" },
+  { file: "styles/utilities/stage.css", layer: "utilities" },
   { file: "styles/utilities/themes.css", layer: "utilities" },
 ];
 
@@ -86,6 +89,11 @@ export function buildCssBundle() {
   fs.writeFileSync(outPath, bundle, "utf8");
   console.log(`Generated ${path.relative(ROOT, outPath)} (${(Buffer.byteLength(bundle) / 1024).toFixed(1)} KB)`);
   return bundle;
+}
+
+export function getCssBundleHash(bundle) {
+  const src = typeof bundle === "string" ? bundle : fs.readFileSync(path.join(ROOT, "styles/bundle.min.css"), "utf8");
+  return crypto.createHash("sha256").update(src).digest("hex").slice(0, 8);
 }
 
 const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

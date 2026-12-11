@@ -34,8 +34,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spline-sans-mono-latin.woff2" crossorigin>
+  <link rel="expect" href="#conteudo" blocking="render">
   <script src="/scripts/core/boot.js?v=83"></script>
-  <link rel="stylesheet" href="/styles/bundle.min.css?v=83">
+  <link rel="stylesheet" href="/styles/bundle.min.css?v=aca80c26">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -111,11 +113,12 @@
         <a href="/#trajetoria">Trajetória</a>
         <a href="/#patrocinio">Patrocínio</a>
         <a href="/blog" class="is-current" aria-current="page">Blog</a>
+        <a href="/#contato">Contato</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn-quiet header-cta" href="/#contato">
-          Patrocinar ou falar
+        <a class="btn-quiet header-cta" href="/#contato" data-contact-preset="patrocinio">
+          Patrocinar
         </a>
 
         <nav class="lang-switch" aria-label="Idioma">
@@ -143,9 +146,10 @@
       <a href="/#trajetoria">Trajetória</a>
       <a href="/#patrocinio">Patrocínio</a>
       <a href="/blog" aria-current="page">Blog e Notícias</a>
+      <a href="/#contato">Contato</a>
     </nav>
-    <a class="btn-primary mobile-cta" href="/#contato">
-      Patrocinar ou falar
+    <a class="btn-primary mobile-cta" href="/#contato" data-contact-preset="patrocinio">
+      Patrocinar
     </a>
     <button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro" aria-pressed="false">
       <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
@@ -211,8 +215,26 @@
         </div>
       </header>
 
-      <div class="article-container article-container-reading">
+      <div class="article-container article-container-reading has-toc-aside">
         
+        <aside class="article-toc-aside" aria-label="Neste artigo">
+          <div class="article-toc-sticky">
+            <span class="article-side-label">Neste artigo</span>
+            <ol class="toc-list"><li class="toc-item toc-l2"><a href="#1-antes-da-estrada-meses-de-preparacao-em-sao-luis" data-toc-link="1-antes-da-estrada-meses-de-preparacao-em-sao-luis">1. Antes da estrada: meses de preparação em São Luís</a></li>
+<li class="toc-item toc-l2"><a href="#2-o-embarque-logistica-de-laboratorio-sobre-rodas" data-toc-link="2-o-embarque-logistica-de-laboratorio-sobre-rodas">2. O embarque: logística de laboratório sobre rodas</a></li>
+<li class="toc-item toc-l2"><a href="#3-diario-da-arena-em-conde-pb-os-tres-dias-de-competicao" data-toc-link="3-diario-da-arena-em-conde-pb-os-tres-dias-de-competicao">3. Diário da arena em Conde (PB): os três dias de competição</a></li>
+<li class="toc-item toc-l3"><a href="#dia-1-17-11-reconhecimento-de-pista-e-o-susto-com-a-iluminacao" data-toc-link="dia-1-17-11-reconhecimento-de-pista-e-o-susto-com-a-iluminacao">Dia 1 (17/11): reconhecimento de pista e o susto com a iluminação</a></li>
+<li class="toc-item toc-l3"><a href="#dia-2-18-11-calibracao-fina-no-tapete-oficial" data-toc-link="dia-2-18-11-calibracao-fina-no-tapete-oficial">Dia 2 (18/11): calibração fina no tapete oficial</a></li>
+<li class="toc-item toc-l3"><a href="#dia-3-19-11-baterias-decisivas-e-sangue-frio-contra-o-relogio" data-toc-link="dia-3-19-11-baterias-decisivas-e-sangue-frio-contra-o-relogio">Dia 3 (19/11): baterias decisivas e sangue-frio contra o relógio</a></li>
+<li class="toc-item toc-l2"><a href="#4-dobradinha-maranhense-no-podio-reborn-em-1-e-oxybots-em-2" data-toc-link="4-dobradinha-maranhense-no-podio-reborn-em-1-e-oxybots-em-2">4. Dobradinha maranhense no pódio: Reborn em 1º e OXYBOTS em 2º</a></li>
+<li class="toc-item toc-l2"><a href="#5-prof-wanderson-aguiar-professor-destaque-do-fira-brasil-2026" data-toc-link="5-prof-wanderson-aguiar-professor-destaque-do-fira-brasil-2026">5. Prof. Wanderson Aguiar: Professor Destaque do FIRA Brasil 2026</a></li>
+<li class="toc-item toc-l2"><a href="#6-galeria-completa-da-expedicao-na-paraiba" data-toc-link="6-galeria-completa-da-expedicao-na-paraiba">6. Galeria completa da expedição na Paraíba</a></li>
+<li class="toc-item toc-l2"><a href="#7-prestacao-de-contas-apoiadores-e-o-proximo-horizonte-malasia-2027" data-toc-link="7-prestacao-de-contas-apoiadores-e-o-proximo-horizonte-malasia-2027">7. Prestação de contas, apoiadores e o próximo horizonte: Malásia 2027</a></li></ol>
+          </div>
+        </aside>
+      
+        <div class="article-reading-main">
+          
         <details class="article-toc-inline">
           <summary>Neste artigo (10 seções)</summary>
           <ol class="toc-list"><li class="toc-item toc-l2"><a href="#1-antes-da-estrada-meses-de-preparacao-em-sao-luis" data-toc-link="1-antes-da-estrada-meses-de-preparacao-em-sao-luis">1. Antes da estrada: meses de preparação em São Luís</a></li>
@@ -227,8 +249,8 @@
 <li class="toc-item toc-l2"><a href="#7-prestacao-de-contas-apoiadores-e-o-proximo-horizonte-malasia-2027" data-toc-link="7-prestacao-de-contas-apoiadores-e-o-proximo-horizonte-malasia-2027">7. Prestação de contas, apoiadores e o próximo horizonte: Malásia 2027</a></li></ol>
         </details>
       
-        <div class="article-prose">
-          <p>Quando um carro autônomo cruza a linha de chegada em primeiro lugar em uma final nacional, quem assiste da arquibancada vê apenas os minutos decisivos da bateria oficial. O que quase nunca aparece no placar é a engenharia invisível que começa meses antes na bancada do <strong>IEMA São Luís Centro (MOVIEMA)</strong>, atravessa centenas de quilômetros de estrada até a Paraíba e culmina em madrugadas de calibração de câmera e controle sob o cronômetro da arena.</p>
+          <div class="article-prose">
+            <p>Quando um carro autônomo cruza a linha de chegada em primeiro lugar em uma final nacional, quem assiste da arquibancada vê apenas os minutos decisivos da bateria oficial. O que quase nunca aparece no placar é a engenharia invisível que começa meses antes na bancada do <strong>IEMA São Luís Centro (MOVIEMA)</strong>, atravessa centenas de quilômetros de estrada até a Paraíba e culmina em madrugadas de calibração de câmera e controle sob o cronômetro da arena.</p>
 <p>Entre os dias <strong>17 e 19 de novembro de 2026</strong>, a delegação da Reborn representou São Luís e o Maranhão na <strong>Final Nacional do FIRA Brasil 2026</strong>, realizada em <strong>Conde (PB)</strong>. Mais do que uma viagem competitiva, a expedição consolidou um ciclo iniciado em 2025 e abriu oficialmente o caminho da nossa equipe rumo ao <strong>Mundial de Robótica na Malásia em 2027</strong>. A seguir, registramos em detalhes como foi cada etapa dessa jornada.</p>
 
         <aside class="prose-callout prose-callout-resultado">
@@ -378,9 +400,9 @@
 <h2 id="7-prestacao-de-contas-apoiadores-e-o-proximo-horizonte-malasia-2027">7. Prestação de contas, apoiadores e o próximo horizonte: Malásia 2027</h2>
 <p>Transformar um projeto de extensão escolar em uma equipe campeã brasileira exige uma rede real de pessoas e instituições que acreditam na ciência e na educação. Registramos aqui nosso agradecimento público à <strong>Fundação Sousândrade (FSADU)</strong>, decisiva para viabilizar nossa ida à etapa nacional na Paraíba; aos patrocinadores oficiais de 2026 (<strong>SKA, Oxygeni Hub e Vereador Cleber Verde Filho</strong>); e à nossa base permanente formada pelo <strong>MOVIEMA, IEMA Unidade Plena São Luís (Rede de Escolas Associadas da UNESCO), SEDUC e Governo do Maranhão</strong>.</p>
 <p>O troféu nacional já está na estante do laboratório em São Luís, mas a temporada 2027 começou no instante em que descemos do palco. Com a vaga oficial para o Mundial de Robótica na Malásia 2027, nossos próximos meses serão dedicados a evoluir ainda mais a visão computacional, testar algoritmos de controle mais precisos e ampliar nossas parcerias para levar o nome do Maranhão para o mundo.</p>
-        </div>
+          </div>
 
-        <footer class="article-foot">
+          <footer class="article-foot">
           <div class="article-foot-meta">
             <div class="article-tags"><span class="article-tag">#FIRA Brasil 2026</span><span class="article-tag">#Relatório de Viagem</span><span class="article-tag">#Conde PB</span><span class="article-tag">#Carros Autônomos</span><span class="article-tag">#Mundial Malásia 2027</span></div>
             
@@ -410,7 +432,8 @@
           <div class="article-back-row">
             <a class="inline-link" href="/blog">← Voltar para todos os artigos</a>
           </div>
-        </footer>
+          </footer>
+        </div>
       </div>
     </article>
 
@@ -521,11 +544,11 @@
         </div>
 
         <div class="footer-col footer-col-tracks">
-          <h3 class="footer-heading">Blog &amp; Academia</h3>
+          <h3 class="footer-heading">Frentes &amp; Blog</h3>
           <ul class="footer-links">
-            <li><a href="/blog?categoria=competicoes">Competições &amp; Resultados</a></li>
-            <li><a href="/blog?categoria=viagem">Relatórios de Viagem</a></li>
-            <li><a href="/blog?categoria=eventos">Eventos &amp; Treinos</a></li>
+            <li><a href="/#projetos">Carros Autônomos Pro</a></li>
+            <li><a href="/#projetos">Resgate Autônomo &amp;amp; Drones</a></li>
+            <li><a href="/blog?pilar=noticias">Notícias &amp; Bastidores</a></li>
             <li><a href="/blog?pilar=academia">Academia Reborn</a></li>
           </ul>
         </div>

@@ -1,7 +1,8 @@
 /* ---------- 7. Contato & Formulário (arquitetura editorial: section-head + painel 2 colunas) ---------- */
 .join-section {
-  padding-top: calc(var(--reb-header-h) + var(--reb-header-offset) + clamp(36px, 5vh, 68px));
-  padding-bottom: clamp(56px, 7vh, 88px);
+  padding-top: calc(var(--reb-header-h) + var(--reb-header-offset) + clamp(28px, 3.8vh, 52px));
+  padding-bottom: clamp(44px, 5.5vh, 72px);
+  scroll-margin-top: 0;
   position: relative;
   background: linear-gradient(
     180deg var(--in-oklab),
@@ -47,7 +48,7 @@
 
 .contact-info-label {
   font-family: var(--reb-font-mono);
-  font-size: 0.72rem;
+  font-size: var(--reb-text-2xs);
   font-weight: var(--reb-weight-medium);
   letter-spacing: var(--reb-tracking-mono);
   text-transform: uppercase;
@@ -80,10 +81,6 @@
 
 a.contact-channel-item:hover {
   border-bottom-color: color-mix(in oklab, var(--reb-action) 42%, var(--reb-hairline));
-}
-
-.contact-channel-item.is-pending {
-  opacity: 0.64;
 }
 
 .contact-channel-icon {
@@ -125,7 +122,7 @@ a.contact-channel-item:hover .contact-channel-icon {
 }
 .contact-channel-sub {
   font-family: var(--reb-font-mono);
-  font-size: 0.7rem;
+  font-size: var(--reb-text-2xs);
   letter-spacing: 0.04em;
   color: var(--reb-ink-2);
 }
@@ -163,7 +160,7 @@ a.contact-channel-item:hover .contact-channel-arrow {
   top: 0.58em;
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: var(--reb-radius-circle);
   background: var(--reb-action);
   opacity: 0.85;
 }
@@ -206,7 +203,7 @@ a.contact-channel-item:hover .contact-channel-arrow {
   justify-content: space-between;
   gap: var(--reb-space-2);
   font-family: var(--reb-font-mono);
-  font-size: 0.72rem;
+  font-size: var(--reb-text-2xs);
   letter-spacing: 0.04em;
   color: var(--reb-ink-2);
 }
@@ -232,7 +229,7 @@ a.contact-channel-item:hover .contact-channel-arrow {
 
 .contact-col-title {
   font-family: var(--reb-font-mono);
-  font-size: 0.72rem;
+  font-size: var(--reb-text-2xs);
   font-weight: var(--reb-weight-medium);
   letter-spacing: var(--reb-tracking-mono);
   text-transform: uppercase;
@@ -241,7 +238,7 @@ a.contact-channel-item:hover .contact-channel-arrow {
 
 .contact-col-meta {
   font-family: var(--reb-font-mono);
-  font-size: 0.72rem;
+  font-size: var(--reb-text-2xs);
   letter-spacing: 0.04em;
   color: var(--reb-ink-2);
 }
@@ -273,7 +270,7 @@ a.contact-channel-item:hover .contact-channel-arrow {
 
 .contact-topics legend {
   font-family: var(--reb-font-mono);
-  font-size: 0.72rem;
+  font-size: var(--reb-text-2xs);
   font-weight: var(--reb-weight-medium);
   letter-spacing: var(--reb-tracking-mono);
   text-transform: uppercase;
@@ -319,6 +316,7 @@ a.contact-channel-item:hover .contact-channel-arrow {
 }
 
 .contact-field {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -326,21 +324,27 @@ a.contact-channel-item:hover .contact-channel-arrow {
 
 .contact-field label {
   font-family: var(--reb-font-mono);
-  font-size: 0.72rem;
+  font-size: var(--reb-text-2xs);
   font-weight: var(--reb-weight-medium);
   letter-spacing: var(--reb-tracking-mono);
   text-transform: uppercase;
   color: var(--reb-ink-2);
+  transition: color var(--reb-dur-1) var(--reb-ease), transform var(--reb-dur-2) var(--reb-ease-expo);
+}
+
+.contact-field:focus-within label {
+  color: var(--reb-action);
+  transform: translate3d(0, -1px, 0);
 }
 
 .contact-field input,
 .contact-field textarea {
   width: 100%;
-  min-height: 46px;
+  min-height: 48px;
   padding: 10px 2px;
   border: 0;
   border-bottom: 1px solid var(--reb-hairline-strong);
-  border-radius: 0;
+  border-radius: var(--reb-radius-none);
   background: transparent;
   color: var(--reb-ink);
   font-family: var(--reb-font-text);
@@ -370,7 +374,28 @@ a.contact-channel-item:hover .contact-channel-arrow {
 .contact-field textarea:focus-visible {
   outline: none;
   border-bottom-color: var(--reb-action);
-  box-shadow: inset 0 -1px 0 var(--reb-action);
+  box-shadow: inset 0 -1.5px 0 var(--reb-action);
+}
+
+.contact-field :is(:user-invalid, .user-invalid-fallback) {
+  border-bottom-color: var(--reb-action);
+  box-shadow: inset 0 -1.5px 0 var(--reb-action);
+}
+
+.contact-field :is(:user-valid, .user-valid-fallback) {
+  border-bottom-color: var(--reb-material-amber);
+}
+
+.contact-field-error {
+  display: none;
+  font-size: var(--reb-text-2xs);
+  line-height: 1.4;
+  color: var(--reb-action);
+  animation: contactStatusIn var(--reb-dur-2) var(--reb-ease-expo) both;
+}
+
+.contact-field :is(:user-invalid, .user-invalid-fallback) + .contact-field-error {
+  display: block;
 }
 
 .contact-form-foot {
@@ -399,16 +424,36 @@ a.contact-channel-item:hover .contact-channel-arrow {
   font-size: var(--reb-text-sm);
   line-height: 1.45;
   color: var(--reb-ink-2);
+  transition: color var(--reb-dur-2) var(--reb-ease), opacity var(--reb-dur-2) var(--reb-ease);
+}
+
+.contact-form-status[data-state="pending"] {
+  color: var(--reb-ink-2);
+  animation: contactStatusIn var(--reb-dur-2) var(--reb-ease-expo) both;
 }
 
 .contact-form-status[data-state="success"] {
   color: var(--reb-ink-3);
   font-weight: var(--reb-weight-medium);
+  animation: contactStatusIn var(--reb-dur-3) var(--reb-ease-expo) both;
 }
 
 .contact-form-status[data-state="error"] {
   color: var(--reb-action);
   font-weight: var(--reb-weight-medium);
+  animation: contactStatusShake var(--reb-dur-3) var(--reb-ease-expo) both;
+}
+
+@keyframes contactStatusIn {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes contactStatusShake {
+  0% { opacity: 0; transform: translate3d(-6px, 0, 0); }
+  35% { opacity: 1; transform: translate3d(4px, 0, 0); }
+  70% { transform: translate3d(-2px, 0, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @media (max-width: 1023px) {

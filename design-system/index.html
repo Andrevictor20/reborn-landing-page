@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System v8 | Reborn · MOVIEMA</title>
+  <meta name="description" content="Guia vivo de tokens tipográficos, paleta semântica, botões, raios, espaçamento e movimento do site da equipe Reborn.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://reborniema.vercel.app/design-system">
+  <meta name="theme-color" content="#0b0a09" id="meta-theme-color">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spline-sans-mono-latin.woff2" crossorigin>
+  <link rel="expect" href="#conteudo" blocking="render">
+  <script src="/scripts/core/boot.js?v=87"></script>
+  <link rel="stylesheet" href="/styles/bundle.min.css?v=aca80c26">
+  <style>
+    .ds-section { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--reb-hairline); }
+    .ds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--reb-grid-gap); margin-top: var(--reb-space-5); }
+    .ds-card { padding: var(--reb-space-5); border: 1px solid var(--reb-hairline-strong); border-radius: var(--reb-radius-md); background: var(--reb-surface); display: flex; flex-direction: column; gap: var(--reb-space-2); }
+    .ds-swatch { height: 56px; border-radius: var(--reb-radius-sm); border: 1px solid var(--reb-hairline-strong); }
+    .ds-mono { font-family: var(--reb-font-mono); font-size: var(--reb-text-2xs); color: var(--reb-ink-3); }
+    .ds-type-row { padding-block: var(--reb-space-4); border-bottom: 1px solid var(--reb-hairline); display: flex; flex-direction: column; gap: var(--reb-space-2); }
+    .ds-btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--reb-space-4); margin-top: var(--reb-space-4); }
+    .ds-radius-box { width: 72px; height: 72px; border: 1.5px solid var(--reb-action); background: color-mix(in oklab, var(--reb-action) 10%, transparent); }
+  </style>
+</head>
+<body id="topo">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" id="site-header">
+    <div class="header-pill">
+      <a class="brand" href="/">
+        <img src="/assets/images/brand-avatar-64.webp" alt="" width="32" height="32" decoding="async">
+        <span class="brand-text">
+          <strong>REBORN</strong>
+          <small>Design System v8</small>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Navegação do guia">
+        <a href="#cores">Cores</a>
+        <a href="#tipografia">Tipografia</a>
+        <a href="#botoes">Botões</a>
+        <a href="#raios">Raios &amp; Movimento</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-quiet header-cta" href="/">Voltar ao site</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro" aria-pressed="false">
+          <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+          <svg class="theme-icon" data-icon="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+          <span class="sr-only">Tema</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="blog-main">
+    <section class="legal-hero">
+      <div class="container container-wide">
+        <div class="legal-hero-copy">
+          <span class="ds-mono">SYSTEM // TOKENS V8 · LIGHT &amp; DARK</span>
+          <h1>Reborn Design System</h1>
+          <p class="section-lead">Especificação viva gerada diretamente a partir de <code>styles/base/tokens.css</code>. Alternância de tema em tempo real no cabeçalho.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cores" class="ds-section">
+      <div class="container container-wide">
+        <h2>Cores &amp; Semântica</h2>
+        <div class="ds-grid">
+          <div class="ds-card"><div class="ds-swatch" style="background:var(--reb-field)"></div><strong>--reb-field</strong><span class="ds-mono">Fundo principal da página</span></div>
+          <div class="ds-card"><div class="ds-swatch" style="background:var(--reb-field-sunken)"></div><strong>--reb-field-sunken</strong><span class="ds-mono">Faixas tonais e poços</span></div>
+          <div class="ds-card"><div class="ds-swatch" style="background:var(--reb-surface)"></div><strong>--reb-surface</strong><span class="ds-mono">Superfícies e painéis</span></div>
+          <div class="ds-card"><div class="ds-swatch" style="background:var(--reb-ink)"></div><strong>--reb-ink</strong><span class="ds-mono">Texto principal e CTA sólido</span></div>
+          <div class="ds-card"><div class="ds-swatch" style="background:var(--reb-ink-2)"></div><strong>--reb-ink-2</strong><span class="ds-mono">Texto secundário (8,25:1 dark)</span></div>
+          <div class="ds-card"><div class="ds-swatch" style="background:var(--reb-ink-3)"></div><strong>--reb-ink-3</strong><span class="ds-mono">Rótulos e telemetria âmbar/bronze</span></div>
+          <div class="ds-card"><div class="ds-swatch" style="background:var(--reb-accent-action)"></div><strong>--reb-accent-action</strong><span class="ds-mono">Ação primária e destaque</span></div>
+          <div class="ds-card"><div class="ds-swatch" style="background:var(--reb-accent-link)"></div><strong>--reb-accent-link</strong><span class="ds-mono">Links inline (AA+ light &amp; dark)</span></div>
+          <div class="ds-card"><div class="ds-swatch" style="background:var(--reb-gradient-brand)"></div><strong>--reb-gradient-brand</strong><span class="ds-mono">Assinatura âmbar → brasa (in oklab)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tipografia" class="ds-section">
+      <div class="container container-wide">
+        <h2>Tipografia (3 famílias self-hosted)</h2>
+        <div class="ds-type-row">
+          <span class="ds-mono">--reb-font-display · Archivo (62%–125% wdth) · --reb-text-3xl</span>
+          <h3>Engenharia validada em arena.</h3>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-mono">--reb-font-text · Instrument Sans · --reb-text-md (17px)</span>
+          <p>Cada robô nasce no CAD, passa pela pista própria em São Luís e vai à prova sob pressão de campeonato.</p>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-mono">--reb-font-mono · Spline Sans Mono · Piso mínimo --reb-text-2xs (13px)</span>
+          <span style="font-family:var(--reb-font-mono);font-size:var(--reb-text-2xs)">SYS-01 · CV-03 · CAD // REBORN-AUTONOMOUS-26 · 02°31'S 44°18'W</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="botoes" class="ds-section">
+      <div class="container container-wide">
+        <h2>Hierarquia de Controles</h2>
+        <div class="ds-btn-row">
+          <button type="button" class="btn-primary btn-cinema"><span>Primary (52px)</span><svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m0 0-4.2-4.2M15.5 10l-4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="btn-ghost">Secondary (52px)</button>
+          <button type="button" class="btn-quiet">Tertiary / Compact (40px)</button>
+          <a class="inline-link" href="#botoes">Inline link (--reb-accent-link)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="raios" class="ds-section">
+      <div class="container container-wide">
+        <h2>Raios, Movimento &amp; Estados</h2>
+        <div class="ds-grid">
+          <div class="ds-card"><div class="ds-radius-box" style="border-radius:var(--reb-radius-xs)"></div><strong>--reb-radius-xs</strong><span class="ds-mono">3px · emblemas e micro-tags</span></div>
+          <div class="ds-card"><div class="ds-radius-box" style="border-radius:var(--reb-radius-sm)"></div><strong>--reb-radius-sm</strong><span class="ds-mono">6px · botões e frames</span></div>
+          <div class="ds-card"><div class="ds-radius-box" style="border-radius:var(--reb-radius-md)"></div><strong>--reb-radius-md</strong><span class="ds-mono">12px · consoles e painéis</span></div>
+          <div class="ds-card"><div class="ds-radius-box" style="border-radius:var(--reb-radius-pill)"></div><strong>--reb-radius-pill</strong><span class="ds-mono">999px · chips e filtros</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/scripts/legal.js?v=83"></script>
+</body>
+</html>

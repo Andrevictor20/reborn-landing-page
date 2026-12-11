@@ -1,5 +1,5 @@
-// Projetos — Console sticky (desktop) + cards integrados com vídeos sob demanda (mobile)
-import { finePointerQuery, isReducedMotion } from "../core/env.js";
+// Projetos — Trilho Horizontal Integrado (Desktop pinned com inércia suave + Mobile scroll-snap nativo)
+import { isEn, isReducedMotion } from "../core/env.js";
 
 const PROJECT_ORDER = ["auto", "rescue", "drone"];
 
@@ -29,98 +29,112 @@ export function initProjects() {
   const stepsViewport = document.getElementById("projects-steps-viewport");
   const stepsTrack = document.querySelector(".projects-steps");
   const projectSteps = [...document.querySelectorAll(".project-step")];
-  const projectPanels = [...document.querySelectorAll(".project-art-panel")];
-  const consoleIdEl = document.getElementById("project-console-id");
-  const consoleMetricEl = document.getElementById("project-console-metric");
+  const railChips = [...document.querySelectorAll(".project-rail-chip[data-project-tab]")];
+  const progressFillEl = document.getElementById("projects-progress-fill");
   const consoleIdxEl = document.getElementById("project-console-idx");
+  const prevBtn = document.getElementById("projects-prev");
+  const nextBtn = document.getElementById("projects-next");
+  const statusEl = document.getElementById("projects-status");
 
-  if (!projectSteps.length || !projectPanels.length) return;
+  if (!projectSteps.length || !stepsViewport || !stepsTrack) return;
+
+  const en = isEn();
+  const videoByKey = new Map();
+  projectSteps.forEach((step) => {
+    const key = step.dataset.project;
+    const video = step.querySelector("video.project-stage-video");
+    if (key && video) videoByKey.set(key, video);
+  });
 
   let sectionVisible = false;
-  let activeKey = projectsLayout?.dataset.active || "auto";
-  let lastScrollAt = 0;
-  window.addEventListener("scroll", () => { lastScrollAt = performance.now(); }, { passive: true });
+  let activeKey = projectsLayout?.dataset.active || PROJECT_ORDER[0];
+  let lastAnnouncedKey = activeKey;
 
   const isPinnedMode = () =>
-    window.innerWidth >= 1024 && !isReducedMotion() && Boolean(projectsSection && stepsViewport && stepsTrack);
+    !isReducedMotion() && Boolean(projectsSection && stepsViewport && stepsTrack);
 
-  const syncDesktopVideos = () => {
-    const isDesktop = window.innerWidth >= 1024;
-    projectPanels.forEach((panel) => {
-      const video = panel.querySelector("video.project-stage-video");
-      if (!video) return;
-      if (isDesktop && sectionVisible && panel.dataset.panel === activeKey) {
-        playVideo(video);
-      } else {
-        pauseVideo(video);
-      }
-    });
-  };
-
-  const syncMobileVideos = () => {
-    const isMobile = window.innerWidth < 1024;
-    projectSteps.forEach((step) => {
-      const video = step.querySelector(".project-inline-stage video.project-stage-video");
-      if (!video) return;
-      if (isMobile && step.classList.contains("is-in-view")) playVideo(video);
+  const syncVideos = () => {
+    for (const [key, video] of videoByKey.entries()) {
+      if (sectionVisible && key === activeKey) playVideo(video);
       else pauseVideo(video);
-    });
+    }
   };
 
-  const setActiveProject = (key) => {
+  const setActiveProject = (key, { announce = false } = {}) => {
     if (!key || !projectsLayout) return;
     const prevIdx = PROJECT_ORDER.indexOf(activeKey);
     const nextIdx = PROJECT_ORDER.indexOf(key);
-    if (prevIdx !== -1 && nextIdx !== -1 && prevIdx !== nextIdx) {
+    if (nextIdx === -1) return;
+    if (prevIdx !== -1 && prevIdx !== nextIdx) {
       projectsLayout.dataset.dir = nextIdx > prevIdx ? "next" : "prev";
     }
     activeKey = key;
     projectsLayout.dataset.active = key;
+
     projectSteps.forEach((step) => {
       const isMatch = step.dataset.project === key;
       step.classList.toggle("is-active", isMatch);
-      step.setAttribute("aria-pressed", String(isMatch));
     });
-    projectPanels.forEach((panel) => {
-      const isMatch = panel.dataset.panel === key;
-      panel.classList.toggle("is-active", isMatch);
-      if (isMatch) {
-        if (consoleIdEl && panel.dataset.sys) consoleIdEl.textContent = panel.dataset.sys;
-        if (consoleMetricEl && panel.dataset.metric) consoleMetricEl.textContent = panel.dataset.metric;
-      }
+    railChips.forEach((chip) => {
+      const isMatch = chip.dataset.projectTab === key;
+      chip.classList.toggle("is-active", isMatch);
+      chip.setAttribute("aria-selected", String(isMatch));
     });
-    if (consoleIdxEl && nextIdx >= 0) {
+    if (consoleIdxEl) {
       consoleIdxEl.textContent = `0${nextIdx + 1} / 0${PROJECT_ORDER.length}`;
     }
-    syncDesktopVideos();
+    if (progressFillEl && !isPinnedMode()) {
+      const ratio = (nextIdx + 1) / PROJECT_ORDER.length;
+      progressFillEl.style.transform = `scaleX(${ratio.toFixed(3)})`;
+    }
+    if (announce && statusEl && key !== lastAnnouncedKey) {
+      lastAnnouncedKey = key;
+      const title = projectSteps[nextIdx]?.querySelector("h3")?.textContent?.trim() || "";
+      statusEl.textContent = en
+        ? `Project ${nextIdx + 1} of ${PROJECT_ORDER.length}: ${title}`
+        : `Projeto ${nextIdx + 1} de ${PROJECT_ORDER.length}: ${title}`;
+    }
+    syncVideos();
   };
 
-  // Palco fixo 100svh no desktop: título + vídeo imóveis, só a coluna de projetos desliza (zero reflow no scroll)
+  // Palco fixo 100svh no desktop: scroll vertical conduz trilho horizontal com interpolação suave (zero reflow no scroll)
   let stepMetrics = [];
   let sectionTop = 0;
-  let viewportH = 1;
+  let viewportW = 1;
   let maxTranslate = 0;
+  let scrollSpan = 0;
   let lastRunwayH = 0;
+  let currentX = 0;
+  let lastFrameTime = 0;
   let stepProgressRaf = 0;
 
   const measureSteps = () => {
     if (!isPinnedMode()) {
       if (lastRunwayH !== 0) {
         lastRunwayH = 0;
+        scrollSpan = 0;
+        maxTranslate = 0;
+        currentX = 0;
         projectsSection?.style.removeProperty("--stage-runway");
-        if (stepsTrack) stepsTrack.style.transform = "";
+        stepsTrack.style.transform = "";
         projectSteps.forEach((step) => step.style.removeProperty("--step-progress"));
         window.dispatchEvent(new CustomEvent("reborn:layout-change"));
       }
-      stepMetrics = [];
+      stepMetrics = projectSteps.map((el) => ({
+        el,
+        key: el.dataset.project,
+        left: el.offsetLeft,
+        width: Math.max(1, el.offsetWidth),
+      }));
       return;
     }
 
     const vh = window.innerHeight || 800;
-    viewportH = Math.max(1, stepsViewport.clientHeight);
-    const trackH = stepsTrack.scrollHeight;
-    maxTranslate = Math.max(0, trackH - viewportH);
-    const runwayH = Math.round(vh + maxTranslate);
+    viewportW = Math.max(1, stepsViewport.clientWidth);
+    const trackW = stepsTrack.scrollWidth;
+    maxTranslate = Math.max(0, trackW - viewportW);
+    scrollSpan = Math.round(Math.max(vh * 0.9, maxTranslate * 0.92));
+    const runwayH = Math.round(vh + scrollSpan);
 
     if (runwayH !== lastRunwayH) {
       lastRunwayH = runwayH;
@@ -132,44 +146,79 @@ export function initProjects() {
     stepMetrics = projectSteps.map((el) => ({
       el,
       key: el.dataset.project,
-      top: el.offsetTop,
-      height: Math.max(1, el.offsetHeight),
+      left: el.offsetLeft,
+      width: Math.max(1, el.offsetWidth),
     }));
   };
 
-  const scrollToStep = (key) => {
-    if (!isPinnedMode() || !stepMetrics.length) return;
-    const metric = stepMetrics.find((m) => m.key === key);
+  const scrollToStep = (key, { smooth = true } = {}) => {
+    const idx = PROJECT_ORDER.indexOf(key);
+    if (idx === -1) return;
+    const metric = stepMetrics[idx];
     if (!metric) return;
-    const idealOffset = Math.min(maxTranslate, Math.max(0, metric.top - (viewportH - metric.height) * 0.35));
-    window.dispatchEvent(new CustomEvent("reborn:scroll-to", { detail: { y: sectionTop + idealOffset, duration: 640 } }));
+
+    if (isPinnedMode() && scrollSpan > 0 && maxTranslate > 0) {
+      const leftOffset = window.innerWidth < 1024 ? (stepMetrics[0]?.left || 0) : (viewportW - metric.width) * 0.16;
+      const targetX = Math.min(maxTranslate, Math.max(0, metric.left - leftOffset));
+      const ratio = targetX / maxTranslate;
+      const targetY = Math.round(sectionTop + ratio * scrollSpan);
+      window.dispatchEvent(
+        new CustomEvent("reborn:scroll-to", { detail: { y: targetY, duration: smooth ? 760 : 120 } })
+      );
+      return;
+    }
+
+    const leftTarget = Math.max(0, metric.left);
+    stepsViewport.scrollTo({
+      left: leftTarget,
+      behavior: smooth && !isReducedMotion() ? "smooth" : "auto",
+    });
   };
 
-  const updateStepProgress = () => {
+  const updateStepProgress = (now = performance.now()) => {
     stepProgressRaf = 0;
     if (!isPinnedMode() || !stepMetrics.length) return;
     const raw = (window.scrollY || 0) - sectionTop;
-    const clampedY = Math.min(maxTranslate, Math.max(0, raw));
-    const progress = maxTranslate > 0 ? clampedY / maxTranslate : 0;
-    stepsTrack.style.transform = `translate3d(0, ${-clampedY.toFixed(1)}px, 0)`;
+    const rawRatio = scrollSpan > 0 ? Math.min(1, Math.max(0, raw / scrollSpan)) : 0;
+    const targetX = rawRatio * maxTranslate;
 
-    const focusLine = viewportH * (0.22 + progress * 0.56);
+    const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, 0.05) : 0.016;
+    lastFrameTime = now;
+    const diff = targetX - currentX;
+    if (Math.abs(diff) < 0.35) {
+      currentX = targetX;
+      lastFrameTime = 0;
+    } else {
+      const alpha = 1 - Math.exp(-15 * dt);
+      currentX += diff * alpha;
+      stepProgressRaf = window.requestAnimationFrame(updateStepProgress);
+    }
+
+    stepsTrack.style.transform = `translate3d(${-currentX.toFixed(1)}px, 0, 0)`;
+
+    const progress = maxTranslate > 0 ? currentX / maxTranslate : 0;
+    if (progressFillEl) {
+      const barScale = (1 / PROJECT_ORDER.length) + progress * (1 - 1 / PROJECT_ORDER.length);
+      progressFillEl.style.transform = `scaleX(${Math.min(1, Math.max(0.1, barScale)).toFixed(4)})`;
+    }
+
+    const focusLine = viewportW * (0.28 + progress * 0.38);
     let bestKey = activeKey;
     let bestDist = Infinity;
 
     for (let i = 0; i < stepMetrics.length; i++) {
-      const { el, key, top, height } = stepMetrics[i];
-      const topInView = top - clampedY;
-      const p = Math.min(1, Math.max(0, (focusLine - topInView) / height));
+      const { el, key, left, width } = stepMetrics[i];
+      const leftInView = left - currentX;
+      const p = Math.min(1, Math.max(0, (focusLine - leftInView + width * 0.25) / width));
       el.style.setProperty("--step-progress", p.toFixed(3));
-      const dist = Math.abs(topInView + height * 0.45 - focusLine);
+      const dist = Math.abs(leftInView + width * 0.42 - focusLine);
       if (dist < bestDist) {
         bestDist = dist;
         bestKey = key;
       }
     }
 
-    if (raw >= -120 && raw <= maxTranslate + 120 && bestKey && bestKey !== activeKey) {
+    if (raw >= -120 && raw <= scrollSpan + 120 && bestKey && bestKey !== activeKey) {
       setActiveProject(bestKey);
     }
   };
@@ -178,85 +227,129 @@ export function initProjects() {
     if (!stepProgressRaf) stepProgressRaf = window.requestAnimationFrame(updateStepProgress);
   };
 
-  window.addEventListener("reborn:select-project", (e) => {
-    const key = e.detail?.project;
-    if (key && PROJECT_ORDER.includes(key)) setActiveProject(key);
+  // Navegação nativa horizontal (mobile/tablet/reduced-motion) com settle via scrollend + fallback debounced
+  let nativeScrollRaf = 0;
+  let settleTimer = 0;
+
+  const findNearestNativeKey = () => {
+    if (!stepMetrics.length) return activeKey;
+    const sl = stepsViewport.scrollLeft;
+    let bestKey = activeKey;
+    let bestDist = Infinity;
+    for (let i = 0; i < stepMetrics.length; i++) {
+      const dist = Math.abs(stepMetrics[i].left - sl);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestKey = stepMetrics[i].key;
+      }
+    }
+    return bestKey;
+  };
+
+  const onNativeSettled = () => {
+    if (isPinnedMode()) return;
+    const key = findNearestNativeKey();
+    if (key) setActiveProject(key, { announce: true });
+  };
+
+  stepsViewport.addEventListener(
+    "scroll",
+    () => {
+      if (isPinnedMode()) return;
+      if (!nativeScrollRaf) {
+        nativeScrollRaf = window.requestAnimationFrame(() => {
+          nativeScrollRaf = 0;
+          const key = findNearestNativeKey();
+          if (key && key !== activeKey) setActiveProject(key);
+        });
+      }
+      if (!("onscrollend" in window)) {
+        if (settleTimer) window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(onNativeSettled, 130);
+      }
+    },
+    { passive: true }
+  );
+
+  if ("onscrollend" in window) {
+    stepsViewport.addEventListener("scrollend", onNativeSettled, { passive: true });
+  }
+
+  // Controles interativos: chips, prev/next com loop contínuo e clique direto no slide
+  const stepByDelta = (delta) => {
+    const curIdx = Math.max(0, PROJECT_ORDER.indexOf(activeKey));
+    const nextIdx = (curIdx + delta + PROJECT_ORDER.length) % PROJECT_ORDER.length;
+    const nextKey = PROJECT_ORDER[nextIdx];
+    setActiveProject(nextKey, { announce: true });
+    scrollToStep(nextKey);
+  };
+
+  railChips.forEach((chip) => {
+    const key = chip.dataset.projectTab;
+    chip.addEventListener("click", () => {
+      setActiveProject(key, { announce: true });
+      scrollToStep(key);
+    });
   });
 
-  measureSteps();
-  updateStepProgress();
-  window.addEventListener("scroll", requestStepProgress, { passive: true });
-  window.addEventListener("resize", () => {
-    syncDesktopVideos();
-    syncMobileVideos();
-    measureSteps();
-    updateStepProgress();
-  }, { passive: true });
-  window.addEventListener("load", () => {
-    measureSteps();
-    updateStepProgress();
-  }, { once: true });
-  document.fonts?.ready?.then(() => {
-    measureSteps();
-    updateStepProgress();
-  });
-  window.addEventListener("reborn:layout-change", () => {
-    measureSteps();
-    updateStepProgress();
-  });
+  prevBtn?.addEventListener("click", () => stepByDelta(-1));
+  nextBtn?.addEventListener("click", () => stepByDelta(1));
 
   projectSteps.forEach((step) => {
     const key = step.dataset.project;
     step.addEventListener("click", () => {
-      setActiveProject(key);
+      if (key === activeKey) return;
+      setActiveProject(key, { announce: true });
       scrollToStep(key);
-    });
-    step.addEventListener("focusin", () => setActiveProject(key));
-    step.addEventListener("pointermove", (e) => {
-      if (!finePointerQuery.matches || activeKey === key) return;
-      if (Math.abs(e.movementX) + Math.abs(e.movementY) < 2) return;
-      if (performance.now() - lastScrollAt < 350) return;
-      setActiveProject(key);
-    });
-    step.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        setActiveProject(key);
-        scrollToStep(key);
-      }
     });
   });
 
-  if ("IntersectionObserver" in window) {
-    if (projectsSection) {
-      const sectionObserver = new IntersectionObserver(
-        (entries) => {
-          sectionVisible = entries.some((entry) => entry.isIntersecting);
-          syncDesktopVideos();
-        },
-        { rootMargin: "120px 0px", threshold: 0.05 }
-      );
-      sectionObserver.observe(projectsSection);
+  stepsViewport.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      stepByDelta(1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      stepByDelta(-1);
     }
+  });
 
-    const mobileCardObserver = new IntersectionObserver(
+  window.addEventListener("reborn:select-project", (e) => {
+    const key = e.detail?.project;
+    if (key && PROJECT_ORDER.includes(key)) {
+      setActiveProject(key);
+      window.setTimeout(() => scrollToStep(key, { smooth: true }), 140);
+    }
+  });
+
+  const handleLayoutRefresh = () => {
+    measureSteps();
+    if (isPinnedMode()) {
+      const raw = (window.scrollY || 0) - sectionTop;
+      const ratio = scrollSpan > 0 ? Math.min(1, Math.max(0, raw / scrollSpan)) : 0;
+      currentX = ratio * maxTranslate;
+      updateStepProgress();
+    }
+  };
+
+  handleLayoutRefresh();
+  window.addEventListener("scroll", requestStepProgress, { passive: true });
+  window.addEventListener("resize", handleLayoutRefresh, { passive: true });
+  window.addEventListener("load", handleLayoutRefresh, { once: true });
+  document.fonts?.ready?.then(handleLayoutRefresh);
+  window.addEventListener("reborn:layout-change", handleLayoutRefresh);
+
+  if ("IntersectionObserver" in window && projectsSection) {
+    const sectionObserver = new IntersectionObserver(
       (entries) => {
-        const isMobile = window.innerWidth < 1024;
-        for (const entry of entries) {
-          entry.target.classList.toggle("is-in-view", entry.isIntersecting);
-          const inlineVideo = entry.target.querySelector(".project-inline-stage video.project-stage-video");
-          if (!inlineVideo) continue;
-          if (isMobile && entry.isIntersecting) playVideo(inlineVideo);
-          else pauseVideo(inlineVideo);
-        }
+        sectionVisible = entries.some((entry) => entry.isIntersecting);
+        syncVideos();
       },
-      { threshold: 0.25 }
+      { rootMargin: "140px 0px", threshold: 0.05 }
     );
-
-    projectSteps.forEach((step) => mobileCardObserver.observe(step));
+    sectionObserver.observe(projectsSection);
   } else {
     sectionVisible = true;
-    projectSteps.forEach((step) => step.classList.add("is-in-view"));
-    syncDesktopVideos();
+    syncVideos();
   }
 }

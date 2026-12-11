@@ -20,7 +20,7 @@
 .hero-vignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg var(--in-oklab), transparent 54%, color-mix(in oklab, var(--reb-field) 82%, transparent) 100%);
+  background: radial-gradient(ellipse 72% 60% at 68% 45%, color-mix(in oklab, var(--reb-glow-ember) 28%, transparent) 0%, transparent 70%);
 }
 
 .hero-ashes { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
@@ -58,64 +58,6 @@
   display: flex;
   align-items: center;
 }
-.hero-actions .btn-primary {
-  min-block-size: 50px;
-  padding: 12px 26px;
-  font-size: var(--reb-text-base);
-}
-
-.hero-scroll-cue {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(16px, 3vh, 28px);
-  transform: translateX(-50%);
-  z-index: 3;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  color: var(--reb-ink-2);
-  font-family: var(--reb-font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0.72;
-  transition: color var(--reb-dur-2) var(--reb-ease), opacity var(--reb-dur-2) var(--reb-ease);
-}
-.hero-scroll-cue:hover {
-  color: var(--reb-action);
-  opacity: 1;
-}
-.hero-scroll-line {
-  position: relative;
-  display: block;
-  width: 1px;
-  height: 30px;
-  background: var(--reb-hairline-strong);
-  overflow: hidden;
-}
-.hero-scroll-line::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 14px;
-  background: linear-gradient(180deg var(--in-oklab), transparent, var(--reb-action));
-  transform: translateY(-100%);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero-scroll-line::after {
-    animation: heroCueSlide 2.2s var(--reb-ease-expo) infinite;
-  }
-}
-@keyframes heroCueSlide {
-  0% { transform: translateY(-100%); opacity: 0; }
-  30% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { transform: translateY(230%); opacity: 0; }
-}
 
 .scene-wrap {
   grid-column: 8 / 13;
@@ -132,7 +74,7 @@
 .scene-halo {
   position: absolute;
   inset: 6%;
-  border-radius: 999px;
+  border-radius: var(--reb-radius-pill);
   background: radial-gradient(circle, var(--reb-halo-ember) 0%, var(--reb-halo-amber) 42%, transparent 70%);
   filter: blur(48px);
   z-index: 0;
@@ -151,8 +93,8 @@
 .scene-poster-light { display: none; }
 html[data-theme="light"] .scene-poster-dark { display: none; }
 html[data-theme="light"] .scene-poster-light { display: block; }
-.scene-wrap canvas { opacity: 0; background: transparent; transition: opacity 280ms var(--reb-ease); }
-.scene-poster { opacity: 1; transition: opacity 280ms var(--reb-ease); }
+.scene-wrap canvas { opacity: 0; background: transparent; transition: opacity var(--reb-dur-2) var(--reb-ease); }
+.scene-poster { opacity: 1; transition: opacity var(--reb-dur-2) var(--reb-ease); }
 .scene-wrap.scene-live canvas { opacity: 1; }
 .scene-wrap.scene-live .scene-poster { opacity: 0; }
 
@@ -161,7 +103,7 @@ html.motion-ready .reveal-hero {
   transform: translate3d(0, 22px, 0);
 }
 html.motion-ready body.hero-entered .reveal-hero {
-  animation: heroIn 720ms var(--reb-ease-expo) forwards;
+  animation: heroIn var(--reb-dur-4) var(--reb-ease-expo) forwards;
 }
 html.motion-ready body.hero-entered .reveal-hero:nth-child(2) { animation-delay: 75ms; }
 html.motion-ready body.hero-entered .reveal-hero:nth-child(3) { animation-delay: 150ms; }

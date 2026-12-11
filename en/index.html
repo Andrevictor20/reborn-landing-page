@@ -25,7 +25,7 @@
   <meta name="twitter:title" content="Reborn | FIRA Brazil 2026 National Champions · MOVIEMA Robotics Team">
   <meta name="twitter:description" content="Student robotics team from São Luís, Brazil (IEMA/MOVIEMA). FIRA Brazil 2026 National Champions and 2nd place in Rescue at the 2nd OMR.">
   <meta name="twitter:image" content="https://reborniema.vercel.app/assets/images/phoenix-rest-dark.webp">
-  <meta name="theme-color" content="#0b0a09" id="meta-theme-color">
+  <meta name="theme-color" content="#050505" id="meta-theme-color">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48x48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96x96.png">
@@ -35,8 +35,10 @@
   <link rel="dns-prefetch" href="https://cdn.sanity.io">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spline-sans-mono-latin.woff2" crossorigin>
+  <link rel="expect" href="#inicio" blocking="render">
   <script src="/scripts/core/boot.js?v=87"></script>
-  <link rel="stylesheet" href="/styles/bundle.min.css?v=92">
+  <link rel="stylesheet" href="/styles/bundle.min.css?v=aca80c26">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -130,66 +132,25 @@
 
   <!-- 2D cinematic opening: rising circuit Phoenix + smooth curved curtain -->
   <div class="intro-curtain" id="intro-curtain" role="region" aria-label="Animated opening" hidden>
-    <div class="intro-curtain-surface" aria-hidden="true">
-      <div class="intro-curtain-aura"></div>
-      <div class="intro-curtain-grid"></div>
-      <div class="intro-sparks">
-        <span class="intro-spark" style="--sx:38%;--sd:0.15s;--st:1.55s;--sz:3px"></span>
-        <span class="intro-spark" style="--sx:46%;--sd:0.35s;--st:1.45s;--sz:2px"></span>
-        <span class="intro-spark" style="--sx:52%;--sd:0.08s;--st:1.65s;--sz:3.5px"></span>
-        <span class="intro-spark" style="--sx:58%;--sd:0.42s;--st:1.4s;--sz:2px"></span>
-        <span class="intro-spark" style="--sx:63%;--sd:0.22s;--st:1.5s;--sz:2.5px"></span>
-        <span class="intro-spark" style="--sx:42%;--sd:0.55s;--st:1.35s;--sz:2px"></span>
+    <div class="intro-curtain-surface">
+      <div class="intro-video-stage" aria-hidden="true">
+        <video id="intro-video" class="intro-video" muted playsinline preload="auto" aria-hidden="true"
+          data-src-dark="/assets/video/phoenix-intro-dark.mp4"
+          data-src-light="/assets/video/phoenix-intro-light.mp4"></video>
       </div>
+      <div class="intro-curtain-aura" aria-hidden="true"></div>
+      <div class="intro-curtain-grid" aria-hidden="true"></div>
       <div class="intro-hud-top">
-        <span class="intro-hud-tag">02°31'S · 44°18'W</span>
-      </div>
-      <div class="intro-center">
-        <div class="intro-phoenix-emblem">
-          <div class="intro-flare"></div>
-          <svg class="intro-phoenix-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="intro-phx-gold" x1="56" y1="196" x2="184" y2="34" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="var(--reb-action)"/>
-                <stop offset="48%" stop-color="var(--reb-material-amber)"/>
-                <stop offset="100%" stop-color="#f8d264"/>
-              </linearGradient>
-              <linearGradient id="intro-phx-tail" x1="116" y1="168" x2="176" y2="196" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="var(--reb-material-amber)"/>
-                <stop offset="100%" stop-color="var(--reb-action)"/>
-              </linearGradient>
-            </defs>
-            <!-- Soft body fill matching the Hero Phoenix silhouette -->
-            <path class="intro-phx-fill" d="M53 88 L66 76 L92 72 L101 69 L88 80 L105 34 L109 64 L99 76 L115 67 L114 91 L186 33 L174 72 L155 86 L182 76 L167 108 L146 114 L167 112 L144 130 L134 126 L148 134 L131 141 L116 132 L130 165 L118 168 L105 172 L84 168 L76 152 L59 132 L58 114 L73 96 L67 87 Z"/>
-            <!-- Ember flame tail -->
-            <path class="intro-phx-tail-fill" d="M118 168 L130 164 L176 192 L146 184 L152 198 L134 186 L132 195 L116 172 Z"/>
-            <!-- Primary vector outline -->
-            <path class="intro-phx-outline" pathLength="100" d="M53 88 L66 76 L92 72 L101 69 L88 80 L105 34 L109 64 L99 76 L115 67 L114 91 L186 33 L174 72 L155 86 L182 76 L167 108 L146 114 L167 112 L144 130 L134 126 L148 134 L131 141 L116 132 L130 165 L176 192 L146 184 L152 198 L134 186 L132 195 L116 172 L105 172 L84 168 L76 152 L59 132 L58 114 L73 96 L67 87 Z" stroke="url(#intro-phx-gold)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Claws -->
-            <path class="intro-phx-claw" pathLength="100" d="M84 168 L72 194 M61 196 L72 194 L79 198 M68 200 L72 194 M105 172 L95 198 M85 200 L95 198 L105 202 M93 204 L95 198" stroke="url(#intro-phx-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Internal PCB circuit traces -->
-            <g class="intro-phx-circuits" stroke="url(#intro-phx-gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path class="intro-phx-trace intro-phx-t1" pathLength="100" d="M78 86 L80 105 L66 122 L66 132 L88 154 L106 164"/>
-              <path class="intro-phx-trace intro-phx-t2" pathLength="100" d="M88 88 L88 108 L76 124 L76 136 L98 158"/>
-              <path class="intro-phx-trace intro-phx-t3" pathLength="100" d="M97 74 L103 52"/>
-              <path class="intro-phx-trace intro-phx-t4" pathLength="100" d="M110 112 L134 92 L152 80 L172 52"/>
-              <path class="intro-phx-trace intro-phx-t5" pathLength="100" d="M118 122 L144 102 L166 90"/>
-              <path class="intro-phx-trace intro-phx-t6" pathLength="100" d="M126 128 L142 120 L154 114"/>
-              <path class="intro-phx-trace intro-phx-t7" pathLength="100" d="M124 168 L156 184" stroke="url(#intro-phx-tail)"/>
-            </g>
-            <!-- PCB solder nodes + lit eye -->
-            <g class="intro-phx-nodes">
-              <circle class="intro-phx-node" cx="66" cy="132" r="2.5"/>
-              <circle class="intro-phx-node" cx="106" cy="164" r="2.8"/>
-              <circle class="intro-phx-node" cx="98" cy="158" r="2.1"/>
-              <circle class="intro-phx-node" cx="103" cy="52" r="2.1"/>
-              <circle class="intro-phx-node" cx="172" cy="52" r="2.5"/>
-              <circle class="intro-phx-node" cx="166" cy="90" r="2.4"/>
-              <circle class="intro-phx-node" cx="154" cy="114" r="2.1"/>
-              <path class="intro-phx-eye" d="M69 81 L76 79 L73 83 Z"/>
-            </g>
+        <span class="intro-hud-tag" aria-hidden="true">02°31'S · 44°18'W</span>
+        <button type="button" class="intro-skip" id="intro-skip">
+          <span>Skip intro</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/>
+            <path d="m13 6 6 6-6 6"/>
           </svg>
-        </div>
+        </button>
+      </div>
+      <div class="intro-center intro-center-video" aria-hidden="true">
         <div class="intro-wordmark" aria-hidden="true">
           <span class="intro-char-mask"><span class="intro-char" style="--char-i:0">R</span></span><span class="intro-char-mask"><span class="intro-char" style="--char-i:1">E</span></span><span class="intro-char-mask"><span class="intro-char" style="--char-i:2">B</span></span><span class="intro-char-mask"><span class="intro-char" style="--char-i:3">O</span></span><span class="intro-char-mask"><span class="intro-char" style="--char-i:4">R</span></span><span class="intro-char-mask"><span class="intro-char" style="--char-i:5">N</span></span>
         </div>
@@ -197,7 +158,7 @@
           <span>São Luís · Autonomous Robotics</span>
         </div>
       </div>
-      <div class="intro-hud-bottom">
+      <div class="intro-hud-bottom" aria-hidden="true">
         <div class="intro-meter">
           <span class="intro-counter" id="intro-counter">00</span>
           <div class="intro-progress"><span></span></div>
@@ -262,11 +223,12 @@
         <a href="#trajetoria">Timeline</a>
         <a href="#patrocinio">Sponsors</a>
         <a href="#blog">Blog</a>
+        <a href="#contato">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn-quiet header-cta" href="#contato">
-          Sponsor or contact
+        <a class="btn-quiet header-cta" href="#contato" data-contact-preset="patrocinio">
+          Sponsor
         </a>
 
         <nav class="lang-switch" aria-label="Language">
@@ -294,9 +256,10 @@
       <a href="#trajetoria">Timeline</a>
       <a href="#patrocinio">Sponsors</a>
       <a href="#blog">Blog &amp; News</a>
+      <a href="#contato">Contact</a>
     </nav>
-    <a class="btn-primary mobile-cta" href="#contato">
-      Sponsor or contact
+    <a class="btn-primary mobile-cta" href="#contato" data-contact-preset="patrocinio">
+      Sponsor
     </a>
     <button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
       <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
@@ -334,10 +297,6 @@
         </div>
         <p class="sr-only" id="scene-status" aria-live="polite">Loading scene.</p>
       </div>
-      <a class="hero-scroll-cue" href="#numeros" aria-label="Scroll to team numbers and projects">
-        <span>Explore</span>
-        <span class="hero-scroll-line" aria-hidden="true"></span>
-      </a>
     </section>
 
     <!-- 2. FAIXA DE NÚMEROS (FULL-BLEED) -->
@@ -374,7 +333,7 @@
       </div>
     </section>
 
-    <div class="section-bridge" data-chapter="02" aria-hidden="true"><span class="bridge-label">02 · Projects</span><span class="bridge-beam"></span></div>
+    <div class="section-bridge" data-chapter="02" aria-hidden="true"><span class="bridge-label">Projects</span><span class="bridge-beam"></span></div>
 
     <!-- 3. PROJETOS — A BANCADA -->
     <section id="projetos" class="section section-projects cinema-chapter">
@@ -386,17 +345,27 @@
           <p class="section-lead">Every robot starts in CAD, gets calibrated on our own test track in São Luís, and runs under competition pressure.</p>
         </div>
 
-        <div class="projects-layout" data-active="auto">
-          <div class="projects-art-sticky" aria-hidden="true" data-reveal="scale">
-            <div class="telemetry-console">
-              <span class="border-beam" aria-hidden="true"></span>
-              <div class="console-bar">
-                <span class="console-sys" id="project-console-id">Autonomous Cars, FIRA 2026</span>
-                <span class="console-live">Live</span>
-              </div>
-              <div class="console-stage">
-                <div class="console-grid-bg"></div>
-                <div class="project-art-panel has-video is-active" data-panel="auto" data-sys="Autonomous Cars, FIRA 2026" data-metric="PID + computer vision, FIRA Brazil 2026">
+        <div class="projects-rail-bar" data-reveal="up">
+          <div class="projects-rail-chips" role="tablist" aria-label="Select project">
+            <button type="button" class="project-rail-chip is-active" data-project-tab="auto" role="tab" aria-selected="true"><span class="project-chip-num">01</span> Autonomous Cars</button>
+            <button type="button" class="project-rail-chip" data-project-tab="rescue" role="tab" aria-selected="false"><span class="project-chip-num">02</span> Rescue</button>
+            <button type="button" class="project-rail-chip" data-project-tab="drone" role="tab" aria-selected="false"><span class="project-chip-num">03</span> Drones</button>
+          </div>
+          <div class="projects-rail-meta">
+            <div class="projects-progress-rail" aria-hidden="true"><span class="projects-progress-fill" id="projects-progress-fill"></span></div>
+            <span class="console-idx" id="project-console-idx">01 / 03</span>
+            <div class="projects-rail-nav">
+              <button type="button" class="projects-nav-btn" id="projects-prev" aria-label="Previous project">‹</button>
+              <button type="button" class="projects-nav-btn" id="projects-next" aria-label="Next project">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="projects-layout" data-active="auto" role="region" aria-roledescription="carousel" aria-label="Competition projects">
+          <div class="projects-steps-viewport" id="projects-steps-viewport" tabindex="0">
+            <div class="projects-steps">
+              <article class="project-step magic-card is-active" data-project="auto" data-spotlight role="group" aria-roledescription="slide" aria-label="1 of 3 · Autonomous Cars Pro">
+                <div class="project-inline-stage has-video" data-video-slot="auto">
                   <video
                     class="project-stage-video"
                     data-src="/assets/video/projects/carros-autonomos.mp4"
@@ -409,8 +378,23 @@
                     height="576"
                   ></video>
                 </div>
+                <div class="project-step-body">
+                  <div class="project-step-top">
+                    <span class="project-step-idx">01 / 03</span>
+                    <p class="project-status">1st place, FIRA Brazil 2026</p>
+                  </div>
+                  <h3>Autonomous Cars Pro</h3>
+                  <p>Onboard computer vision and PID control adjusting steering and throttle in real time. National gold in the University League (Conde, PB), sealing a Maranhão 1–2 finish with OXYBOTS.</p>
+                  <ul class="project-specs" aria-label="Specifications">
+                    <li>60 fps vision</li>
+                    <li>PID control</li>
+                    <li>Modular chassis</li>
+                  </ul>
+                </div>
+              </article>
 
-                <div class="project-art-panel has-video" data-panel="rescue" data-sys="Autonomous Rescue, 2nd OMR" data-metric="High-torque drive, 2nd OMR arena">
+              <article class="project-step magic-card" data-project="rescue" data-spotlight role="group" aria-roledescription="slide" aria-label="2 of 3 · Autonomous Rescue">
+                <div class="project-inline-stage has-video" data-video-slot="rescue">
                   <video
                     class="project-stage-video"
                     data-src="/assets/video/projects/resgate-autonomo.mp4"
@@ -423,8 +407,23 @@
                     height="576"
                   ></video>
                 </div>
+                <div class="project-step-body">
+                  <div class="project-step-top">
+                    <span class="project-step-idx">02 / 03</span>
+                    <p class="project-status">2nd place at 2nd OMR, MRC spot</p>
+                  </div>
+                  <h3>Autonomous Rescue</h3>
+                  <p>High-torque drive and autonomous sensor arrays built to clear obstacles and complete rescue missions. Silver in Level 4 at the 2nd OMR, earning official MRC Brazil and RoboSummit credentials.</p>
+                  <ul class="project-specs" aria-label="Specifications">
+                    <li>High-torque drive</li>
+                    <li>Autonomous sensors</li>
+                    <li>MRC Brazil spot</li>
+                  </ul>
+                </div>
+              </article>
 
-                <div class="project-art-panel has-video" data-panel="drone" data-sys="Autonomous Drones, lab bench" data-metric="Bench calibration, autonomous multirotor">
+              <article class="project-step magic-card" data-project="drone" data-spotlight role="group" aria-roledescription="slide" aria-label="3 of 3 · Autonomous Drones">
+                <div class="project-inline-stage has-video" data-video-slot="drone">
                   <video
                     class="project-stage-video"
                     data-src="/assets/video/projects/drones-autonomos.mp4"
@@ -437,595 +436,309 @@
                     height="576"
                   ></video>
                 </div>
-              </div>
-              <div class="console-foot">
-                <span id="project-console-metric">PID + computer vision, FIRA Brazil 2026</span>
-                <span class="console-idx" id="project-console-idx">01 / 03</span>
-              </div>
+                <div class="project-step-body">
+                  <div class="project-step-top">
+                    <span class="project-step-idx">03 / 03</span>
+                    <p class="project-status">Flight testing, 2026</p>
+                  </div>
+                  <h3>Autonomous Drones</h3>
+                  <p>Reborn’s aerial division: a multirotor platform in active flight calibration, stability tuning, and field autonomy tests for upcoming seasons.</p>
+                  <ul class="project-specs" aria-label="Specifications">
+                    <li>Multirotor</li>
+                    <li>IMU fusion</li>
+                    <li>Field testing</li>
+                  </ul>
+                </div>
+              </article>
             </div>
           </div>
-
-          <div class="projects-steps-viewport" id="projects-steps-viewport">
-          <div class="projects-steps">
-            <article class="project-step magic-card is-active" data-project="auto" data-spotlight data-reveal="up" style="--stagger-i: 0" tabindex="0" role="button" aria-pressed="true">
-              <div class="project-inline-stage has-video" aria-hidden="true">
-                <span class="project-inline-tag">Autonomous Cars</span>
-                <video
-                  class="project-stage-video"
-                  data-src="/assets/video/projects/carros-autonomos.mp4"
-                  poster="/assets/video/projects/carros-autonomos-poster.webp"
-                  muted
-                  loop
-                  playsinline
-                  preload="none"
-                  width="720"
-                  height="576"
-                ></video>
-              </div>
-              <div class="project-step-top">
-                <p class="project-status">1st place, FIRA Brazil 2026</p>
-              </div>
-              <h3>Autonomous Cars Pro</h3>
-              <p>Onboard computer vision and PID control adjusting steering and throttle in real time. National gold in the University League (Conde, PB), sealing a Maranhão 1–2 finish with OXYBOTS.</p>
-              <ul class="project-specs" aria-label="Specifications">
-                <li>60 fps vision</li>
-                <li>PID control</li>
-                <li>Modular chassis</li>
-              </ul>
-            </article>
-
-            <article class="project-step magic-card" data-project="rescue" data-spotlight data-reveal="up" style="--stagger-i: 1" tabindex="0" role="button" aria-pressed="false">
-              <div class="project-inline-stage has-video" aria-hidden="true">
-                <span class="project-inline-tag">Level 4 Rescue</span>
-                <video
-                  class="project-stage-video"
-                  data-src="/assets/video/projects/resgate-autonomo.mp4"
-                  poster="/assets/video/projects/resgate-autonomo-poster.webp"
-                  muted
-                  loop
-                  playsinline
-                  preload="none"
-                  width="720"
-                  height="576"
-                ></video>
-              </div>
-              <div class="project-step-top">
-                <p class="project-status">2nd place at 2nd OMR, MRC spot</p>
-              </div>
-              <h3>Autonomous Rescue</h3>
-              <p>High-torque drive and autonomous sensor arrays built to clear obstacles and complete rescue missions. Silver in Level 4 at the 2nd OMR, earning official MRC Brazil and RoboSummit credentials.</p>
-              <ul class="project-specs" aria-label="Specifications">
-                <li>High-torque drive</li>
-                <li>Autonomous sensors</li>
-                <li>MRC Brazil spot</li>
-              </ul>
-            </article>
-
-            <article class="project-step magic-card" data-project="drone" data-spotlight data-reveal="up" style="--stagger-i: 2" tabindex="0" role="button" aria-pressed="false">
-              <div class="project-inline-stage has-video" aria-hidden="true">
-                <span class="project-inline-tag">Drones in flight</span>
-                <video
-                  class="project-stage-video"
-                  data-src="/assets/video/projects/drones-autonomos.mp4"
-                  poster="/assets/video/projects/drones-autonomos-poster.webp"
-                  muted
-                  loop
-                  playsinline
-                  preload="none"
-                  width="720"
-                  height="576"
-                ></video>
-              </div>
-              <div class="project-step-top">
-                <p class="project-status">Flight testing, 2026</p>
-              </div>
-              <h3>Autonomous Drones</h3>
-              <p>Reborn’s aerial division: a multirotor platform in active flight calibration, stability tuning, and field autonomy tests for upcoming seasons.</p>
-              <ul class="project-specs" aria-label="Specifications">
-                <li>Multirotor</li>
-                <li>IMU fusion</li>
-                <li>Field testing</li>
-              </ul>
-            </article>
-          </div>
-          </div>
+          <p class="sr-only" id="projects-status" role="status" aria-live="polite"></p>
         </div>
       </div>
     </section>
 
-    <div class="section-bridge" data-chapter="03" aria-hidden="true"><span class="bridge-label">03 · Team</span><span class="bridge-beam"></span></div>
+    <div class="section-bridge" data-chapter="03" aria-hidden="true"><span class="bridge-label">Team</span><span class="bridge-beam"></span></div>
 
     <!-- 4. EQUIPE — PROPOSTA 2: INTERACTIVE ROBOT SUBSYSTEM BLUEPRINT → PEOPLE -->
     <section id="equipe" class="section section-team cinema-chapter">
       <div class="container container-wide">
         <div class="section-head section-head-split" data-reveal="head">
           <div class="section-head-main">
-            <h2>The people who design, solder, and code every subsystem.</h2>
+            <h2>Competitors and coordinators driving Reborn in the arenas.</h2>
           </div>
-          <p class="section-lead">Explore our autonomous robot architecture: each subsystem lights up the 2 or 3 Reborn members responsible for winning in the arena.</p>
+          <p class="section-lead">Meet the 11 university and IEMA alumni competitors alongside the 2 coordinators leading our robotics projects and competitions.</p>
         </div>
 
         <div class="team-sys-toolbar" data-reveal="up">
-          <div class="team-tracks-bar" role="group" aria-label="Select robot subsystem">
+          <div class="team-tracks-bar" role="tablist" aria-label="Select team group">
             <span class="team-filter-indicator" id="team-filter-indicator" aria-hidden="true"></span>
-            <button type="button" class="team-sys-tab is-active" data-sys="software" aria-pressed="true">Software &amp; AI <span class="pill-count">03</span></button>
-            <button type="button" class="team-sys-tab" data-sys="mecanica" aria-pressed="false">Mechanics <span class="pill-count">03</span></button>
-            <button type="button" class="team-sys-tab" data-sys="eletronica" aria-pressed="false">Electronics <span class="pill-count">02</span></button>
-            <button type="button" class="team-sys-tab" data-sys="orientacao" aria-pressed="false">Mentorship <span class="pill-count">02</span></button>
-            <button type="button" class="team-sys-tab" data-sys="gestao" aria-pressed="false">Management <span class="pill-count">02</span></button>
+            <button type="button" class="team-sys-tab is-active" data-sys="competidores" role="tab" aria-selected="true" aria-pressed="true">01 Competitors <span class="pill-count">11</span></button>
+            <button type="button" class="team-sys-tab" data-sys="coordenadores" role="tab" aria-selected="false" aria-pressed="false">02 Coordinators <span class="pill-count">02</span></button>
           </div>
-          <button type="button" class="team-directory-toggle" id="team-directory-toggle" aria-expanded="false" aria-pressed="false" aria-controls="team-full-directory">
-            <span>View all 12</span>
-            <span class="dir-arrow" aria-hidden="true">↓</span>
-          </button>
         </div>
 
         <div class="team-blueprint-layout">
-          <!-- Left Column: Interactive CAD Robot Architecture Blueprint -->
-          <div class="team-blueprint-stage" id="team-blueprint-stage" data-active-sys="software">
-            <div class="team-blueprint-head">
-              <span class="team-bp-code">CAD // REBORN-AUTONOMOUS-26</span>
-              <span class="team-bp-live" id="team-bp-live">SYS-01 · Software &amp; AI</span>
-            </div>
-
-            <div class="team-blueprint-canvas">
-              <svg class="robot-blueprint-svg" viewBox="0 0 720 440" fill="none" aria-hidden="true">
-                <!-- CAD registration corners and orthogonal axes -->
-                <path d="M18 32 V18 H32 M702 32 V18 H688 M18 408 V422 H32 M702 408 V422 H688" class="bp-dim"/>
-                <line x1="28" y1="220" x2="692" y2="220" class="bp-base-grid" stroke-dasharray="4 6"/>
-                <line x1="368" y1="26" x2="368" y2="414" class="bp-base-grid" stroke-dasharray="4 6"/>
-                <text x="26" y="34" class="bp-cad-meta">SCALE 1:4 // TOP ORTHO</text>
-                <text x="616" y="34" class="bp-cad-meta">REV 2026.4</text>
-
-                <!-- Base ghost silhouette (keeps full robot legible regardless of active subsystem) -->
-                <polygon points="244,142 454,142 496,166 508,186 508,254 496,274 454,298 244,298 226,272 226,168" class="bp-ghost"/>
-                <rect x="252" y="100" width="76" height="30" rx="7" class="bp-ghost"/>
-                <rect x="404" y="100" width="76" height="30" rx="7" class="bp-ghost"/>
-                <rect x="252" y="310" width="76" height="30" rx="7" class="bp-ghost"/>
-                <rect x="404" y="310" width="76" height="30" rx="7" class="bp-ghost"/>
-
-                <!-- ZONE 01: MENTORSHIP & STRATEGY (Orbital tactical command arc + arena waypoints) -->
-                <g class="bp-zone" data-zone="orientacao">
-                  <path d="M214 110 A 196 124 0 0 1 522 110" class="bp-stroke" stroke-dasharray="6 4"/>
-                  <path d="M256 100 A 144 92 0 0 1 480 100" class="bp-fine" stroke-dasharray="2 5"/>
-                  <path d="M268 88 L368 62 L468 88" class="bp-trace"/>
-                  <path d="M368 78 V138" class="bp-trace"/>
-                  <circle cx="368" cy="62" r="15" class="bp-fill"/>
-                  <circle cx="368" cy="62" r="15" class="bp-stroke"/>
-                  <path d="M368 42 V50 M368 74 V82 M348 62 H356 M380 62 H388" class="bp-fine"/>
-                  <circle cx="368" cy="62" r="3.5" class="bp-solid"/>
-                  <circle cx="268" cy="88" r="4" class="bp-stroke"/><circle cx="468" cy="88" r="4" class="bp-stroke"/>
-                  <text x="192" y="76" class="bp-label">CMD // ARENA</text>
-                </g>
-
-                <!-- ZONE 02: SOFTWARE & AI (Front stereo camera + LiDAR + 60fps CV cone + PID trajectory) -->
-                <g class="bp-zone" data-zone="software">
-                  <path d="M222 186 L42 104 L42 336 L222 254 Z" class="bp-fill"/>
-                  <path d="M222 186 L42 104 M222 254 L42 336" class="bp-stroke"/>
-                  <line x1="78" y1="121" x2="78" y2="319" class="bp-fine" stroke-dasharray="3 4"/>
-                  <line x1="118" y1="139" x2="118" y2="301" class="bp-fine" stroke-dasharray="3 4"/>
-                  <line x1="158" y1="157" x2="158" y2="283" class="bp-fine" stroke-dasharray="3 4"/>
-                  <path d="M98 138 A 126 126 0 0 0 98 302" class="bp-trace"/>
-                  <path d="M148 164 A 78 78 0 0 0 148 276" class="bp-trace"/>
-                  <path d="M52 248 C 88 250, 108 192, 146 210 C 174 222, 194 220, 222 220" class="bp-trace"/>
-                  <circle cx="88" cy="238" r="3.5" class="bp-solid"/>
-                  <circle cx="136" cy="206" r="3.5" class="bp-solid"/>
-                  <circle cx="182" cy="220" r="3.5" class="bp-solid"/>
-                  <path d="M214 182 H248 L254 190 V250 L248 258 H214 L208 248 V192 Z" class="bp-fill"/>
-                  <path d="M214 182 H248 L254 190 V250 L248 258 H214 L208 248 V192 Z" class="bp-stroke"/>
-                  <circle cx="228" cy="201" r="8" class="bp-stroke"/><circle cx="228" cy="201" r="2.5" class="bp-solid"/>
-                  <circle cx="228" cy="239" r="8" class="bp-stroke"/><circle cx="228" cy="239" r="2.5" class="bp-solid"/>
-                  <rect x="218" y="214" width="22" height="12" rx="3" class="bp-stroke"/>
-                  <text x="44" y="92" class="bp-label">CV 60 FPS // STEREO + PID</text>
-                </g>
-
-                <!-- ZONE 03: MECHANICS (Aerodynamic CNC chassis, Ackermann steering, 4 treaded wheels) -->
-                <g class="bp-zone" data-zone="mecanica">
-                  <path d="M226 168 L210 176 V264 L226 272" class="bp-stroke"/>
-                  <path d="M508 186 L520 192 V248 L508 254 M508 205 H520 M508 235 H520" class="bp-stroke"/>
-                  <polygon points="244,142 454,142 496,166 508,186 508,254 496,274 454,298 244,298 226,272 226,168" class="bp-fill"/>
-                  <polygon points="244,142 454,142 496,166 508,186 508,254 496,274 454,298 244,298 226,272 226,168" class="bp-stroke"/>
-                  <polygon points="256,154 446,154 484,174 494,192 494,248 484,266 446,286 256,286" class="bp-fine"/>
-                  <path d="M276 130 L286 142 M304 130 L294 142 M276 310 L286 298 M304 310 L294 298" class="bp-stroke"/>
-                  <path d="M428 130 L438 142 M456 130 L446 142 M428 310 L438 298 M456 310 L446 298" class="bp-stroke"/>
-                  <line x1="290" y1="130" x2="290" y2="310" class="bp-fine" stroke-dasharray="3 3"/>
-                  <line x1="442" y1="130" x2="442" y2="310" class="bp-fine" stroke-dasharray="3 3"/>
-                  <rect x="252" y="100" width="76" height="30" rx="7" class="bp-fill"/><rect x="252" y="100" width="76" height="30" rx="7" class="bp-stroke"/>
-                  <path d="M266 100 V130 M282 100 V130 M298 100 V130 M314 100 V130" class="bp-fine"/>
-                  <rect x="404" y="100" width="76" height="30" rx="7" class="bp-fill"/><rect x="404" y="100" width="76" height="30" rx="7" class="bp-stroke"/>
-                  <path d="M418 100 V130 M434 100 V130 M450 100 V130 M466 100 V130" class="bp-fine"/>
-                  <rect x="252" y="310" width="76" height="30" rx="7" class="bp-fill"/><rect x="252" y="310" width="76" height="30" rx="7" class="bp-stroke"/>
-                  <path d="M266 310 V340 M282 310 V340 M298 310 V340 M314 310 V340" class="bp-fine"/>
-                  <rect x="404" y="310" width="76" height="30" rx="7" class="bp-fill"/><rect x="404" y="310" width="76" height="30" rx="7" class="bp-stroke"/>
-                  <path d="M418 310 V340 M434 310 V340 M450 310 V340 M466 310 V340" class="bp-fine"/>
-                  <path d="M226 356 H508 M226 350 V362 M508 350 V362" class="bp-trace"/>
-                  <text x="276" y="372" class="bp-label">340 MM · CAD CHASSIS · 4X4</text>
-                </g>
-
-                <!-- ZONE 04: ELECTRONICS (Multi-layer PCB, pinned MCU, 4x4 motor traces, 4S LiPo pack) -->
-                <g class="bp-zone" data-zone="eletronica">
-                  <rect x="274" y="168" width="130" height="104" rx="7" class="bp-fill"/>
-                  <rect x="274" y="168" width="130" height="104" rx="7" class="bp-stroke"/>
-                  <circle cx="284" cy="178" r="2.5" class="bp-stroke"/><circle cx="394" cy="178" r="2.5" class="bp-stroke"/>
-                  <circle cx="284" cy="262" r="2.5" class="bp-stroke"/><circle cx="394" cy="262" r="2.5" class="bp-stroke"/>
-                  <rect x="312" y="194" width="54" height="52" rx="4" class="bp-fill"/>
-                  <rect x="312" y="194" width="54" height="52" rx="4" class="bp-stroke"/>
-                  <path d="M322 186 V194 M332 186 V194 M346 186 V194 M356 186 V194 M322 246 V254 M332 246 V254 M346 246 V254 M356 246 V254 M304 204 H312 M304 214 H312 M304 226 H312 M304 236 H312 M366 204 H374 M366 214 H374 M366 226 H374 M366 236 H374" class="bp-fine"/>
-                  <text x="323" y="223" class="bp-label">MCU</text>
-                  <rect x="420" y="178" width="60" height="84" rx="5" class="bp-fill"/>
-                  <rect x="420" y="178" width="60" height="84" rx="5" class="bp-stroke"/>
-                  <path d="M420 199 H480 M420 220 H480 M420 241 H480" class="bp-fine"/>
-                  <text x="429" y="172" class="bp-label">LIPO 4S</text>
-                  <path d="M254 204 H274 M254 236 H274 M404 206 H420 M404 234 H420" class="bp-trace"/>
-                  <path d="M318 168 L298 148 V130 M362 168 L412 148 L434 130" class="bp-trace"/>
-                  <path d="M318 272 L298 292 V310 M362 272 L412 292 L434 310" class="bp-trace"/>
-                  <path d="M394 168 L468 96 H520" class="bp-fine" stroke-dasharray="3 3"/>
-                  <circle cx="394" cy="168" r="3.5" class="bp-solid"/>
-                </g>
-
-                <!-- ZONE 05: MANAGEMENT & OPERATIONS (Rear RF antenna + Operations module) -->
-                <g class="bp-zone" data-zone="gestao">
-                  <circle cx="520" cy="220" r="4" class="bp-solid"/>
-                  <path d="M532 204 A 20 20 0 0 1 532 236" class="bp-stroke"/>
-                  <path d="M542 194 A 34 34 0 0 1 542 246" class="bp-trace"/>
-                  <rect x="562" y="152" width="122" height="136" rx="8" class="bp-fill"/>
-                  <rect x="562" y="152" width="122" height="136" rx="8" class="bp-stroke"/>
-                  <path d="M582 184 H622 L646 220 L622 256 H582" class="bp-trace"/>
-                  <circle cx="582" cy="184" r="4" class="bp-solid"/>
-                  <circle cx="646" cy="220" r="4.5" class="bp-stroke"/>
-                  <circle cx="582" cy="256" r="4" class="bp-solid"/>
-                  <text x="594" y="187" class="bp-label">PLANNING</text>
-                  <text x="574" y="223" class="bp-label">LOGISTICS</text>
-                  <text x="594" y="259" class="bp-label">PORTFOLIO</text>
-                  <text x="564" y="142" class="bp-label">OPS // MANAGEMENT</text>
-                </g>
-              </svg>
-
-              <!-- 5 Interactive Hotspots around the chassis aligned 01–05 with the top pills -->
-              <button type="button" class="bp-hotspot is-active" data-sys="software" style="--hx: 18%; --hy: 84%;" aria-pressed="true">
-                <span class="bp-hotspot-dot" aria-hidden="true"></span><span>01 Software &amp; AI</span>
-              </button>
-              <button type="button" class="bp-hotspot" data-sys="mecanica" style="--hx: 51%; --hy: 90%;" aria-pressed="false">
-                <span class="bp-hotspot-dot" aria-hidden="true"></span><span>02 Mechanics</span>
-              </button>
-              <button type="button" class="bp-hotspot" data-sys="eletronica" style="--hx: 76%; --hy: 20%;" aria-pressed="false">
-                <span class="bp-hotspot-dot" aria-hidden="true"></span><span>03 Electronics</span>
-              </button>
-              <button type="button" class="bp-hotspot" data-sys="orientacao" style="--hx: 51%; --hy: 10%;" aria-pressed="false">
-                <span class="bp-hotspot-dot" aria-hidden="true"></span><span>04 Mentorship</span>
-              </button>
-              <button type="button" class="bp-hotspot" data-sys="gestao" style="--hx: 84%; --hy: 84%;" aria-pressed="false">
-                <span class="bp-hotspot-dot" aria-hidden="true"></span><span>05 Management</span>
-              </button>
-            </div>
-
-            <div class="team-blueprint-foot">
-              <span id="team-bp-foot-label">Perception, computer vision, and real-time control</span>
-              <span>5 subsystems · 12 members</span>
-            </div>
-          </div>
-
-          <!-- Right Column: Active Subsystem Operators Panel (with ready-to-fill photo portrait slots) -->
-          <aside class="team-subsystem-panel" id="team-subsystem-panel" aria-label="Members of the selected subsystem">
+          <!-- Right Column: Team Members Panel (Competitors & Coordinators) -->
+          <article class="team-subsystem-panel is-active-group" id="team-subsystem-panel" data-group="competidores" data-reveal="up" aria-label="Team competitors">
             <div class="team-sub-head">
               <div class="team-sub-meta">
-                <span id="team-sub-code">SYS-01 · Software &amp; AI</span>
-                <span id="team-sub-count">03 members</span>
+                <span id="team-sub-code">TEAM-01 · Competitors</span>
+                <span id="team-sub-count">11 members</span>
               </div>
-              <h3 class="team-sub-title" id="team-sub-title">Perception, computer vision, and real-time control</h3>
-              <p class="team-sub-desc" id="team-sub-desc">60 fps OpenCV pipelines, PID loops, IMU fusion for drones, and live telemetry dashboards.</p>
+              <h3 class="team-sub-title" id="team-sub-title">University students and IEMA alumni on the arena front line</h3>
+              <p class="team-sub-desc" id="team-sub-desc">Eleven competitors across technology, engineering, and science programs building and operating the Liga Universitária Reborn robots.</p>
             </div>
 
             <ul class="team-operators-list">
-              <!-- Software & AI (3) -->
-              <li class="team-operator-item is-open" data-sys="software" data-member="2">
+              <li class="team-operator-item is-open" data-sys="competidores" data-member="0">
                 <button type="button" class="team-operator-trigger" aria-expanded="true">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <svg class="team-op-avatar-silhouette" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="17" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M9 39 C11 30, 33 30, 35 39" stroke="currentColor" stroke-width="1.3"/></svg>
-                    <span class="team-op-avatar-initials">LA</span>
+                    <img src="/assets/images/team/isabella.webp" alt="Isabella" style="--op-pos: center 26%;" loading="lazy" decoding="async">
                   </span>
                   <span class="team-op-headings">
-                    <span class="team-op-name">Lucas Andrade</span>
-                    <span class="team-op-role">Computer Vision &amp; Autonomous Navigation</span>
+                    <span class="team-op-name">Isabella</span>
+                    <span class="team-op-role">Uniceuma · Law · 19 yrs</span>
                   </span>
-                  <span class="team-op-code">CV-03</span>
+                  <span class="team-op-code">CMP-01</span>
                   <span class="team-op-chevron" aria-hidden="true">+</span>
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
-                  <figure class="team-op-portrait" aria-label="Reserved portrait slot for Lucas Andrade">
-                    <svg class="team-op-portrait-svg" viewBox="0 0 80 88" fill="none" aria-hidden="true"><circle cx="40" cy="30" r="14" stroke="currentColor" stroke-width="1.4"/><path d="M14 82 C18 58, 62 58, 66 82" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span class="team-op-portrait-tag">PHOTO · SOON</span>
+                  <figure class="team-op-portrait" aria-hidden="true">
+                    <img src="/assets/images/team/isabella.webp" alt="Isabella" style="--op-pos: center 26%;" loading="lazy" decoding="async">
                   </figure>
                   <div class="team-op-copy">
-                    <p class="team-op-quote">“We tune real-time vision pipelines and PID loops for millimeter accuracy through FIRA corners.”</p>
-                    <div class="team-op-chips"><span>OpenCV &amp; Python</span><span>PID Control</span><span>Telemetry</span></div>
+                    <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Law undergraduate at Uniceuma, and one of the team’s main contacts.”</p>
                   </div>
                 </div></div>
               </li>
 
-              <li class="team-operator-item" data-sys="software" data-member="6">
+              <li class="team-operator-item" data-sys="competidores" data-member="1">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <svg class="team-op-avatar-silhouette" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="17" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M9 39 C11 30, 33 30, 35 39" stroke="currentColor" stroke-width="1.3"/></svg>
-                    <span class="team-op-avatar-initials">TN</span>
+                    <img src="/assets/images/team/cdaniel.webp" alt="C. Daniel" loading="lazy" decoding="async">
                   </span>
                   <span class="team-op-headings">
-                    <span class="team-op-name">Thiago Nogueira</span>
-                    <span class="team-op-role">Autonomous Flight Control &amp; Drones</span>
+                    <span class="team-op-name">C. Daniel</span>
+                    <span class="team-op-role">Computer Engineering · 22 yrs</span>
                   </span>
-                  <span class="team-op-code">IMU-07</span>
+                  <span class="team-op-code">CMP-02</span>
                   <span class="team-op-chevron" aria-hidden="true">+</span>
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
-                  <figure class="team-op-portrait" aria-label="Reserved portrait slot for Thiago Nogueira">
-                    <svg class="team-op-portrait-svg" viewBox="0 0 80 88" fill="none" aria-hidden="true"><circle cx="40" cy="30" r="14" stroke="currentColor" stroke-width="1.4"/><path d="M14 82 C18 58, 62 58, 66 82" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span class="team-op-portrait-tag">PHOTO · SOON</span>
+                  <figure class="team-op-portrait" aria-hidden="true">
+                    <img src="/assets/images/team/cdaniel.webp" alt="C. Daniel" loading="lazy" decoding="async">
                   </figure>
                   <div class="team-op-copy">
-                    <p class="team-op-quote">“We tune flight controllers, IMU fusion, and autonomous takeoff routines during field tests.”</p>
-                    <div class="team-op-chips"><span>Flight Controller</span><span>IMU Fusion</span><span>Drones</span></div>
+                    <p class="team-op-quote">“Competitor at Liga Universitária Reborn with a background in Computer Engineering.”</p>
                   </div>
                 </div></div>
               </li>
 
-              <li class="team-operator-item" data-sys="software" data-member="9">
+              <li class="team-operator-item" data-sys="competidores" data-member="2">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <svg class="team-op-avatar-silhouette" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="17" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M9 39 C11 30, 33 30, 35 39" stroke="currentColor" stroke-width="1.3"/></svg>
-                    <span class="team-op-avatar-initials">SA</span>
+                    <img src="/assets/images/team/antony.webp" alt="Antony" loading="lazy" decoding="async">
                   </span>
                   <span class="team-op-headings">
-                    <span class="team-op-name">Sofia Almeida</span>
-                    <span class="team-op-role">Telemetry, Firmware &amp; Simulation</span>
+                    <span class="team-op-name">Antony</span>
+                    <span class="team-op-role">UFMA · BICT · 18 yrs</span>
                   </span>
-                  <span class="team-op-code">SIM-10</span>
+                  <span class="team-op-code">CMP-03</span>
                   <span class="team-op-chevron" aria-hidden="true">+</span>
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
-                  <figure class="team-op-portrait" aria-label="Reserved portrait slot for Sofia Almeida">
-                    <svg class="team-op-portrait-svg" viewBox="0 0 80 88" fill="none" aria-hidden="true"><circle cx="40" cy="30" r="14" stroke="currentColor" stroke-width="1.4"/><path d="M14 82 C18 58, 62 58, 66 82" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span class="team-op-portrait-tag">PHOTO · SOON</span>
+                  <figure class="team-op-portrait" aria-hidden="true">
+                    <img src="/assets/images/team/antony.webp" alt="Antony" loading="lazy" decoding="async">
                   </figure>
                   <div class="team-op-copy">
-                    <p class="team-op-quote">“We build real-time telemetry dashboards and run simulated test passes before every heat.”</p>
-                    <div class="team-op-chips"><span>C++ / Firmware</span><span>Simulation</span><span>Track Logs</span></div>
+                    <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Science and Technology (BICT) undergraduate at UFMA.”</p>
                   </div>
                 </div></div>
               </li>
 
-              <!-- Mechanics (3) -->
-              <li class="team-operator-item is-hidden" data-sys="mecanica" data-member="3">
+              <li class="team-operator-item" data-sys="competidores" data-member="3">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <svg class="team-op-avatar-silhouette" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="17" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M9 39 C11 30, 33 30, 35 39" stroke="currentColor" stroke-width="1.3"/></svg>
-                    <span class="team-op-avatar-initials">MV</span>
+                    <img src="/assets/images/team/allysson.webp" alt="Allysson" loading="lazy" decoding="async">
                   </span>
                   <span class="team-op-headings">
-                    <span class="team-op-name">Marina Vasconcelos</span>
-                    <span class="team-op-role">Modular Chassis &amp; CAD Modeling</span>
+                    <span class="team-op-name">Allysson</span>
+                    <span class="team-op-role">UFMA · BICT · 21 yrs</span>
                   </span>
-                  <span class="team-op-code">CAD-04</span>
+                  <span class="team-op-code">CMP-04</span>
                   <span class="team-op-chevron" aria-hidden="true">+</span>
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
-                  <figure class="team-op-portrait" aria-label="Reserved portrait slot for Marina Vasconcelos">
-                    <svg class="team-op-portrait-svg" viewBox="0 0 80 88" fill="none" aria-hidden="true"><circle cx="40" cy="30" r="14" stroke="currentColor" stroke-width="1.4"/><path d="M14 82 C18 58, 62 58, 66 82" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span class="team-op-portrait-tag">PHOTO · SOON</span>
+                  <figure class="team-op-portrait" aria-hidden="true">
+                    <img src="/assets/images/team/allysson.webp" alt="Allysson" loading="lazy" decoding="async">
                   </figure>
                   <div class="team-op-copy">
-                    <p class="team-op-quote">“Every chassis part starts in CAD to balance low weight, impact resistance, and fast swaps between heats.”</p>
-                    <div class="team-op-chips"><span>SolidWorks / CAD</span><span>3D Printing</span><span>Machining</span></div>
+                    <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Science and Technology (BICT) undergraduate at UFMA.”</p>
                   </div>
                 </div></div>
               </li>
 
-              <li class="team-operator-item is-hidden" data-sys="mecanica" data-member="7">
+              <li class="team-operator-item" data-sys="competidores" data-member="4">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <svg class="team-op-avatar-silhouette" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="17" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M9 39 C11 30, 33 30, 35 39" stroke="currentColor" stroke-width="1.3"/></svg>
-                    <span class="team-op-avatar-initials">CR</span>
+                    <img src="/assets/images/team/johanne.webp" alt="Johanne" style="--op-pos: center 44%;" loading="lazy" decoding="async">
                   </span>
                   <span class="team-op-headings">
-                    <span class="team-op-name">Camila Rocha</span>
-                    <span class="team-op-role">High-Torque Drivetrain &amp; Rescue</span>
+                    <span class="team-op-name">Johanne</span>
+                    <span class="team-op-role">UFMA · BICT · 19 yrs</span>
                   </span>
-                  <span class="team-op-code">TRQ-08</span>
+                  <span class="team-op-code">CMP-05</span>
                   <span class="team-op-chevron" aria-hidden="true">+</span>
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
-                  <figure class="team-op-portrait" aria-label="Reserved portrait slot for Camila Rocha">
-                    <svg class="team-op-portrait-svg" viewBox="0 0 80 88" fill="none" aria-hidden="true"><circle cx="40" cy="30" r="14" stroke="currentColor" stroke-width="1.4"/><path d="M14 82 C18 58, 62 58, 66 82" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span class="team-op-portrait-tag">PHOTO · SOON</span>
+                  <figure class="team-op-portrait" aria-hidden="true">
+                    <img src="/assets/images/team/johanne.webp" alt="Johanne" style="--op-pos: center 44%;" loading="lazy" decoding="async">
                   </figure>
                   <div class="team-op-copy">
-                    <p class="team-op-quote">“We build robots for steep ramps, uneven terrain, and high-contact runs in the OMR arena.”</p>
-                    <div class="team-op-chips"><span>4x4 Drivetrain</span><span>OMR Rescue</span><span>Prototyping</span></div>
+                    <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Science and Technology (BICT) undergraduate at UFMA.”</p>
                   </div>
                 </div></div>
               </li>
 
-              <li class="team-operator-item is-hidden" data-sys="mecanica" data-member="10">
+              <li class="team-operator-item" data-sys="competidores" data-member="5">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <svg class="team-op-avatar-silhouette" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="17" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M9 39 C11 30, 33 30, 35 39" stroke="currentColor" stroke-width="1.3"/></svg>
-                    <span class="team-op-avatar-initials">MO</span>
+                    <img src="/assets/images/team/breno.webp" alt="Breno" loading="lazy" decoding="async">
                   </span>
                   <span class="team-op-headings">
-                    <span class="team-op-name">Matheus Oliveira</span>
-                    <span class="team-op-role">Impact Structure, Wedges &amp; Sumo</span>
+                    <span class="team-op-name">Breno</span>
+                    <span class="team-op-role">Senai · Port Operations Tech · 18 yrs</span>
                   </span>
-                  <span class="team-op-code">STR-11</span>
+                  <span class="team-op-code">CMP-06</span>
                   <span class="team-op-chevron" aria-hidden="true">+</span>
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
-                  <figure class="team-op-portrait" aria-label="Reserved portrait slot for Matheus Oliveira">
-                    <svg class="team-op-portrait-svg" viewBox="0 0 80 88" fill="none" aria-hidden="true"><circle cx="40" cy="30" r="14" stroke="currentColor" stroke-width="1.4"/><path d="M14 82 C18 58, 62 58, 66 82" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span class="team-op-portrait-tag">PHOTO · SOON</span>
+                  <figure class="team-op-portrait" aria-hidden="true">
+                    <img src="/assets/images/team/breno.webp" alt="Breno" loading="lazy" decoding="async">
                   </figure>
                   <div class="team-op-copy">
-                    <p class="team-op-quote">“We optimize center of gravity, wedge geometry, and impact-grade materials for the Sumo ring.”</p>
-                    <div class="team-op-chips"><span>Sumo Ring</span><span>3D Manufacturing</span><span>Structural CAD</span></div>
+                    <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Port Operations Technical student at Senai.”</p>
                   </div>
                 </div></div>
               </li>
 
-              <!-- Electronics (2) -->
-              <li class="team-operator-item is-hidden" data-sys="eletronica" data-member="4">
+              <li class="team-operator-item" data-sys="competidores" data-member="6">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <svg class="team-op-avatar-silhouette" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="17" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M9 39 C11 30, 33 30, 35 39" stroke="currentColor" stroke-width="1.3"/></svg>
-                    <span class="team-op-avatar-initials">RM</span>
+                    <img src="/assets/images/team/jose.webp" alt="José" loading="lazy" decoding="async">
                   </span>
                   <span class="team-op-headings">
-                    <span class="team-op-name">Rafael Mendes</span>
-                    <span class="team-op-role">Embedded Systems, Sensors &amp; Power</span>
+                    <span class="team-op-name">José</span>
+                    <span class="team-op-role">UNIGRANDE · Software Engineering · 18 yrs</span>
                   </span>
-                  <span class="team-op-code">PCB-05</span>
+                  <span class="team-op-code">CMP-07</span>
                   <span class="team-op-chevron" aria-hidden="true">+</span>
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
-                  <figure class="team-op-portrait" aria-label="Reserved portrait slot for Rafael Mendes">
-                    <svg class="team-op-portrait-svg" viewBox="0 0 80 88" fill="none" aria-hidden="true"><circle cx="40" cy="30" r="14" stroke="currentColor" stroke-width="1.4"/><path d="M14 82 C18 58, 62 58, 66 82" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span class="team-op-portrait-tag">PHOTO · SOON</span>
+                  <figure class="team-op-portrait" aria-hidden="true">
+                    <img src="/assets/images/team/jose.webp" alt="José" loading="lazy" decoding="async">
                   </figure>
                   <div class="team-op-copy">
-                    <p class="team-op-quote">“We design custom boards, redundant sensor arrays, and clean power delivery under peak load.”</p>
-                    <div class="team-op-chips"><span>PCBs &amp; MCUs</span><span>LiPo Batteries</span><span>Sensors</span></div>
+                    <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Software Engineering undergraduate at UNIGRANDE.”</p>
                   </div>
                 </div></div>
               </li>
 
-              <li class="team-operator-item is-hidden" data-sys="eletronica" data-member="8">
+              <li class="team-operator-item" data-sys="competidores" data-member="7">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <svg class="team-op-avatar-silhouette" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="17" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M9 39 C11 30, 33 30, 35 39" stroke="currentColor" stroke-width="1.3"/></svg>
-                    <span class="team-op-avatar-initials">GF</span>
+                    <img src="/assets/images/team/dantas.webp" alt="Dantas" loading="lazy" decoding="async">
                   </span>
                   <span class="team-op-headings">
-                    <span class="team-op-name">Gabriel Ferreira</span>
-                    <span class="team-op-role">Optical Sensors, Drivers &amp; Harness</span>
+                    <span class="team-op-name">Dantas</span>
+                    <span class="team-op-role">UNDB · Systems Analysis (ADS) · 22 yrs</span>
                   </span>
-                  <span class="team-op-code">SMD-09</span>
+                  <span class="team-op-code">CMP-08</span>
                   <span class="team-op-chevron" aria-hidden="true">+</span>
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
-                  <figure class="team-op-portrait" aria-label="Reserved portrait slot for Gabriel Ferreira">
-                    <svg class="team-op-portrait-svg" viewBox="0 0 80 88" fill="none" aria-hidden="true"><circle cx="40" cy="30" r="14" stroke="currentColor" stroke-width="1.4"/><path d="M14 82 C18 58, 62 58, 66 82" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span class="team-op-portrait-tag">PHOTO · SOON</span>
+                  <figure class="team-op-portrait" aria-hidden="true">
+                    <img src="/assets/images/team/dantas.webp" alt="Dantas" loading="lazy" decoding="async">
                   </figure>
                   <div class="team-op-copy">
-                    <p class="team-op-quote">“We keep signal integrity clean, drive high-torque motors, and run fast bench diagnostics.”</p>
-                    <div class="team-op-chips"><span>Motor Drivers</span><span>IR Sensors</span><span>SMD Soldering</span></div>
+                    <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Systems Analysis and Development (ADS) student at UNDB.”</p>
                   </div>
                 </div></div>
               </li>
 
-              <!-- Mentorship (2) -->
-              <li class="team-operator-item is-hidden" data-sys="orientacao" data-member="0">
+              <li class="team-operator-item" data-sys="competidores" data-member="8">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <svg class="team-op-avatar-silhouette" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="17" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M9 39 C11 30, 33 30, 35 39" stroke="currentColor" stroke-width="1.3"/></svg>
-                    <span class="team-op-avatar-initials">WA</span>
+                    <img src="/assets/images/team/caua.webp" alt="Cauã" style="--op-pos: center 22%;" loading="lazy" decoding="async">
                   </span>
                   <span class="team-op-headings">
-                    <span class="team-op-name">Prof. Wanderson Aguiar</span>
-                    <span class="team-op-role">Faculty Advisor · Outstanding Mentor FIRA 2026</span>
+                    <span class="team-op-name">Cauã</span>
+                    <span class="team-op-role">Cest · Computer Engineering · 21 yrs</span>
                   </span>
-                  <span class="team-op-code">MNT-01</span>
+                  <span class="team-op-code">CMP-09</span>
                   <span class="team-op-chevron" aria-hidden="true">+</span>
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
-                  <figure class="team-op-portrait" aria-label="Reserved portrait slot for Prof. Wanderson Aguiar">
-                    <svg class="team-op-portrait-svg" viewBox="0 0 80 88" fill="none" aria-hidden="true"><circle cx="40" cy="30" r="14" stroke="currentColor" stroke-width="1.4"/><path d="M14 82 C18 58, 62 58, 66 82" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span class="team-op-portrait-tag">PHOTO · SOON</span>
+                  <figure class="team-op-portrait" aria-hidden="true">
+                    <img src="/assets/images/team/caua.webp" alt="Cauã" style="--op-pos: center 22%;" loading="lazy" decoding="async">
                   </figure>
                   <div class="team-op-copy">
-                    <p class="team-op-quote">“Named Outstanding Mentor at FIRA Brazil 2026, he leads technical training, applied research, and lab culture across the team.”</p>
-                    <div class="team-op-chips"><span>Academic Advising</span><span>Competitive Robotics</span><span>FIRA Brazil 2026</span></div>
+                    <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Computer Engineering undergraduate at Cest.”</p>
                   </div>
                 </div></div>
               </li>
 
-              <li class="team-operator-item is-hidden" data-sys="orientacao" data-member="1">
+              <li class="team-operator-item" data-sys="competidores" data-member="9">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <svg class="team-op-avatar-silhouette" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="17" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M9 39 C11 30, 33 30, 35 39" stroke="currentColor" stroke-width="1.3"/></svg>
-                    <span class="team-op-avatar-initials">JN</span>
+                    <img src="/assets/images/team/ceduardo.webp" alt="C. Eduardo" loading="lazy" decoding="async">
                   </span>
                   <span class="team-op-headings">
-                    <span class="team-op-name">Coach José Nascimento</span>
-                    <span class="team-op-role">Technical Coach · MRC Brazil 2026 Delegation</span>
+                    <span class="team-op-name">C. Eduardo</span>
+                    <span class="team-op-role">Anhanguera · Computer Science · 19 yrs</span>
                   </span>
-                  <span class="team-op-code">CCH-02</span>
+                  <span class="team-op-code">CMP-10</span>
                   <span class="team-op-chevron" aria-hidden="true">+</span>
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
-                  <figure class="team-op-portrait" aria-label="Reserved portrait slot for Coach José Nascimento">
-                    <svg class="team-op-portrait-svg" viewBox="0 0 80 88" fill="none" aria-hidden="true"><circle cx="40" cy="30" r="14" stroke="currentColor" stroke-width="1.4"/><path d="M14 82 C18 58, 62 58, 66 82" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span class="team-op-portrait-tag">PHOTO · SOON</span>
+                  <figure class="team-op-portrait" aria-hidden="true">
+                    <img src="/assets/images/team/ceduardo.webp" alt="C. Eduardo" loading="lazy" decoding="async">
                   </figure>
                   <div class="team-op-copy">
-                    <p class="team-op-quote">“Leads arena strategy, track prep, and split-second adjustments during regional and national tournaments.”</p>
-                    <div class="team-op-chips"><span>Arena Strategy</span><span>Track Coaching</span><span>MRC Brazil 2026</span></div>
+                    <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Computer Science undergraduate at Anhanguera.”</p>
                   </div>
                 </div></div>
               </li>
 
-              <!-- Management (2) -->
-              <li class="team-operator-item is-hidden" data-sys="gestao" data-member="5">
+              <li class="team-operator-item" data-sys="competidores" data-member="10">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <svg class="team-op-avatar-silhouette" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="17" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M9 39 C11 30, 33 30, 35 39" stroke="currentColor" stroke-width="1.3"/></svg>
-                    <span class="team-op-avatar-initials">BC</span>
+                    <img src="/assets/images/team/ranna.webp" alt="Ranna" loading="lazy" decoding="async">
                   </span>
                   <span class="team-op-headings">
-                    <span class="team-op-name">Beatriz Costa</span>
-                    <span class="team-op-role">Season Operations &amp; Logistics</span>
+                    <span class="team-op-name">Ranna</span>
+                    <span class="team-op-role">UFMA · Mathematics · 18 yrs</span>
                   </span>
-                  <span class="team-op-code">OPS-06</span>
+                  <span class="team-op-code">CMP-11</span>
                   <span class="team-op-chevron" aria-hidden="true">+</span>
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
-                  <figure class="team-op-portrait" aria-label="Reserved portrait slot for Beatriz Costa">
-                    <svg class="team-op-portrait-svg" viewBox="0 0 80 88" fill="none" aria-hidden="true"><circle cx="40" cy="30" r="14" stroke="currentColor" stroke-width="1.4"/><path d="M14 82 C18 58, 62 58, 66 82" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span class="team-op-portrait-tag">PHOTO · SOON</span>
+                  <figure class="team-op-portrait" aria-hidden="true">
+                    <img src="/assets/images/team/ranna.webp" alt="Ranna" loading="lazy" decoding="async">
                   </figure>
                   <div class="team-op-copy">
-                    <p class="team-op-quote">“We coordinate schedules, tournament travel, and day-to-day lab operations throughout the season.”</p>
-                    <div class="team-op-chips"><span>Planning</span><span>Travel Ops</span><span>Scheduling</span></div>
+                    <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Mathematics undergraduate at UFMA.”</p>
                   </div>
                 </div></div>
               </li>
 
-              <li class="team-operator-item is-hidden" data-sys="gestao" data-member="11">
-                <button type="button" class="team-operator-trigger" aria-expanded="false">
-                  <span class="team-op-avatar" aria-hidden="true">
-                    <svg class="team-op-avatar-silhouette" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="17" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M9 39 C11 30, 33 30, 35 39" stroke="currentColor" stroke-width="1.3"/></svg>
-                    <span class="team-op-avatar-initials">LR</span>
-                  </span>
-                  <span class="team-op-headings">
-                    <span class="team-op-name">Larissa Ribeiro</span>
-                    <span class="team-op-role">Technical Documentation &amp; Communications</span>
-                  </span>
-                  <span class="team-op-code">DOC-12</span>
-                  <span class="team-op-chevron" aria-hidden="true">+</span>
-                </button>
-                <div class="team-op-detail"><div class="team-op-detail-inner">
-                  <figure class="team-op-portrait" aria-label="Reserved portrait slot for Larissa Ribeiro">
-                    <svg class="team-op-portrait-svg" viewBox="0 0 80 88" fill="none" aria-hidden="true"><circle cx="40" cy="30" r="14" stroke="currentColor" stroke-width="1.4"/><path d="M14 82 C18 58, 62 58, 66 82" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span class="team-op-portrait-tag">PHOTO · SOON</span>
-                  </figure>
-                  <div class="team-op-copy">
-                    <p class="team-op-quote">“We document lab builds, engineering portfolios, and official competition reports.”</p>
-                    <div class="team-op-chips"><span>Documentation</span><span>Communications</span><span>Portfolio</span></div>
-                  </div>
-                </div></div>
-              </li>
+
             </ul>
+
 
             <div class="team-mobile-pager" id="team-mobile-pager" aria-label="Browse category members">
               <button type="button" class="mobile-pager-btn" id="team-mobile-prev" aria-label="Previous member">‹</button>
-              <span class="mobile-pager-hint" id="team-mobile-counter" aria-live="polite">01 / 03 · Swipe</span>
+              <span class="mobile-pager-hint" id="team-mobile-counter" aria-live="polite">01 / 11 · Swipe</span>
               <button type="button" class="mobile-pager-btn" id="team-mobile-next" aria-label="Next member">›</button>
             </div>
 
@@ -1036,38 +749,78 @@
                 <span aria-hidden="true">→</span>
               </a>
             </div>
-          </aside>
-        </div>
+          </article>
 
-        <!-- On-demand compact directory (all 12 members grouped by subsystem, order 01–05) -->
-        <div class="team-full-directory" id="team-full-directory" hidden>
-          <div class="team-dir-group">
-            <h4>01 · Software &amp; AI</h4>
-            <button type="button" class="team-dir-btn" data-sys="software" data-member="2"><span class="team-dir-thumb" aria-hidden="true">LA</span><span class="team-dir-text">Lucas Andrade<small>Vision &amp; PID</small></span></button>
-            <button type="button" class="team-dir-btn" data-sys="software" data-member="6"><span class="team-dir-thumb" aria-hidden="true">TN</span><span class="team-dir-text">Thiago Nogueira<small>Flight &amp; Drones</small></span></button>
-            <button type="button" class="team-dir-btn" data-sys="software" data-member="9"><span class="team-dir-thumb" aria-hidden="true">SA</span><span class="team-dir-text">Sofia Almeida<small>Firmware &amp; Telemetry</small></span></button>
-          </div>
-          <div class="team-dir-group">
-            <h4>02 · Mechanics</h4>
-            <button type="button" class="team-dir-btn" data-sys="mecanica" data-member="3"><span class="team-dir-thumb" aria-hidden="true">MV</span><span class="team-dir-text">Marina Vasconcelos<small>Chassis &amp; CAD</small></span></button>
-            <button type="button" class="team-dir-btn" data-sys="mecanica" data-member="7"><span class="team-dir-thumb" aria-hidden="true">CR</span><span class="team-dir-text">Camila Rocha<small>Drivetrain &amp; Rescue</small></span></button>
-            <button type="button" class="team-dir-btn" data-sys="mecanica" data-member="10"><span class="team-dir-thumb" aria-hidden="true">MO</span><span class="team-dir-text">Matheus Oliveira<small>Structure &amp; Sumo</small></span></button>
-          </div>
-          <div class="team-dir-group">
-            <h4>03 · Electronics</h4>
-            <button type="button" class="team-dir-btn" data-sys="eletronica" data-member="4"><span class="team-dir-thumb" aria-hidden="true">RM</span><span class="team-dir-text">Rafael Mendes<small>PCBs &amp; Power</small></span></button>
-            <button type="button" class="team-dir-btn" data-sys="eletronica" data-member="8"><span class="team-dir-thumb" aria-hidden="true">GF</span><span class="team-dir-text">Gabriel Ferreira<small>Sensors &amp; Drivers</small></span></button>
-          </div>
-          <div class="team-dir-group">
-            <h4>04 · Mentorship</h4>
-            <button type="button" class="team-dir-btn" data-sys="orientacao" data-member="0"><span class="team-dir-thumb" aria-hidden="true">WA</span><span class="team-dir-text">Prof. Wanderson Aguiar<small>Advisor FIRA 2026</small></span></button>
-            <button type="button" class="team-dir-btn" data-sys="orientacao" data-member="1"><span class="team-dir-thumb" aria-hidden="true">JN</span><span class="team-dir-text">Coach José Nascimento<small>Technical Coach MRC</small></span></button>
-          </div>
-          <div class="team-dir-group">
-            <h4>05 · Management</h4>
-            <button type="button" class="team-dir-btn" data-sys="gestao" data-member="5"><span class="team-dir-thumb" aria-hidden="true">BC</span><span class="team-dir-text">Beatriz Costa<small>Logistics &amp; Travel</small></span></button>
-            <button type="button" class="team-dir-btn" data-sys="gestao" data-member="11"><span class="team-dir-thumb" aria-hidden="true">LR</span><span class="team-dir-text">Larissa Ribeiro<small>Documentation</small></span></button>
-          </div>
+          <article class="team-subsystem-panel" id="team-coordinators-panel" data-group="coordenadores" data-reveal="up" style="--stagger-i: 1" aria-label="Team coordinators">
+            <div class="team-sub-head">
+              <div class="team-sub-meta">
+                <span>TEAM-02 · Coordinators</span>
+                <span>02 members</span>
+              </div>
+              <h3 class="team-sub-title">Academic coordination, educational robotics, and applied research</h3>
+              <p class="team-sub-desc">Computer Engineering specialists and Master's researchers guiding technical training and arena strategy.</p>
+            </div>
+
+            <ul class="team-operators-list">
+              <li class="team-operator-item is-open" data-sys="coordenadores" data-member="11">
+                <button type="button" class="team-operator-trigger" aria-expanded="false">
+                  <span class="team-op-avatar" aria-hidden="true">
+                    <img src="/assets/images/team/wanderson.webp" alt="Wanderson Aguiar" loading="lazy" decoding="async">
+                  </span>
+                  <span class="team-op-headings">
+                    <span class="team-op-name">Wanderson Aguiar</span>
+                    <span class="team-op-role">Coordinator · FIRA Brazil 2026 Featured Coach</span>
+                  </span>
+                  <span class="team-op-code">CRD-01</span>
+                  <span class="team-op-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="team-op-detail"><div class="team-op-detail-inner">
+                  <figure class="team-op-portrait" aria-hidden="true">
+                    <img src="/assets/images/team/wanderson.webp" alt="Wanderson Aguiar" loading="lazy" decoding="async">
+                  </figure>
+                  <div class="team-op-copy">
+                    <p class="team-op-quote">“Computer Engineering, Specialist in Educational Robotics, and Master in ICTs in Education. Named Featured Coach at FIRA Brazil 2026.”</p>
+                  </div>
+                </div></div>
+              </li>
+
+              <li class="team-operator-item" data-sys="coordenadores" data-member="12">
+                <button type="button" class="team-operator-trigger" aria-expanded="false">
+                  <span class="team-op-avatar" aria-hidden="true">
+                    <img src="/assets/images/team/jonhatan.webp" alt="Jonhatan Camilo" loading="lazy" decoding="async">
+                  </span>
+                  <span class="team-op-headings">
+                    <span class="team-op-name">Jonhatan Camilo</span>
+                    <span class="team-op-role">Coordinator · Master in Education</span>
+                  </span>
+                  <span class="team-op-code">CRD-02</span>
+                  <span class="team-op-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="team-op-detail"><div class="team-op-detail-inner">
+                  <figure class="team-op-portrait" aria-hidden="true">
+                    <img src="/assets/images/team/jonhatan.webp" alt="Jonhatan Camilo" loading="lazy" decoding="async">
+                  </figure>
+                  <div class="team-op-copy">
+                    <p class="team-op-quote">“Computer Engineering, Specialist in Science Teaching, and Master in Education. Coordinates team training and competitive operations.”</p>
+                  </div>
+                </div></div>
+              </li>
+            </ul>
+
+            <div class="team-mobile-pager" aria-label="Browse coordinators">
+              <button type="button" class="mobile-pager-btn" data-team-prev aria-label="Previous member">‹</button>
+              <span class="mobile-pager-hint" data-team-counter aria-live="polite">01 / 02 · Wanderson Aguiar</span>
+              <button type="button" class="mobile-pager-btn" data-team-next aria-label="Next member">›</button>
+            </div>
+
+            <div class="team-sub-foot">
+              <a class="team-sub-project-link" href="#projetos" data-jump-project="auto">
+                <span>See on track:</span>
+                <strong>Autonomous Cars Pro</strong>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
         </div>
 
         <div class="team-footer-strip">
@@ -1079,7 +832,7 @@
       </div>
     </section>
 
-    <div class="section-bridge" data-chapter="04" aria-hidden="true"><span class="bridge-label">04 · Timeline</span><span class="bridge-beam"></span></div>
+    <div class="section-bridge" data-chapter="04" aria-hidden="true"><span class="bridge-label">Timeline</span><span class="bridge-beam"></span></div>
 
     <!-- 5. TRAJETÓRIA -->
     <section id="trajetoria" class="section section-traj cinema-chapter">
@@ -1088,7 +841,7 @@
           <div class="section-head-main">
             <h2>From state debut to national gold.</h2>
           </div>
-          <p class="section-lead">Nine milestones from May 2025 to qualifying for the Malaysia 2027 World Cup.</p>
+          <p class="section-lead">Twelve milestones between our international legacy (2019–2024) and qualifying for the Malaysia 2027 World Cup.</p>
         </div>
 
         <div class="traj-grid" data-view="photos">
@@ -1098,6 +851,75 @@
             </div>
             <ol class="timeline">
               <li class="timeline-item reveal-item is-active" data-event="0">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <button type="button" class="timeline-trigger" aria-expanded="false">
+                  <span class="timeline-date">2019–2022, FLL, Korea &amp; FIRA</span>
+                  <span class="timeline-title" role="heading" aria-level="3">From IEMA origins to our first world podiums</span>
+                  <span class="timeline-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="timeline-detail">
+                  <div class="timeline-detail-inner">
+                    <div class="timeline-inline-card" style="--slide-accent: var(--reb-action);">
+                      <div class="timeline-inline-media">
+                        <img src="/assets/images/timeline/marco-00-fira-2022.webp" alt="IEMA robotics team members holding the Robótica IEMA banner at FIRA 2022" style="--photo-pos: center 22%;" loading="lazy" decoding="async">
+                      </div>
+                      <div class="timeline-inline-meta">
+                        <span class="timeline-inline-badge">FIRA 2022 · Archive</span>
+                        <span class="timeline-inline-place">Korea · Brazil</span>
+                      </div>
+                    </div>
+                    <p>FLL 2019 participation, podiums at RoboWorld Cup 2019 in Korea (2nd Impossible Mission, 3rd DRC Explorer &amp; Cliff Hanger), 2nd at FIRA 2021 (DRC Explorer), and FIRA 2022.</p>
+                  </div>
+                </div>
+              </li>
+
+              <li class="timeline-item reveal-item" data-event="1">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <button type="button" class="timeline-trigger" aria-expanded="false">
+                  <span class="timeline-date">2023, FIRA Brazil, Germany &amp; TJR Nationals</span>
+                  <span class="timeline-title" role="heading" aria-level="3">State gold, silver in Germany &amp; TJR National title</span>
+                  <span class="timeline-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="timeline-detail">
+                  <div class="timeline-detail-inner">
+                    <div class="timeline-inline-card" style="--slide-accent: var(--reb-material-amber);">
+                      <div class="timeline-inline-media">
+                        <img src="/assets/images/timeline/marco-01-fira-2023-alemanha.webp" alt="Reborn team on stage at the 28th FIRA RoboWorld Cup and Summit 2023 in Germany holding the Maranhão flag" style="--photo-pos: center 25%;" loading="lazy" decoding="async">
+                      </div>
+                      <div class="timeline-inline-meta">
+                        <span class="timeline-inline-badge">FIRA 2023 · Germany</span>
+                        <span class="timeline-inline-place">Germany · Brazil</span>
+                      </div>
+                    </div>
+                    <p>1st place at FIRA Brazil 2023 (Maranhão Online Stage), 2nd at RoboWorld Cup &amp; Summit 2023 in Germany (Impossible Mission), and 1st at TJR Nationals (Tug of War &amp; Media Record).</p>
+                  </div>
+                </div>
+              </li>
+
+              <li class="timeline-item reveal-item" data-event="2">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <button type="button" class="timeline-trigger" aria-expanded="false">
+                  <span class="timeline-date">2024, RoboWorld Cup &amp; Summit Brazil</span>
+                  <span class="timeline-title" role="heading" aria-level="3">Gold in DRC Explorer &amp; silver in Innovation Project</span>
+                  <span class="timeline-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="timeline-detail">
+                  <div class="timeline-detail-inner">
+                    <div class="timeline-inline-card" style="--slide-accent: var(--reb-action);">
+                      <div class="timeline-inline-media">
+                        <img src="/assets/images/timeline/marco-02-fira-2024-brasil.webp" alt="Reborn team presenting their project at Auditório Terezinha Jansen during FIRA 2024 Brazil" style="--photo-pos: center 22%;" loading="lazy" decoding="async">
+                      </div>
+                      <div class="timeline-inline-meta">
+                        <span class="timeline-inline-badge">FIRA 2024 · Brazil</span>
+                        <span class="timeline-inline-place">Brazil</span>
+                      </div>
+                    </div>
+                    <p>At the Brazilian edition of RoboWorld Cup &amp; Summit 2024, we won 1st place in DRC Explorer and 2nd place in the Innovation Project.</p>
+                  </div>
+                </div>
+              </li>
+
+              <li class="timeline-item reveal-item" data-event="3">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">May 2025, FIRA State Qualifier in São Luís</span>
@@ -1124,7 +946,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item reveal-item" data-event="1">
+              <li class="timeline-item reveal-item" data-event="4">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">Oct 2025, Global Hackathon</span>
@@ -1150,7 +972,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item reveal-item" data-event="2">
+              <li class="timeline-item reveal-item" data-event="5">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">Nov–Dec 2025, Santo André (SP) &amp; Online Finals</span>
@@ -1176,7 +998,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item reveal-item" data-event="3">
+              <li class="timeline-item reveal-item" data-event="6">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">Apr 2026, 2nd OMR Online &amp; LARA</span>
@@ -1203,7 +1025,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item reveal-item" data-event="4">
+              <li class="timeline-item reveal-item" data-event="7">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">May 2026, 2nd OMR In-Person in São Luís</span>
@@ -1230,7 +1052,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item reveal-item" data-event="5">
+              <li class="timeline-item reveal-item" data-event="8">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">Jun–Oct 2026, National Prep</span>
@@ -1256,7 +1078,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item timeline-highlight reveal-item is-expanded" data-event="6">
+              <li class="timeline-item timeline-highlight reveal-item is-expanded" data-event="9">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">Nov 2026, FIRA Brazil Nationals in Conde (PB)</span>
@@ -1283,7 +1105,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item timeline-upcoming reveal-item" data-event="7">
+              <li class="timeline-item timeline-upcoming reveal-item" data-event="10">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">Next event, credentialed team</span>
@@ -1309,7 +1131,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item timeline-upcoming reveal-item" data-event="8">
+              <li class="timeline-item timeline-upcoming reveal-item" data-event="11">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">Next season, field testing</span>
@@ -1340,14 +1162,50 @@
           <aside class="route-map traj-stage" aria-label="Visual gallery of team milestones">
             <div class="route-map-frame traj-stage-frame">
               <div class="route-map-head">
-                <span class="traj-stage-code" id="traj-stage-code">Record 01/09, May 2025</span>
-                <span class="traj-stage-badge">2025/2026 Archive</span>
+                <span class="traj-stage-code" id="traj-stage-code">Record 01/12, 2019–2022</span>
+                <span class="traj-stage-badge">2019/2026 Archive</span>
               </div>
 
               <div class="traj-stage-viewport">
                 <!-- Camada 1: Galeria de fotos reais sincronizada ao scroll da linha do tempo -->
                 <div class="traj-photo-stack" id="traj-photo-stack">
-                  <figure class="traj-slide is-active" data-slide="0" style="--slide-accent: var(--reb-material-amber);">
+                  <figure class="traj-slide is-active" data-slide="0" style="--slide-accent: var(--reb-action);">
+                    <div class="traj-photo-canvas">
+                      <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
+                      <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
+                      <img class="traj-photo-img" src="/assets/images/timeline/marco-00-fira-2022.webp" alt="IEMA robotics team members holding the Robótica IEMA banner at FIRA 2022" style="--photo-pos: center 22%;" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption class="traj-photo-caption">
+                      <strong>FIRA 2022 &amp; First Podiums (2019–2022)</strong>
+                      <span>FLL 2019, Korea 2019 podiums, 2nd at FIRA 2021, and FIRA 2022 milestone.</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="traj-slide" data-slide="1" style="--slide-accent: var(--reb-material-amber);">
+                    <div class="traj-photo-canvas">
+                      <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
+                      <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
+                      <img class="traj-photo-img" src="/assets/images/timeline/marco-01-fira-2023-alemanha.webp" alt="Reborn team on stage at the 28th FIRA RoboWorld Cup and Summit 2023 in Germany holding the Maranhão flag" style="--photo-pos: center 25%;" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption class="traj-photo-caption">
+                      <strong>28th FIRA RoboWorld Cup, Germany (2023)</strong>
+                      <span>2nd place in Germany, 1st at FIRA Brazil MA Online Stage, and 1st at TJR Nationals.</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="traj-slide" data-slide="2" style="--slide-accent: var(--reb-action);">
+                    <div class="traj-photo-canvas">
+                      <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
+                      <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
+                      <img class="traj-photo-img" src="/assets/images/timeline/marco-02-fira-2024-brasil.webp" alt="Reborn team presenting their project at Auditório Terezinha Jansen during FIRA 2024 Brazil" style="--photo-pos: center 22%;" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption class="traj-photo-caption">
+                      <strong>RoboWorld Cup &amp; Summit Brazil (2024)</strong>
+                      <span>1st place in DRC Explorer and 2nd place in Innovation Project.</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="traj-slide" data-slide="3" style="--slide-accent: var(--reb-material-amber);">
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
@@ -1359,7 +1217,7 @@
                     </figcaption>
                   </figure>
 
-                  <figure class="traj-slide" data-slide="1" style="--slide-accent: var(--reb-action);">
+                  <figure class="traj-slide" data-slide="4" style="--slide-accent: var(--reb-action);">
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
@@ -1371,7 +1229,7 @@
                     </figcaption>
                   </figure>
 
-                  <figure class="traj-slide" data-slide="2" style="--slide-accent: var(--reb-material-amber);">
+                  <figure class="traj-slide" data-slide="5" style="--slide-accent: var(--reb-material-amber);">
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
@@ -1383,7 +1241,7 @@
                     </figcaption>
                   </figure>
 
-                  <figure class="traj-slide" data-slide="3" style="--slide-accent: var(--reb-material-amber);">
+                  <figure class="traj-slide" data-slide="6" style="--slide-accent: var(--reb-material-amber);">
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
@@ -1395,7 +1253,7 @@
                     </figcaption>
                   </figure>
 
-                  <figure class="traj-slide" data-slide="4" style="--slide-accent: var(--reb-action);">
+                  <figure class="traj-slide" data-slide="7" style="--slide-accent: var(--reb-action);">
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
@@ -1407,7 +1265,7 @@
                     </figcaption>
                   </figure>
 
-                  <figure class="traj-slide" data-slide="5" style="--slide-accent: var(--reb-material-amber);">
+                  <figure class="traj-slide" data-slide="8" style="--slide-accent: var(--reb-material-amber);">
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
@@ -1419,7 +1277,7 @@
                     </figcaption>
                   </figure>
 
-                  <figure class="traj-slide" data-slide="6" style="--slide-accent: var(--reb-action);">
+                  <figure class="traj-slide" data-slide="9" style="--slide-accent: var(--reb-action);">
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
@@ -1431,7 +1289,7 @@
                     </figcaption>
                   </figure>
 
-                  <figure class="traj-slide" data-slide="7" style="--slide-accent: var(--reb-material-amber);">
+                  <figure class="traj-slide" data-slide="10" style="--slide-accent: var(--reb-material-amber);">
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
@@ -1443,7 +1301,7 @@
                     </figcaption>
                   </figure>
 
-                  <figure class="traj-slide" data-slide="8" style="--slide-accent: var(--reb-action);">
+                  <figure class="traj-slide" data-slide="11" style="--slide-accent: var(--reb-action);">
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
@@ -1460,7 +1318,7 @@
               <div class="route-map-foot traj-stage-foot">
                 <span id="traj-foot-meta">Scroll the timeline</span>
                 <div class="traj-dots" id="traj-dots" role="group" aria-label="Select timeline milestone">
-                  <button type="button" class="traj-dot is-active" data-slide-target="0" aria-label="Milestone 1"></button>
+                                    <button type="button" class="traj-dot is-active" data-slide-target="0" aria-label="Milestone 1"></button>
                   <button type="button" class="traj-dot" data-slide-target="1" aria-label="Milestone 2"></button>
                   <button type="button" class="traj-dot" data-slide-target="2" aria-label="Milestone 3"></button>
                   <button type="button" class="traj-dot" data-slide-target="3" aria-label="Milestone 4"></button>
@@ -1469,6 +1327,9 @@
                   <button type="button" class="traj-dot" data-slide-target="6" aria-label="Milestone 7"></button>
                   <button type="button" class="traj-dot" data-slide-target="7" aria-label="Milestone 8"></button>
                   <button type="button" class="traj-dot" data-slide-target="8" aria-label="Milestone 9"></button>
+                  <button type="button" class="traj-dot" data-slide-target="9" aria-label="Milestone 10"></button>
+                  <button type="button" class="traj-dot" data-slide-target="10" aria-label="Milestone 11"></button>
+                  <button type="button" class="traj-dot" data-slide-target="11" aria-label="Milestone 12"></button>
                 </div>
               </div>
             </div>
@@ -1477,7 +1338,7 @@
       </div>
     </section>
 
-    <div class="section-bridge" data-chapter="05" aria-hidden="true"><span class="bridge-label">05 · Sponsors</span><span class="bridge-beam"></span></div>
+    <div class="section-bridge" data-chapter="05" aria-hidden="true"><span class="bridge-label">Sponsors</span><span class="bridge-beam"></span></div>
 
     <!-- 6. APOIO -->
     <section id="patrocinio" class="section section-support cinema-chapter">
@@ -1493,6 +1354,7 @@
           <article class="support-col magic-card" data-spotlight data-reveal="up" style="--stagger-i: 0">
             <h3>Parts &amp; hardware</h3>
             <p>Sensors, motors, LiPo batteries, flight controllers, and custom PCBs to keep all three platforms race-ready.</p>
+            <span class="support-benefit">Logo on robot chassis + seasonal engineering report</span>
             <a class="inline-link" href="#contato" data-contact-preset="patrocinio">
               Sponsor hardware
             </a>
@@ -1501,6 +1363,7 @@
           <article class="support-col magic-card" data-spotlight data-reveal="up" style="--stagger-i: 1">
             <h3>Registration &amp; travel</h3>
             <p>Entry fees, flights, and lodging for our delegation heading to MRC Brazil, RoboSummit, and the Malaysia 2027 World Cup.</p>
+            <span class="support-benefit">Brand placement on uniforms, podiums &amp; travel logs</span>
             <a class="inline-link" href="#contato" data-contact-preset="parceria">
               Fund team travel
             </a>
@@ -1509,6 +1372,7 @@
           <article class="support-col magic-card" data-spotlight data-reveal="up" style="--stagger-i: 2">
             <h3>Software &amp; mentorship</h3>
             <p>CAD/CAM licenses, CNC machining, 3D printing, and hands-on mentorship in electronics, computer vision, and AI.</p>
+            <span class="support-benefit">Technical co-credit + direct lab collaboration</span>
             <a class="inline-link" href="#contato" data-contact-preset="parceria">
               Become a tech partner
             </a>
@@ -1517,41 +1381,88 @@
 
         <div class="supporters-card" data-reveal="scale">
           <div class="supporters-tier">
-            <p class="supporters-label">Official sponsors, 2026 season</p>
+            <div class="supporters-tier-head">
+              <p class="supporters-label">Official sponsors, 2026 season</p>
+              <button type="button" class="supporters-motion-toggle" data-supporters-toggle data-label-pause="Pause marquee" data-label-play="Resume marquee" aria-label="Pause sponsors marquee">
+                <span class="supporters-motion-dot" aria-hidden="true"></span>
+                <span data-supporters-toggle-text>Pause marquee</span>
+              </button>
+            </div>
             <div class="supporters-logos supporters-sponsors">
-              <div class="supporter-item">
-                <div class="supporter-lockup supporter-lockup-stack">
-                  <span class="supporter-name supporter-name-ska">SKA</span>
-                  <span class="supporter-sub">Connecting Industry 4.0</span>
-                </div>
-                <span class="supporter-role">Software &amp; training</span>
-              </div>
+              <div class="supporters-track">
+                <div class="supporters-group">
+                  <div class="supporter-item magic-card" data-spotlight>
+                    <div class="supporter-lockup supporter-lockup-stack">
+                      <span class="supporter-name supporter-name-ska">SKA</span>
+                      <span class="supporter-sub">Connecting Industry 4.0</span>
+                    </div>
+                    <span class="supporter-role">Software &amp; training</span>
+                  </div>
 
-              <div class="supporter-item">
-                <div class="supporter-lockup">
-                  <svg class="supporter-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                    <path d="M18 4 6 18l12 14 12-14-6-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
-                    <rect x="15" y="15" width="6" height="6" transform="rotate(45 18 18)" fill="currentColor"/>
-                  </svg>
-                  <div class="supporter-lockup-stack">
-                    <span class="supporter-name">OXYGENI</span>
-                    <span class="supporter-sub">Innovation Hub</span>
+                  <div class="supporter-item magic-card" data-spotlight>
+                    <div class="supporter-lockup">
+                      <svg class="supporter-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                        <path d="M18 4 6 18l12 14 12-14-6-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
+                        <rect x="15" y="15" width="6" height="6" transform="rotate(45 18 18)" fill="currentColor"/>
+                      </svg>
+                      <div class="supporter-lockup-stack">
+                        <span class="supporter-name">OXYGENI</span>
+                        <span class="supporter-sub">Innovation Hub</span>
+                      </div>
+                    </div>
+                    <span class="supporter-role">Innovation &amp; technical partner</span>
+                  </div>
+
+                  <div class="supporter-item magic-card" data-spotlight>
+                    <img class="supporter-logo" src="/assets/images/logo-fsadu.svg" alt="Fundação Sousândrade, de apoio ao desenvolvimento da UFMA" width="180" height="42" loading="lazy" decoding="async">
+                    <span class="supporter-role">National travel support, FIRA Brazil 2026</span>
+                  </div>
+
+                  <div class="supporter-item magic-card" data-spotlight>
+                    <div class="supporter-lockup supporter-lockup-stack">
+                      <span class="supporter-name supporter-name-compact">Cleber Verde Filho</span>
+                      <span class="supporter-sub">City Councilor, supported by Rep. Cleber Verde</span>
+                    </div>
+                    <span class="supporter-role">University League &amp; Drones</span>
                   </div>
                 </div>
-                <span class="supporter-role">Innovation &amp; technical partner</span>
-              </div>
 
-              <div class="supporter-item">
-                <img class="supporter-logo" src="/assets/images/logo-fsadu.svg" alt="Fundação Sousândrade, de apoio ao desenvolvimento da UFMA" width="180" height="42" loading="lazy" decoding="async">
-                <span class="supporter-role">National travel support, FIRA Brazil 2026</span>
-              </div>
+                <div class="supporters-group supporters-group-clone" aria-hidden="true">
+                  <div class="supporter-item magic-card" data-spotlight>
+                    <div class="supporter-lockup supporter-lockup-stack">
+                      <span class="supporter-name supporter-name-ska">SKA</span>
+                      <span class="supporter-sub">Connecting Industry 4.0</span>
+                    </div>
+                    <span class="supporter-role">Software &amp; training</span>
+                  </div>
 
-              <div class="supporter-item">
-                <div class="supporter-lockup supporter-lockup-stack">
-                  <span class="supporter-name supporter-name-compact">Cleber Verde Filho</span>
-                  <span class="supporter-sub">City Councilor, supported by Rep. Cleber Verde</span>
+                  <div class="supporter-item magic-card" data-spotlight>
+                    <div class="supporter-lockup">
+                      <svg class="supporter-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                        <path d="M18 4 6 18l12 14 12-14-6-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
+                        <rect x="15" y="15" width="6" height="6" transform="rotate(45 18 18)" fill="currentColor"/>
+                      </svg>
+                      <div class="supporter-lockup-stack">
+                        <span class="supporter-name">OXYGENI</span>
+                        <span class="supporter-sub">Innovation Hub</span>
+                      </div>
+                    </div>
+                    <span class="supporter-role">Innovation &amp; technical partner</span>
+                  </div>
+
+                  <div class="supporter-item magic-card" data-spotlight>
+                    <img class="supporter-logo" src="/assets/images/logo-fsadu.svg" alt="" width="180" height="42" loading="lazy" decoding="async">
+                    <span class="supporter-role">National travel support, FIRA Brazil 2026</span>
+                  </div>
+
+                  <div class="supporter-item magic-card" data-spotlight>
+                    <div class="supporter-lockup supporter-lockup-stack">
+                      <span class="supporter-name supporter-name-compact">Cleber Verde Filho</span>
+                      <span class="supporter-sub">City Councilor, supported by Rep. Cleber Verde</span>
+                    </div>
+                    <span class="supporter-role">University League &amp; Drones</span>
+                  </div>
                 </div>
-                <span class="supporter-role">University League &amp; Drones</span>
               </div>
             </div>
           </div>
@@ -1559,58 +1470,118 @@
           <div class="supporters-tier">
             <p class="supporters-label">Founder &amp; institutional partners</p>
             <div class="supporters-logos supporters-institutional">
-              <div class="supporter-item supporter-item-compact">
-                <div class="supporter-lockup">
-                  <svg class="supporter-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                    <path d="M6 25 14 11l6 10 4-6 6 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M6 28h24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    <circle cx="24" cy="10" r="2.5" fill="var(--reb-action)"/>
-                  </svg>
-                  <span class="supporter-name supporter-name-sm">MOVIEMA</span>
-                </div>
-                <span class="supporter-role">Founder &amp; extension program</span>
-              </div>
+              <div class="supporters-track supporters-track-reverse">
+                <div class="supporters-group">
+                  <div class="supporter-item supporter-item-compact magic-card" data-spotlight>
+                    <div class="supporter-lockup">
+                      <svg class="supporter-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                        <path d="M6 25 14 11l6 10 4-6 6 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 28h24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="24" cy="10" r="2.5" fill="var(--reb-action)"/>
+                      </svg>
+                      <span class="supporter-name supporter-name-sm">MOVIEMA</span>
+                    </div>
+                    <span class="supporter-role">Founder &amp; extension program</span>
+                  </div>
 
-              <div class="supporter-item supporter-item-compact">
-                <img class="supporter-logo supporter-logo-iema" src="/assets/images/logo-iema.png" alt="IEMA, Maranhão State Institute of Education, Science &amp; Technology" width="403" height="188" loading="lazy" decoding="async">
-                <span class="supporter-role">Maranhão State Institute of Education, Science &amp; Technology</span>
-              </div>
+                  <div class="supporter-item supporter-item-compact magic-card" data-spotlight>
+                    <img class="supporter-logo supporter-logo-iema" src="/assets/images/logo-iema.png" alt="IEMA, Maranhão State Institute of Education, Science &amp; Technology" width="403" height="188" loading="lazy" decoding="async">
+                    <span class="supporter-role">Maranhão State Institute of Education, Science &amp; Technology</span>
+                  </div>
 
-              <div class="supporter-item supporter-item-compact">
-                <div class="supporter-lockup">
-                  <svg class="supporter-icon supporter-icon-unesco" viewBox="0 0 44 40" fill="none" aria-hidden="true">
-                    <path d="M22 4 4 13h36L22 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-                    <line x1="6" y1="15.5" x2="38" y2="15.5" stroke="currentColor" stroke-width="1.4"/>
-                    <path d="M10 17.5v13M15 17.5v13M20 17.5v13M24 17.5v13M29 17.5v13M34 17.5v13" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
-                    <line x1="6" y1="32.5" x2="38" y2="32.5" stroke="currentColor" stroke-width="1.5"/>
-                    <line x1="4" y1="35.5" x2="40" y2="35.5" stroke="currentColor" stroke-width="1.7"/>
-                  </svg>
-                  <div class="supporter-lockup-stack">
-                    <span class="supporter-name supporter-name-sm">UNESCO PEA</span>
-                    <span class="supporter-sub">São Luís Full-Time Campus</span>
+                  <div class="supporter-item supporter-item-compact magic-card" data-spotlight>
+                    <div class="supporter-lockup">
+                      <svg class="supporter-icon supporter-icon-unesco" viewBox="0 0 44 40" fill="none" aria-hidden="true">
+                        <path d="M22 4 4 13h36L22 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                        <line x1="6" y1="15.5" x2="38" y2="15.5" stroke="currentColor" stroke-width="1.4"/>
+                        <path d="M10 17.5v13M15 17.5v13M20 17.5v13M24 17.5v13M29 17.5v13M34 17.5v13" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+                        <line x1="6" y1="32.5" x2="38" y2="32.5" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="4" y1="35.5" x2="40" y2="35.5" stroke="currentColor" stroke-width="1.7"/>
+                      </svg>
+                      <div class="supporter-lockup-stack">
+                        <span class="supporter-name supporter-name-sm">UNESCO PEA</span>
+                        <span class="supporter-sub">São Luís Full-Time Campus</span>
+                      </div>
+                    </div>
+                    <span class="supporter-role">UNESCO Associated Schools Network</span>
+                  </div>
+
+                  <div class="supporter-item supporter-item-compact magic-card" data-spotlight>
+                    <div class="supporter-lockup">
+                      <svg class="supporter-icon supporter-icon-ma" viewBox="0 0 48 34" fill="none" aria-hidden="true">
+                        <rect x="1" y="1" width="46" height="32" rx="2" stroke="currentColor" stroke-width="1.4"/>
+                        <rect x="2" y="2" width="44" height="3.3" fill="currentColor" fill-opacity="0.88"/>
+                        <rect x="2" y="8.6" width="44" height="3.3" fill="currentColor" fill-opacity="0.48"/>
+                        <rect x="2" y="15.2" width="44" height="3.3" fill="currentColor" fill-opacity="0.88"/>
+                        <rect x="2" y="21.8" width="44" height="3.3" fill="currentColor" fill-opacity="0.48"/>
+                        <rect x="2" y="28.4" width="44" height="3.6" fill="currentColor" fill-opacity="0.88"/>
+                        <rect x="2" y="2" width="16.5" height="16.5" fill="currentColor"/>
+                        <path d="M10.25 5.4 11.45 9.1h3.9l-3.15 2.28 1.2 3.72-3.15-2.28-3.15 2.28 1.2-3.72-3.15-2.28h3.9l1.2-3.7Z" fill="var(--reb-surface)"/>
+                      </svg>
+                      <div class="supporter-lockup-stack">
+                        <span class="supporter-name supporter-name-sm">Government of Maranhão</span>
+                        <span class="supporter-sub">SEDUC, Education</span>
+                      </div>
+                    </div>
+                    <span class="supporter-role">State Secretariat of Education</span>
                   </div>
                 </div>
-                <span class="supporter-role">UNESCO Associated Schools Network</span>
-              </div>
 
-              <div class="supporter-item supporter-item-compact">
-                <div class="supporter-lockup">
-                  <svg class="supporter-icon supporter-icon-ma" viewBox="0 0 48 34" fill="none" aria-hidden="true">
-                    <rect x="1" y="1" width="46" height="32" rx="2" stroke="currentColor" stroke-width="1.4"/>
-                    <rect x="2" y="2" width="44" height="3.3" fill="currentColor" fill-opacity="0.88"/>
-                    <rect x="2" y="8.6" width="44" height="3.3" fill="currentColor" fill-opacity="0.48"/>
-                    <rect x="2" y="15.2" width="44" height="3.3" fill="currentColor" fill-opacity="0.88"/>
-                    <rect x="2" y="21.8" width="44" height="3.3" fill="currentColor" fill-opacity="0.48"/>
-                    <rect x="2" y="28.4" width="44" height="3.6" fill="currentColor" fill-opacity="0.88"/>
-                    <rect x="2" y="2" width="16.5" height="16.5" fill="currentColor"/>
-                    <path d="M10.25 5.4 11.45 9.1h3.9l-3.15 2.28 1.2 3.72-3.15-2.28-3.15 2.28 1.2-3.72-3.15-2.28h3.9l1.2-3.7Z" fill="var(--reb-surface)"/>
-                  </svg>
-                  <div class="supporter-lockup-stack">
-                    <span class="supporter-name supporter-name-sm">Government of Maranhão</span>
-                    <span class="supporter-sub">SEDUC, Education</span>
+                <div class="supporters-group supporters-group-clone" aria-hidden="true">
+                  <div class="supporter-item supporter-item-compact magic-card" data-spotlight>
+                    <div class="supporter-lockup">
+                      <svg class="supporter-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                        <path d="M6 25 14 11l6 10 4-6 6 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 28h24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="24" cy="10" r="2.5" fill="var(--reb-action)"/>
+                      </svg>
+                      <span class="supporter-name supporter-name-sm">MOVIEMA</span>
+                    </div>
+                    <span class="supporter-role">Founder &amp; extension program</span>
+                  </div>
+
+                  <div class="supporter-item supporter-item-compact magic-card" data-spotlight>
+                    <img class="supporter-logo supporter-logo-iema" src="/assets/images/logo-iema.png" alt="" width="403" height="188" loading="lazy" decoding="async">
+                    <span class="supporter-role">Maranhão State Institute of Education, Science &amp; Technology</span>
+                  </div>
+
+                  <div class="supporter-item supporter-item-compact magic-card" data-spotlight>
+                    <div class="supporter-lockup">
+                      <svg class="supporter-icon supporter-icon-unesco" viewBox="0 0 44 40" fill="none" aria-hidden="true">
+                        <path d="M22 4 4 13h36L22 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                        <line x1="6" y1="15.5" x2="38" y2="15.5" stroke="currentColor" stroke-width="1.4"/>
+                        <path d="M10 17.5v13M15 17.5v13M20 17.5v13M24 17.5v13M29 17.5v13M34 17.5v13" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+                        <line x1="6" y1="32.5" x2="38" y2="32.5" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="4" y1="35.5" x2="40" y2="35.5" stroke="currentColor" stroke-width="1.7"/>
+                      </svg>
+                      <div class="supporter-lockup-stack">
+                        <span class="supporter-name supporter-name-sm">UNESCO PEA</span>
+                        <span class="supporter-sub">São Luís Full-Time Campus</span>
+                      </div>
+                    </div>
+                    <span class="supporter-role">UNESCO Associated Schools Network</span>
+                  </div>
+
+                  <div class="supporter-item supporter-item-compact magic-card" data-spotlight>
+                    <div class="supporter-lockup">
+                      <svg class="supporter-icon supporter-icon-ma" viewBox="0 0 48 34" fill="none" aria-hidden="true">
+                        <rect x="1" y="1" width="46" height="32" rx="2" stroke="currentColor" stroke-width="1.4"/>
+                        <rect x="2" y="2" width="44" height="3.3" fill="currentColor" fill-opacity="0.88"/>
+                        <rect x="2" y="8.6" width="44" height="3.3" fill="currentColor" fill-opacity="0.48"/>
+                        <rect x="2" y="15.2" width="44" height="3.3" fill="currentColor" fill-opacity="0.88"/>
+                        <rect x="2" y="21.8" width="44" height="3.3" fill="currentColor" fill-opacity="0.48"/>
+                        <rect x="2" y="28.4" width="44" height="3.6" fill="currentColor" fill-opacity="0.88"/>
+                        <rect x="2" y="2" width="16.5" height="16.5" fill="currentColor"/>
+                        <path d="M10.25 5.4 11.45 9.1h3.9l-3.15 2.28 1.2 3.72-3.15-2.28-3.15 2.28 1.2-3.72-3.15-2.28h3.9l1.2-3.7Z" fill="var(--reb-surface)"/>
+                      </svg>
+                      <div class="supporter-lockup-stack">
+                        <span class="supporter-name supporter-name-sm">Government of Maranhão</span>
+                        <span class="supporter-sub">SEDUC, Education</span>
+                      </div>
+                    </div>
+                    <span class="supporter-role">State Secretariat of Education</span>
                   </div>
                 </div>
-                <span class="supporter-role">State Secretariat of Education</span>
               </div>
             </div>
           </div>
@@ -1623,7 +1594,7 @@
       </div>
     </section>
 
-    <div class="section-bridge" data-chapter="06" aria-hidden="true"><span class="bridge-label">06 · Blog</span><span class="bridge-beam"></span></div>
+    <div class="section-bridge" data-chapter="06" aria-hidden="true"><span class="bridge-label">Blog</span><span class="bridge-beam"></span></div>
 
     <!-- 6. BLOG & NOTÍCIAS (prévia automática integrada ao Sanity CMS) -->
     <section id="blog" class="section blog-home-section cinema-chapter">
@@ -1638,7 +1609,7 @@
         <!-- BLOG_HOME_START -->
         <div class="blog-editorial-split">
       
-    <article class="blog-lead-story" data-reveal="up">
+    <article class="blog-lead-story magic-card" data-spotlight data-reveal="up">
       <a class="blog-lead-link" href="/en/blog/viagem-fira-brasil-2026-conde-pb-resultados">
         <div class="blog-frame">
           <img src="https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp?auto=format&amp;fit=max&amp;w=760&amp;q=76" srcset="https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp?auto=format&amp;fit=max&amp;w=480&amp;q=76 480w, https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp?auto=format&amp;fit=max&amp;w=760&amp;q=76 760w, https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp?auto=format&amp;fit=max&amp;w=1080&amp;q=76 1080w" sizes="(max-width: 1023px) 94vw, 56vw" alt="Team Reborn holding the MOVIEMA flag, medals and the 1st place trophy on stage at the FIRA Brasil 2026 National Final in Conde (PB)" width="1080" height="608" loading="lazy" decoding="async">
@@ -1663,7 +1634,7 @@
   
       <div class="blog-editorial-index">
         
-        <article class="blog-index-item" data-reveal="up" style="--stagger-i:1">
+        <article class="blog-index-item magic-card" data-spotlight data-reveal="up" style="--stagger-i:1">
           <a class="blog-index-link" href="/en/blog/carros-autonomos-como-funcionam-na-pratica">
             <div class="blog-index-head">
               <div class="blog-meta-line"><span class="blog-meta-cat">Hands-on Robotics</span><span class="blog-meta-sep" aria-hidden="true">/</span><span class="blog-level-tag blog-level-intermediario">Intermediate</span></div>
@@ -1678,7 +1649,7 @@
         </article>
       
 
-        <article class="blog-index-item" data-reveal="up" style="--stagger-i:2">
+        <article class="blog-index-item magic-card" data-spotlight data-reveal="up" style="--stagger-i:2">
           <a class="blog-index-link" href="/en/blog/como-funciona-fira-brasil-competicoes-robotica">
             <div class="blog-index-head">
               <div class="blog-meta-line"><span class="blog-meta-cat">Competition Guides</span><span class="blog-meta-sep" aria-hidden="true">/</span><span class="blog-level-tag blog-level-iniciante">Beginner</span></div>
@@ -1693,7 +1664,7 @@
         </article>
       
 
-        <article class="blog-index-item" data-reveal="up" style="--stagger-i:3">
+        <article class="blog-index-item magic-card" data-spotlight data-reveal="up" style="--stagger-i:3">
           <a class="blog-index-link" href="/en/blog/2-omr-2026-credencial-mrc-brasil-e-drones">
             <div class="blog-index-head">
               <div class="blog-meta-line"><span class="blog-meta-cat">Competitions &amp; Results</span></div>
@@ -1726,7 +1697,7 @@
       </div>
     </section>
 
-    <div class="section-bridge" data-chapter="07" aria-hidden="true"><span class="bridge-label">07 · Contact</span><span class="bridge-beam"></span></div>
+    <div class="section-bridge" data-chapter="07" aria-hidden="true"><span class="bridge-label">Contact</span><span class="bridge-beam"></span></div>
 
     <!-- 7. CONTATO & FORMULÁRIO -->
     <section id="contato" class="section join-section cinema-chapter">
@@ -1754,6 +1725,17 @@
                   <span class="contact-channel-arrow" aria-hidden="true">↗</span>
                 </a>
 
+                <a class="contact-channel-item" href="tel:+5598984097322">
+                  <span class="contact-channel-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </span>
+                  <span class="contact-channel-text">
+                    <strong class="contact-channel-title">(98) 98409-7322</strong>
+                    <small class="contact-channel-sub">Official phone &amp; WhatsApp</small>
+                  </span>
+                  <span class="contact-channel-arrow" aria-hidden="true">↗</span>
+                </a>
+
                 <a class="contact-channel-item" href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">
                   <span class="contact-channel-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -1765,17 +1747,6 @@
                   <span class="contact-channel-arrow" aria-hidden="true">↗</span>
                   <span class="sr-only"> (opens in a new tab)</span>
                 </a>
-
-                <!-- Replace with <a href="https://wa.me/5598XXXXXXXXX"> once the number is set -->
-                <div class="contact-channel-item is-pending" data-channel="whatsapp" aria-disabled="true">
-                  <span class="contact-channel-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M9.4 9.2c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.5.6c-.1.2-.1.4 0 .6.4.7 1.2 1.5 1.9 1.9.2.1.4.1.6 0l.7-.5c.2-.2.5-.2.7-.1l1.5.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.6.4-1.4.6-2.3.4-1.9-.4-3.9-2-5-4-.6-1-.8-1.9-.6-2.8.1-.3.3-.6.7-.9Z"/></svg>
-                  </span>
-                  <span class="contact-channel-text">
-                    <strong class="contact-channel-title">WhatsApp</strong>
-                    <small class="contact-channel-sub">Number coming soon</small>
-                  </span>
-                </div>
               </div>
             </div>
 
@@ -1825,17 +1796,20 @@
               <div class="contact-field-row">
                 <div class="contact-field">
                   <label for="contact-name">Name</label>
-                  <input id="contact-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Your name or company">
+                  <input id="contact-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Your name or company" data-error="contact-name-error" aria-invalid="false">
+                  <span id="contact-name-error" class="contact-field-error">Enter your name (at least 2 characters).</span>
                 </div>
                 <div class="contact-field">
                   <label for="contact-email">Email</label>
-                  <input id="contact-email" name="email" type="email" required maxlength="180" autocomplete="email" placeholder="you@company.com">
+                  <input id="contact-email" name="email" type="email" required maxlength="180" autocomplete="email" placeholder="you@company.com" data-error="contact-email-error" aria-invalid="false">
+                  <span id="contact-email-error" class="contact-field-error">Enter a valid email address (e.g., you@company.com).</span>
                 </div>
               </div>
 
               <div class="contact-field">
                 <label for="contact-message">Message</label>
-                <textarea id="contact-message" name="message" rows="4" required minlength="10" maxlength="2500" placeholder="Tell us how you would like to sponsor, partner, or join the team."></textarea>
+                <textarea id="contact-message" name="message" rows="4" required minlength="10" maxlength="2500" placeholder="Tell us how you would like to sponsor, partner, or join the team." data-error="contact-message-error" aria-invalid="false"></textarea>
+                <span id="contact-message-error" class="contact-field-error">Write a message with at least 10 characters.</span>
               </div>
 
               <div class="contact-form-foot">
@@ -1881,12 +1855,12 @@
         </div>
 
         <div class="footer-col footer-col-tracks">
-          <h3 class="footer-heading">Engineering tracks</h3>
+          <h3 class="footer-heading">Tracks &amp; Blog</h3>
           <ul class="footer-links">
             <li><a href="#projetos">Autonomous Cars Pro</a></li>
-            <li><a href="#projetos">Autonomous Rescue (OMR)</a></li>
-            <li><a href="#projetos">Autonomous Drones</a></li>
-            <li><a href="#trajetoria">Road to MRC Brazil 2026</a></li>
+            <li><a href="#projetos">Autonomous Rescue &amp; Drones</a></li>
+            <li><a href="/en/blog?pilar=noticias">News &amp; Lab Logs</a></li>
+            <li><a href="/en/blog?pilar=academia">Reborn Academy</a></li>
           </ul>
         </div>
 
@@ -1926,6 +1900,6 @@
     </div>
   </footer>
 
-  <script type="module" src="/scripts/main.js?v=89"></script>
+  <script type="module" src="/scripts/main.js?v=90"></script>
 </body>
 </html>

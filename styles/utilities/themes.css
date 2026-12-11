@@ -1,10 +1,17 @@
 /* ---------- Tema escuro cinematográfico ---------- */
 html[data-theme="dark"] body::before { opacity: 0.018; }
-html[data-theme="dark"] h2 {
+html[data-theme="dark"] h2:not(.is-split-ready),
+html[data-theme="dark"] h2.is-split-ready .reveal-word {
   background: linear-gradient(180deg var(--in-oklab), #fffdf9 0%, var(--reb-ink) 56%, color-mix(in oklab, var(--reb-ink) 72%, var(--reb-ink-2)) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+html[data-theme="dark"] h2.is-split-ready {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
 }
 html[data-theme="dark"] .supporter-logo {
   filter: grayscale(1) invert(1) brightness(1.15) contrast(1.4);
@@ -33,8 +40,9 @@ html[data-theme="dark"] .supporter-logo {
   .timeline-progress {
     background: Highlight;
   }
-  .bp-hotspot.is-active,
   .team-operator-item.is-open,
+  .team-sys-tab[aria-selected="true"],
+  .project-rail-chip[aria-selected="true"],
   .project-step.is-active,
   .timeline-item.is-active {
     outline: 2px solid Highlight;

@@ -1,4 +1,9 @@
-/* ---------- Controles e botões ---------- */
+/* ---------- Controles e botões ----------
+   Papéis explícitos:
+   - Primary (.btn-primary, 52px): ação principal da seção ou página (tinta sólida + seta).
+   - Secondary (.btn-ghost, 52px): ação alternativa ou apoio (contorno forte).
+   - Tertiary (.btn-quiet, 40px / 36px no header): ação compacta de toolbar e barra superior.
+   - Link (.inline-link): navegação contextual com sublinhado cinético (--reb-accent-link). */
 .btn-primary, .btn-quiet, .btn-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   font-family: var(--reb-font-text); font-weight: var(--reb-weight-semibold);
@@ -15,7 +20,7 @@
 .btn-primary {
   position: relative;
   overflow: hidden;
-  min-block-size: 54px; padding: 12px 26px; font-size: 0.9375rem;
+  min-block-size: 52px; padding: 12px 26px; font-size: var(--reb-text-base);
   background: var(--reb-ink); color: var(--reb-on-ink);
   box-shadow: var(--reb-shadow-btn);
   transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
@@ -28,18 +33,18 @@
   background: linear-gradient(
     105deg,
     transparent 0%,
-    color-mix(in oklab, var(--reb-action) 34%, white) 50%,
+    color-mix(in oklab, var(--reb-accent-action) 34%, white) 50%,
     transparent 100%
   );
   opacity: 0;
   transform: translateX(0) skewX(-20deg);
   pointer-events: none;
-  transition: transform 680ms var(--reb-ease-expo), opacity 240ms var(--reb-ease);
+  transition: transform var(--reb-dur-4) var(--reb-ease-expo), opacity var(--reb-dur-2) var(--reb-ease);
 }
 .btn-primary:active { background: var(--reb-ink-press); transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) + 1px), 0); }
 .btn-arrow { width: 18px; height: 18px; transition: transform var(--reb-dur-2) var(--reb-ease-spring); }
 .btn-ghost {
-  min-block-size: 54px; padding: 12px 22px; font-size: 0.9375rem; font-weight: var(--reb-weight-medium);
+  min-block-size: 52px; padding: 12px 22px; font-size: var(--reb-text-base); font-weight: var(--reb-weight-medium);
   color: var(--reb-ink); background: transparent;
   border: 1px solid var(--reb-hairline-strong);
 }
@@ -52,7 +57,7 @@
   position: relative;
   display: inline-flex; align-items: center; gap: 6px; min-block-size: 28px;
   padding-bottom: 2px;
-  font-size: var(--reb-text-sm); font-weight: var(--reb-weight-medium); color: var(--reb-action);
+  font-size: var(--reb-text-sm); font-weight: var(--reb-weight-medium); color: var(--reb-accent-link);
   text-decoration: none;
   transition: color var(--reb-dur-2) var(--reb-ease);
 }
@@ -77,14 +82,14 @@
   pointer-events: none;
 }
 .inline-link::before {
-  background: color-mix(in oklab, var(--reb-action) 34%, transparent);
+  background: color-mix(in oklab, var(--reb-accent-link) 34%, transparent);
 }
 .inline-link::after {
   height: 1.5px;
-  background: var(--reb-action);
+  background: var(--reb-accent-link);
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform 280ms var(--reb-ease-expo), background var(--reb-dur-2) var(--reb-ease);
+  transition: transform var(--reb-dur-2) var(--reb-ease-expo), background var(--reb-dur-2) var(--reb-ease);
 }
 .inline-link:active { color: var(--reb-action-press); }
 

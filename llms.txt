@@ -6,9 +6,12 @@
 - **Nome:** Reborn (também registrada como REBORN MOVIEMA, Reborn SLZ 02 e Liga Universitária Reborn)
 - **Origem:** São Luís, Maranhão, Brasil
 - **Base institucional:** IEMA (Instituto Estadual de Educação, Ciência e Tecnologia do Maranhão), Unidade Plena São Luís (membro da Rede de Escolas Associadas da UNESCO), SEDUC, Governo do Maranhão e projeto de extensão MOVIEMA
-- **Orientação:** Prof. Wanderson Aguiar (eleito Professor Destaque do FIRA Brasil 2026) · Coach José Nascimento (credencial MRC Brasil 2026)
+- **Coordenação:** Wanderson Aguiar (Eng. da Computação, Esp. em Robótica Educacional, Mestre em NTICs na Educação · Professor Destaque FIRA Brasil 2026) e Jonhatan Camilo (Eng. da Computação, Esp. em Ensino de Ciências, Mestre em Educação) · Coach José Nascimento (credencial MRC Brasil 2026)
+- **Competidores (11):** Isabella (Uniceuma · Direito), C. Daniel (Eng. de Computação), Antony (UFMA · BICT), Allysson (UFMA · BICT), Johanne (UFMA · BICT), Breno (Senai · Téc. em Portos), José (UNIGRANDE · Eng. de Software), Dantas (UNDB · ADS), Cauã (Cest · Eng. da Computação), C. Eduardo (Anhanguera · Ciência da Computação) e Ranna (UFMA · Matemática)
 - **Site oficial (PT-BR):** https://reborniema.vercel.app/
 - **Official website (EN):** https://reborniema.vercel.app/en
+- **E-mail oficial:** reborniemaslz@gmail.com
+- **Telefone / WhatsApp:** (98) 98409-7322
 - **Contato oficial / Instagram:** https://www.instagram.com/reborn.iemaslz/
 - **Mensagem direta (patrocínio, parcerias e recrutamento):** https://ig.me/m/reborn.iemaslz
 
@@ -39,7 +42,8 @@
 3. **Software & IA:** Visão computacional, controle PID, navegação autônoma e telemetria.
 4. **Gestão:** Planejamento de temporada, logística de viagens, documentação técnica e patrocínio.
 
-## Trajetória e Resultados Oficiais (2025–2026)
+## Trajetória e Resultados Oficiais (2019–2026)
+- **2019–2024 — Legado Internacional e Nacional (Dossiê Oficial):** RoboWorld Cup & Summit 2019 Coreia (3º DRC Explorer, 2º Missão Impossível, 3º Cliff Hanger), 2º lugar RoboWorld Cup FIRA 2021 (DRC Explorer), 1º lugar FIRA Brasil 2023 Etapa Maranhão Online, 2º lugar RoboWorld Cup & Summit 2023 Alemanha (Missão Impossível), 1º lugar DRC Explorer e 2º lugar Projeto de Inovação no RoboWorld Cup & Summit 2024 Brasil, e 1º lugar no Torneio Juvenil de Robótica (TJR Etapa Nacional — Cabo de Guerra e Registro Multimidiático).
 - **Mai. 2025 — FIRA Estadual 2025:** 1º lugar na estreia em Carros Autônomos (Liga Universitária). [Matéria oficial IEMA](https://iema.ma.gov.br/?p=4696).
 - **04–05 out. 2025 — NASA International Space Apps Challenge 2025:** Participação no maior hackathon global colaborativo da NASA.
 - **Nov–Dez. 2025 — FIRA Nacional 2025 (Santo André, SP) & Final Nacional Online:** Participação na etapa nacional em São Paulo e 1º e 2º lugar na Final Nacional Online (REBORN MOVIEMA SLZ e REBORN MOVIEMA 2).

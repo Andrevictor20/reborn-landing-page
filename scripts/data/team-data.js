@@ -1,91 +1,40 @@
-// Dados estruturados dos 5 subsistemas do robô e dos 12 integrantes (PT-BR / EN)
+// Dados estruturados dos grupos da equipe (Competidores e Coordenadores) — Fonte: Dossiê Oficial REBORN (PT-BR / EN)
 
-export const SUBSYSTEM_ORDER = ["software", "mecanica", "eletronica", "orientacao", "gestao"];
+export const SUBSYSTEM_ORDER = ["competidores", "coordenadores"];
 
 export const SUBSYSTEMS = {
-  software: {
-    code: "SYS-01",
+  competidores: {
+    code: "TEAM-01",
     accent: "var(--reb-action)",
     project: "auto",
     pt: {
-      name: "Software & IA",
-      headline: "Percepção, visão computacional e controle em tempo real",
-      desc: "Pipelines OpenCV a 60 fps, malhas PID, fusão IMU para drones e dashboards de telemetria.",
+      name: "Competidores",
+      headline: "Jovens universitários e ex-alunos do IEMA na linha de frente das arenas",
+      desc: "Onze competidores em formação nas áreas de tecnologia, engenharia e ciência que desenvolvem e operam os robôs da Liga Universitária Reborn.",
       projectLabel: "Carros Autônomos Pro",
     },
     en: {
-      name: "Software & AI",
-      headline: "Perception, computer vision, and real-time control",
-      desc: "60 fps OpenCV pipelines, PID loops, IMU flight fusion for drones, and live telemetry dashboards.",
+      name: "Competitors",
+      headline: "University students and IEMA alumni on the arena front line",
+      desc: "Eleven competitors across technology, engineering, and science programs building and operating the Liga Universitária Reborn robots.",
       projectLabel: "Autonomous Cars Pro",
     },
   },
-  mecanica: {
-    code: "SYS-02",
-    accent: "var(--reb-material-amber)",
-    project: "rescue",
-    pt: {
-      name: "Mecânica",
-      headline: "Chassi modular, tração de alto torque e impacto",
-      desc: "Modelagem CAD, impressão 3D, usinagem, suspensão para rampas da OMR e geometria de Sumô.",
-      projectLabel: "Resgate Autônomo",
-    },
-    en: {
-      name: "Mechanics",
-      headline: "Modular chassis, high-torque drivetrain, and impact",
-      desc: "CAD modeling, 3D printing, machining, OMR ramp drivetrains, and Sumo structural wedges.",
-      projectLabel: "Autonomous Rescue",
-    },
-  },
-  eletronica: {
-    code: "SYS-03",
-    accent: "var(--reb-action)",
-    project: "auto",
-    pt: {
-      name: "Eletrônica",
-      headline: "PCBs próprias, sensores redundantes e potência LiPo",
-      desc: "Placas embarcadas, drivers de motor de alta corrente, sensores ópticos IR e chicotes blindados.",
-      projectLabel: "Carros Autônomos Pro",
-    },
-    en: {
-      name: "Electronics",
-      headline: "Custom PCBs, redundant sensors, and LiPo power",
-      desc: "Embedded boards, high-current motor drivers, IR optical arrays, and clean wiring harnesses.",
-      projectLabel: "Autonomous Cars Pro",
-    },
-  },
-  orientacao: {
-    code: "SYS-04",
+  coordenadores: {
+    code: "TEAM-02",
     accent: "var(--reb-material-amber)",
     project: "auto",
     pt: {
-      name: "Orientação",
-      headline: "Direção técnica, pesquisa aplicada e estratégia de arena",
-      desc: "Formação da bancada, mentoria competitiva e leitura tática em campeonatos nacionais.",
+      name: "Coordenadores",
+      headline: "Coordenação acadêmica, robótica educacional e pesquisa aplicada",
+      desc: "Mestres e especialistas em Engenharia da Computação e Educação que orientam a formação técnica e estratégica da equipe.",
       projectLabel: "Carros Autônomos Pro",
     },
     en: {
-      name: "Mentorship",
-      headline: "Technical direction, applied research, and arena strategy",
-      desc: "Lab mentorship, competitive coaching, and tactical decisions at national finals.",
+      name: "Coordinators",
+      headline: "Academic coordination, educational robotics, and applied research",
+      desc: "Computer Engineering specialists and Master's researchers guiding technical training and arena strategy.",
       projectLabel: "Autonomous Cars Pro",
-    },
-  },
-  gestao: {
-    code: "SYS-05",
-    accent: "var(--reb-material-amber)",
-    project: "drone",
-    pt: {
-      name: "Gestão & Ops",
-      headline: "Expedições nacionais, documentação e parcerias",
-      desc: "Logística de viagem e competições, cronograma da temporada, parcerias e portfólios técnicos.",
-      projectLabel: "Drones Autônomos",
-    },
-    en: {
-      name: "Management & Ops",
-      headline: "National expeditions, documentation, and partnerships",
-      desc: "Competition logistics, season scheduling, partnerships, and engineering portfolios.",
-      projectLabel: "Autonomous Drones",
     },
   },
 };

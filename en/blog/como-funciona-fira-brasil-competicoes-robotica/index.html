@@ -34,8 +34,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spline-sans-mono-latin.woff2" crossorigin>
+  <link rel="expect" href="#conteudo" blocking="render">
   <script src="/scripts/core/boot.js?v=83"></script>
-  <link rel="stylesheet" href="/styles/bundle.min.css?v=83">
+  <link rel="stylesheet" href="/styles/bundle.min.css?v=aca80c26">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -111,11 +113,12 @@
         <a href="/en/#trajetoria">Timeline</a>
         <a href="/en/#patrocinio">Sponsors</a>
         <a href="/en/blog" class="is-current" aria-current="page">Blog</a>
+        <a href="/en/#contato">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn-quiet header-cta" href="/en/#contato">
-          Sponsor or contact
+        <a class="btn-quiet header-cta" href="/en/#contato" data-contact-preset="patrocinio">
+          Sponsor
         </a>
 
         <nav class="lang-switch" aria-label="Language">
@@ -143,9 +146,10 @@
       <a href="/en/#trajetoria">Timeline</a>
       <a href="/en/#patrocinio">Sponsors</a>
       <a href="/en/blog" aria-current="page">Blog &amp; News</a>
+      <a href="/en/#contato">Contact</a>
     </nav>
-    <a class="btn-primary mobile-cta" href="/en/#contato">
-      Sponsor or contact
+    <a class="btn-primary mobile-cta" href="/en/#contato" data-contact-preset="patrocinio">
+      Sponsor
     </a>
     <button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
       <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
@@ -211,8 +215,25 @@
         </div>
       </header>
 
-      <div class="article-container article-container-reading">
+      <div class="article-container article-container-reading has-toc-aside">
         
+        <aside class="article-toc-aside" aria-label="In this article">
+          <div class="article-toc-sticky">
+            <span class="article-side-label">In this article</span>
+            <ol class="toc-list"><li class="toc-item toc-l2"><a href="#1-what-is-fira-and-what-makes-it-different" data-toc-link="1-what-is-fira-and-what-makes-it-different">1. What is FIRA and what makes it different?</a></li>
+<li class="toc-item toc-l2"><a href="#2-meet-the-main-competition-categories-in-practice" data-toc-link="2-meet-the-main-competition-categories-in-practice">2. Meet the main competition categories in practice</a></li>
+<li class="toc-item toc-l3"><a href="#autonomous-cars-pro-university-league" data-toc-link="autonomous-cars-pro-university-league">Autonomous Cars (Pro &amp; University League)</a></li>
+<li class="toc-item toc-l3"><a href="#drc-explorer-u14-u19" data-toc-link="drc-explorer-u14-u19">DRC Explorer (U14 / U19)</a></li>
+<li class="toc-item toc-l3"><a href="#fira-air-autonomous-drones" data-toc-link="fira-air-autonomous-drones">FIRA Air (Autonomous Drones)</a></li>
+<li class="toc-item toc-l3"><a href="#other-tournaments-that-complement-fira-omr-and-mrc-brazil" data-toc-link="other-tournaments-that-complement-fira-omr-and-mrc-brazil">Other tournaments that complement FIRA: OMR and MRC Brazil</a></li>
+<li class="toc-item toc-l2"><a href="#3-inside-a-competition-day-from-pit-setup-to-the-podium" data-toc-link="3-inside-a-competition-day-from-pit-setup-to-the-podium">3. Inside a competition day: from pit setup to the podium</a></li>
+<li class="toc-item toc-l2"><a href="#4-the-qualification-ladder-state-national-world-cup" data-toc-link="4-the-qualification-ladder-state-national-world-cup">4. The qualification ladder: State → National → World Cup</a></li>
+<li class="toc-item toc-l2"><a href="#5-survival-guide-to-building-your-first-team" data-toc-link="5-survival-guide-to-building-your-first-team">5. Survival guide to building your first team</a></li></ol>
+          </div>
+        </aside>
+      
+        <div class="article-reading-main">
+          
         <details class="article-toc-inline">
           <summary>In this article (9 sections)</summary>
           <ol class="toc-list"><li class="toc-item toc-l2"><a href="#1-what-is-fira-and-what-makes-it-different" data-toc-link="1-what-is-fira-and-what-makes-it-different">1. What is FIRA and what makes it different?</a></li>
@@ -226,8 +247,8 @@
 <li class="toc-item toc-l2"><a href="#5-survival-guide-to-building-your-first-team" data-toc-link="5-survival-guide-to-building-your-first-team">5. Survival guide to building your first team</a></li></ol>
         </details>
       
-        <div class="article-prose">
-          <p>Walking into a robotics competition gym for the first time—whether as a student, teacher, or parent—can feel overwhelming with all the tracks, timers, acronyms, and autonomous robots running everywhere. In practice, though, these tournaments are the fastest and most exciting way to learn real engineering.</p>
+          <div class="article-prose">
+            <p>Walking into a robotics competition gym for the first time—whether as a student, teacher, or parent—can feel overwhelming with all the tracks, timers, acronyms, and autonomous robots running everywhere. In practice, though, these tournaments are the fastest and most exciting way to learn real engineering.</p>
 <p>In this Reborn Academy guide, we break down how a robotics tournament works from the inside using FIRA Brazil as our reference: rules, categories, arena routine, and how a team goes from a school workbench to a world championship.</p>
 <h2 id="1-what-is-fira-and-what-makes-it-different">1. What is FIRA and what makes it different?</h2>
 <p>A <strong>FIRA (Federation of International Robot-sports Association)</strong> was founded in 1996 and is one of the most respected international robotics leagues in the world. Its core philosophy turns real scientific research and Industry 4.0 problems into measurable sporting challenges: driverless cars, disaster-response robots, autonomous drones, and robot soccer.</p>
@@ -326,9 +347,9 @@
           <p>Read the entire rulebook before buying your first part. Many teams lose points not because their robot is weak, but because it exceeded the height limit by 2 centimeters or skipped a simple mission worth easy points.</p>
         </aside>
       
-        </div>
+          </div>
 
-        <footer class="article-foot">
+          <footer class="article-foot">
           <div class="article-foot-meta">
             <div class="article-tags"><span class="article-tag">#FIRA Brazil</span><span class="article-tag">#Competition Guide</span><span class="article-tag">#Beginners</span><span class="article-tag">#Educational Robotics</span><span class="article-tag">#Reborn Academy</span></div>
             
@@ -358,7 +379,8 @@
           <div class="article-back-row">
             <a class="inline-link" href="/en/blog">← Back to all articles</a>
           </div>
-        </footer>
+          </footer>
+        </div>
       </div>
     </article>
 
@@ -469,11 +491,11 @@
         </div>
 
         <div class="footer-col footer-col-tracks">
-          <h3 class="footer-heading">Blog &amp; Academy</h3>
+          <h3 class="footer-heading">Tracks &amp; Blog</h3>
           <ul class="footer-links">
-            <li><a href="/en/blog?categoria=competicoes">Competitions &amp; Results</a></li>
-            <li><a href="/en/blog?categoria=viagem">Travel Reports</a></li>
-            <li><a href="/en/blog?categoria=eventos">Events &amp; Training</a></li>
+            <li><a href="/en/#projetos">Autonomous Cars Pro</a></li>
+            <li><a href="/en/#projetos">Autonomous Rescue &amp;amp; Drones</a></li>
+            <li><a href="/en/blog?pilar=noticias">News &amp; Lab Logs</a></li>
             <li><a href="/en/blog?pilar=academia">Reborn Academy</a></li>
           </ul>
         </div>

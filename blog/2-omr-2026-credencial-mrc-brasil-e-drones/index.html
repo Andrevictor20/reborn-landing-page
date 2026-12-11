@@ -34,8 +34,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spline-sans-mono-latin.woff2" crossorigin>
+  <link rel="expect" href="#conteudo" blocking="render">
   <script src="/scripts/core/boot.js?v=83"></script>
-  <link rel="stylesheet" href="/styles/bundle.min.css?v=83">
+  <link rel="stylesheet" href="/styles/bundle.min.css?v=aca80c26">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -111,11 +113,12 @@
         <a href="/#trajetoria">Trajetória</a>
         <a href="/#patrocinio">Patrocínio</a>
         <a href="/blog" class="is-current" aria-current="page">Blog</a>
+        <a href="/#contato">Contato</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn-quiet header-cta" href="/#contato">
-          Patrocinar ou falar
+        <a class="btn-quiet header-cta" href="/#contato" data-contact-preset="patrocinio">
+          Patrocinar
         </a>
 
         <nav class="lang-switch" aria-label="Idioma">
@@ -143,9 +146,10 @@
       <a href="/#trajetoria">Trajetória</a>
       <a href="/#patrocinio">Patrocínio</a>
       <a href="/blog" aria-current="page">Blog e Notícias</a>
+      <a href="/#contato">Contato</a>
     </nav>
-    <a class="btn-primary mobile-cta" href="/#contato">
-      Patrocinar ou falar
+    <a class="btn-primary mobile-cta" href="/#contato" data-contact-preset="patrocinio">
+      Patrocinar
     </a>
     <button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro" aria-pressed="false">
       <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
@@ -211,8 +215,23 @@
         </div>
       </header>
 
-      <div class="article-container article-container-reading">
+      <div class="article-container article-container-reading has-toc-aside">
         
+        <aside class="article-toc-aside" aria-label="Neste artigo">
+          <div class="article-toc-sticky">
+            <span class="article-side-label">Neste artigo</span>
+            <ol class="toc-list"><li class="toc-item toc-l2"><a href="#1-competir-em-casa-tres-dias-intensos-na-2-omr-2026" data-toc-link="1-competir-em-casa-tres-dias-intensos-na-2-omr-2026">1. Competir em casa: três dias intensos na 2ª OMR 2026</a></li>
+<li class="toc-item toc-l2"><a href="#2-por-dentro-do-desafio-de-resgate-omr-up-e-do-sumo" data-toc-link="2-por-dentro-do-desafio-de-resgate-omr-up-e-do-sumo">2. Por dentro do desafio de Resgate OMR Up e do Sumô</a></li>
+<li class="toc-item toc-l3"><a href="#resgate-omr-up-nivel-4-precisao-sob-obstaculos-reais" data-toc-link="resgate-omr-up-nivel-4-precisao-sob-obstaculos-reais">Resgate OMR Up (Nível 4): precisão sob obstáculos reais</a></li>
+<li class="toc-item toc-l3"><a href="#sumo-de-robos-torque-centro-de-gravidade-e-leitura-instantanea" data-toc-link="sumo-de-robos-torque-centro-de-gravidade-e-leitura-instantanea">Sumô de Robôs: torque, centro de gravidade e leitura instantânea</a></li>
+<li class="toc-item toc-l2"><a href="#3-credencial-oficial-conquistada-para-o-mrc-brazil-2026" data-toc-link="3-credencial-oficial-conquistada-para-o-mrc-brazil-2026">3. Credencial Oficial conquistada para o MRC Brazil 2026</a></li>
+<li class="toc-item toc-l2"><a href="#4-dos-robos-terrestres-para-o-ar-nasce-a-frente-de-drones-da-reborn" data-toc-link="4-dos-robos-terrestres-para-o-ar-nasce-a-frente-de-drones-da-reborn">4. Dos robôs terrestres para o ar: nasce a frente de Drones da Reborn</a></li>
+<li class="toc-item toc-l2"><a href="#5-uma-equipe-completa-e-de-portas-abertas" data-toc-link="5-uma-equipe-completa-e-de-portas-abertas">5. Uma equipe completa e de portas abertas</a></li></ol>
+          </div>
+        </aside>
+      
+        <div class="article-reading-main">
+          
         <details class="article-toc-inline">
           <summary>Neste artigo (7 seções)</summary>
           <ol class="toc-list"><li class="toc-item toc-l2"><a href="#1-competir-em-casa-tres-dias-intensos-na-2-omr-2026" data-toc-link="1-competir-em-casa-tres-dias-intensos-na-2-omr-2026">1. Competir em casa: três dias intensos na 2ª OMR 2026</a></li>
@@ -224,8 +243,8 @@
 <li class="toc-item toc-l2"><a href="#5-uma-equipe-completa-e-de-portas-abertas" data-toc-link="5-uma-equipe-completa-e-de-portas-abertas">5. Uma equipe completa e de portas abertas</a></li></ol>
         </details>
       
-        <div class="article-prose">
-          <p>Em maio de 2026, quando apresentamos a nova identidade visual da Reborn, a nossa ideia era simples: parar de competir em apenas uma pista e montar em São Luís um grupo de engenharia estudantil capaz de disputar Resgate, Sumô, Carros Autônomos e, pela primeira vez, Drones.</p>
+          <div class="article-prose">
+            <p>Em maio de 2026, quando apresentamos a nova identidade visual da Reborn, a nossa ideia era simples: parar de competir em apenas uma pista e montar em São Luís um grupo de engenharia estudantil capaz de disputar Resgate, Sumô, Carros Autônomos e, pela primeira vez, Drones.</p>
 <p>Essa transformação se materializou em dois capítulos marcantes do meio da temporada: a campanha da equipe na <strong>2ª Olimpíada MovIEMA de Robótica (OMR 2026)</strong>, realizada entre os dias <strong>28, 29 e 30 de maio de 2026 no Golden Shopping Calhau, em São Luís</strong>, e a saída do papel da nossa <strong>frente de Drones</strong>, que já avançou para a rotina prática de montagem e voos de teste.</p>
 
         <aside class="prose-callout prose-callout-resultado">
@@ -342,9 +361,9 @@
       
 <h2 id="5-uma-equipe-completa-e-de-portas-abertas">5. Uma equipe completa e de portas abertas</h2>
 <p>Olhar para tudo o que fizemos em 2026, somando a campanha na <strong>2ª OMR</strong>, a <strong>credencial do MRC Brasil</strong>, a nova divisão de <strong>Drones</strong> e o <strong>título nacional no FIRA Brasil</strong>, mostra o quanto a Reborn cresceu com o apoio de parceiros como <strong>SKA, Oxygeni Hub, Fundação Sousândrade, LARA League, MOVIEMA e IEMA</strong>. Estudantes interessados em conhecer nossa rotina na bancada e empresas que queiram apoiar nossos próximos projetos podem falar diretamente conosco pelo Instagram @reborn.iemaslz.</p>
-        </div>
+          </div>
 
-        <footer class="article-foot">
+          <footer class="article-foot">
           <div class="article-foot-meta">
             <div class="article-tags"><span class="article-tag">#2ª OMR 2026</span><span class="article-tag">#Resgate OMR Up</span><span class="article-tag">#MRC Brasil 2026</span><span class="article-tag">#Drones</span><span class="article-tag">#Sumô de Robôs</span></div>
             
@@ -374,7 +393,8 @@
           <div class="article-back-row">
             <a class="inline-link" href="/blog">← Voltar para todos os artigos</a>
           </div>
-        </footer>
+          </footer>
+        </div>
       </div>
     </article>
 
@@ -485,11 +505,11 @@
         </div>
 
         <div class="footer-col footer-col-tracks">
-          <h3 class="footer-heading">Blog &amp; Academia</h3>
+          <h3 class="footer-heading">Frentes &amp; Blog</h3>
           <ul class="footer-links">
-            <li><a href="/blog?categoria=competicoes">Competições &amp; Resultados</a></li>
-            <li><a href="/blog?categoria=viagem">Relatórios de Viagem</a></li>
-            <li><a href="/blog?categoria=eventos">Eventos &amp; Treinos</a></li>
+            <li><a href="/#projetos">Carros Autônomos Pro</a></li>
+            <li><a href="/#projetos">Resgate Autônomo &amp;amp; Drones</a></li>
+            <li><a href="/blog?pilar=noticias">Notícias &amp; Bastidores</a></li>
             <li><a href="/blog?pilar=academia">Academia Reborn</a></li>
           </ul>
         </div>

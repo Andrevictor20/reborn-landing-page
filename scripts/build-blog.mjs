@@ -7,13 +7,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { translatePostsToEn, EN_CALLOUT_LABELS } from "./translate-blog.mjs";
 import { writeLegalPages } from "./build-legal.mjs";
-import { buildCssBundle } from "./build-css.mjs";
+import { buildCssBundle, getCssBundleHash } from "./build-css.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://reborniema.vercel.app";
 const DEFAULT_GTAG_ID = "G-71YMRJ5PK3";
 const ASSET_VER = "83";
+let CSS_HASH = ASSET_VER;
 
 const BLOG_UI = {
   pt: {
@@ -34,7 +35,8 @@ const BLOG_UI = {
     navSponsors: "Patrocínio",
     navBlog: "Blog",
     navBlogLong: "Blog e Notícias",
-    ctaLabel: "Patrocinar ou falar",
+    navContact: "Contato",
+    ctaLabel: "Patrocinar",
     themeAria: "Alternar tema claro e escuro",
     themeSr: "Tema",
     themeDark: "Tema escuro",
@@ -86,6 +88,7 @@ const BLOG_UI = {
     emptyDesc: "Tente outro termo de busca ou volte para todas as categorias da Reborn.",
     emptyBtn: "Ver todos os artigos",
     tocSummary: (n) => `Neste artigo (${n} seções)`,
+    tocTitle: "Neste artigo",
     shareAria: "Compartilhar artigo",
     shareWa: "Compartilhar no WhatsApp",
     shareLi: "Compartilhar no LinkedIn",
@@ -115,7 +118,9 @@ const BLOG_UI = {
     footerTimeline: "Trajetória 2025/2026",
     footerSponsors: "Apoio e patrocínio",
     footerBlog: "Blog e notícias",
-    footerTracks: "Blog &amp; Academia",
+    footerTracks: "Frentes &amp; Blog",
+    footerTrackAuto: "Carros Autônomos Pro",
+    footerTrackRescue: "Resgate Autônomo &amp; Drones",
     footerContact: "Contato e base",
     footerDm: "Mensagem direta (DM)",
     footerLocation: "São Luís, Maranhão, Brasil",
@@ -143,7 +148,8 @@ const BLOG_UI = {
     navSponsors: "Sponsors",
     navBlog: "Blog",
     navBlogLong: "Blog & News",
-    ctaLabel: "Sponsor or contact",
+    navContact: "Contact",
+    ctaLabel: "Sponsor",
     themeAria: "Toggle light and dark theme",
     themeSr: "Theme",
     themeDark: "Dark theme",
@@ -195,6 +201,7 @@ const BLOG_UI = {
     emptyDesc: "Try another search term or return to all Reborn categories.",
     emptyBtn: "View all articles",
     tocSummary: (n) => `In this article (${n} sections)`,
+    tocTitle: "In this article",
     shareAria: "Share article",
     shareWa: "Share on WhatsApp",
     shareLi: "Share on LinkedIn",
@@ -224,7 +231,9 @@ const BLOG_UI = {
     footerTimeline: "2025/2026 Timeline",
     footerSponsors: "Sponsorship",
     footerBlog: "Blog & news",
-    footerTracks: "Blog &amp; Academy",
+    footerTracks: "Tracks &amp; Blog",
+    footerTrackAuto: "Autonomous Cars Pro",
+    footerTrackRescue: "Autonomous Rescue &amp; Drones",
     footerContact: "Contact & lab",
     footerDm: "Direct message (DM)",
     footerLocation: "São Luís, Maranhão, Brazil",
@@ -839,7 +848,7 @@ function renderHomePreviewHtml(posts, lang = "pt") {
   const isSingle = secondary.length === 0;
 
   const featuredHtml = `
-    <article class="blog-lead-story" data-reveal="up">
+    <article class="blog-lead-story magic-card" data-spotlight data-reveal="up">
       <a class="blog-lead-link" href="${baseBlog}/${escapeHtml(featured.slug)}">
         <div class="blog-frame">
           <img ${sanityResponsiveAttrs(featured.coverImage.url, [480, 760, 1080], "(max-width: 1023px) 94vw, 56vw", 76)} alt="${escapeHtml(featured.coverImage.alt)}" width="1080" height="608"${coverStyleAttr(featured.coverImage)} loading="lazy" decoding="async">
@@ -867,7 +876,7 @@ function renderHomePreviewHtml(posts, lang = "pt") {
     .map((post, idx) => {
       const num = String(idx + 2).padStart(2, "0");
       return `
-        <article class="blog-index-item" data-reveal="up" style="--stagger-i:${idx + 1}">
+        <article class="blog-index-item magic-card" data-spotlight data-reveal="up" style="--stagger-i:${idx + 1}">
           <a class="blog-index-link" href="${baseBlog}/${escapeHtml(post.slug)}">
             <div class="blog-index-head">
               ${renderMetaLine(post, { indexLabel: num, lang })}
@@ -947,8 +956,10 @@ function renderSharedHead({ title, description, canonical, ogType = "website", o
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spline-sans-mono-latin.woff2" crossorigin>
+  <link rel="expect" href="#conteudo" blocking="render">
   <script src="/scripts/core/boot.js?v=${ASSET_VER}"></script>
-  <link rel="stylesheet" href="/styles/bundle.min.css?v=${ASSET_VER}">
+  <link rel="stylesheet" href="/styles/bundle.min.css?v=${CSS_HASH}">
   <script type="application/ld+json">
 ${JSON.stringify(jsonLd, null, 2)}
   </script>
@@ -978,10 +989,11 @@ function renderSharedHeader({ isBlogActive = true, lang = "pt", ptPath = "/blog"
         <a href="${homePrefix}/#trajetoria">${escapeHtml(ui.navTimeline)}</a>
         <a href="${homePrefix}/#patrocinio">${escapeHtml(ui.navSponsors)}</a>
         <a href="${ui.blogPath}"${isBlogActive ? ' class="is-current" aria-current="page"' : ""}>${escapeHtml(ui.navBlog)}</a>
+        <a href="${homePrefix}/#contato">${escapeHtml(ui.navContact)}</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn-quiet header-cta" href="${homePrefix}/#contato">
+        <a class="btn-quiet header-cta" href="${homePrefix}/#contato" data-contact-preset="patrocinio">
           ${escapeHtml(ui.ctaLabel)}
         </a>
 
@@ -1010,8 +1022,9 @@ function renderSharedHeader({ isBlogActive = true, lang = "pt", ptPath = "/blog"
       <a href="${homePrefix}/#trajetoria">${escapeHtml(ui.navTimeline)}</a>
       <a href="${homePrefix}/#patrocinio">${escapeHtml(ui.navSponsors)}</a>
       <a href="${ui.blogPath}"${isBlogActive ? ' aria-current="page"' : ""}>${escapeHtml(ui.navBlogLong)}</a>
+      <a href="${homePrefix}/#contato">${escapeHtml(ui.navContact)}</a>
     </nav>
-    <a class="btn-primary mobile-cta" href="${homePrefix}/#contato">
+    <a class="btn-primary mobile-cta" href="${homePrefix}/#contato" data-contact-preset="patrocinio">
       ${escapeHtml(ui.ctaLabel)}
     </a>
     <button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle aria-label="${escapeHtml(ui.themeAria)}" aria-pressed="false">
@@ -1056,9 +1069,9 @@ function renderSharedFooter(lang = "pt", { scriptSrc = `/scripts/blog.js?v=${ASS
         <div class="footer-col footer-col-tracks">
           <h3 class="footer-heading">${ui.footerTracks}</h3>
           <ul class="footer-links">
-            <li><a href="${ui.blogPath}?categoria=competicoes">${escapeHtml(ui.catCompeticoes)}</a></li>
-            <li><a href="${ui.blogPath}?categoria=viagem">${escapeHtml(ui.catViagem)}</a></li>
-            <li><a href="${ui.blogPath}?categoria=eventos">${escapeHtml(ui.catEventos)}</a></li>
+            <li><a href="${homePrefix}/#projetos">${escapeHtml(ui.footerTrackAuto)}</a></li>
+            <li><a href="${homePrefix}/#projetos">${escapeHtml(ui.footerTrackRescue)}</a></li>
+            <li><a href="${ui.blogPath}?pilar=noticias">${escapeHtml(ui.newsTrack)}</a></li>
             <li><a href="${ui.blogPath}?pilar=academia">${escapeHtml(ui.academyTrack)}</a></li>
           </ul>
         </div>
@@ -1149,7 +1162,7 @@ function renderBlogIndexPage(posts, lang = "pt") {
         .toLowerCase();
 
       return `
-        <article class="blog-grid-entry" data-blog-card
+        <article class="blog-grid-entry magic-card" data-spotlight data-blog-card
           data-pillar="${escapeHtml(post.pillar)}"
           data-category="${escapeHtml(post.category)}"
           data-level="${escapeHtml(post.level || "")}"
@@ -1177,7 +1190,7 @@ function renderBlogIndexPage(posts, lang = "pt") {
   const featuredBanner = featured
     ? `
       <section class="blog-spotlight-wrap" data-blog-spotlight>
-        <article class="blog-spotlight-entry">
+        <article class="blog-spotlight-entry magic-card" data-spotlight>
           <a class="blog-spotlight-link" href="${baseBlog}/${escapeHtml(featured.slug)}">
             <div class="blog-frame">
               <img ${sanityResponsiveAttrs(featured.coverImage.url, [480, 800, 1120], "(max-width: 1023px) 94vw, 52vw", 76)} alt="${escapeHtml(featured.coverImage.alt)}" width="1120" height="630"${coverStyleAttr(featured.coverImage)} loading="eager" fetchpriority="high" decoding="async">
@@ -1294,7 +1307,7 @@ function renderBlogIndexPage(posts, lang = "pt") {
 
         ${featuredBanner}
 
-        <div class="blog-catalog-grid" id="blog-catalog-grid"${posts.length === 0 ? " hidden" : ""}>
+        <div class="blog-catalog-grid" id="blog-catalog-grid" data-visible-count="${posts.length}"${posts.length === 0 ? " hidden" : ""}>
           ${entriesHtml}
         </div>
 
@@ -1379,6 +1392,18 @@ function renderArticlePage(post, allPosts, lang = "pt") {
         `<li class="toc-item toc-l${item.level}"><a href="#${escapeHtml(item.id)}" data-toc-link="${escapeHtml(item.id)}">${escapeHtml(item.text)}</a></li>`
     )
     .join("\n");
+
+  const asideTocHtml =
+    toc.length >= 2
+      ? `
+        <aside class="article-toc-aside" aria-label="${escapeHtml(ui.tocTitle)}">
+          <div class="article-toc-sticky">
+            <span class="article-side-label">${escapeHtml(ui.tocTitle)}</span>
+            <ol class="toc-list">${tocItemsHtml}</ol>
+          </div>
+        </aside>
+      `
+      : "";
 
   const inlineTocHtml =
     toc.length >= 2
@@ -1501,13 +1526,15 @@ function renderArticlePage(post, allPosts, lang = "pt") {
         </div>
       </header>
 
-      <div class="article-container article-container-reading">
-        ${inlineTocHtml}
-        <div class="article-prose">
-          ${bodyHtml}
-        </div>
+      <div class="article-container article-container-reading${asideTocHtml ? " has-toc-aside" : ""}">
+        ${asideTocHtml}
+        <div class="article-reading-main">
+          ${inlineTocHtml}
+          <div class="article-prose">
+            ${bodyHtml}
+          </div>
 
-        <footer class="article-foot">
+          <footer class="article-foot">
           <div class="article-foot-meta">
             ${tagsHtml}
             ${shareIconsHtml}
@@ -1525,7 +1552,8 @@ function renderArticlePage(post, allPosts, lang = "pt") {
           <div class="article-back-row">
             <a class="inline-link" href="${baseBlog}">${escapeHtml(ui.backToAll)}</a>
           </div>
-        </footer>
+          </footer>
+        </div>
       </div>
     </article>
 
@@ -1566,6 +1594,10 @@ function updateHomeIndex(posts, lang = "pt") {
       `<meta name="ga-measurement-id" content="${escapeHtml(gaId)}">`
     );
   }
+  updated = updated.replace(
+    /styles\/bundle\.min\.css\?v=[a-zA-Z0-9_-]+/g,
+    `styles/bundle.min.css?v=${CSS_HASH}`
+  );
   fs.writeFileSync(indexPath, updated, "utf8");
   console.log(`[blog] Prévia na Home (${path.relative(ROOT, indexPath)}) atualizada com 1 destaque + 3 matérias.`);
 }
@@ -1635,18 +1667,108 @@ function writeBlogPages(posts, lang = "pt") {
   console.log(`[blog] Gerados ${prefix}/index.html e ${posts.length} página(s) de artigo em ${prefix}/<slug>/.`);
 }
 
+function syncExistingHtmlShell(lang = "pt") {
+  const ui = BLOG_UI[lang] || BLOG_UI.pt;
+  const blogDir = lang === "en" ? path.join(ROOT, "en", "blog") : path.join(ROOT, "blog");
+  if (!fs.existsSync(blogDir)) return;
+
+  const updateHtml = (html, { isArticle = false, ptPath, enPath }) => {
+    let out = html.replace(
+      /\/styles\/bundle\.min\.css\?v=[a-zA-Z0-9_-]+/g,
+      `/styles/bundle.min.css?v=${CSS_HASH}`
+    );
+    if (!out.includes("spline-sans-mono-latin.woff2")) {
+      out = out.replace(
+        /<link rel="preload" as="font" type="font\/woff2" href="\/assets\/fonts\/instrument-sans-latin\.woff2" crossorigin>/,
+        `<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-latin.woff2" crossorigin>\n  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spline-sans-mono-latin.woff2" crossorigin>\n  <link rel="expect" href="#conteudo" blocking="render">`
+      );
+    }
+    const headerStart = out.indexOf('<a class="skip-link"');
+    const mainStart = out.indexOf('<main id="conteudo"');
+    if (headerStart !== -1 && mainStart !== -1) {
+      out = `${out.slice(0, headerStart)}${renderSharedHeader({ isBlogActive: true, lang, ptPath, enPath }).trimStart()}\n\n  ${out.slice(mainStart)}`;
+    }
+    const footerStart = out.indexOf('<footer class="site-footer">');
+    if (footerStart !== -1) {
+      out = `${out.slice(0, footerStart)}${renderSharedFooter(lang).trimStart()}`;
+    }
+    if (!isArticle) {
+      out = out
+        .replace('<div class="blog-catalog-grid" id="blog-catalog-grid">', '<div class="blog-catalog-grid" id="blog-catalog-grid" data-visible-count="4">')
+        .replace('<article class="blog-spotlight-entry">', '<article class="blog-spotlight-entry magic-card" data-spotlight>')
+        .replaceAll('<article class="blog-grid-entry" data-blog-card', '<article class="blog-grid-entry magic-card" data-spotlight data-blog-card');
+    } else if (!out.includes("article-toc-aside")) {
+      const tocMatch = out.match(/<details class="article-toc-inline">[\s\S]*?<ol class="toc-list">([\s\S]*?)<\/ol>\s*<\/details>/);
+      const readingOpen = '<div class="article-container article-container-reading">';
+      const footClose = '      </footer>\n    </div>\n  </article>';
+      const altFootClose = '        </footer>\n      </div>\n    </article>';
+      if (tocMatch && out.includes(readingOpen)) {
+        const asideHtml = `\n        <aside class="article-toc-aside" aria-label="${escapeHtml(ui.tocTitle)}">\n          <div class="article-toc-sticky">\n            <span class="article-side-label">${escapeHtml(ui.tocTitle)}</span>\n            <ol class="toc-list">${tocMatch[1]}</ol>\n          </div>\n        </aside>\n        <div class="article-reading-main">`;
+        out = out.replace(readingOpen, `<div class="article-container article-container-reading has-toc-aside">${asideHtml}`);
+        if (out.includes(altFootClose)) {
+          out = out.replace(altFootClose, '        </footer>\n        </div>\n      </div>\n    </article>');
+        } else if (out.includes(footClose)) {
+          out = out.replace(footClose, '      </footer>\n      </div>\n    </div>\n  </article>');
+        }
+      }
+    }
+    return out;
+  };
+
+  const indexPath = path.join(blogDir, "index.html");
+  if (fs.existsSync(indexPath)) {
+    fs.writeFileSync(indexPath, updateHtml(fs.readFileSync(indexPath, "utf8"), { isArticle: false, ptPath: "/blog", enPath: "/en/blog" }), "utf8");
+  }
+  for (const entry of fs.readdirSync(blogDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const postPath = path.join(blogDir, entry.name, "index.html");
+    if (!fs.existsSync(postPath)) continue;
+    fs.writeFileSync(
+      postPath,
+      updateHtml(fs.readFileSync(postPath, "utf8"), {
+        isArticle: true,
+        ptPath: `/blog/${entry.name}`,
+        enPath: `/en/blog/${entry.name}`,
+      }),
+      "utf8"
+    );
+  }
+}
+
 async function main() {
   loadLocalEnv();
-  buildCssBundle();
+  const bundle = buildCssBundle();
+  CSS_HASH = getCssBundleHash(bundle);
   const { source, posts: rawPosts } = await fetchSanityPosts();
-  const posts = rawPosts
-    .map(normalizePost)
-    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
-  const enPosts = await translatePostsToEn(posts, __dirname);
+  if (source === "sanity-error" && fs.existsSync(path.join(ROOT, "blog", "index.html"))) {
+    console.warn("[blog] Modo offline/fallback: preservando artigos estáticos existentes e atualizando CSS/header/footer.");
+    syncExistingHtmlShell("pt");
+    syncExistingHtmlShell("en");
+  } else {
+    const posts = rawPosts
+      .map(normalizePost)
+      .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
-  writeBlogPages(posts, "pt");
-  writeBlogPages(enPosts, "en");
+    const enPosts = await translatePostsToEn(posts, __dirname);
+
+    writeBlogPages(posts, "pt");
+    writeBlogPages(enPosts, "en");
+    updateHomeIndex(posts, "pt");
+    updateHomeIndex(enPosts, "en");
+    updateSitemap(posts);
+  }
+
+  for (const relHome of ["index.html", "en/index.html", "design-system/index.html"]) {
+    const abs = path.join(ROOT, relHome);
+    if (!fs.existsSync(abs)) continue;
+    const updated = fs.readFileSync(abs, "utf8").replace(
+      /styles\/bundle\.min\.css\?v=[a-zA-Z0-9_-]+/g,
+      `styles/bundle.min.css?v=${CSS_HASH}`
+    );
+    fs.writeFileSync(abs, updated, "utf8");
+  }
+
   writeLegalPages(ROOT, {
     SITE_URL,
     ASSET_VER,
@@ -1655,10 +1777,7 @@ async function main() {
     renderSharedHeader,
     renderSharedFooter,
   });
-  updateHomeIndex(posts, "pt");
-  updateHomeIndex(enPosts, "en");
-  updateSitemap(posts);
-  console.log(`[blog] Build finalizado com sucesso (origem: ${source}, PT + EN).`);
+  console.log(`[blog] Build finalizado com sucesso (origem: ${source}, hash: ${CSS_HASH}, PT + EN).`);
 }
 
 main().catch((err) => {

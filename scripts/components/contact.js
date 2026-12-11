@@ -53,6 +53,51 @@ export function initContact() {
     statusEl.dataset.state = type;
   };
 
+  // Validação pós-interação (Modern Web Guidance: blur valida, input limpa erro ao corrigir)
+  const fields = [...form.querySelectorAll("input[data-error], textarea[data-error]")];
+  const dirtyFields = new WeakSet();
+
+  const linkFieldError = (field, show) => {
+    const errId = field.dataset.error;
+    if (!errId) return;
+    const ids = (field.getAttribute("aria-describedby") || "")
+      .split(/\s+/)
+      .filter((id) => id && id !== errId);
+    if (show) ids.push(errId);
+    if (ids.length) field.setAttribute("aria-describedby", ids.join(" "));
+    else field.removeAttribute("aria-describedby");
+  };
+
+  const validateField = (field, { forceShow = false } = {}) => {
+    if (!field || !field.checkValidity) return true;
+    const val = String(field.value || "").trim();
+    let valid = field.validity.valid;
+    if (field.name === "name") valid = val.length >= 2;
+    else if (field.name === "email") valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+    else if (field.name === "message") valid = val.length >= 10;
+
+    if (forceShow || dirtyFields.has(field)) {
+      field.classList.toggle("user-invalid-fallback", !valid);
+      field.classList.toggle("user-valid-fallback", valid);
+      field.setAttribute("aria-invalid", valid ? "false" : "true");
+      linkFieldError(field, !valid);
+    }
+    return valid;
+  };
+
+  fields.forEach((field) => {
+    field.addEventListener("blur", () => {
+      if (String(field.value || "").trim() === "" && !dirtyFields.has(field)) return;
+      dirtyFields.add(field);
+      validateField(field, { forceShow: true });
+    });
+    field.addEventListener("input", () => {
+      if (field.getAttribute("aria-invalid") === "true" || dirtyFields.has(field)) {
+        validateField(field, { forceShow: false });
+      }
+    });
+  });
+
   const selectTopic = (value, { track = false } = {}) => {
     const targetPill = topicPills.find((p) => p.dataset.contactTopic === value) || topicPills[0];
     if (!targetPill) return;
@@ -99,18 +144,33 @@ export function initContact() {
     };
 
     if (payload.name.length < 2) {
+      const nameField = form.querySelector('input[name="name"]');
+      if (nameField) {
+        dirtyFields.add(nameField);
+        validateField(nameField, { forceShow: true });
+        nameField.focus();
+      }
       setStatus(t.nameErr, "error");
-      form.querySelector('input[name="name"]')?.focus();
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email)) {
+      const emailField = form.querySelector('input[name="email"]');
+      if (emailField) {
+        dirtyFields.add(emailField);
+        validateField(emailField, { forceShow: true });
+        emailField.focus();
+      }
       setStatus(t.emailErr, "error");
-      form.querySelector('input[name="email"]')?.focus();
       return;
     }
     if (payload.message.length < 10) {
+      const msgField = form.querySelector('textarea[name="message"]');
+      if (msgField) {
+        dirtyFields.add(msgField);
+        validateField(msgField, { forceShow: true });
+        msgField.focus();
+      }
       setStatus(t.msgErr, "error");
-      form.querySelector('textarea[name="message"]')?.focus();
       return;
     }
 
@@ -135,6 +195,12 @@ export function initContact() {
           localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
         } catch {}
         form.reset();
+        fields.forEach((f) => {
+          dirtyFields.delete(f);
+          f.classList.remove("user-invalid-fallback", "user-valid-fallback");
+          f.setAttribute("aria-invalid", "false");
+          linkFieldError(f, false);
+        });
         topicPills.forEach((p, idx) => {
           const active = idx === 0;
           p.classList.toggle("is-active", active);

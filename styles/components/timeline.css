@@ -1,17 +1,40 @@
 /* ---------- 5. Trajetória ---------- */
+.section-traj {
+  background: linear-gradient(
+    180deg var(--in-oklab),
+    transparent 0%,
+    color-mix(in oklab, var(--reb-chapter-warm) 84%, var(--reb-field)) 14%,
+    color-mix(in oklab, var(--reb-chapter-warm) 84%, var(--reb-field)) 86%,
+    transparent 100%
+  );
+}
 .traj-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--reb-grid-gap); align-items: start; }
 .timeline-wrap { grid-column: 1 / 8; position: relative; }
-.timeline-track { position: absolute; top: 0; bottom: 0; left: 8px; width: 2px; background: var(--reb-hairline); border-radius: 99px; }
+.timeline-track { position: absolute; top: 0; bottom: 0; left: 8px; width: 2px; background: var(--reb-hairline); border-radius: var(--reb-radius-pill); }
 .timeline-progress {
+  position: relative;
   display: block; width: 100%; height: 100%;
   background: linear-gradient(180deg, var(--reb-material-amber) 0%, var(--reb-action) 100%);
-  transform-origin: top; transform: scaleY(var(--reb-timeline, 1));
+  transform-origin: top; transform: scaleY(var(--reb-timeline, 0));
+  transition: transform 80ms linear;
+}
+.timeline-progress::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--reb-radius-circle);
+  background: var(--reb-action);
+  transform: translate(-50%, 50%);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--reb-action) 75%, transparent);
 }
 .timeline { list-style: none; padding: 0; }
 .timeline-item {
   position: relative; padding-block: 28px; padding-left: 34px; padding-right: 18px;
   border-top: 1px solid var(--reb-hairline);
-  border-radius: 0;
+  border-radius: var(--reb-radius-none);
   display: flex; flex-direction: column; gap: 10px;
   cursor: pointer;
   transition: background var(--reb-dur-2) var(--reb-ease), border-color var(--reb-dur-2) var(--reb-ease);
@@ -21,18 +44,19 @@
   background: linear-gradient(90deg var(--in-oklab), color-mix(in oklab, var(--reb-action) 8%, transparent) 0%, transparent 92%);
 }
 .timeline-node {
-  position: absolute; left: 4px; top: 34px; width: 10px; height: 10px; border-radius: 2px;
+  position: absolute; left: 4px; top: 34px; width: 10px; height: 10px; border-radius: var(--reb-radius-xs);
   background: var(--reb-field); border: 1.5px solid var(--reb-ink);
   transition: background var(--reb-dur-2) var(--reb-ease), border-color var(--reb-dur-2) var(--reb-ease), transform var(--reb-dur-2) var(--reb-ease-spring);
 }
 .timeline-item.is-active .timeline-node {
   background: var(--reb-action);
   border-color: var(--reb-action);
-  transform: scale(1.2);
+  transform: scale(1.24);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--reb-action) 55%, transparent);
 }
 .timeline-highlight {
   padding: 28px 24px 28px 34px;
-  border-radius: 0;
+  border-radius: var(--reb-radius-none);
   background: linear-gradient(90deg var(--in-oklab), color-mix(in oklab, var(--reb-action) 10%, transparent) 0%, transparent 92%);
   border: 0;
   border-top: 1px solid color-mix(in oklab, var(--reb-action) 55%, var(--reb-hairline));
@@ -78,11 +102,12 @@
 
 .route-map { grid-column: 8 / 13; position: sticky; top: var(--reb-sticky-top); }
 .route-map-frame {
-  border-radius: var(--reb-radius-md);
-  background: var(--reb-instrument);
+  border-radius: var(--reb-radius-none);
+  background: transparent;
   color: var(--reb-ink);
-  border: 1px solid var(--reb-hairline-strong);
-  box-shadow: var(--reb-shadow-2);
+  border: 0;
+  border-block: 1px solid var(--reb-hairline);
+  box-shadow: none;
   overflow: hidden;
   contain: layout style paint;
 }
@@ -92,9 +117,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 12px 18px;
+  padding: 12px 0;
   font-family: var(--reb-font-text);
-  font-size: 0.75rem;
+  font-size: var(--reb-text-2xs);
   font-weight: var(--reb-weight-medium);
   letter-spacing: 0;
   color: var(--reb-ink-2);
@@ -117,7 +142,7 @@
   position: relative;
   aspect-ratio: 4 / 3.25;
   min-height: clamp(380px, calc(100svh - var(--reb-sticky-top) - 180px), 560px);
-  background: var(--reb-instrument);
+  background: transparent;
   overflow: hidden;
 }
 .traj-photo-stack {
@@ -135,10 +160,10 @@
   flex-direction: column;
   clip-path: inset(0 0 0 0);
   transition:
-    opacity 460ms var(--reb-ease-expo),
-    transform 620ms var(--reb-ease-expo),
-    clip-path 560ms var(--reb-ease-expo),
-    visibility 0s linear 460ms;
+    opacity var(--reb-dur-3) var(--reb-ease-expo),
+    transform var(--reb-dur-3) var(--reb-ease-expo),
+    clip-path var(--reb-dur-3) var(--reb-ease-expo),
+    visibility 0s linear var(--reb-dur-3);
 }
 html.motion-ready .traj-slide:not(.is-active) {
   opacity: 0;
@@ -159,23 +184,28 @@ html.motion-ready .traj-photo-stack[data-dir="prev"] .traj-slide:not(.is-active)
   pointer-events: auto;
   z-index: 2;
   transition:
-    opacity 460ms var(--reb-ease-expo),
-    transform 620ms var(--reb-ease-expo),
-    clip-path 560ms var(--reb-ease-expo),
+    opacity var(--reb-dur-3) var(--reb-ease-expo),
+    transform var(--reb-dur-3) var(--reb-ease-expo),
+    clip-path var(--reb-dur-3) var(--reb-ease-expo),
     visibility 0s linear 0s;
 }
 .traj-photo-canvas {
   position: relative;
   flex: 1;
   min-height: 0;
+  margin-top: 14px;
+  border-radius: var(--reb-radius-sm);
+  border: 1px solid var(--reb-hairline);
   overflow: hidden;
-  background: var(--reb-instrument);
+  background: color-mix(in oklab, var(--reb-chapter-warm) 80%, var(--reb-field));
 }
 .traj-photo-canvas::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, var(--reb-media-scrim-top) 0%, transparent 24%, transparent 74%, var(--reb-media-scrim-bottom) 100%);
+  background:
+    radial-gradient(ellipse 92% 88% at 50% 50%, transparent 58%, color-mix(in oklab, var(--reb-chapter-warm) 46%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in oklab, var(--reb-chapter-warm) 22%, transparent) 0%, transparent 24%, transparent 72%, color-mix(in oklab, var(--reb-chapter-warm) 48%, transparent) 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -188,11 +218,12 @@ html.motion-ready .traj-photo-stack[data-dir="prev"] .traj-slide:not(.is-active)
   object-fit: cover;
   object-position: var(--photo-pos, center 25%);
   display: block;
-  transform: scale(1.06);
-  transition: transform 1400ms var(--reb-ease-expo);
+  filter: contrast(1.03) saturate(0.94);
+  transform: scale(1.06) translate3d(0, var(--traj-photo-py, 0px), 0);
+  transition: transform var(--reb-dur-5) var(--reb-ease-expo), filter var(--reb-dur-3) var(--reb-ease);
 }
 .traj-slide.is-active .traj-photo-img:not(.is-contain) {
-  transform: scale(1);
+  transform: scale(1) translate3d(0, var(--traj-photo-py, 0px), 0);
 }
 .traj-photo-img.is-contain {
   object-fit: contain;
@@ -216,7 +247,7 @@ html.motion-ready .traj-photo-stack[data-dir="prev"] .traj-slide:not(.is-active)
   border-color: color-mix(in oklab, var(--slide-accent, var(--reb-action)) 55%, var(--reb-hairline-strong));
   border-style: solid;
   z-index: 2;
-  transition: transform 340ms var(--reb-ease-spring), border-color 280ms var(--reb-ease);
+  transition: transform var(--reb-dur-2) var(--reb-ease-spring), border-color var(--reb-dur-2) var(--reb-ease);
 }
 .viewfinder-corner.tl { top: 18px; left: 18px; border-width: 1.5px 0 0 1.5px; }
 .viewfinder-corner.tr { top: 18px; right: 18px; border-width: 1.5px 1.5px 0 0; }
@@ -263,9 +294,9 @@ html.motion-ready .traj-photo-stack[data-dir="prev"] .traj-slide:not(.is-active)
   color: var(--reb-ink-2);
 }
 .traj-photo-caption {
-  padding: 16px 20px;
-  background: var(--reb-surface);
-  border-top: 1px solid var(--reb-hairline);
+  padding: 14px 0;
+  background: transparent;
+  border-top: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -306,7 +337,7 @@ html.motion-ready .traj-photo-stack[data-dir="prev"] .traj-slide:not(.is-active)
   border-radius: var(--reb-radius-pill);
   background: var(--reb-hairline-strong);
   transform: scaleX(0.45);
-  transition: transform 260ms var(--reb-ease-spring), background 220ms var(--reb-ease);
+  transition: transform var(--reb-dur-2) var(--reb-ease-spring), background var(--reb-dur-2) var(--reb-ease);
 }
 .traj-dot.is-active::after {
   transform: scaleX(1);

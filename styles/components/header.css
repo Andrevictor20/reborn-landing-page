@@ -6,6 +6,7 @@
   right: 0;
   z-index: var(--reb-z-header);
   pointer-events: none;
+  view-transition-name: site-header;
 }
 
 .header-pill {
@@ -28,8 +29,8 @@
   transition:
     background var(--reb-dur-2) var(--reb-ease),
     border-color var(--reb-dur-2) var(--reb-ease),
-    box-shadow 320ms var(--reb-ease),
-    transform 320ms var(--reb-ease-expo);
+    box-shadow var(--reb-dur-2) var(--reb-ease),
+    transform var(--reb-dur-2) var(--reb-ease-expo);
 }
 .header-pill::before {
   content: "";
@@ -46,7 +47,7 @@
   );
   opacity: 0.4;
   pointer-events: none;
-  transition: opacity 320ms var(--reb-ease);
+  transition: opacity var(--reb-dur-2) var(--reb-ease);
 }
 
 .site-header.is-scrolled .header-pill {
@@ -91,7 +92,19 @@
   border: 1px solid var(--reb-hairline-strong);
   object-fit: cover;
   overflow: hidden;
-  transition: border-color var(--reb-dur-2) var(--reb-ease);
+  view-transition-name: brand-mark;
+  transition:
+    border-color var(--reb-dur-2) var(--reb-ease),
+    box-shadow var(--reb-dur-3) var(--reb-ease-expo),
+    transform var(--reb-dur-3) var(--reb-ease-spring);
+}
+.site-header.is-phoenix-docked .brand img {
+  border-color: var(--reb-action);
+  box-shadow: 0 0 18px color-mix(in oklab, var(--reb-action) 55%, transparent);
+  transform: scale(1.08);
+}
+.site-header.is-phoenix-docked .brand-text strong {
+  color: var(--reb-action);
 }
 
 .brand-text {
@@ -112,7 +125,7 @@
 
 .brand-text small {
   font-family: var(--reb-font-text);
-  font-size: 0.8125rem;
+  font-size: var(--reb-text-2xs);
   font-weight: var(--reb-weight-medium);
   letter-spacing: 0;
   color: var(--reb-ink-2);
@@ -131,7 +144,7 @@
   align-items: center;
   height: 100%;
   padding: 0 var(--reb-space-3);
-  border-radius: 0;
+  border-radius: var(--reb-radius-none);
   font-size: var(--reb-text-sm);
   font-weight: var(--reb-weight-medium);
   color: var(--reb-ink-2);
@@ -146,10 +159,10 @@
   right: var(--reb-space-3);
   bottom: 0;
   height: 2px;
-  background: var(--reb-action);
+  background: var(--reb-gradient-brand);
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform 280ms var(--reb-ease-expo);
+  transition: transform var(--reb-dur-2) var(--reb-ease-expo);
 }
 
 .header-nav a.is-current {
@@ -211,7 +224,7 @@
   border: 1px solid var(--reb-hairline-strong);
   background: transparent;
   font-family: var(--reb-font-text);
-  font-size: 0.8125rem;
+  font-size: var(--reb-text-2xs);
   font-weight: var(--reb-weight-semibold, 600);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
@@ -235,8 +248,8 @@
 }
 
 .lang-switch a[aria-current="page"] {
-  background: var(--reb-action);
-  color: var(--reb-on-action);
+  background: var(--reb-ink);
+  color: var(--reb-on-ink);
 }
 
 @media (pointer: coarse), (max-width: 767px) {

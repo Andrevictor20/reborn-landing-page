@@ -30,17 +30,39 @@ export function initStats() {
     window.requestAnimationFrame(tick);
   };
 
+  const pendingTrigger = new Set();
+
+  const tryPlayVisible = () => {
+    if (document.body.classList.contains("intro-active")) return;
+    pendingTrigger.forEach((el) => {
+      if (el.dataset.statPlayed === "true") return;
+      el.dataset.statPlayed = "true";
+      animateStat(el);
+    });
+    pendingTrigger.clear();
+  };
+
+  if ("MutationObserver" in window && document.body.classList.contains("intro-active")) {
+    const mo = new MutationObserver(() => {
+      if (!document.body.classList.contains("intro-active")) {
+        mo.disconnect();
+        tryPlayVisible();
+      }
+    });
+    mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  }
+
   const statObserver = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         const el = entry.target;
         if (el.dataset.statPlayed === "true") continue;
-        el.dataset.statPlayed = "true";
-        animateStat(el);
+        pendingTrigger.add(el);
       }
+      tryPlayVisible();
     },
-    { threshold: 0.35 }
+    { threshold: 0.25 }
   );
 
   numEls.forEach((el) => statObserver.observe(el));

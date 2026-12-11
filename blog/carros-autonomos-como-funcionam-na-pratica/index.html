@@ -34,8 +34,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spline-sans-mono-latin.woff2" crossorigin>
+  <link rel="expect" href="#conteudo" blocking="render">
   <script src="/scripts/core/boot.js?v=83"></script>
-  <link rel="stylesheet" href="/styles/bundle.min.css?v=83">
+  <link rel="stylesheet" href="/styles/bundle.min.css?v=aca80c26">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -111,11 +113,12 @@
         <a href="/#trajetoria">Trajetória</a>
         <a href="/#patrocinio">Patrocínio</a>
         <a href="/blog" class="is-current" aria-current="page">Blog</a>
+        <a href="/#contato">Contato</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn-quiet header-cta" href="/#contato">
-          Patrocinar ou falar
+        <a class="btn-quiet header-cta" href="/#contato" data-contact-preset="patrocinio">
+          Patrocinar
         </a>
 
         <nav class="lang-switch" aria-label="Idioma">
@@ -143,9 +146,10 @@
       <a href="/#trajetoria">Trajetória</a>
       <a href="/#patrocinio">Patrocínio</a>
       <a href="/blog" aria-current="page">Blog e Notícias</a>
+      <a href="/#contato">Contato</a>
     </nav>
-    <a class="btn-primary mobile-cta" href="/#contato">
-      Patrocinar ou falar
+    <a class="btn-primary mobile-cta" href="/#contato" data-contact-preset="patrocinio">
+      Patrocinar
     </a>
     <button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro" aria-pressed="false">
       <svg class="theme-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
@@ -211,8 +215,31 @@
         </div>
       </header>
 
-      <div class="article-container article-container-reading">
+      <div class="article-container article-container-reading has-toc-aside">
         
+        <aside class="article-toc-aside" aria-label="Neste artigo">
+          <div class="article-toc-sticky">
+            <span class="article-side-label">Neste artigo</span>
+            <ol class="toc-list"><li class="toc-item toc-l2"><a href="#1-a-logica-de-malha-fechada-os-4-pilares-de-qualquer-carro-autonomo" data-toc-link="1-a-logica-de-malha-fechada-os-4-pilares-de-qualquer-carro-autonomo">1. A lógica de malha fechada: os 4 pilares de qualquer carro autônomo</a></li>
+<li class="toc-item toc-l2"><a href="#2-anatomia-do-hardware-embarcado-o-que-vai-dentro-do-chassi" data-toc-link="2-anatomia-do-hardware-embarcado-o-que-vai-dentro-do-chassi">2. Anatomia do hardware embarcado: o que vai dentro do chassi</a></li>
+<li class="toc-item toc-l3"><a href="#computador-embarcado-raspberry-pi-jetson" data-toc-link="computador-embarcado-raspberry-pi-jetson">Computador embarcado (Raspberry Pi / Jetson)</a></li>
+<li class="toc-item toc-l3"><a href="#a-importancia-geometrica-da-torre-de-camera" data-toc-link="a-importancia-geometrica-da-torre-de-camera">A importância geométrica da torre de câmera</a></li>
+<li class="toc-item toc-l3"><a href="#direcao-ackermann-vs-tracao-diferencial" data-toc-link="direcao-ackermann-vs-tracao-diferencial">Direção Ackermann vs. Tração Diferencial</a></li>
+<li class="toc-item toc-l3"><a href="#alimentacao-lipo-e-protecao-contra-quedas-de-tensao-brownout" data-toc-link="alimentacao-lipo-e-protecao-contra-quedas-de-tensao-brownout">Alimentação LiPo e proteção contra quedas de tensão (brownout)</a></li>
+<li class="toc-item toc-l2"><a href="#3-visao-computacional-com-opencv-como-o-carro-enxerga-a-pista" data-toc-link="3-visao-computacional-com-opencv-como-o-carro-enxerga-a-pista">3. Visão Computacional com OpenCV: como o carro enxerga a pista</a></li>
+<li class="toc-item toc-l2"><a href="#4-controle-classico-com-pid-simples-rapido-e-eficiente" data-toc-link="4-controle-classico-com-pid-simples-rapido-e-eficiente">4. Controle clássico com PID: simples, rápido e eficiente</a></li>
+<li class="toc-item toc-l2"><a href="#5-alem-do-pid-outros-tipos-de-carros-autonomos-ainda-mais-precisos" data-toc-link="5-alem-do-pid-outros-tipos-de-carros-autonomos-ainda-mais-precisos">5. Além do PID: outros tipos de carros autônomos ainda mais precisos</a></li>
+<li class="toc-item toc-l3"><a href="#a-carros-orientados-por-mapa-lidar-slam-ros-2" data-toc-link="a-carros-orientados-por-mapa-lidar-slam-ros-2">A) Carros orientados por mapa: LiDAR + SLAM + ROS 2</a></li>
+<li class="toc-item toc-l3"><a href="#b-controladores-geometricos-sem-pid-pure-pursuit-e-stanley" data-toc-link="b-controladores-geometricos-sem-pid-pure-pursuit-e-stanley">B) Controladores Geométricos sem PID: Pure Pursuit e Stanley</a></li>
+<li class="toc-item toc-l3"><a href="#c-controle-preditivo-por-modelo-mpc" data-toc-link="c-controle-preditivo-por-modelo-mpc">C) Controle Preditivo por Modelo (MPC)</a></li>
+<li class="toc-item toc-l3"><a href="#d-direcao-neural-end-to-end-deep-learning-behavioral-cloning" data-toc-link="d-direcao-neural-end-to-end-deep-learning-behavioral-cloning">D) Direção Neural End-to-End (Deep Learning / Behavioral Cloning)</a></li>
+<li class="toc-item toc-l2"><a href="#6-da-teoria-para-o-asfalto-a-pista-construida-com-a-lara-league" data-toc-link="6-da-teoria-para-o-asfalto-a-pista-construida-com-a-lara-league">6. Da teoria para o asfalto: a pista construída com a LARA League</a></li>
+<li class="toc-item toc-l2"><a href="#como-dar-o-seu-primeiro-passo-hoje" data-toc-link="como-dar-o-seu-primeiro-passo-hoje">Como dar o seu primeiro passo hoje</a></li></ol>
+          </div>
+        </aside>
+      
+        <div class="article-reading-main">
+          
         <details class="article-toc-inline">
           <summary>Neste artigo (15 seções)</summary>
           <ol class="toc-list"><li class="toc-item toc-l2"><a href="#1-a-logica-de-malha-fechada-os-4-pilares-de-qualquer-carro-autonomo" data-toc-link="1-a-logica-de-malha-fechada-os-4-pilares-de-qualquer-carro-autonomo">1. A lógica de malha fechada: os 4 pilares de qualquer carro autônomo</a></li>
@@ -232,8 +259,8 @@
 <li class="toc-item toc-l2"><a href="#como-dar-o-seu-primeiro-passo-hoje" data-toc-link="como-dar-o-seu-primeiro-passo-hoje">Como dar o seu primeiro passo hoje</a></li></ol>
         </details>
       
-        <div class="article-prose">
-          <p>Quando alguém observa um carro autônomo de competição percorrer uma pista cheia de faixas, curvas fechadas, cruzamentos, faixas de retenção e obstáculos sem nenhum controle remoto nas mãos dos alunos, a cena parece quase mágica. Mas, por dentro, um carro autônomo é pura engenharia de sistemas aplicada: sensores lendo o mundo físico, software interpretando dados em milissegundos e atuadores executando comandos precisos nas rodas.</p>
+          <div class="article-prose">
+            <p>Quando alguém observa um carro autônomo de competição percorrer uma pista cheia de faixas, curvas fechadas, cruzamentos, faixas de retenção e obstáculos sem nenhum controle remoto nas mãos dos alunos, a cena parece quase mágica. Mas, por dentro, um carro autônomo é pura engenharia de sistemas aplicada: sensores lendo o mundo físico, software interpretando dados em milissegundos e atuadores executando comandos precisos nas rodas.</p>
 <p>Neste guia da Academia Reborn, explicamos como funciona na prática o carro autônomo clássico de visão computacional com PID (como o que usamos no título nacional do FIRA Brasil 2026) e também as arquiteturas que vão além do PID para ganhar ainda mais precisão em curvas, mapeamento e velocidade.</p>
 <h2 id="1-a-logica-de-malha-fechada-os-4-pilares-de-qualquer-carro-autonomo">1. A lógica de malha fechada: os 4 pilares de qualquer carro autônomo</h2>
 <p>Seja um protótipo de 30 centímetros numa pista universitária ou um carro de rua em tamanho real, todo veículo autônomo trabalha em malha fechada (closed-loop). Em vez de seguir comandos decorados, ele lê o ambiente, mede o desvio, corrige a direção e a velocidade e checa o resultado de novo, repetindo esse ciclo de 30 a 60 vezes por segundo.</p>
@@ -436,9 +463,9 @@ def stanley_steering(heading_error_rad: float, cross_track_error_m: float,
         
 <h2 id="como-dar-o-seu-primeiro-passo-hoje">Como dar o seu primeiro passo hoje</h2>
 <p>Você não precisa esperar ter um LiDAR ou uma Jetson para começar a aprender veículos autônomos. Instale Python e OpenCV no seu computador, grave um vídeo de 20 segundos andando com o celular apontado para uma fita no chão e teste a máscara binária e o cálculo de erro lateral deste artigo. Quando você vê o algoritmo identificar sozinho o centro da pista na sua tela pela primeira vez, a engenharia ganha vida.</p>
-        </div>
+          </div>
 
-        <footer class="article-foot">
+          <footer class="article-foot">
           <div class="article-foot-meta">
             <div class="article-tags"><span class="article-tag">#Carros Autônomos</span><span class="article-tag">#Visão Computacional</span><span class="article-tag">#OpenCV</span><span class="article-tag">#Controle PID</span><span class="article-tag">#SLAM</span><span class="article-tag">#MPC</span><span class="article-tag">#Stanley</span><span class="article-tag">#ROS 2</span></div>
             
@@ -468,7 +495,8 @@ def stanley_steering(heading_error_rad: float, cross_track_error_m: float,
           <div class="article-back-row">
             <a class="inline-link" href="/blog">← Voltar para todos os artigos</a>
           </div>
-        </footer>
+          </footer>
+        </div>
       </div>
     </article>
 
@@ -579,11 +607,11 @@ def stanley_steering(heading_error_rad: float, cross_track_error_m: float,
         </div>
 
         <div class="footer-col footer-col-tracks">
-          <h3 class="footer-heading">Blog &amp; Academia</h3>
+          <h3 class="footer-heading">Frentes &amp; Blog</h3>
           <ul class="footer-links">
-            <li><a href="/blog?categoria=competicoes">Competições &amp; Resultados</a></li>
-            <li><a href="/blog?categoria=viagem">Relatórios de Viagem</a></li>
-            <li><a href="/blog?categoria=eventos">Eventos &amp; Treinos</a></li>
+            <li><a href="/#projetos">Carros Autônomos Pro</a></li>
+            <li><a href="/#projetos">Resgate Autônomo &amp;amp; Drones</a></li>
+            <li><a href="/blog?pilar=noticias">Notícias &amp; Bastidores</a></li>
             <li><a href="/blog?pilar=academia">Academia Reborn</a></li>
           </ul>
         </div>

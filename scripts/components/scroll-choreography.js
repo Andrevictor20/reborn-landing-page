@@ -8,7 +8,59 @@ function smoothstep01(t) {
   return c * c * (3 - 2 * c);
 }
 
+function splitHeadlineWords() {
+  if (isReducedMotion()) return;
+  document.querySelectorAll('[data-reveal="head"] h2').forEach((h2) => {
+    if (h2.dataset.splitDone === "true") return;
+    const rawText = (h2.textContent || "").replace(/\s+/g, " ").trim();
+    if (!rawText) return;
+    h2.setAttribute("aria-label", rawText);
+
+    const frag = document.createDocumentFragment();
+    const words = rawText.split(" ");
+    words.forEach((word, idx) => {
+      const mask = document.createElement("span");
+      mask.className = "reveal-word-mask";
+      mask.setAttribute("aria-hidden", "true");
+      const inner = document.createElement("span");
+      inner.className = "reveal-word";
+      inner.style.setProperty("--word-i", String(idx));
+      inner.textContent = word;
+      mask.appendChild(inner);
+      frag.appendChild(mask);
+      if (idx < words.length - 1) frag.appendChild(document.createTextNode(" "));
+    });
+    h2.replaceChildren(frag);
+    h2.dataset.splitDone = "true";
+    h2.classList.add("is-split-ready");
+  });
+}
+
+function splitWordmarkChars(footerWordmark) {
+  if (!footerWordmark || isReducedMotion() || footerWordmark.dataset.splitDone === "true") return;
+  footerWordmark.querySelectorAll(".wordmark-outline, .wordmark-fill, .wordmark-ember").forEach((layer) => {
+    const text = (layer.textContent || "").trim();
+    if (!text) return;
+    const frag = document.createDocumentFragment();
+    [...text].forEach((ch, idx) => {
+      const mask = document.createElement("span");
+      mask.className = "wordmark-char-mask";
+      const span = document.createElement("span");
+      span.className = "wordmark-char";
+      span.style.setProperty("--char-i", String(idx));
+      span.textContent = ch;
+      mask.appendChild(span);
+      frag.appendChild(mask);
+    });
+    layer.replaceChildren(frag);
+  });
+  footerWordmark.dataset.splitDone = "true";
+  footerWordmark.classList.add("is-split-ready");
+}
+
 export function initScrollChoreography() {
+  splitHeadlineWords();
+  const headerEl = document.getElementById("site-header");
   const revealItems = [...document.querySelectorAll(".reveal-item")];
   const cinemaReveals = [...document.querySelectorAll("[data-reveal]")];
   const sectionBridges = [...document.querySelectorAll(".section-bridge")];
@@ -19,6 +71,7 @@ export function initScrollChoreography() {
   const timelineWrap = document.querySelector(".timeline-wrap");
   const timelineProgress = document.querySelector(".timeline-progress");
   const footerWordmark = document.getElementById("footer-wordmark");
+  splitWordmarkChars(footerWordmark);
   const pageScrollBar = document.getElementById("page-scroll-bar");
   const pageScrollPct = document.getElementById("page-scroll-pct");
   const motionToggleBtns = [...document.querySelectorAll("[data-toggle-ambient-motion]")];
@@ -44,8 +97,8 @@ export function initScrollChoreography() {
   if (!isReducedMotion() && typeof Lenis === "function") {
     try {
       lenis = new Lenis({
-        lerp: 0.16,
-        wheelMultiplier: 1.05,
+        lerp: 0.11,
+        wheelMultiplier: 0.96,
         smoothWheel: true,
         syncTouch: false,
         anchors: false,
@@ -90,7 +143,7 @@ export function initScrollChoreography() {
     };
 
     observeBidirectional(revealItems, "is-visible", { rootMargin: "-4% 0px -4% 0px", threshold: 0.04 });
-    observeBidirectional(cinemaReveals, "is-revealed", { rootMargin: "-5% 0px -5% 0px", threshold: 0.05 });
+    observeBidirectional(cinemaReveals, "is-revealed", { rootMargin: "0px 0px -12% 0px", threshold: 0.04 });
     observeBidirectional(sectionBridges, "is-in", { rootMargin: "-6% 0px -6% 0px", threshold: 0 });
     if (projectsSticky) observeBidirectional([projectsSticky], "is-onscreen", { rootMargin: "120px 0px", threshold: 0.01 });
 
@@ -124,7 +177,7 @@ export function initScrollChoreography() {
     }
     if (lenis && !ambientPaused) {
       lenis.scrollTo(targetY, {
-        duration: Math.max(0.65, duration / 1000),
+        duration: Math.max(0.78, duration / 1000),
         easing: easeOutExpo,
         onComplete: () => onDone?.(),
       });
@@ -154,6 +207,16 @@ export function initScrollChoreography() {
     smoothScrollRaf = window.requestAnimationFrame(step);
   };
 
+  const getDocumentTop = (el) => {
+    let y = 0;
+    let cur = el;
+    while (cur) {
+      y += cur.offsetTop || 0;
+      cur = cur.offsetParent;
+    }
+    return y;
+  };
+
   const scrollToTarget = (selector, { project = null, contactTopic = null, duration = 960 } = {}) => {
     const target = typeof selector === "string" ? document.querySelector(selector) : selector;
     if (!target) return;
@@ -162,8 +225,9 @@ export function initScrollChoreography() {
     const fullStageDesktop =
       window.innerWidth >= 1024 &&
       ["inicio", "projetos", "equipe", "trajetoria", "patrocinio", "blog", "contato"].includes(target.id);
-    const headerOffset = target.id === "inicio" || fullStageDesktop ? 0 : 76;
-    const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset);
+    const fullStageProjects = target.id === "projetos" && !reduced;
+    const headerOffset = target.id === "inicio" || fullStageDesktop || fullStageProjects ? 0 : 76;
+    const top = Math.max(0, getDocumentTop(target) - headerOffset);
     smoothScrollToY(top, duration, () => pulseTargetHeading(target));
   };
 
@@ -349,6 +413,7 @@ export function initScrollChoreography() {
         lastHeroP = pStr;
         heroSection.style.setProperty("--hero-p", pStr);
         if (numbersSection) numbersSection.style.setProperty("--hero-p", pStr);
+        headerEl?.classList.toggle("is-phoenix-docked", heroP >= 0.72);
       }
     }
 
@@ -380,6 +445,7 @@ export function initScrollChoreography() {
           lastFooterReveal = revStr;
           footerWordmark.style.setProperty("--footer-reveal", revStr);
         }
+        footerWordmark.classList.toggle("is-char-entered", reveal >= 0.14);
         if (!footerIgnited && reveal >= 0.96) {
           footerIgnited = true;
           footerWordmark.classList.add("is-ignited");
@@ -402,6 +468,9 @@ export function initScrollChoreography() {
         atmoEl.style.setProperty("--atmo-tx", `${tx}vw`);
         atmoEl.style.setProperty("--atmo-ty", `${ty}vh`);
         atmoEl.style.setProperty("--scroll-vel", velNorm.toFixed(3));
+      }
+      if (footerWordmark) {
+        footerWordmark.style.setProperty("--scroll-vel", velNorm.toFixed(3));
       }
       phoenixHandle?.setAtmosphereProfile?.(atmoOut);
     }

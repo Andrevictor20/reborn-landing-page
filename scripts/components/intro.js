@@ -1,8 +1,8 @@
-// Intro 2D cinematográfica (~2.8s): ascensão da Fênix de circuitos + cortina curva contínua
-import { root, motionQuery, isReducedMotion, INTRO_SEEN_KEY } from "../core/env.js";
+// Intro cinematográfica em vídeo curto 4K (~3.4s, até a 2ª batida de asas) + cortina curva contínua
+import { root, motionQuery, isReducedMotion, currentTheme, INTRO_SEEN_KEY } from "../core/env.js";
 
-const INTRO_HOLD_MS = 1760;
-const INTRO_EXIT_MS = 1160;
+const INTRO_HOLD_MS = 3400;
+const INTRO_EXIT_MS = 1320;
 
 export function getNavigationType() {
   try {
@@ -25,7 +25,9 @@ export function shouldRunIntro({ navType = "", seen = false, force = false, hash
 
 export function initIntro({ onReducedMotion, onPhoenixReady } = {}) {
   const introCurtain = document.getElementById("intro-curtain");
+  const introVideo = document.getElementById("intro-video");
   const introCounter = document.getElementById("intro-counter");
+  const introSkip = document.getElementById("intro-skip");
   const heroAshesCanvas = document.getElementById("hero-ashes");
   const sceneWrap = document.querySelector(".scene-wrap");
   const sceneCanvas = document.getElementById("scene");
@@ -118,6 +120,11 @@ export function initIntro({ onReducedMotion, onPhoenixReady } = {}) {
 
   function hideIntroLayers() {
     document.body.classList.remove("intro-handoff");
+    if (introVideo) {
+      try {
+        introVideo.pause();
+      } catch {}
+    }
     if (introCurtain) introCurtain.hidden = true;
   }
 
@@ -164,6 +171,7 @@ export function initIntro({ onReducedMotion, onPhoenixReady } = {}) {
 
     window.removeEventListener("scroll", onIntroSkip);
     window.removeEventListener("keydown", onIntroKey);
+    introSkip?.removeEventListener("click", onIntroSkip);
 
     const boot = bootPhoenix();
 
@@ -188,14 +196,11 @@ export function initIntro({ onReducedMotion, onPhoenixReady } = {}) {
 
     window.setTimeout(() => {
       revealHeroEntered({ handoff: true });
-    }, 180);
-
-    window.setTimeout(() => {
       boot.then((h) => {
         h?.playFromStart?.();
         h?.triggerBurst?.();
       });
-    }, 360);
+    }, 80);
 
     window.setTimeout(hideIntroLayers, INTRO_EXIT_MS);
   }
@@ -216,6 +221,21 @@ export function initIntro({ onReducedMotion, onPhoenixReady } = {}) {
     introCurtain.style.setProperty("--intro-dur", `${INTRO_HOLD_MS}ms`);
     clearPendingFlag();
 
+    if (introVideo) {
+      const videoSrc = currentTheme() === "light" ? introVideo.dataset.srcLight : introVideo.dataset.srcDark;
+      const markVideoReady = () => introCurtain.classList.add("is-video-ready");
+      if (videoSrc) {
+        introVideo.src = videoSrc;
+        introVideo.addEventListener("playing", markVideoReady, { once: true });
+        introVideo.addEventListener("canplay", markVideoReady, { once: true });
+        introVideo.addEventListener("ended", () => finishIntro({ skip: false }), { once: true });
+        const playPromise = introVideo.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+      }
+    }
+
     window.requestAnimationFrame(() => {
       if (introDone) return;
       introCurtain.classList.add("is-ready");
@@ -228,6 +248,7 @@ export function initIntro({ onReducedMotion, onPhoenixReady } = {}) {
 
     window.addEventListener("scroll", onIntroSkip, { passive: true, once: true });
     window.addEventListener("keydown", onIntroKey);
+    introSkip?.addEventListener("click", onIntroSkip, { once: true });
     introTimer = window.setTimeout(() => finishIntro({ skip: false }), INTRO_HOLD_MS);
   } else {
     revealHeroEntered();

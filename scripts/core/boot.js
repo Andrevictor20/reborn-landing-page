@@ -7,7 +7,7 @@
     var theme = saved === "light" || saved === "dark" ? saved : "dark";
     root.dataset.theme = theme;
     var meta = document.getElementById("meta-theme-color");
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f6f3ec" : "#0b0a09");
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f8f4ea" : "#050505");
   } catch (error) {}
 
   try {
@@ -16,6 +16,28 @@
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var hash = window.location.hash || "";
     var hasDeepHash = Boolean(hash) && hash !== "#inicio";
+
+    if (!reduced && !("onpagereveal" in window)) {
+      var rawTx = sessionStorage.getItem("reborn_page_tx");
+      if (rawTx) {
+        sessionStorage.removeItem("reborn_page_tx");
+        var tx = JSON.parse(rawTx);
+        if (tx && Date.now() - Number(tx.ts || 0) < 4000) {
+          root.classList.add("page-entering");
+          if (tx.dir) root.dataset.txDir = tx.dir;
+          window.setTimeout(function () {
+            root.classList.remove("page-entering");
+            delete root.dataset.txDir;
+          }, 900);
+        }
+      }
+    }
+
+    if (isHome && !reduced) {
+      // Palco cinematográfico: pin da hero + transições geométricas entre capítulos.
+      // A classe entra antes da primeira pintura para não haver salto de layout.
+      root.classList.add("stage-ready");
+    }
     if (isHome && !reduced && !hasDeepHash) {
       var force = new URLSearchParams(window.location.search).get("intro") === "1";
       var navEntry = window.performance && window.performance.getEntriesByType

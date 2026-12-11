@@ -4,9 +4,11 @@ import { initTheme } from "./core/theme.js";
 import { initAnalytics, trackEvent } from "./core/analytics.js";
 import { initNavigation } from "./components/navigation.js";
 import { initSpotlight } from "./components/spotlight.js";
+import { initCustomCursor } from "./components/custom-cursor.js";
 import { initScrollChoreography } from "./components/scroll-choreography.js";
 import { initCookieConsent, hasExternalMediaConsent } from "./components/consent.js";
 import { initSkeletons } from "./components/skeleton.js";
+import { initPageTransitions } from "./components/page-transitions.js";
 
 const en = isEn();
 const T = en
@@ -34,11 +36,13 @@ const T = en
     };
 
 initMotionClass();
+initPageTransitions();
 initSkeletons();
 initTheme();
 initAnalytics();
 initNavigation();
 initSpotlight();
+initCustomCursor();
 initScrollChoreography();
 initCookieConsent();
 
@@ -113,6 +117,27 @@ function initBlogCatalog() {
     if (window.history?.replaceState) window.history.replaceState(null, "", nextUrl);
   };
 
+  const syncGridColumns = () => {
+    const visibleCards = cards.filter((card) => !card.hidden);
+    const count = visibleCards.length;
+    let cols = 3;
+    if (window.innerWidth <= 767 || count === 1) cols = 1;
+    else if (window.innerWidth <= 1199 || count === 2 || count === 4) cols = 2;
+
+    cards.forEach((card) => {
+      delete card.dataset.colStart;
+      delete card.dataset.colEnd;
+    });
+
+    visibleCards.forEach((card, idx) => {
+      const col = idx % cols;
+      card.dataset.colStart = String(col === 0);
+      card.dataset.colEnd = String(col === cols - 1);
+    });
+  };
+
+  window.addEventListener("resize", syncGridColumns, { passive: true });
+
   const applyFilters = () => {
     const q = normalizeText(state.query);
     let visible = 0;
@@ -163,6 +188,8 @@ function initBlogCatalog() {
     if (spotlight) spotlight.hidden = hasActiveFilter;
     if (clearBtn) clearBtn.hidden = !hasActiveFilter;
     if (emptyState) emptyState.hidden = visible > 0;
+    grid.dataset.visibleCount = String(visible);
+    syncGridColumns();
     if (resultsCount) {
       const label = visible === 1 ? T.onePost : T.manyPosts;
       const strong = document.createElement("strong");
@@ -259,6 +286,39 @@ function initReadingExperience() {
       { rootMargin: "-18% 0px -68% 0px", threshold: 0 }
     );
     headings.forEach((h) => observer.observe(h));
+  }
+
+  // View transition morph para capa do artigo ao clicar em um post do blog
+  if ("onpagereveal" in window) {
+    document.querySelectorAll(".blog-lead-link, .blog-spotlight-link, .blog-grid-entry-link, .blog-index-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        const img = link.querySelector(".blog-frame img");
+        if (img) {
+          img.style.viewTransitionName = "blog-cover-hero";
+          try {
+            sessionStorage.setItem("reborn_vt_cover", link.getAttribute("href") || "");
+          } catch {}
+        }
+      });
+    });
+
+    window.addEventListener("pagereveal", async (event) => {
+      if (!event.viewTransition) return;
+      const coverImg = document.querySelector(".article-cover img");
+      if (!coverImg) return;
+      let matched = false;
+      try {
+        const expected = sessionStorage.getItem("reborn_vt_cover");
+        sessionStorage.removeItem("reborn_vt_cover");
+        if (expected && window.location.pathname.endsWith(expected)) matched = true;
+      } catch {}
+      if (!matched) return;
+      coverImg.style.viewTransitionName = "blog-cover-hero";
+      try {
+        await event.viewTransition.finished;
+      } catch {}
+      coverImg.style.viewTransitionName = "";
+    });
   }
 }
 
