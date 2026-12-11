@@ -103,7 +103,6 @@ export function initIntro({ onReducedMotion, onPhoenixReady } = {}) {
     return phoenixBootPromise;
   };
 
-  const isMobileViewport = typeof window.matchMedia === "function" && window.matchMedia("(max-width: 768px)").matches;
   const shouldPlayIntro = Boolean(
     introCurtain &&
       sceneWrap &&
@@ -112,7 +111,7 @@ export function initIntro({ onReducedMotion, onPhoenixReady } = {}) {
         seen: hasSeenIntro(),
         force: forceIntroReplay,
         hash: window.location.hash || "",
-        reducedMotion: isReducedMotion() || (isMobileViewport && !forceIntroReplay),
+        reducedMotion: isReducedMotion(),
       })
   );
   let introDone = !shouldPlayIntro;

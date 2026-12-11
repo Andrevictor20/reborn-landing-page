@@ -38,10 +38,8 @@
       // A classe entra antes da primeira pintura para não haver salto de layout.
       root.classList.add("stage-ready");
     }
-    var isMobileViewport = window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
     if (isHome && !reduced && !hasDeepHash) {
       var force = new URLSearchParams(window.location.search).get("intro") === "1";
-      if (isMobileViewport && !force) return;
       var navEntry = window.performance && window.performance.getEntriesByType
         ? window.performance.getEntriesByType("navigation")[0]
         : null;
