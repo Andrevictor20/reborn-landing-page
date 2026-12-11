@@ -26,3 +26,19 @@ build/
 .DS_Store
 Thumbs.db
 *.log
+
+# Configurações locais de agentes e IDEs
+.antigravityignore
+.claude/
+.codex/
+.codexignore
+.cursor/
+.cursorignore
+.geminiignore
+.mcp.json
+.opencode/
+.qoder/
+.qoderignore
+AGENTS.md
+CLAUDE.md
+opencode.json
