@@ -191,46 +191,45 @@
 @media (prefers-reduced-motion: no-preference) {
   .supporters-motion-toggle { display: inline-flex; }
 
-  .supporters-logos {
+  .supporters-card:not([data-supporters-paused="true"]) .supporters-logos {
     display: block;
     overflow: hidden;
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
     mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
   }
 
-  .supporters-track {
+  .supporters-card:not([data-supporters-paused="true"]) .supporters-track {
     display: flex;
     width: max-content;
     will-change: transform;
-    animation: supporter-marquee 32s linear infinite;
+    animation: supporter-marquee 22s linear infinite;
     animation-play-state: paused;
   }
-  .supporters-track-reverse {
-    animation-duration: 38s;
+  .supporters-card:not([data-supporters-paused="true"]) .supporters-track-reverse {
+    animation-duration: 26s;
     animation-direction: reverse;
   }
-  .supporters-card.is-revealed .supporters-track,
-  html:not(.motion-ready) .supporters-track {
+  .supporters-card.is-revealed:not([data-supporters-paused="true"]) .supporters-track,
+  html:not(.motion-ready) .supporters-card:not([data-supporters-paused="true"]) .supporters-track {
     animation-play-state: running;
   }
-  .supporters-logos:hover .supporters-track,
-  .supporters-logos:focus-within .supporters-track,
-  .supporters-card[data-supporters-paused="true"] .supporters-track,
-  html.ambient-paused .supporters-track {
+  .supporters-card:not([data-supporters-paused="true"]) .supporters-logos:hover .supporters-track,
+  .supporters-card:not([data-supporters-paused="true"]) .supporters-logos:focus-within .supporters-track,
+  html.ambient-paused .supporters-card:not([data-supporters-paused="true"]) .supporters-track {
     animation-play-state: paused;
   }
 
-  .supporters-group {
+  .supporters-card:not([data-supporters-paused="true"]) .supporters-group {
     display: flex;
     flex: 0 0 auto;
     width: max-content;
   }
-  .supporters-group-clone {
+  .supporters-card:not([data-supporters-paused="true"]) .supporters-group-clone {
     display: flex;
   }
 
-  .supporters-logos .supporter-item,
-  .supporters-institutional .supporter-item {
+  .supporters-card:not([data-supporters-paused="true"]) .supporters-logos .supporter-item,
+  .supporters-card:not([data-supporters-paused="true"]) .supporters-institutional .supporter-item {
     flex: 0 0 auto;
     width: clamp(275px, 24vw, 325px);
     min-width: clamp(275px, 24vw, 325px);
@@ -238,10 +237,10 @@
     padding: clamp(16px, 2vh, 24px) 22px;
     border-left: 1px solid var(--reb-hairline);
   }
-  .supporters-logos .supporter-item:first-child,
-  .supporters-logos .supporter-item:last-child,
-  .supporters-institutional .supporter-item:first-child,
-  .supporters-institutional .supporter-item:last-child {
+  .supporters-card:not([data-supporters-paused="true"]) .supporters-logos .supporter-item:first-child,
+  .supporters-card:not([data-supporters-paused="true"]) .supporters-logos .supporter-item:last-child,
+  .supporters-card:not([data-supporters-paused="true"]) .supporters-institutional .supporter-item:first-child,
+  .supporters-card:not([data-supporters-paused="true"]) .supporters-institutional .supporter-item:last-child {
     padding-left: 22px;
     padding-right: 22px;
   }

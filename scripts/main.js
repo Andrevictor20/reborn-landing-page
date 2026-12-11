@@ -1,6 +1,6 @@
 // Reborn — Ponto de entrada modular (ES Modules nativos)
 import { initMotionClass } from "./core/env.js";
-import { initTheme } from "./core/theme.js";
+import { initTheme } from "./core/theme.js?v=2";
 import { initAnalytics } from "./core/analytics.js";
 import { initNavigation } from "./components/navigation.js";
 import { initSpotlight } from "./components/spotlight.js";
@@ -16,7 +16,7 @@ import { initIntro } from "./components/intro.js?v=86";
 import { initCookieConsent } from "./components/consent.js";
 import { initContact } from "./components/contact.js";
 import { initSkeletons } from "./components/skeleton.js";
-import { initPageTransitions } from "./components/page-transitions.js";
+import { initPageTransitions } from "./components/page-transitions.js?v=2";
 
 initMotionClass();
 initPageTransitions();

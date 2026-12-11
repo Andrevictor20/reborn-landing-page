@@ -130,6 +130,72 @@
     from { opacity: 0; transform: translate3d(-20px, 0, 0); }
     to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
+
+  /* ---------- Troca de tema radial suave (Same-Document View Transition) ---------- */
+  html.is-theme-transition .site-header,
+  html.is-theme-transition .brand img {
+    view-transition-name: none !important;
+  }
+  html.is-theme-transition::view-transition-old(root),
+  :active-view-transition-type(theme-switch)::view-transition-old(root) {
+    animation: none;
+    z-index: 1;
+  }
+  html.is-theme-transition::view-transition-new(root),
+  :active-view-transition-type(theme-switch)::view-transition-new(root) {
+    z-index: 2;
+    mix-blend-mode: normal;
+    animation: rebThemeReveal 520ms var(--reb-ease-expo) both;
+  }
+  @keyframes rebThemeReveal {
+    from {
+      clip-path: circle(0px at var(--theme-tx-x, 50%) var(--theme-tx-y, 50%));
+    }
+    to {
+      clip-path: circle(var(--theme-tx-r, 150vmax) at var(--theme-tx-x, 50%) var(--theme-tx-y, 50%));
+    }
+  }
+
+  /* Fallback suave para navegadores sem document.startViewTransition */
+  html.is-theme-fading body,
+  html.is-theme-fading .header-pill,
+  html.is-theme-fading .site-footer {
+    transition: background-color 300ms var(--reb-ease), color 300ms var(--reb-ease), border-color 300ms var(--reb-ease);
+  }
+
+  /* ---------- Troca de idioma in-place sem recarregar do início ---------- */
+  html.is-lang-transition .site-header,
+  html.is-lang-transition .brand img {
+    view-transition-name: none !important;
+  }
+  html.is-lang-transition::view-transition-old(root),
+  :active-view-transition-type(lang-switch)::view-transition-old(root) {
+    animation: rebLangOut 240ms var(--reb-ease) both;
+  }
+  html.is-lang-transition::view-transition-new(root),
+  :active-view-transition-type(lang-switch)::view-transition-new(root) {
+    animation: rebLangIn 340ms var(--reb-ease-expo) both;
+  }
+  @keyframes rebLangOut {
+    to { opacity: 0; transform: translate3d(0, -4px, 0); }
+  }
+  @keyframes rebLangIn {
+    from { opacity: 0; transform: translate3d(0, 6px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  html.is-lang-fading main,
+  html.is-lang-fading .site-header,
+  html.is-lang-fading .site-footer {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+    transition: opacity 150ms var(--reb-ease), transform 150ms var(--reb-ease);
+  }
+  html.is-lang-entering main,
+  html.is-lang-entering .site-header,
+  html.is-lang-entering .site-footer {
+    animation: rebLangIn 280ms var(--reb-ease-expo) both;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   @view-transition {

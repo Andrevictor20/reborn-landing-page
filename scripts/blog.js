@@ -1,6 +1,6 @@
 // Reborn — Ponto de entrada das páginas de Blog (/blog e /blog/<slug>)
 import { initMotionClass, isEn } from "./core/env.js";
-import { initTheme } from "./core/theme.js";
+import { initTheme } from "./core/theme.js?v=2";
 import { initAnalytics, trackEvent } from "./core/analytics.js";
 import { initNavigation } from "./components/navigation.js";
 import { initSpotlight } from "./components/spotlight.js";
@@ -8,7 +8,7 @@ import { initCustomCursor } from "./components/custom-cursor.js";
 import { initScrollChoreography } from "./components/scroll-choreography.js";
 import { initCookieConsent, hasExternalMediaConsent } from "./components/consent.js";
 import { initSkeletons } from "./components/skeleton.js";
-import { initPageTransitions } from "./components/page-transitions.js";
+import { initPageTransitions } from "./components/page-transitions.js?v=2";
 
 const en = isEn();
 const T = en

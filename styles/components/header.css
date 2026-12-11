@@ -266,6 +266,15 @@
 .theme-toggle [data-icon="sun"] { display: none; }
 html[data-theme="dark"] .theme-toggle [data-icon="moon"] { display: none; }
 html[data-theme="dark"] .theme-toggle [data-icon="sun"] { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle.is-theme-switching .theme-icon {
+    animation: rebThemeIconPop 420ms var(--reb-ease-spring) both;
+  }
+  @keyframes rebThemeIconPop {
+    0% { transform: rotate(-75deg) scale(0.65); opacity: 0.35; }
+    100% { transform: rotate(0deg) scale(1); opacity: 1; }
+  }
+}
 
 @media (hover: hover) and (pointer: fine) {
   .brand:hover img {

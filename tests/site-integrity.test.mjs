@@ -150,7 +150,7 @@ test("páginas legais PT/EN existem, apontam para CSS bundle e possuem hreflang"
     assert.match(html, new RegExp(`<html lang="${item.lang}"`));
     assert.match(html, new RegExp(`<link rel="canonical" href="${item.canonical}">`));
     assert.match(html, /href="\/styles\/bundle\.min\.css\?v=[a-f0-9]{8}"/);
-    assert.match(html, /src="\/scripts\/legal\.js\?v=83"/);
+    assert.match(html, /src="\/scripts\/legal\.js\?v=84"/);
     assert.match(html, /data-open-cookie-settings/);
     assert.match(html, /reborniemaslz@gmail\.com/);
   }
@@ -201,9 +201,9 @@ test("bundle.min.css contém estilos legais, banner de consentimento, ignição 
 test("Home PT/EN possuem atmosfera fixa contínua, hash CSS dinâmico e zero fio condutor SVG", () => {
   for (const file of ["index.html", "en/index.html"]) {
     const html = read(file);
-    assert.match(html, /boot\.js\?v=87/);
+    assert.match(html, /boot\.js\?v=88/);
     assert.match(html, /bundle\.min\.css\?v=[a-f0-9]{8}/);
-    assert.match(html, /scripts\/main\.js\?v=90/);
+    assert.match(html, /scripts\/main\.js\?v=91/);
     assert.match(html, /<canvas id="hero-ashes" class="hero-ashes" aria-hidden="true"><\/canvas>/);
     assert.equal(html.includes("mobile-lang-switch"), false);
     assert.equal(html.includes("telemetry-thread"), false);
@@ -662,4 +662,32 @@ test("transições bidirecionais Home <-> Blog <-> Artigos com morph, header anc
     const src = read(entry);
     assert.match(src, /initPageTransitions/, `${entry} deve inicializar initPageTransitions`);
   }
+});
+
+test("troca de temas possui animação radial suave via View Transitions e fallback", () => {
+  const css = read("styles/bundle.min.css");
+  assert.match(css, /rebThemeReveal/);
+  assert.match(css, /rebThemeIconPop/);
+  assert.match(css, /is-theme-transition/);
+  assert.match(css, /is-theme-fading/);
+
+  const themeJs = read("scripts/core/theme.js");
+  assert.match(themeJs, /startViewTransition/);
+  assert.match(themeJs, /--theme-tx-x/);
+  assert.match(themeJs, /--theme-tx-r/);
+  assert.match(themeJs, /is-theme-fading/);
+});
+
+test("troca de idiomas ocorre in-place sem reload do início com animação suave", () => {
+  const css = read("styles/bundle.min.css");
+  assert.match(css, /rebLangOut/);
+  assert.match(css, /rebLangIn/);
+  assert.match(css, /is-lang-transition/);
+  assert.match(css, /is-lang-fading/);
+
+  const txJs = read("scripts/components/page-transitions.js");
+  assert.match(txJs, /performLanguageSwap/);
+  assert.match(txJs, /history\.pushState/);
+  assert.match(txJs, /syncDomSubtree/);
+  assert.match(txJs, /reborn:lang/);
 });

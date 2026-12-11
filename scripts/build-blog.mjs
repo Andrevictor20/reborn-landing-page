@@ -13,7 +13,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://reborniema.vercel.app";
 const DEFAULT_GTAG_ID = "G-71YMRJ5PK3";
-const ASSET_VER = "83";
+const ASSET_VER = "84";
 let CSS_HASH = ASSET_VER;
 
 const BLOG_UI = {
