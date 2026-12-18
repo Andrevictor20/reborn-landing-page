@@ -44,7 +44,7 @@ Na primeira vez, o Sanity vai perguntar qual endereço você quer para o painel 
 ## Passo 4 — Ligar na Vercel com publicação automática (2 minutos)
 
 ### 4.1 Variáveis de ambiente na Vercel
-No painel da Vercel → projeto `reborniema` → **Settings → Environment Variables**, adicione:
+No painel da Vercel → projeto `rebornslz` → **Settings → Environment Variables**, adicione:
 - `SANITY_PROJECT_ID` = `<seu_project_id>`
 - `SANITY_DATASET` = `production`
 
