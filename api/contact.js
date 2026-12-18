@@ -60,7 +60,7 @@ function isAllowedOrigin(req) {
   if (!origin) return true; // Chamadas same-origin sem Origin ou curl local
   try {
     const u = new URL(origin);
-    if (u.hostname === "reborniema.vercel.app") return u.protocol === "https:";
+    if (u.hostname === "rebornslz.vercel.app") return u.protocol === "https:";
     if (u.hostname.endsWith(".vercel.app")) return u.protocol === "https:";
     if (u.hostname === "localhost" || u.hostname === "127.0.0.1") return true;
     return false;
@@ -245,7 +245,7 @@ module.exports = async function handler(req, res) {
     `Nome: ${name}`,
     `Email: ${email}`,
     `Recebido em: ${receivedAt} (São Luís, MA)`,
-    `Origem: https://reborniema.vercel.app/#contato`,
+    `Origem: https://rebornslz.vercel.app/#contato`,
     ``,
     `Mensagem:`,
     message,
@@ -268,7 +268,7 @@ module.exports = async function handler(req, res) {
                   <table role="presentation" cellpadding="0" cellspacing="0">
                     <tr>
                       <td style="padding-right: 12px; vertical-align: middle;">
-                        <img src="https://reborniema.vercel.app/assets/icons/icon-192.png" alt="Reborn" width="40" height="40" style="display: block; border-radius: 6px; border: 1px solid #2a2520;">
+                        <img src="https://rebornslz.vercel.app/assets/icons/icon-192.png" alt="Reborn" width="40" height="40" style="display: block; border-radius: 6px; border: 1px solid #2a2520;">
                       </td>
                       <td style="vertical-align: middle;">
                         <div style="font-size: 16px; font-weight: 700; letter-spacing: 0.02em; color: #f5f1ea; line-height: 1.15;">REBORN</div>
@@ -311,7 +311,7 @@ module.exports = async function handler(req, res) {
               </tr>
               <tr>
                 <td style="padding: 12px 0; color: #b0a699;">Origem</td>
-                <td style="padding: 12px 0; color: #b0a699;">reborniema.vercel.app/#contato</td>
+                <td style="padding: 12px 0; color: #b0a699;">rebornslz.vercel.app/#contato</td>
               </tr>
             </table>
           </td>
@@ -330,7 +330,7 @@ module.exports = async function handler(req, res) {
         <tr>
           <td style="padding: 18px 32px; background: #100e0c; border-top: 1px solid #221e1a; font-size: 12px; color: #8c8276; line-height: 1.5;">
             Você também pode usar o botão <strong style="color: #b0a699;">Responder</strong> do seu cliente de email — o campo <em>Reply-To</em> já aponta para ${escapeHtml(email)}.<br>
-            <a href="https://reborniema.vercel.app" style="color: #e8a449; text-decoration: none;">reborniema.vercel.app</a> · IEMA Pleno São Luís Centro
+            <a href="https://rebornslz.vercel.app" style="color: #e8a449; text-decoration: none;">rebornslz.vercel.app</a> · IEMA Pleno São Luís Centro
           </td>
         </tr>
       </table>

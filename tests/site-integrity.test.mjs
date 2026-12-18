@@ -11,7 +11,7 @@ function read(relPath) {
   return fs.readFileSync(path.join(ROOT, relPath), "utf8");
 }
 
-function setupBrowserMock({ host = "reborniema.vercel.app", protocol = "https:", lang = "pt-BR", gaId = "" } = {}) {
+function setupBrowserMock({ host = "rebornslz.vercel.app", protocol = "https:", lang = "pt-BR", gaId = "" } = {}) {
   const storage = new Map();
   const listeners = new Map();
   const appendedHead = [];
@@ -139,10 +139,10 @@ test("vercel.json possui CSP válida para GA4 e Vercel Analytics e cache das pá
 
 test("páginas legais PT/EN existem, apontam para CSS bundle e possuem hreflang", () => {
   const legalFiles = [
-    { file: "privacidade/index.html", canonical: "https://reborniema.vercel.app/privacidade", lang: "pt-BR" },
-    { file: "en/privacy/index.html", canonical: "https://reborniema.vercel.app/en/privacy", lang: "en" },
-    { file: "termos/index.html", canonical: "https://reborniema.vercel.app/termos", lang: "pt-BR" },
-    { file: "en/terms/index.html", canonical: "https://reborniema.vercel.app/en/terms", lang: "en" },
+    { file: "privacidade/index.html", canonical: "https://rebornslz.vercel.app/privacidade", lang: "pt-BR" },
+    { file: "en/privacy/index.html", canonical: "https://rebornslz.vercel.app/en/privacy", lang: "en" },
+    { file: "termos/index.html", canonical: "https://rebornslz.vercel.app/termos", lang: "pt-BR" },
+    { file: "en/terms/index.html", canonical: "https://rebornslz.vercel.app/en/terms", lang: "en" },
   ];
 
   for (const item of legalFiles) {
@@ -177,10 +177,10 @@ test("Home, Blog e Sitemap incluem links de Política de Privacidade e Termos de
 
   const sitemap = read("sitemap.xml");
   for (const url of [
-    "https://reborniema.vercel.app/privacidade",
-    "https://reborniema.vercel.app/en/privacy",
-    "https://reborniema.vercel.app/termos",
-    "https://reborniema.vercel.app/en/terms",
+    "https://rebornslz.vercel.app/privacidade",
+    "https://rebornslz.vercel.app/en/privacy",
+    "https://rebornslz.vercel.app/termos",
+    "https://rebornslz.vercel.app/en/terms",
   ]) {
     assert.ok(sitemap.includes(`<loc>${url}</loc>`), `Sitemap sem ${url}`);
   }
@@ -215,7 +215,7 @@ test("Home PT/EN possuem atmosfera fixa contínua, hash CSS dinâmico e zero fio
 });
 
 test("analytics e consentimento seguem LGPD opt-in e não carregam gtag sem ID válido", async () => {
-  const env = setupBrowserMock({ host: "reborniema.vercel.app", gaId: "" });
+  const env = setupBrowserMock({ host: "rebornslz.vercel.app", gaId: "" });
   const consentMod = await import(`../scripts/components/consent.js?t=${Date.now()}`);
   const analyticsMod = await import(`../scripts/core/analytics.js?t=${Date.now()}`);
 
@@ -234,7 +234,7 @@ test("analytics e consentimento seguem LGPD opt-in e não carregam gtag sem ID v
 });
 
 test("analytics injeta gtm.js com Consent Mode v2 (denied padrão -> granted no aceite)", async () => {
-  const env = setupBrowserMock({ host: "reborniema.vercel.app", gaId: "GTM-TMN2KM7L" });
+  const env = setupBrowserMock({ host: "rebornslz.vercel.app", gaId: "GTM-TMN2KM7L" });
   const analyticsMod = await import(`../scripts/core/analytics.js?t=${Date.now() + 1}`);
 
   analyticsMod.initAnalytics();
@@ -268,7 +268,7 @@ test("analytics injeta gtm.js com Consent Mode v2 (denied padrão -> granted no 
 });
 
 test("analytics suporta ID G- de GA4 via gtag/js", async () => {
-  const env = setupBrowserMock({ host: "reborniema.vercel.app", gaId: "G-TEST123456" });
+  const env = setupBrowserMock({ host: "rebornslz.vercel.app", gaId: "G-TEST123456" });
   const analyticsMod = await import(`../scripts/core/analytics.js?t=${Date.now() + 2}`);
 
   analyticsMod.initAnalytics();
@@ -428,7 +428,7 @@ test("Intro em vídeo curto (dark/light) + Cortina Curva Contínua toca em todo 
   assert.match(consentJs, /showAfterIntro/);
   assert.equal(consentJs.includes("4500"), false, "Banner de cookies não deve aguardar 4500ms após a intro");
 
-  setupBrowserMock({ host: "reborniema.vercel.app" });
+  setupBrowserMock({ host: "rebornslz.vercel.app" });
   const { shouldRunIntro } = await import(`../scripts/components/intro.js?t=${Date.now() + 3}`);
 
   assert.equal(shouldRunIntro({ navType: "navigate", seen: false }), true, "1ª visita deve tocar intro");
@@ -447,7 +447,7 @@ test("Equipe alinha ordem 01–02 entre pílulas, robô CAD, competidores/coorde
   assert.equal(SUBSYSTEMS.competidores.code, "TEAM-01");
   assert.equal(SUBSYSTEMS.coordenadores.code, "TEAM-02");
 
-  setupBrowserMock({ host: "reborniema.vercel.app" });
+  setupBrowserMock({ host: "rebornslz.vercel.app" });
   const { resolveSubsystemByProgress } = await import(`../scripts/components/team.js?t=${Date.now() + 5}`);
   assert.equal(resolveSubsystemByProgress(0), "competidores");
   assert.equal(resolveSubsystemByProgress(1), "coordenadores");

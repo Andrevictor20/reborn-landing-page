@@ -28,12 +28,12 @@ export const LEGAL_CONTENT = {
           id: "controlador",
           heading: "1. Quem é responsável pelo site e canais de contato",
           paragraphs: [
-            "O site reborniema.vercel.app é mantido pela equipe de robótica Reborn (IEMA São Luís Centro / MOVIEMA) com finalidade institucional, educacional e de divulgação científica e tecnológica.",
+            "O site rebornslz.vercel.app é mantido pela equipe de robótica Reborn (IEMA São Luís Centro / MOVIEMA) com finalidade institucional, educacional e de divulgação científica e tecnológica.",
             "Para dúvidas sobre privacidade, solicitações de acesso, correção ou exclusão de dados previstos na Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018), fale conosco pelos canais oficiais:",
           ],
           list: [
             'E-mail de contato e atendimento LGPD: <a href="mailto:reborniemaslz@gmail.com">reborniemaslz@gmail.com</a>',
-            'Formulário oficial do site: <a href="/#contato">reborniema.vercel.app/#contato</a>',
+            'Formulário oficial do site: <a href="/#contato">rebornslz.vercel.app/#contato</a>',
             'Instagram oficial: <a href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">@reborn.iemaslz</a>',
           ],
         },
@@ -116,12 +116,12 @@ export const LEGAL_CONTENT = {
           id: "controller",
           heading: "1. Who operates this website and how to reach us",
           paragraphs: [
-            "The website reborniema.vercel.app is maintained by the Reborn robotics team (IEMA São Luís Centro / MOVIEMA) for institutional, educational, and scientific outreach purposes.",
+            "The website rebornslz.vercel.app is maintained by the Reborn robotics team (IEMA São Luís Centro / MOVIEMA) for institutional, educational, and scientific outreach purposes.",
             "If you have questions about privacy or wish to exercise your data rights (access, correction, deletion, or consent withdrawal), please contact us via:",
           ],
           list: [
             'Privacy & general contact email: <a href="mailto:reborniemaslz@gmail.com">reborniemaslz@gmail.com</a>',
-            'Website contact form: <a href="/en/#contato">reborniema.vercel.app/en/#contato</a>',
+            'Website contact form: <a href="/en/#contato">rebornslz.vercel.app/en/#contato</a>',
             'Official Instagram: <a href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">@reborn.iemaslz</a>',
           ],
         },
@@ -206,7 +206,7 @@ export const LEGAL_CONTENT = {
           id: "aceitacao",
           heading: "1. Aceitação e finalidade do site",
           paragraphs: [
-            "Ao acessar e navegar por reborniema.vercel.app, você concorda com estes Termos de Uso e com a nossa Política de Privacidade. Caso não concorde com alguma condição, recomendamos não utilizar o formulário de contato ou os recursos interativos.",
+            "Ao acessar e navegar por rebornslz.vercel.app, você concorda com estes Termos de Uso e com a nossa Política de Privacidade. Caso não concorde com alguma condição, recomendamos não utilizar o formulário de contato ou os recursos interativos.",
             "O portal reúne informações sobre projetos de robótica (Carros Autônomos, Resgate, Sumô e Drones), histórico de competições, parcerias de patrocínio e guias técnicos publicados no blog.",
           ],
         },
@@ -215,7 +215,7 @@ export const LEGAL_CONTENT = {
           heading: "2. Propriedade intelectual e conteúdo da Academia Reborn",
           paragraphs: [
             "Textos, fotografias autorais, identidade visual, marca e emblema da Reborn pertencem à equipe e seus respectivos autores ou parceiros citados.",
-            "Os guias educativos e exemplos de código publicados na seção Academia Reborn podem ser estudados e referenciados para fins acadêmicos, estudantis e de pesquisa, desde que mantida a atribuição à equipe Reborn (reborniema.vercel.app). É proibida a reprodução comercial sem autorização prévia.",
+            "Os guias educativos e exemplos de código publicados na seção Academia Reborn podem ser estudados e referenciados para fins acadêmicos, estudantis e de pesquisa, desde que mantida a atribuição à equipe Reborn (rebornslz.vercel.app). É proibida a reprodução comercial sem autorização prévia.",
           ],
         },
         {
@@ -272,7 +272,7 @@ export const LEGAL_CONTENT = {
           id: "acceptance",
           heading: "1. Acceptance and purpose",
           paragraphs: [
-            "By accessing reborniema.vercel.app, you agree to these Terms of Use and our Privacy Policy. If you do not agree with any provision, please refrain from submitting forms or using interactive features.",
+            "By accessing rebornslz.vercel.app, you agree to these Terms of Use and our Privacy Policy. If you do not agree with any provision, please refrain from submitting forms or using interactive features.",
             "This site presents our robotics platforms (Autonomous Cars, Rescue, Sumo, and Drones), competition records, sponsorship opportunities, and technical blog guides.",
           ],
         },
@@ -281,7 +281,7 @@ export const LEGAL_CONTENT = {
           heading: "2. Intellectual property and Reborn Academy content",
           paragraphs: [
             "Original articles, team photography, visual identity, and the Reborn emblem belong to the team and credited contributors or partners.",
-            "Educational guides and code snippets published under Reborn Academy may be studied and referenced for academic or non-commercial learning purposes with attribution to Reborn (reborniema.vercel.app). Commercial redistribution without prior permission is prohibited.",
+            "Educational guides and code snippets published under Reborn Academy may be studied and referenced for academic or non-commercial learning purposes with attribution to Reborn (rebornslz.vercel.app). Commercial redistribution without prior permission is prohibited.",
           ],
         },
         {
