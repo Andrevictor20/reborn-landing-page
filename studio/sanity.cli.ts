@@ -10,7 +10,7 @@ export default defineCliConfig({
   },
   studioHost: 'rebornslz',
   deployment: {
-    appId: 'qhkj9jpm2q32t951ma860wd9',
+    appId: 'f4c6t5diwvhk8wscds0hkpah',
     autoUpdates: false,
   },
 })
