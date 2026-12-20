@@ -380,8 +380,10 @@
 
 .blog-track-link {
   position: relative;
-  display: inline-block;
-  padding-bottom: 2px;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 28px;
+  padding-block: 4px;
   color: var(--reb-ink-2);
   text-decoration: none;
   font-weight: var(--reb-weight-medium);

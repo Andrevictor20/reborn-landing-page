@@ -136,7 +136,6 @@ export function initTeam() {
       const match = tab.dataset.sys === sysKey;
       tab.classList.toggle("is-active", match);
       tab.setAttribute("aria-selected", String(match));
-      tab.setAttribute("aria-pressed", String(match));
       if (match) {
         moveIndicator(tab);
         if (scrollMobileTab && window.innerWidth < 1024 && tab.parentElement) {

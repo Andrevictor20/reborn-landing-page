@@ -1,4 +1,4 @@
-/* ---------- Hero cinematográfico & Cena WebGL (profundidade em camadas) ---------- */
+/* ---------- Hero cinematográfico em vídeo (fundo full-bleed + cascata de revelação) ---------- */
 .hero {
   position: relative;
   min-height: 100svh;
@@ -8,13 +8,72 @@
   flex-direction: column;
   justify-content: center;
   overflow: clip;
+  background: var(--reb-field);
+  isolation: isolate;
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--reb-field);
+  background-image: url("../assets/images/hero-phoenix-dark-poster-1440.webp");
+  background-size: cover;
+  background-position: 58% 50%;
+  background-repeat: no-repeat;
+}
+html[data-theme="light"] .hero-backdrop {
+  background-image: url("../assets/images/hero-phoenix-light-poster-1440.webp");
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 50%;
+  opacity: 0;
+  transition: opacity 0.5s var(--reb-ease);
+  pointer-events: none;
+}
+.hero-video.is-visible { opacity: 1; }
+.hero-video-loop { transition: none; }
+.hero-video-light { display: none; }
+html[data-theme="light"] .hero-video-dark { display: none; }
+html[data-theme="light"] .hero-video-light { display: block; }
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--reb-field) 88%, transparent) 0%,
+      color-mix(in oklab, var(--reb-field) 62%, transparent) 34%,
+      transparent 66%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--reb-field) 72%, transparent) 0%,
+      transparent 24%
+    ),
+    linear-gradient(
+      0deg,
+      color-mix(in oklab, var(--reb-field) 82%, transparent) 0%,
+      transparent 30%
+    );
 }
 
 .hero-atmosphere {
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
-  z-index: 0;
   overflow: hidden;
 }
 .hero-vignette {
@@ -23,10 +82,9 @@
   background: radial-gradient(ellipse 72% 60% at 68% 45%, color-mix(in oklab, var(--reb-glow-ember) 28%, transparent) 0%, transparent 70%);
 }
 
-.hero-ashes { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 .hero-grid {
   position: relative;
-  z-index: 3;
+  z-index: 2;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--reb-grid-gap);
@@ -37,7 +95,7 @@
   grid-row: 1;
   min-width: 0;
   position: relative;
-  z-index: 3;
+  z-index: 2;
 }
 .hero-copy h1 {
   font-size: clamp(2.4rem, 1.15rem + 3.05vw, 4.65rem);
@@ -59,52 +117,56 @@
   align-items: center;
 }
 
-.scene-wrap {
-  grid-column: 8 / 13;
-  grid-row: 1;
-  position: relative;
-  width: min(100%, 580px);
-  justify-self: center;
-  aspect-ratio: 1 / 1;
-  pointer-events: auto;
-  cursor: pointer;
-  z-index: 2;
-  -webkit-tap-highlight-color: transparent;
+/* Top bar entra junto com título e texto principal (não aparece durante o voo do vídeo) */
+.site-header {
+  transition:
+    opacity 0.9s var(--reb-ease-expo),
+    translate 0.9s var(--reb-ease-expo),
+    visibility 0s linear;
 }
-.scene-halo {
-  position: absolute;
-  inset: 6%;
-  border-radius: var(--reb-radius-pill);
-  background: radial-gradient(circle, var(--reb-halo-ember) 0%, var(--reb-halo-amber) 42%, transparent 70%);
-  filter: blur(48px);
-  z-index: 0;
-  pointer-events: none;
-}
-.scene-wrap canvas, .scene-poster {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  z-index: 1;
-  pointer-events: none;
-  filter: var(--reb-scene-drop);
-}
-.scene-poster-light { display: none; }
-html[data-theme="light"] .scene-poster-dark { display: none; }
-html[data-theme="light"] .scene-poster-light { display: block; }
-.scene-wrap canvas { opacity: 0; background: transparent; transition: opacity var(--reb-dur-2) var(--reb-ease); }
-.scene-poster { opacity: 1; transition: opacity var(--reb-dur-2) var(--reb-ease); }
-.scene-wrap.scene-live canvas { opacity: 1; }
-.scene-wrap.scene-live .scene-poster { opacity: 0; }
-
-html.motion-ready .reveal-hero {
+html.motion-ready.hero-awaiting .site-header {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  translate: 0 -16px;
+  visibility: hidden;
 }
-html.motion-ready body.hero-entered .reveal-hero {
-  animation: heroIn var(--reb-dur-4) var(--reb-ease-expo) forwards;
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
+  html.hero-awaiting .site-header { opacity: 1; translate: none; visibility: visible; }
 }
-html.motion-ready body.hero-entered .reveal-hero:nth-child(2) { animation-delay: 75ms; }
-html.motion-ready body.hero-entered .reveal-hero:nth-child(3) { animation-delay: 150ms; }
-@keyframes heroIn { to { opacity: 1; transform: translate3d(0, 0, 0); } }
+
+/* Revelação em cascata da copy: compositor-only (opacity + translate, sem blur caro na GPU) */
+html.motion-ready .hero .reveal-hero {
+  opacity: 0;
+  translate: 0 20px;
+  transition:
+    opacity 0.72s var(--reb-ease-expo),
+    translate 0.72s var(--reb-ease-expo);
+  transition-delay: calc(var(--d, 0) * 80ms);
+}
+html.motion-ready .hero.is-revealed .reveal-hero {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .reveal-hero {
+    opacity: 1 !important;
+    translate: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+
+/* Mobile-first LCP: texto e header pintam imediatamente sobre o poster 9:16 preloaded (sem espera de 5s) */
+@media (max-width: 767px) {
+  html.motion-ready.hero-awaiting .site-header {
+    opacity: 1;
+    translate: none;
+    visibility: visible;
+  }
+  html.motion-ready .hero .reveal-hero {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}

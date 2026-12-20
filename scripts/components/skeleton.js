@@ -7,7 +7,6 @@ const IMAGE_CONTAINER_SELECTOR = [
   ".instagram-card-media",
   ".traj-photo-canvas",
   ".timeline-inline-media",
-  ".scene-wrap",
 ].join(", ");
 
 const VIDEO_CONTAINER_SELECTOR = ".project-art-panel.has-video, .project-inline-stage.has-video";
@@ -19,7 +18,7 @@ function bindImageSkeleton(container) {
     return;
   }
 
-  // Considera apenas imagens visíveis/relevantes (ex.: no hero há 2 posters, dark/light)
+  // Considera apenas imagens visíveis/relevantes
   const visibleImgs = imgs.filter((img) => window.getComputedStyle(img).display !== "none");
   const targets = visibleImgs.length ? visibleImgs : imgs;
   const pending = targets.filter((img) => !(img.complete && img.naturalWidth > 0));

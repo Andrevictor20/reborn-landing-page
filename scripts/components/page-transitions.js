@@ -519,10 +519,6 @@ async function performLanguageSwap(url, { pushHistory = true } = {}) {
       syncDomSubtree(document.querySelector("main"), nextDoc.querySelector("main"));
       syncDomSubtree(document.querySelector("footer.site-footer"), nextDoc.querySelector("footer.site-footer"));
 
-      try {
-        sessionStorage.setItem("reborn_intro_seen", "1");
-      } catch {}
-
       if (pushHistory) {
         window.history.pushState({ langSwap: true, href: url.href }, "", url.href);
       }

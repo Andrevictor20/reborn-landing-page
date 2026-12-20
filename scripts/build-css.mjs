@@ -15,7 +15,6 @@ const CSS_FILES = [
   { file: "styles/components/magic-card.css", layer: "components" },
   { file: "styles/components/buttons.css", layer: "components" },
   { file: "styles/components/header.css", layer: "components" },
-  { file: "styles/components/intro.css", layer: "components" },
   { file: "styles/components/hero.css", layer: "components" },
   { file: "styles/components/stats.css", layer: "components" },
   { file: "styles/components/sections.css", layer: "components" },
@@ -72,27 +71,49 @@ function minifyCss(input) {
   return out.trim();
 }
 
-export function buildCssBundle() {
+const BLOG_DEDICATED_MARKER = "/* ---------- 2. PÁGINA DEDICADA (/blog) ---------- */";
+
+function buildChunkList({ homeOnly = false } = {}) {
   const chunks = ["/* Hallmark · built: the project · redesign: polish · modes: light+dark */\n"];
   chunks.push("@layer reset,base,components,utilities;");
 
   for (const { file, layer } of CSS_FILES) {
+    if (homeOnly && file === "styles/components/legal.css") continue;
     let raw = fs.readFileSync(path.join(ROOT, file), "utf8");
+    if (homeOnly && file === "styles/components/blog.css") {
+      const cutIdx = raw.indexOf(BLOG_DEDICATED_MARKER);
+      if (cutIdx !== -1) raw = raw.slice(0, cutIdx);
+    }
     raw = raw.replaceAll("../../assets/fonts/", "/assets/fonts/");
     raw = raw.replace(/url\(\s*(['"]?)(?:\.\.\/)+assets\//g, "url($1/assets/");
     const min = minifyCss(raw);
     chunks.push(`@layer ${layer}{${min}}`);
   }
 
-  const bundle = chunks.join("");
+  return chunks.join("");
+}
+
+export function buildCssBundle() {
+  const bundle = buildChunkList({ homeOnly: false });
   const outPath = path.join(ROOT, "styles/bundle.min.css");
   fs.writeFileSync(outPath, bundle, "utf8");
   console.log(`Generated ${path.relative(ROOT, outPath)} (${(Buffer.byteLength(bundle) / 1024).toFixed(1)} KB)`);
+
+  const homeBundle = buildChunkList({ homeOnly: true });
+  const homeOutPath = path.join(ROOT, "styles/bundle-home.min.css");
+  fs.writeFileSync(homeOutPath, homeBundle, "utf8");
+  console.log(`Generated ${path.relative(ROOT, homeOutPath)} (${(Buffer.byteLength(homeBundle) / 1024).toFixed(1)} KB)`);
+
   return bundle;
 }
 
 export function getCssBundleHash(bundle) {
   const src = typeof bundle === "string" ? bundle : fs.readFileSync(path.join(ROOT, "styles/bundle.min.css"), "utf8");
+  return crypto.createHash("sha256").update(src).digest("hex").slice(0, 8);
+}
+
+export function getHomeCssBundleHash() {
+  const src = fs.readFileSync(path.join(ROOT, "styles/bundle-home.min.css"), "utf8");
   return crypto.createHash("sha256").update(src).digest("hex").slice(0, 8);
 }
 

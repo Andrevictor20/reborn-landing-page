@@ -54,7 +54,7 @@ export const LEGAL_CONTENT = {
           id: "cookies-armazenamento",
           heading: "3. Cookies e armazenamento local no navegador",
           paragraphs: [
-            "O site usa armazenamento local (localStorage e sessionStorage) essencial para lembrar sua preferência de tema e sua escolha de privacidade. Cookies analíticos e vídeos incorporados do YouTube respeitam suas preferências:",
+            "O site usa armazenamento local (localStorage) essencial para lembrar sua preferência de tema e sua escolha de privacidade. Cookies analíticos e vídeos incorporados do YouTube respeitam suas preferências:",
           ],
           table: {
             headers: ["Chave / Tecnologia", "Tipo", "Finalidade", "Duração"],
@@ -62,7 +62,6 @@ export const LEGAL_CONTENT = {
               ["reborn_theme", "Essencial (localStorage)", "Lembra a escolha entre tema escuro e claro", "Persistente até limpar o navegador"],
               ["reborn_cookie_consent_v1", "Essencial (localStorage)", "Salva sua decisão sobre cookies de análise e mídia", "Persistente até alterar ou limpar"],
               ["reborn_contact_last_sent", "Essencial (localStorage)", "Intervalo de 30s contra envio duplicado no formulário", "Local no navegador"],
-              ["reborn_intro_seen", "Essencial (sessionStorage)", "Evita repetir a animação de abertura na mesma aba", "Fim da sessão"],
               ["Google Analytics 4 (_ga*)", "Analítico (opcional)", "Mede tráfego e eventos apenas se você clicar em Aceitar", "Conforme política do Google (só após aceite)"],
               ["YouTube No-Cookie (blog)", "Mídia externa (opcional)", "Reproduz vídeos sob demanda apenas ao clicar no player", "Sob demanda (bloqueado em Apenas essenciais)"],
             ],
@@ -150,7 +149,6 @@ export const LEGAL_CONTENT = {
               ["reborn_theme", "Essential (localStorage)", "Remembers light or dark theme preference", "Until browser storage is cleared"],
               ["reborn_cookie_consent_v1", "Essential (localStorage)", "Stores your cookie and media consent preference", "Until updated or cleared"],
               ["reborn_contact_last_sent", "Essential (localStorage)", "30-second client cooldown to prevent duplicate form posts", "Local to browser"],
-              ["reborn_intro_seen", "Essential (sessionStorage)", "Avoids replaying the opening animation in the same tab", "Session end"],
               ["Google Analytics 4 (_ga*)", "Analytics (opt-in)", "Measures traffic and events only after clicking Accept", "Per Google policy (only after opt-in)"],
               ["YouTube No-Cookie (blog)", "External media (opt-in)", "Loads embedded video only when you click play", "On demand (blocked under Essential only)"],
             ],

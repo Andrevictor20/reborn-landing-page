@@ -12,7 +12,6 @@
 @import url("./components/magic-card.css") layer(components);
 @import url("./components/buttons.css") layer(components);
 @import url("./components/header.css") layer(components);
-@import url("./components/intro.css") layer(components);
 @import url("./components/hero.css") layer(components);
 @import url("./components/stats.css") layer(components);
 @import url("./components/sections.css") layer(components);

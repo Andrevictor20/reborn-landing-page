@@ -33,7 +33,6 @@ export function initStats() {
   const pendingTrigger = new Set();
 
   const tryPlayVisible = () => {
-    if (document.body.classList.contains("intro-active")) return;
     pendingTrigger.forEach((el) => {
       if (el.dataset.statPlayed === "true") return;
       el.dataset.statPlayed = "true";
@@ -41,16 +40,6 @@ export function initStats() {
     });
     pendingTrigger.clear();
   };
-
-  if ("MutationObserver" in window && document.body.classList.contains("intro-active")) {
-    const mo = new MutationObserver(() => {
-      if (!document.body.classList.contains("intro-active")) {
-        mo.disconnect();
-        tryPlayVisible();
-      }
-    });
-    mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  }
 
   const statObserver = new IntersectionObserver(
     (entries) => {

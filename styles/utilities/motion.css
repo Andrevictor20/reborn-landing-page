@@ -397,15 +397,14 @@ html[data-theme="light"] .cinema-atmosphere::after {
 
 /* Profundidade e recede contínuo do Hero no scroll (mantém nitidez da Fênix em 1x no topo) */
 @media (prefers-reduced-motion: no-preference) {
-  html.motion-ready body:not(.intro-active):not(.intro-handoff) .hero .hero-copy {
+  html.motion-ready .hero .hero-copy {
     transform: translate3d(0, calc(var(--hero-p, 0) * -42px), 0);
     opacity: calc(1 - var(--hero-p, 0) * 0.72);
   }
-  html.motion-ready body:not(.intro-active):not(.intro-handoff) .hero .scene-wrap {
-    transform: translate3d(0, calc(var(--hero-p, 0) * -28px), 0) scale(calc(1 - var(--hero-p, 0) * 0.14));
-    opacity: calc(1 - var(--hero-p, 0) * 0.65);
+  html.motion-ready .hero .hero-backdrop {
+    transform: translate3d(0, calc(var(--hero-p, 0) * 18px), 0) scale(calc(1 + var(--hero-p, 0) * 0.035));
   }
-  html.motion-ready body:not(.intro-active) .numbers-section .stats-band {
+  html.motion-ready .numbers-section .stats-band {
     transform: translate3d(0, calc(var(--hero-p, 0) * -8px), 0);
   }
 }
@@ -543,7 +542,6 @@ html[data-theme="light"] .cinema-atmosphere::after {
       animation-timeline: --bridge-tl;
     }
 
-    html.motion-ready .stat-cell,
     html.motion-ready .team-pillar,
     html.motion-ready .support-col,
     html.motion-ready .supporter-item,
@@ -552,7 +550,6 @@ html[data-theme="light"] .cinema-atmosphere::after {
       animation: sdaWaveUp auto linear both;
       animation-timeline: view(block);
     }
-    html.motion-ready .stat-cell:nth-child(2),
     html.motion-ready .team-pillar:nth-child(2),
     html.motion-ready .support-col:nth-child(2),
     html.motion-ready .supporter-item:nth-child(2),
@@ -560,7 +557,6 @@ html[data-theme="light"] .cinema-atmosphere::after {
     html.motion-ready .footer-col:nth-child(2) {
       animation-range: entry 4% exit 96%;
     }
-    html.motion-ready .stat-cell:nth-child(3),
     html.motion-ready .team-pillar:nth-child(3),
     html.motion-ready .support-col:nth-child(3),
     html.motion-ready .supporter-item:nth-child(3),
@@ -568,7 +564,6 @@ html[data-theme="light"] .cinema-atmosphere::after {
     html.motion-ready .footer-col:nth-child(3) {
       animation-range: entry 9% exit 98%;
     }
-    html.motion-ready .stat-cell:nth-child(4),
     html.motion-ready .team-pillar:nth-child(4),
     html.motion-ready .supporter-item:nth-child(4),
     html.motion-ready .footer-col:nth-child(4) {
@@ -776,7 +771,6 @@ html[data-theme="light"] .cinema-atmosphere::after {
 }
 
 /* ---------- Pausa manual de animações contínuas (WCAG 2.2.2) ---------- */
-html.ambient-paused .hero-ashes,
 html.ambient-paused .cinema-atmosphere {
   opacity: 0.35;
 }
@@ -786,12 +780,11 @@ html.ambient-paused .border-beam::before {
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .intro-curtain, .custom-cursor { display: none !important; }
+  .custom-cursor { display: none !important; }
   .reveal-word { transform: none !important; transition: none !important; }
-  .hero-ashes { display: none; }
   .cinema-atmosphere { opacity: 0.45; }
   .cinema-atmosphere::before, .cinema-atmosphere::after { transform: none !important; }
-  .eyebrow-pulse, .hero-glow-primary, .scene-halo, .border-beam::before, .marquee-track, .route-arc-flow { animation: none !important; }
+  .eyebrow-pulse, .hero-glow-primary, .border-beam::before, .marquee-track, .route-arc-flow { animation: none !important; }
   .wordmark-fill { clip-path: none !important; -webkit-mask-image: none !important; mask-image: none !important; animation: none !important; }
   .wordmark-ember { display: none !important; }
   .timeline-progress { transform: scaleY(1); }
@@ -799,7 +792,7 @@ html.ambient-paused .border-beam::before {
   .bridge-beam::after { opacity: 0.85 !important; left: 50% !important; transform: translate(-50%, -50%) scaleX(1) !important; animation: none !important; }
   .bridge-label { opacity: 0.78 !important; transform: none !important; animation: none !important; }
   .section-bridge::before { opacity: 0.35 !important; animation: none !important; }
-  .hero .hero-copy, .hero .scene-wrap, .numbers-section .stats-band, .team-atmosphere,
+  .hero .hero-copy, .numbers-section .stats-band, .team-atmosphere,
   .reveal-hero, .stat-cell, .team-pillar, .support-col, .supporter-item, .blog-index-item, .footer-col,
   .project-step, .telemetry-console, .blog-lead-story, .blog-lead-story .blog-frame img, .blog-editorial-split, .contact-layout,
   .team-tracks-bar, .team-subsystem-panel, .route-map-frame, .timeline-item, .contact-intro-col, .contact-form-col,

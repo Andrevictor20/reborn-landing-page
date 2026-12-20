@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { translatePostsToEn, EN_CALLOUT_LABELS } from "./translate-blog.mjs";
 import { writeLegalPages } from "./build-legal.mjs";
-import { buildCssBundle, getCssBundleHash } from "./build-css.mjs";
+import { buildCssBundle, getCssBundleHash, getHomeCssBundleHash } from "./build-css.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -1594,6 +1594,11 @@ function updateHomeIndex(posts, lang = "pt") {
       `<meta name="ga-measurement-id" content="${escapeHtml(gaId)}">`
     );
   }
+  const homeHash = getHomeCssBundleHash();
+  updated = updated.replace(
+    /styles\/bundle-home\.min\.css\?v=[a-zA-Z0-9_-]+/g,
+    `styles/bundle-home.min.css?v=${homeHash}`
+  );
   updated = updated.replace(
     /styles\/bundle\.min\.css\?v=[a-zA-Z0-9_-]+/g,
     `styles/bundle.min.css?v=${CSS_HASH}`

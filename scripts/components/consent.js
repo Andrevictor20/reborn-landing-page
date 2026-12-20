@@ -101,36 +101,15 @@ export function initCookieConsent() {
     banner.hidden = false;
   };
 
-  // Exibe o banner logo após o término da intro (ou na entrada, se a intro não estiver ativa).
-  const introRunning = () =>
-    document.body.classList.contains("intro-active") || document.body.classList.contains("intro-handoff");
-
-  let scheduledReveal = false;
-  const scheduleBannerReveal = (delayMs = 350) => {
-    if (scheduledReveal || getCookieConsent()) return;
-    scheduledReveal = true;
+  // Exibe o banner depois da revelação em cascata do hero (~5s), sem cobrir a copy no mobile
+  const scheduleBannerReveal = (delayMs = 5800) => {
     window.setTimeout(() => {
-      if (!getCookieConsent() && !introRunning()) {
-        show();
-      }
+      if (!getCookieConsent()) show();
     }, delayMs);
   };
 
-  const showAfterIntro = () => {
-    if (!introRunning()) {
-      scheduleBannerReveal(450);
-      return;
-    }
-    const observer = new MutationObserver(() => {
-      if (introRunning()) return;
-      observer.disconnect();
-      scheduleBannerReveal(350);
-    });
-    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  };
-
   if (!existing) {
-    showAfterIntro();
+    scheduleBannerReveal();
   }
 
   banner.querySelector('[data-consent-action="all"]')?.addEventListener("click", () => {

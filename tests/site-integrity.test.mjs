@@ -201,16 +201,14 @@ test("bundle.min.css contém estilos legais, banner de consentimento, ignição 
 test("Home PT/EN possuem atmosfera fixa contínua, hash CSS dinâmico e zero fio condutor SVG", () => {
   for (const file of ["index.html", "en/index.html"]) {
     const html = read(file);
-    assert.match(html, /boot\.js\?v=88/);
-    assert.match(html, /bundle\.min\.css\?v=[a-f0-9]{8}/);
-    assert.match(html, /scripts\/main\.js\?v=91/);
-    assert.match(html, /<canvas id="hero-ashes" class="hero-ashes" aria-hidden="true"><\/canvas>/);
+    assert.match(html, /boot\.js\?v=90/);
+    assert.match(html, /bundle(?:-home)?\.min\.css\?v=[a-f0-9]{8}/);
+    assert.match(html, /scripts\/main\.js\?v=99/);
+    assert.match(html, /class="hero-backdrop"/);
+    assert.equal(html.includes("hero-ashes"), false, `${file} não deve manter o canvas de cinzas`);
     assert.equal(html.includes("mobile-lang-switch"), false);
     assert.equal(html.includes("telemetry-thread"), false);
     assert.equal(html.includes("data-thread-anchor"), false);
-    const ashesIdx = html.indexOf('id="hero-ashes"');
-    const mainIdx = html.indexOf('<main id="conteudo">');
-    assert.ok(ashesIdx !== -1 && mainIdx !== -1 && ashesIdx < mainIdx, `${file}: ashes deve ficar fora de <main>`);
   }
 });
 
@@ -290,7 +288,7 @@ test("transições cinematográficas contínuas e modern web design estão sincr
   assert.match(css, /--reb-on-action:/);
   assert.match(css, /forced-colors:active/);
   assert.equal(css.includes(".hero-scroll-cue"), false, "Rótulo solto 'Explorar' não deve existir na Hero");
-  assert.match(css, /\.is-phoenix-docked/);
+  assert.match(css, /\.hero-video\{/);
   assert.match(css, /\.wordmark-char-mask/);
   assert.match(css, /--reb-chapter-warm:/);
   assert.equal(css.includes("--reb-chapter-cool"), false, "Não deve introduzir azul destoante na paleta quente");
@@ -388,57 +386,106 @@ test("Lenis self-hosted, Equipe Proposta 2 (Blueprint Interativo de Subsistemas)
   assert.equal(css.includes(".team-filmstrip-runway"), false, "CSS legado de filmstrip deve estar removido");
 });
 
-test("Intro em vídeo curto (dark/light) + Cortina Curva Contínua toca em todo reload", async () => {
-  assert.equal(fs.existsSync(path.join(ROOT, "assets/video/phoenix-intro-dark.mp4")), true);
-  assert.equal(fs.existsSync(path.join(ROOT, "assets/video/phoenix-intro-light.mp4")), true);
+test("Hero em vídeo full-bleed (dark/light, 1080p/4K/720p) substitui intro e cena WebGL", async () => {
+  for (const asset of [
+    "assets/video/hero-phoenix-dark-1080.mp4",
+    "assets/video/hero-phoenix-light-1080.mp4",
+    "assets/video/hero-phoenix-dark-4k.mp4",
+    "assets/video/hero-phoenix-light-4k.mp4",
+    "assets/video/hero-phoenix-dark-720.mp4",
+    "assets/video/hero-phoenix-light-720.mp4",
+    "assets/video/hero-phoenix-dark-loop-1080.mp4",
+    "assets/video/hero-phoenix-light-loop-1080.mp4",
+    "assets/video/hero-phoenix-dark-loop-4k.mp4",
+    "assets/video/hero-phoenix-light-loop-4k.mp4",
+    "assets/video/hero-phoenix-dark-loop-720.mp4",
+    "assets/video/hero-phoenix-light-loop-720.mp4",
+    "assets/images/hero-phoenix-dark-poster-1440.webp",
+    "assets/images/hero-phoenix-light-poster-1440.webp",
+    "assets/images/hero-phoenix-dark-poster-mobile.webp",
+    "assets/images/hero-phoenix-light-poster-mobile.webp",
+  ]) {
+    assert.equal(fs.existsSync(path.join(ROOT, asset)), true, `Asset ausente: ${asset}`);
+  }
 
   for (const file of ["index.html", "en/index.html"]) {
     const html = read(file);
-    assert.match(html, /id="intro-video"/);
-    assert.match(html, /id="intro-skip"/, `${file} deve conter botão de pular intro integrado`);
-    assert.equal(html.includes('intro-curtain-surface" aria-hidden="true"'), false, `${file} não deve ocultar o botão pular intro com aria-hidden no ancestral`);
+    assert.match(html, /class="hero-stage"/, `${file} deve envolver a hero em .hero-stage`);
+    assert.match(html, /id="hero-video-dark"/, `${file} deve conter o vídeo escuro do hero`);
+    assert.match(html, /id="hero-video-light"/, `${file} deve conter o vídeo claro do hero`);
+    assert.match(html, /class="hero-backdrop"/);
+    assert.match(html, /class="hero-scrim"/);
+    assert.match(html, /hero-phoenix-dark-1080\.mp4/);
+    assert.match(html, /hero-phoenix-light-4k\.mp4/);
+    assert.match(html, /hero-phoenix-dark-720\.mp4/);
+    assert.match(html, /hero-phoenix-dark-loop-1080\.mp4/);
+    assert.match(html, /hero-phoenix-light-loop-720\.mp4/);
+    const heroVideos = html.match(/<video id="hero-video-(?:dark|light)"[\s\S]*?><\/video>/g) || [];
+    assert.equal(heroVideos.length, 2, `${file} deve conter os dois vídeos do hero`);
+    heroVideos.forEach((tag) => {
+      const stripped = tag.replace(/data-loop-(?:start|end|src|src-4k|src-mobile)="[^"]*"/g, "");
+      assert.equal(/\bloop\b/.test(stripped), false, `${file}: não deve usar loop no vídeo inteiro`);
+      assert.match(tag, /data-loop-start="[0-9.]+"/, `${file}: deve definir início do trecho de batida de asas`);
+      assert.match(tag, /data-loop-end="[0-9.]+"/, `${file}: deve definir fim do trecho de batida de asas`);
+      assert.match(tag, /data-loop-src="[^"]+"/, `${file}: deve definir fonte do clipe de loop nativo`);
+      assert.match(tag, /data-loop-src-mobile="[^"]+"/, `${file}: deve definir fonte mobile 9:16 do clipe de loop`);
+    });
+    const heroSub = (html.match(/<p class="hero-sub[^"]*"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "";
+    assert.ok(heroSub.length > 0, `${file}: hero-sub ausente`);
+    assert.equal(heroSub.includes("(MOVIEMA"), false, `${file}: texto principal não deve exibir (MOVIEMA · IEMA São Luís)`);
+    assert.equal(html.includes('id="intro-curtain"'), false, `${file} não deve manter a cortina de intro`);
+    assert.equal(html.includes('id="intro-video"'), false, `${file} não deve manter o vídeo da intro`);
+    assert.equal(html.includes('id="scene"'), false, `${file} não deve manter o canvas WebGL da fênix`);
+    assert.equal(html.includes('class="scene-wrap"'), false, `${file} não deve manter a cena WebGL`);
+    assert.equal(html.includes("hero-ashes"), false, `${file} não deve manter o canvas de cinzas`);
     assert.equal(html.includes("FIRA 2026 · MOVIEMA"), false, `${file} não deve exibir FIRA/MOVIEMA na intro`);
-    assert.equal(html.includes("REV 2026.4 · MOVIEMA"), false, `${file} não deve exibir MOVIEMA no CAD`);
-    assert.equal(html.includes("CONDE '26"), false, `${file} não deve exibir CONDE no CAD`);
-    assert.equal(html.includes("SLZ · LAB"), false, `${file} não deve exibir SLZ · LAB no CAD`);
-    assert.match(html, /phoenix-intro-dark\.mp4/);
-    assert.match(html, /phoenix-intro-light\.mp4/);
-    assert.match(html, /id="intro-curtain"/);
-    assert.match(html, /class="intro-video-stage"/);
-    assert.match(html, /class="intro-curtain-curve"/);
-    assert.match(html, /id="intro-counter"/);
   }
 
   const css = read("styles/bundle.min.css");
-  assert.equal(css.includes(".intro-video-wrap"), false, "bundle.min.css não deve conter .intro-video-wrap");
-  assert.match(css, /\.intro-skip\{/, "bundle.min.css deve conter .intro-skip");
-  assert.match(css, /html\.intro-pending \.intro-curtain\{/);
-  assert.match(css, /\.intro-video-stage\{/);
-  assert.match(css, /@keyframes introCurveFlex\{/);
+  assert.match(css, /\.hero-video\{/, "bundle.min.css deve conter .hero-video");
+  assert.match(css, /\.hero-scrim\{/);
+  assert.match(css, /hero-phoenix-dark-poster-1440\.webp/);
+  assert.equal(css.includes(".intro-curtain"), false, "bundle.min.css não deve conter .intro-curtain");
+  assert.equal(css.includes(".scene-wrap"), false, "bundle.min.css não deve conter .scene-wrap");
+  assert.equal(css.includes(".phoenix-flight-canvas"), false, "bundle.min.css não deve conter .phoenix-flight-canvas");
 
   const bootJs = read("scripts/core/boot.js");
-  assert.match(bootJs, /navType === "reload"/);
-  assert.match(bootJs, /root\.classList\.add\("intro-pending"\)/);
-
-  const introJs = read("scripts/components/intro.js");
-  assert.match(introJs, /INTRO_HOLD_MS = 3400/);
-  assert.match(introJs, /getElementById\("intro-skip"\)/);
-
+  assert.equal(bootJs.includes("intro-pending"), false, "boot.js não deve marcar intro-pending");
+  assert.match(bootJs, /hero-awaiting/, "boot.js deve esconder a top bar até a revelação do hero");
+  assert.match(css, /html\.motion-ready\.hero-awaiting \.site-header\{/, "CSS deve ocultar a top bar enquanto aguarda a revelação");
+  const mainJs = read("scripts/main.js");
+  assert.match(mainJs, /initHeroVideo/);
+  assert.equal(mainJs.includes("initIntro"), false);
   const consentJs = read("scripts/components/consent.js");
-  assert.match(consentJs, /showAfterIntro/);
-  assert.equal(consentJs.includes("4500"), false, "Banner de cookies não deve aguardar 4500ms após a intro");
+  assert.equal(consentJs.includes("showAfterIntro"), false);
+  assert.equal(consentJs.includes("4500"), false, "Banner de cookies não deve aguardar 4500ms");
+
+  assert.equal(fs.existsSync(path.join(ROOT, "scripts/components/intro.js")), false, "intro.js deve ser removido");
+  assert.equal(fs.existsSync(path.join(ROOT, "scripts/components/phoenix.js")), false, "phoenix.js deve ser removido");
+  assert.equal(fs.existsSync(path.join(ROOT, "scripts/components/phoenix-flight.js")), false, "phoenix-flight.js deve ser removido");
+
+  const heroJs = read("scripts/components/hero-video.js");
+  assert.match(heroJs, /HERO_REVEAL_MS = 5000/);
+  assert.match(heroJs, /HERO_SAFETY_REVEAL_MS = 8000/);
+  assert.match(heroJs, /getLoopRange/);
+  assert.match(heroJs, /loopBackIfNeeded/);
+  assert.match(heroJs, /requestAnimationFrame/);
+  assert.match(heroJs, /hero-video-loop/, "hero-video.js deve usar vídeo companheiro <video loop> nativo");
+  assert.match(css, /hero-phoenix-dark-poster-mobile\.webp/, "CSS deve declarar poster 9:16 mobile para tema dark");
+  assert.match(css, /hero-phoenix-light-poster-mobile\.webp/, "CSS deve declarar poster 9:16 mobile para tema light");
+  assert.match(css, /\.footer-wordmark\.is-split-ready \.wordmark-fill\{background-image:none/, "wordmark não deve pintar o preenchimento em duplicidade após o split");
 
   setupBrowserMock({ host: "rebornslz.vercel.app" });
-  const { shouldRunIntro } = await import(`../scripts/components/intro.js?t=${Date.now() + 3}`);
-
-  assert.equal(shouldRunIntro({ navType: "navigate", seen: false }), true, "1ª visita deve tocar intro");
-  assert.equal(shouldRunIntro({ navType: "navigate", seen: true }), false, "Retorno interno já visto deve pular intro");
-  assert.equal(shouldRunIntro({ navType: "reload", seen: true }), true, "Reload (F5/Ctrl+Shift+R) deve tocar intro mesmo já vista");
-  assert.equal(shouldRunIntro({ navType: "reload", seen: true, hash: "#inicio" }), true, "Reload com #inicio deve tocar intro");
-  assert.equal(shouldRunIntro({ navType: "reload", seen: true, hash: "#projetos" }), false, "Âncora profunda deve pular intro");
-  assert.equal(shouldRunIntro({ navType: "back_forward", seen: false }), false, "Voltar/Avançar deve pular intro");
-  assert.equal(shouldRunIntro({ navType: "reload", seen: false, reducedMotion: true }), false, "Reduced motion nunca toca intro");
-  assert.equal(shouldRunIntro({ navType: "navigate", seen: true, force: true }), true, "?intro=1 força replay");
+  const { pickHeroVariant, HERO_REVEAL_MS, getLoopRange, mapLoopTime } = await import(`../scripts/components/hero-video.js?t=${Date.now() + 3}`);
+  assert.equal(HERO_REVEAL_MS, 5000);
+  assert.equal(pickHeroVariant(390), "mobile");
+  assert.equal(pickHeroVariant(1440), "hd");
+  assert.equal(pickHeroVariant(1920), "4k");
+  const darkV = { dataset: { loopStart: "10.416667", loopEnd: "14.083333" } };
+  const lightV = { dataset: { loopStart: "10.416667", loopEnd: "14.083333" } };
+  assert.deepEqual(getLoopRange(darkV), { start: 10.416667, end: 14.083333, duration: 14.083333 - 10.416667 });
+  assert.equal(mapLoopTime(darkV, lightV, 3), 3, "antes do loop o tempo é preservado");
+  assert.ok(Math.abs(mapLoopTime(darkV, lightV, 10.916667) - (10.416667 + 0.5)) < 1e-9, "fase do loop é preservada ao trocar tema");
 });
 
 test("Equipe alinha ordem 01–02 entre pílulas, robô CAD, competidores/coordenadores e transição por scroll", async () => {
@@ -474,7 +521,7 @@ test("build-blog.mjs delega bundle CSS para build-css.mjs e gera bundle.min.css 
   const bundle = buildCssBundle();
   assert.equal(bundle.includes("@import"), false, "bundle.min.css jamais pode conter @import não resolvido");
   assert.match(bundle, /^\/\* Hallmark[^\n]*\*\/\n@layer reset,base,components,utilities;@layer base\{/);
-  assert.match(bundle, /@layer components\{[\s\S]*\.intro-curtain\{/);
+  assert.match(bundle, /@layer components\{[\s\S]*\.hero-video\{/);
   assert.match(bundle, /@layer utilities\{[\s\S]*\.section-projects\{/);
   assert.match(bundle, /@layer utilities\{[\s\S]*\.section-traj\{/);
 });
@@ -519,7 +566,7 @@ test("Design System v8: Spline Sans Mono declarada, piso >= 13px, zero raios lit
   for (const file of ["index.html", "en/index.html"]) {
     const html = read(file);
     const videos = html.match(/<video\b/g) || [];
-    assert.ok(videos.length <= 4, `${file}: deve possuir no máximo 4 tags <video> (encontradas ${videos.length})`);
+    assert.ok(videos.length <= 5, `${file}: deve possuir no máximo 5 tags <video> (2 hero dark/light + 3 projetos; encontradas ${videos.length})`);
   }
 
   const dsHtml = read("design-system/index.html");
@@ -532,71 +579,19 @@ test("Design System v8: Spline Sans Mono declarada, piso >= 13px, zero raios lit
   assert.match(read("styles/bundle.min.css"), /\.blog-pillar-tabs \.team-filter-pill/);
 });
 
-test("Voo real bidirecional da Fênix (atlas 6x6, curvas Bézier ida/volta e posturas de pássaro)", async () => {
-  assert.equal(fs.existsSync(path.join(ROOT, "assets/images/phoenix-flight-atlas.webp")), true);
-
-  const css = read("styles/bundle.min.css");
-  assert.match(css, /\.phoenix-flight-canvas\{/);
-  assert.match(css, /\.scene-wrap\.is-phoenix-airborne \.scene-halo\{/);
-
+test("Animações da fênix voadora (WebGL e voo até o logo) foram removidas sem quebrar o palco de scroll", () => {
   const stageJs = read("scripts/components/stage.js");
-  assert.match(stageJs, /createPhoenixFlight/);
-  assert.equal(stageJs.includes('toggleClass(scene, "is-flying"'), false, "Não deve arrastar .scene-wrap como PNG rígido");
+  assert.equal(stageJs.includes("createPhoenixFlight"), false, "stage.js não deve importar o voo da fênix");
+  assert.equal(stageJs.includes("phoenix"), false, "stage.js não deve manter lógica da fênix");
+  assert.equal(stageJs.includes("setPhoenixHandle"), false, "stage.js não deve expor handle da fênix");
+  assert.match(stageJs, /targets\.blinds/, "transições de capítulos devem permanecer");
+  assert.match(stageJs, /targets\.diagonal/);
 
-  const { evaluateFlightCurve, sampleBirdFlightPose } = await import(`../scripts/components/phoenix-flight.js?t=${Date.now() + 7}`);
+  const scrollJs = read("scripts/components/scroll-choreography.js");
+  assert.equal(scrollJs.includes("phoenixHandle"), false, "scroll-choreography não deve manter handle da fênix");
 
-  const geom = {
-    startX: 980,
-    startY: 420,
-    brandX: 56,
-    brandY: 38,
-    vw: 1280,
-    vh: 800,
-    sceneWidth: 500,
-    brandWidth: 30,
-  };
-
-  // Ida (Hero -> Logo): decola na pose da Hero (frame 34), voa voltada à esquerda (flipX=true) batendo asas e encaixa no logo (frame 0)
-  const outStart = sampleBirdFlightPose(0.0, 1, 0.0);
-  assert.equal(Math.round(outStart.frame), 34);
-  assert.equal(outStart.flipX, false);
-
-  const outDownstroke = sampleBirdFlightPose(0.45, 1, 0.18);
-  const outUpstroke = sampleBirdFlightPose(0.45, 1, 0.85);
-  assert.equal(outDownstroke.flipX, true, "Na ida rumo ao logo à esquerda, a fênix deve voar de frente para a esquerda");
-  assert.ok(outDownstroke.downstrokeLift > 0.5, "Downstroke deve gerar impulso de sustentação");
-  assert.ok(outUpstroke.frame > outDownstroke.frame + 2, "Batida de asas deve alternar entre downstroke e upstroke/planagem");
-
-  const outDock = sampleBirdFlightPose(1.0, 1, 0.0);
-  assert.equal(Math.round(outDock.frame), 0);
-  assert.equal(outDock.flipX, false);
-
-  // Volta (Logo -> Hero): sai do logo (frame 0) voando para a direita (flipX=false), faz flare de pouso e repousa em frame 34
-  const retLaunch = sampleBirdFlightPose(1.0, -1, 0.0);
-  assert.equal(Math.round(retLaunch.frame), 0);
-  assert.equal(retLaunch.flipX, false);
-
-  const retCruise = sampleBirdFlightPose(0.5, -1, 0.2);
-  assert.equal(retCruise.flipX, false, "Na volta do logo para a Hero, deve voar de frente para a direita (jamais de ré)");
-
-  const retFlare = sampleBirdFlightPose(0.2, -1, 0.5);
-  assert.equal(retFlare.phase, "flare");
-  assert.ok(retFlare.frame >= 17 && retFlare.frame <= 25);
-
-  const retLand = sampleBirdFlightPose(0.0, -1, 0.0);
-  assert.equal(Math.round(retLand.frame), 34);
-
-  // Trajetórias ida/volta são distintas e jamais cortam a borda superior do viewport
-  const midOut = evaluateFlightCurve(0.5, 1, geom);
-  const midRet = evaluateFlightCurve(0.5, -1, geom);
-  assert.notEqual(Math.round(midOut.y), Math.round(midRet.y), "Ida e volta devem percorrer arcos orgânicos distintos");
-  for (const p of [0.1, 0.25, 0.5, 0.75, 0.9]) {
-    for (const dir of [1, -1]) {
-      const pt = evaluateFlightCurve(p, dir, geom);
-      assert.ok(pt.y >= geom.brandY, `Trajetória não pode cortar acima do header (p=${p}, dir=${dir}, y=${pt.y})`);
-      assert.ok(pt.y <= geom.vh, `Trajetória deve permanecer visível no viewport (p=${p}, dir=${dir}, y=${pt.y})`);
-    }
-  }
+  const flightAsset = path.join(ROOT, "assets/images/phoenix-flight-atlas.webp");
+  assert.equal(fs.existsSync(flightAsset), false, "atlas do voo da fênix deve ser removido");
 });
 
 test("Projetos em trilho horizontal integrado, Equipe fluida sem robô no mobile e transições compositor-only", () => {
@@ -635,10 +630,11 @@ test("Projetos em trilho horizontal integrado, Equipe fluida sem robô no mobile
   }
 });
 
-test("vídeo da intro preserva proporção 16:9 sem corte lateral em orientação portrait/mobile", () => {
+test("hero em vídeo mantém enquadramento cover e scrim responsivo", () => {
   const css = read("styles/bundle.min.css");
-  assert.match(css, /\.intro-video-stage\{[^}]*display:grid;[^}]*place-items:center/);
-  assert.match(css, /@media\s*\(orientation:portrait\)\{\.intro-video\{[^}]*aspect-ratio:16\s*\/\s*9;[^}]*object-fit:contain/);
+  assert.match(css, /\.hero-video\{[^}]*object-fit:cover/);
+  assert.match(css, /\.hero-backdrop\{[^}]*background-size:cover/);
+  assert.match(css, /@media \(max-width:1023px\)\{[\s\S]*\.hero-scrim\{/);
 });
 
 test("transições bidirecionais Home <-> Blog <-> Artigos com morph, header ancorado e fallback", () => {
@@ -734,4 +730,110 @@ test("Patrocínio padroniza hover entre fileiras superior/inferior e integra bot
     assert.match(html, /class="supporters-motion-icon supporters-motion-icon-play"/);
     assert.equal(html.includes("supporters-motion-dot"), false, `${file} não deve manter ponto solto no botão de pausa`);
   }
+});
+
+test("Hero video PT/EN usa v=5 forward-only e troca variante desktop <-> mobile no resize sem ReferenceError", async () => {
+  for (const file of ["index.html", "en/index.html"]) {
+    const html = read(file);
+    assert.match(html, /data-loop-start="12\.125000"/);
+    assert.match(html, /data-loop-end="17\.625000"/);
+    assert.match(html, /hero-phoenix-dark-1080\.mp4\?v=5/);
+    assert.match(html, /hero-phoenix-dark-loop-720\.mp4\?v=5/);
+    assert.match(html, /hero-phoenix-light-1080\.mp4\?v=5/);
+    assert.match(html, /hero-phoenix-light-loop-720\.mp4\?v=5/);
+  }
+  const srcJs = read("scripts/components/hero-video.js");
+  assert.equal(srcJs.match(/syncViewportVariant/g)?.length, 2, "syncViewportVariant não pode ficar duplicado fora de initHeroVideo");
+
+  const timers = new Map();
+  let nextTid = 1;
+  const makeClassList = (initial = []) => {
+    const set = new Set(initial);
+    return { add: (...c) => c.forEach((x) => set.add(x)), remove: (...c) => c.forEach((x) => set.delete(x)), contains: (c) => set.has(c) };
+  };
+  const makeVideo = (id, theme) => {
+    const vListeners = new Map();
+    const v = {
+      id,
+      className: `hero-video hero-video-${theme}`,
+      classList: makeClassList(["hero-video", `hero-video-${theme}`]),
+      dataset: {
+        loopStart: "12.125000",
+        loopEnd: "17.625000",
+        src: `assets/video/hero-phoenix-${theme}-1080.mp4?v=5`,
+        src4k: `assets/video/hero-phoenix-${theme}-4k.mp4?v=5`,
+        srcMobile: `assets/video/hero-phoenix-${theme}-720.mp4?v=5`,
+        loopSrc: `assets/video/hero-phoenix-${theme}-loop-1080.mp4?v=5`,
+        loopSrc4k: `assets/video/hero-phoenix-${theme}-loop-4k.mp4?v=5`,
+        loopSrcMobile: `assets/video/hero-phoenix-${theme}-loop-720.mp4?v=5`,
+      },
+      readyState: 4,
+      paused: false,
+      ended: false,
+      currentTime: 2.0,
+      duration: 17.625,
+      tabIndex: -1,
+      parentNode: null,
+      setAttribute() {},
+      load() {},
+      play: () => Promise.resolve(),
+      pause() { this.paused = true; },
+      addEventListener(type, fn) {
+        const list = vListeners.get(type) || [];
+        list.push(fn);
+        vListeners.set(type, list);
+      },
+      removeEventListener() {},
+      emit(type) { for (const fn of vListeners.get(type) || []) fn(); },
+    };
+    return v;
+  };
+  const darkV = makeVideo("hero-video-dark", "dark");
+  const lightV = makeVideo("hero-video-light", "light");
+  const heroEl = { id: "inicio", classList: makeClassList() };
+  darkV.parentNode = { insertBefore() {} };
+  lightV.parentNode = darkV.parentNode;
+
+  const docListeners = new Map();
+  const winListeners = new Map();
+  globalThis.document = {
+    documentElement: { dataset: { theme: "dark" }, classList: makeClassList() },
+    getElementById: (id) => ({ inicio: heroEl, "hero-video-dark": darkV, "hero-video-light": lightV }[id] || null),
+    createElement: (tag) => makeVideo(tag, "dark"),
+    querySelectorAll: () => [],
+    addEventListener(t, fn) { docListeners.set(t, [...(docListeners.get(t) || []), fn]); },
+  };
+  globalThis.window = {
+    innerWidth: 1280,
+    innerHeight: 800,
+    matchMedia: () => ({ matches: false }),
+    setTimeout(fn) { const id = nextTid++; timers.set(id, fn); return id; },
+    clearTimeout(id) { timers.delete(id); },
+    requestAnimationFrame: () => 1,
+    cancelAnimationFrame() {},
+    addEventListener(t, fn) { winListeners.set(t, [...(winListeners.get(t) || []), fn]); },
+  };
+
+  const { root } = await import("../scripts/core/env.js");
+  root.classList = makeClassList();
+  root.dataset = { theme: "dark" };
+  root.addEventListener = () => {};
+  const { getLoopRange, initHeroVideo } = await import("../scripts/components/hero-video.js?test=1");
+  assert.deepEqual(getLoopRange(darkV), { start: 12.125, end: 17.625, duration: 5.5 });
+  const api = initHeroVideo();
+  assert.ok(api);
+  assert.equal(darkV.dataset.loadedSrc, "assets/video/hero-phoenix-dark-1080.mp4?v=5");
+  darkV.emit("playing");
+
+  window.innerWidth = 390;
+  window.innerHeight = 844;
+  for (const fn of winListeners.get("resize") || []) fn();
+  for (const [id, fn] of [...timers]) { timers.delete(id); fn(); }
+  assert.equal(darkV.dataset.loadedSrc, "assets/video/hero-phoenix-dark-720.mp4?v=5");
+
+  window.innerWidth = 1280;
+  window.innerHeight = 800;
+  for (const fn of winListeners.get("resize") || []) fn();
+  for (const [id, fn] of [...timers]) { timers.delete(id); fn(); }
+  assert.equal(darkV.dataset.loadedSrc, "assets/video/hero-phoenix-dark-1080.mp4?v=5");
 });

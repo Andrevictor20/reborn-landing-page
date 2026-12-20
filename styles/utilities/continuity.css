@@ -16,18 +16,6 @@
       animation-range: exit 0% exit 85%;
     }
 
-    /* 1b. A fênix se dissolve em brasa (só opacity/filter: não altera o rect usado pelo âncora do WebGL) */
-    html.motion-ready .scene-wrap {
-      animation: rebPhoenixExit linear both;
-      animation-timeline: view(block);
-      animation-range: exit 10% exit 95%;
-    }
-    html.motion-ready .scene-halo {
-      animation: rebHaloBloom linear both;
-      animation-timeline: view(block);
-      animation-range: exit 0% exit 80%;
-    }
-
     /* 2. Seção de números emerge por baixo do hero (sem corte seco) */
     html.motion-ready .numbers-section > * {
       animation: rebChapterEnter linear both;
@@ -69,24 +57,6 @@
   to {
     opacity: 0;
     transform: translate3d(0, -34px, 0) scale(0.982);
-  }
-}
-
-@keyframes rebPhoenixExit {
-  to {
-    opacity: 0;
-    filter: blur(4px) brightness(1.18);
-  }
-}
-
-@keyframes rebHaloBloom {
-  50% {
-    opacity: 0.92;
-    transform: scale(1.18);
-  }
-  to {
-    opacity: 0;
-    transform: scale(1.52);
   }
 }
 

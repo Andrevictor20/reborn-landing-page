@@ -31,10 +31,13 @@ export function initTimeline() {
       photoStack.dataset.dir = n > prevIdx ? "next" : "prev";
       if (!isReducedMotion()) {
         photoStack.classList.remove("is-focusing");
-        void photoStack.offsetWidth;
-        photoStack.classList.add("is-focusing");
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            photoStack.classList.add("is-focusing");
+          });
+        });
         if (focusPulseTimer) window.clearTimeout(focusPulseTimer);
-        focusPulseTimer = window.setTimeout(() => photoStack.classList.remove("is-focusing"), 420);
+        focusPulseTimer = window.setTimeout(() => photoStack.classList.remove("is-focusing"), 460);
       }
     }
     activeTrajIdx = n;

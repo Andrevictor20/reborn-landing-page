@@ -59,8 +59,9 @@ function splitWordmarkChars(footerWordmark) {
 }
 
 export function initScrollChoreography() {
-  splitHeadlineWords();
-  const headerEl = document.getElementById("site-header");
+  const scheduleSplit = typeof window.requestIdleCallback === "function"
+    ? (cb) => window.requestIdleCallback(cb, { timeout: 1500 })
+    : (cb) => window.setTimeout(cb, 200);
   const revealItems = [...document.querySelectorAll(".reveal-item")];
   const cinemaReveals = [...document.querySelectorAll("[data-reveal]")];
   const sectionBridges = [...document.querySelectorAll(".section-bridge")];
@@ -71,7 +72,10 @@ export function initScrollChoreography() {
   const timelineWrap = document.querySelector(".timeline-wrap");
   const timelineProgress = document.querySelector(".timeline-progress");
   const footerWordmark = document.getElementById("footer-wordmark");
-  splitWordmarkChars(footerWordmark);
+  scheduleSplit(() => {
+    splitHeadlineWords();
+    splitWordmarkChars(footerWordmark);
+  });
   const pageScrollBar = document.getElementById("page-scroll-bar");
   const pageScrollPct = document.getElementById("page-scroll-pct");
   const motionToggleBtns = [...document.querySelectorAll("[data-toggle-ambient-motion]")];
@@ -85,16 +89,53 @@ export function initScrollChoreography() {
   // Lenis: inércia suave apenas em desktop/wheel, preservando touch nativo e reduced-motion
   let lenis = null;
   let lenisRaf = 0;
+  let lenisActive = false;
+  let lenisIdleFrames = 0;
   const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
   const stopLenisLoop = () => {
+    lenisActive = false;
+    lenisIdleFrames = 0;
     if (lenisRaf) {
       window.cancelAnimationFrame(lenisRaf);
       lenisRaf = 0;
     }
   };
 
-  if (!isReducedMotion() && typeof Lenis === "function") {
+  const lenisLoop = (time) => {
+    lenisRaf = 0;
+    if (!lenis) return;
+    lenis.raf(time);
+    const vel = Math.abs(lenis.velocity || 0);
+    const moving = Boolean(lenis.isScrolling) || vel > 0.02;
+    if (moving) {
+      lenisIdleFrames = 0;
+      lenisRaf = window.requestAnimationFrame(lenisLoop);
+    } else if (lenisIdleFrames < 6) {
+      lenisIdleFrames += 1;
+      lenisRaf = window.requestAnimationFrame(lenisLoop);
+    } else {
+      lenisActive = false;
+      lenisIdleFrames = 0;
+    }
+  };
+
+  const kickLenis = () => {
+    if (!lenis || ambientPaused) return;
+    lenisIdleFrames = 0;
+    if (!lenisRaf) {
+      lenisActive = true;
+      lenisRaf = window.requestAnimationFrame(lenisLoop);
+    }
+  };
+
+  const useDesktopLenis =
+    !isReducedMotion() &&
+    typeof Lenis === "function" &&
+    (window.innerWidth || 0) >= 1024 &&
+    Boolean(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+
+  if (useDesktopLenis) {
     try {
       lenis = new Lenis({
         lerp: 0.11,
@@ -103,13 +144,10 @@ export function initScrollChoreography() {
         syncTouch: false,
         anchors: false,
       });
-      const lenisLoop = (time) => {
-        lenisRaf = 0;
-        if (!lenis) return;
-        lenis.raf(time);
-        lenisRaf = window.requestAnimationFrame(lenisLoop);
-      };
-      lenisRaf = window.requestAnimationFrame(lenisLoop);
+      window.addEventListener("wheel", kickLenis, { passive: true });
+      window.addEventListener("touchmove", kickLenis, { passive: true });
+      window.addEventListener("keydown", kickLenis, { passive: true });
+      window.addEventListener("scroll", kickLenis, { passive: true });
     } catch {
       lenis = null;
     }
@@ -155,9 +193,12 @@ export function initScrollChoreography() {
     if (isReducedMotion() || !target) return;
     const focusEl = target.querySelector(".section-head, h2, h1") || target;
     focusEl.classList.remove("is-target-pulse");
-    void focusEl.offsetWidth;
-    focusEl.classList.add("is-target-pulse");
-    window.setTimeout(() => focusEl.classList.remove("is-target-pulse"), 600);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        focusEl.classList.add("is-target-pulse");
+      });
+    });
+    window.setTimeout(() => focusEl.classList.remove("is-target-pulse"), 640);
   };
 
   // Navegação suave com curva easeInOutQuart em links âncora internos
@@ -181,6 +222,7 @@ export function initScrollChoreography() {
         easing: easeOutExpo,
         onComplete: () => onDone?.(),
       });
+      kickLenis();
       return;
     }
     cancelSmoothScroll();
@@ -225,7 +267,7 @@ export function initScrollChoreography() {
     const fullStageDesktop =
       window.innerWidth >= 1024 &&
       ["inicio", "projetos", "equipe", "trajetoria", "patrocinio", "blog", "contato"].includes(target.id);
-    const fullStageProjects = target.id === "projetos" && !reduced;
+    const fullStageProjects = target.id === "projetos" && !isReducedMotion();
     const headerOffset = target.id === "inicio" || fullStageDesktop || fullStageProjects ? 0 : 76;
     const top = Math.max(0, getDocumentTop(target) - headerOffset);
     smoothScrollToY(top, duration, () => pulseTargetHeading(target));
@@ -263,7 +305,6 @@ export function initScrollChoreography() {
 
   // Controle discreto para pausar/retomar animações ambientes contínuas (WCAG 2.2.2)
   let ambientPaused = false;
-  let phoenixHandle = null;
 
   const syncMotionToggleLabels = () => {
     const en = isEn();
@@ -286,7 +327,6 @@ export function initScrollChoreography() {
         btn.addEventListener("click", () => {
           ambientPaused = !ambientPaused;
           root.classList.toggle("ambient-paused", ambientPaused);
-          phoenixHandle?.setPaused?.(ambientPaused);
           if (lenis) {
             if (ambientPaused) lenis.stop();
             else lenis.start();
@@ -413,7 +453,6 @@ export function initScrollChoreography() {
         lastHeroP = pStr;
         heroSection.style.setProperty("--hero-p", pStr);
         if (numbersSection) numbersSection.style.setProperty("--hero-p", pStr);
-        headerEl?.classList.toggle("is-phoenix-docked", heroP >= 0.72);
       }
     }
 
@@ -472,7 +511,6 @@ export function initScrollChoreography() {
       if (footerWordmark) {
         footerWordmark.style.setProperty("--scroll-vel", velNorm.toFixed(3));
       }
-      phoenixHandle?.setAtmosphereProfile?.(atmoOut);
     }
   };
 
@@ -524,13 +562,20 @@ export function initScrollChoreography() {
     applyFrame(currentY);
   };
 
+  let layoutChangeRaf = 0;
   const onLayoutChange = () => {
-    measureLayout();
-    applyFrame(currentY);
+    if (layoutChangeRaf) return;
+    layoutChangeRaf = window.requestAnimationFrame(() => {
+      layoutChangeRaf = 0;
+      measureLayout();
+      applyFrame(currentY);
+    });
   };
 
-  measureLayout();
-  applyFrame(currentY);
+  window.requestAnimationFrame(() => {
+    measureLayout();
+    applyFrame(currentY);
+  });
 
   if (!isReducedMotion()) {
     if (!lenis) window.addEventListener("scroll", requestTick, { passive: true });
@@ -549,13 +594,5 @@ export function initScrollChoreography() {
 
   return {
     updateScrollMetrics,
-    setPhoenixHandle(handle) {
-      phoenixHandle = handle || null;
-      if (phoenixHandle && !isReducedMotion()) {
-        computeAtmosphere(currentY);
-        phoenixHandle.setAtmosphereProfile?.(atmoOut);
-        if (ambientPaused) phoenixHandle.setPaused?.(true);
-      }
-    },
   };
 }

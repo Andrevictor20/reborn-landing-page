@@ -51,6 +51,10 @@ function buildConsentPayload(granted) {
 
 function loadGoogleTagScript(tagId) {
   if (!tagId || googleScriptRequested || typeof document === "undefined") return;
+  const host = window.location?.hostname || "";
+  if (!host || host === "localhost" || host === "127.0.0.1" || window.location?.protocol === "file:") {
+    return;
+  }
   const existing = document.querySelector(`script[data-ga-id="${tagId}"]`);
   if (existing) {
     googleScriptRequested = true;
@@ -215,7 +219,21 @@ export function initAnalytics() {
 
   const tagId = getGaMeasurementId();
   if (tagId) {
-    loadGoogleTagScript(tagId);
+    if (document.readyState === "loading" && typeof window.addEventListener === "function") {
+      window.addEventListener(
+        "load",
+        () => {
+          if (typeof window.requestIdleCallback === "function") {
+            window.requestIdleCallback(() => loadGoogleTagScript(tagId), { timeout: 2500 });
+          } else {
+            loadGoogleTagScript(tagId);
+          }
+        },
+        { once: true }
+      );
+    } else {
+      loadGoogleTagScript(tagId);
+    }
   }
 
   bindAutomaticTrackers();

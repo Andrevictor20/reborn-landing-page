@@ -160,6 +160,7 @@
   user-select: none;
   overflow: hidden;
   text-align: center;
+  white-space: nowrap;
 }
 .wordmark-outline {
   display: block;
@@ -178,6 +179,12 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+/* Com os caracteres separados, cada .wordmark-char já pinta seu gradiente; evita pintura duplicada do glifo */
+.footer-wordmark.is-split-ready .wordmark-fill {
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
 }
 .wordmark-fill .wordmark-char {
   background: var(--reb-gradient-wordmark);

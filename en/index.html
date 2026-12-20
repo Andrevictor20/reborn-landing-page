@@ -21,6 +21,9 @@
   <meta property="og:locale:alternate" content="pt_BR">
   <meta property="og:site_name" content="Reborn">
   <meta property="og:image" content="https://rebornslz.vercel.app/assets/images/phoenix-rest-dark.webp">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="1400">
+  <meta property="og:image:alt" content="Reborn — FIRA Brazil 2026 National Champions robotics team emblem">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Reborn | FIRA Brazil 2026 National Champions · MOVIEMA Robotics Team">
   <meta name="twitter:description" content="Liga Universitária Reborn (MOVIEMA · IEMA São Luís): 1st at FIRA Brazil 2026, 7 RoboWorld Cup podiums, 1st at TJR Nationals &amp; 2nd at OMR 2026.">
@@ -33,11 +36,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://cdn.sanity.io" crossorigin>
   <link rel="dns-prefetch" href="https://cdn.sanity.io">
+  <link rel="expect" href="#inicio" blocking="render">
+  <link rel="preload" as="image" href="/assets/images/hero-phoenix-dark-poster-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/images/hero-phoenix-dark-poster-1440.webp" media="(min-width: 768px)" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spline-sans-mono-latin.woff2" crossorigin>
-  <script src="/scripts/core/boot.js?v=88"></script>
-  <link rel="stylesheet" href="/styles/bundle.min.css?v=12d1d1ba">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-latin.woff2" media="(min-width: 768px)" crossorigin>
+  <script src="/scripts/core/boot.js?v=90"></script>
+  <link rel="stylesheet" href="/styles/bundle-home.min.css?v=a9dfb6f8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -132,57 +137,6 @@
 <body>
   <a class="skip-link" href="#conteudo">Skip to content</a>
 
-  <!-- 2D cinematic opening: rising circuit Phoenix + smooth curved curtain -->
-  <div class="intro-curtain" id="intro-curtain" role="region" aria-label="Animated opening" hidden>
-    <div class="intro-curtain-surface">
-      <div class="intro-video-stage" aria-hidden="true">
-        <video id="intro-video" class="intro-video" muted playsinline preload="auto" aria-hidden="true"
-          data-src-dark="/assets/video/phoenix-intro-dark.mp4"
-          data-src-light="/assets/video/phoenix-intro-light.mp4"
-          data-src-dark-4k="/assets/video/phoenix-intro-dark-4k.mp4"
-          data-src-light-4k="/assets/video/phoenix-intro-light-4k.mp4"></video>
-      </div>
-      <div class="intro-curtain-aura" aria-hidden="true"></div>
-      <div class="intro-curtain-grid" aria-hidden="true"></div>
-      <div class="intro-hud-top">
-        <span class="intro-hud-tag" aria-hidden="true">02°31'S · 44°18'W</span>
-        <button type="button" class="intro-skip" id="intro-skip">
-          <span>Skip intro</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14"/>
-            <path d="m13 6 6 6-6 6"/>
-          </svg>
-        </button>
-      </div>
-      <div class="intro-center intro-center-video" aria-hidden="true">
-        <div class="intro-wordmark" aria-hidden="true">
-          <span class="intro-char-mask"><span class="intro-char" style="--char-i:0">R</span></span><span class="intro-char-mask"><span class="intro-char" style="--char-i:1">E</span></span><span class="intro-char-mask"><span class="intro-char" style="--char-i:2">B</span></span><span class="intro-char-mask"><span class="intro-char" style="--char-i:3">O</span></span><span class="intro-char-mask"><span class="intro-char" style="--char-i:4">R</span></span><span class="intro-char-mask"><span class="intro-char" style="--char-i:5">N</span></span>
-        </div>
-        <div class="intro-tagline">
-          <span>São Luís · Autonomous Robotics</span>
-        </div>
-      </div>
-      <div class="intro-hud-bottom" aria-hidden="true">
-        <div class="intro-meter">
-          <span class="intro-counter" id="intro-counter">00</span>
-          <div class="intro-progress"><span></span></div>
-        </div>
-      </div>
-    </div>
-    <svg class="intro-curtain-curve" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="intro-curve-lip" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="transparent"/>
-          <stop offset="26%" stop-color="var(--reb-material-amber)"/>
-          <stop offset="50%" stop-color="var(--reb-action)"/>
-          <stop offset="74%" stop-color="var(--reb-material-amber)"/>
-          <stop offset="100%" stop-color="transparent"/>
-        </linearGradient>
-      </defs>
-      <path class="intro-curve-fill" d="M0,0 L1440,0 L1440,6 Q720,180 0,6 Z"/>
-      <path class="intro-curve-edge" d="M0,6 Q720,180 1440,6" fill="none" stroke="url(#intro-curve-lip)" stroke-width="2.2"/>
-    </svg>
-  </div>
 
   <!-- Trilhos arquitetônicos laterais (aproveitamento widescreen >= 1360px) -->
   <div class="cinema-rails">
@@ -272,20 +226,39 @@
     </button>
   </div>
 
-  <canvas id="hero-ashes" class="hero-ashes" aria-hidden="true"></canvas>
   <div class="cinema-atmosphere" aria-hidden="true"></div>
 
   <main id="conteudo">
+    <div class="hero-stage">
     <!-- 1. HERO -->
     <section id="inicio" class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <video id="hero-video-dark" class="hero-video hero-video-dark" muted playsinline preload="none" tabindex="-1"
+          data-loop-start="12.125000" data-loop-end="17.625000"
+          data-src="/assets/video/hero-phoenix-dark-1080.mp4?v=5"
+          data-src-4k="/assets/video/hero-phoenix-dark-4k.mp4?v=5"
+          data-src-mobile="/assets/video/hero-phoenix-dark-720.mp4?v=5"
+          data-loop-src="/assets/video/hero-phoenix-dark-loop-1080.mp4?v=5"
+          data-loop-src-4k="/assets/video/hero-phoenix-dark-loop-4k.mp4?v=5"
+          data-loop-src-mobile="/assets/video/hero-phoenix-dark-loop-720.mp4?v=5"></video>
+        <video id="hero-video-light" class="hero-video hero-video-light" muted playsinline preload="none" tabindex="-1"
+          data-loop-start="12.125000" data-loop-end="17.625000"
+          data-src="/assets/video/hero-phoenix-light-1080.mp4?v=5"
+          data-src-4k="/assets/video/hero-phoenix-light-4k.mp4?v=5"
+          data-src-mobile="/assets/video/hero-phoenix-light-720.mp4?v=5"
+          data-loop-src="/assets/video/hero-phoenix-light-loop-1080.mp4?v=5"
+          data-loop-src-4k="/assets/video/hero-phoenix-light-loop-4k.mp4?v=5"
+          data-loop-src-mobile="/assets/video/hero-phoenix-light-loop-720.mp4?v=5"></video>
+        <div class="hero-scrim"></div>
+      </div>
       <div class="hero-atmosphere" aria-hidden="true">
         <div class="hero-vignette"></div>
       </div>
       <div class="container container-wide hero-grid">
         <div class="hero-copy">
-          <h1 class="reveal-hero">From Maranhão’s public schools to the <span class="text-ember">world podium.</span></h1>
-          <p class="hero-sub reveal-hero">Liga Universitária Reborn (MOVIEMA · IEMA São Luís): young talents turning education, science, and robotics into national titles, RoboWorld Cup podiums, and a 2027 World Cup spot.</p>
-          <div class="hero-actions reveal-hero">
+          <h1 class="reveal-hero" style="--d:0">From Maranhão’s public schools to the <span class="text-ember">world podium.</span></h1>
+          <p class="hero-sub reveal-hero" style="--d:1">Liga Universitária Reborn: public-school robotics with national titles, 7 RoboWorld Cup podiums, and a 2027 World Cup spot.</p>
+          <div class="hero-actions reveal-hero" style="--d:2">
             <a class="btn-primary btn-cinema" href="#projetos">
               <span>See robots in action</span>
               <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m0 0-4.2-4.2M15.5 10l-4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -293,15 +266,9 @@
           </div>
         </div>
 
-        <div class="scene-wrap" aria-hidden="true">
-          <div class="scene-halo"></div>
-          <img class="scene-poster scene-poster-dark" src="/assets/images/phoenix-rest-dark-720.webp" srcset="/assets/images/phoenix-rest-dark-720.webp 720w, /assets/images/phoenix-rest-dark.webp?v=43 1400w" sizes="(max-width: 768px) 360px, 640px" alt="" width="720" height="720" decoding="async" fetchpriority="high">
-          <img class="scene-poster scene-poster-light" src="/assets/images/phoenix-rest-light-720.webp" srcset="/assets/images/phoenix-rest-light-720.webp 720w, /assets/images/phoenix-rest-light.webp?v=43 1400w" sizes="(max-width: 768px) 360px, 640px" alt="" width="720" height="720" loading="lazy" decoding="async">
-          <canvas id="scene"></canvas>
-        </div>
-        <p class="sr-only" id="scene-status" aria-live="polite">Loading scene.</p>
       </div>
     </section>
+    </div>
 
     <!-- 2. FAIXA DE NÚMEROS (FULL-BLEED) -->
     <section id="numeros" class="numbers-section cinema-chapter" aria-label="Team numbers and milestones">
@@ -336,6 +303,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <div class="section-bridge" data-chapter="02" aria-hidden="true"><span class="bridge-label">Projects</span><span class="bridge-beam"></span></div>
 
@@ -344,9 +312,9 @@
       <div class="container container-wide">
         <div class="section-head section-head-split" data-reveal="head">
           <div class="section-head-main">
-            <h2>Projects uniting arenas and real-world impact.</h2>
+            <h2>Engineering proven on track and in real life.</h2>
           </div>
-          <p class="section-lead">We develop automation, programming, and applied technology solutions bridging high-level robotics competitions, university extension, and sustainable innovation.</p>
+          <p class="section-lead">Automation, computer vision, and autonomous systems built in our lab — bridging national arenas, university extension, and sustainable innovation.</p>
         </div>
 
         <div class="projects-rail-bar" data-reveal="up">
@@ -368,7 +336,7 @@
         <div class="projects-layout" data-active="auto" role="region" aria-roledescription="carousel" aria-label="Competition projects">
           <div class="projects-steps-viewport" id="projects-steps-viewport" tabindex="0">
             <div class="projects-steps">
-              <article class="project-step magic-card is-active" data-project="auto" data-spotlight role="group" aria-roledescription="slide" aria-label="1 of 3 · Autonomous Cars Pro">
+              <article class="project-step magic-card is-active" data-project="auto" data-spotlight aria-label="1 of 3 · Autonomous Cars Pro">
                 <div class="project-inline-stage has-video" data-video-slot="auto">
                   <video
                     class="project-stage-video"
@@ -380,7 +348,7 @@
                     preload="none"
                     width="720"
                     height="576"
-                  ></video>
+                   loading="lazy" width="1280" height="720"></video>
                 </div>
                 <div class="project-step-body">
                   <div class="project-step-top">
@@ -397,7 +365,7 @@
                 </div>
               </article>
 
-              <article class="project-step magic-card" data-project="rescue" data-spotlight role="group" aria-roledescription="slide" aria-label="2 of 3 · Autonomous Rescue">
+              <article class="project-step magic-card" data-project="rescue" data-spotlight aria-label="2 of 3 · Autonomous Rescue">
                 <div class="project-inline-stage has-video" data-video-slot="rescue">
                   <video
                     class="project-stage-video"
@@ -409,7 +377,7 @@
                     preload="none"
                     width="720"
                     height="576"
-                  ></video>
+                   loading="lazy" width="1280" height="720"></video>
                 </div>
                 <div class="project-step-body">
                   <div class="project-step-top">
@@ -426,7 +394,7 @@
                 </div>
               </article>
 
-              <article class="project-step magic-card" data-project="drone" data-spotlight role="group" aria-roledescription="slide" aria-label="3 of 3 · Autonomous Drones">
+              <article class="project-step magic-card" data-project="drone" data-spotlight aria-label="3 of 3 · Autonomous Drones">
                 <div class="project-inline-stage has-video" data-video-slot="drone">
                   <video
                     class="project-stage-video"
@@ -438,7 +406,7 @@
                     preload="none"
                     width="720"
                     height="576"
-                  ></video>
+                   loading="lazy" width="1280" height="720"></video>
                 </div>
                 <div class="project-step-body">
                   <div class="project-step-top">
@@ -460,6 +428,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <div class="section-bridge" data-chapter="03" aria-hidden="true"><span class="bridge-label">Team</span><span class="bridge-beam"></span></div>
 
@@ -476,8 +445,8 @@
         <div class="team-sys-toolbar" data-reveal="up">
           <div class="team-tracks-bar" role="tablist" aria-label="Select team group">
             <span class="team-filter-indicator" id="team-filter-indicator" aria-hidden="true"></span>
-            <button type="button" class="team-sys-tab is-active" data-sys="competidores" role="tab" aria-selected="true" aria-pressed="true">01 Competitors <span class="pill-count">11</span></button>
-            <button type="button" class="team-sys-tab" data-sys="coordenadores" role="tab" aria-selected="false" aria-pressed="false">02 Coordinators <span class="pill-count">02</span></button>
+            <button type="button" class="team-sys-tab is-active" data-sys="competidores" role="tab" aria-selected="true">01 Competitors <span class="pill-count">11</span></button>
+            <button type="button" class="team-sys-tab" data-sys="coordenadores" role="tab" aria-selected="false">02 Coordinators <span class="pill-count">02</span></button>
           </div>
         </div>
 
@@ -497,7 +466,7 @@
               <li class="team-operator-item is-open" data-sys="competidores" data-member="0">
                 <button type="button" class="team-operator-trigger" aria-expanded="true">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <img src="/assets/images/team/isabella.webp" alt="Isabella" style="--op-pos: center 26%;" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/isabella.webp" alt="Isabella" style="--op-pos: center 26%;" loading="lazy" decoding="async" width="270" height="480">
                   </span>
                   <span class="team-op-headings">
                     <span class="team-op-name">Isabella</span>
@@ -508,7 +477,7 @@
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
                   <figure class="team-op-portrait" aria-hidden="true">
-                    <img src="/assets/images/team/isabella.webp" alt="Isabella" style="--op-pos: center 26%;" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/isabella.webp" alt="Isabella" style="--op-pos: center 26%;" loading="lazy" decoding="async" width="270" height="480">
                   </figure>
                   <div class="team-op-copy">
                     <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Law undergraduate at Uniceuma, and one of the team’s main contacts.”</p>
@@ -519,7 +488,7 @@
               <li class="team-operator-item" data-sys="competidores" data-member="1">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <img src="/assets/images/team/cdaniel.webp" alt="C. Daniel" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/cdaniel.webp" alt="C. Daniel" loading="lazy" decoding="async" width="324" height="576">
                   </span>
                   <span class="team-op-headings">
                     <span class="team-op-name">C. Daniel</span>
@@ -530,7 +499,7 @@
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
                   <figure class="team-op-portrait" aria-hidden="true">
-                    <img src="/assets/images/team/cdaniel.webp" alt="C. Daniel" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/cdaniel.webp" alt="C. Daniel" loading="lazy" decoding="async" width="324" height="576">
                   </figure>
                   <div class="team-op-copy">
                     <p class="team-op-quote">“Competitor at Liga Universitária Reborn with a background in Computer Engineering.”</p>
@@ -541,7 +510,7 @@
               <li class="team-operator-item" data-sys="competidores" data-member="2">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <img src="/assets/images/team/antony.webp" alt="Antony" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/antony.webp" alt="Antony" loading="lazy" decoding="async" width="200" height="209">
                   </span>
                   <span class="team-op-headings">
                     <span class="team-op-name">Antony</span>
@@ -552,7 +521,7 @@
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
                   <figure class="team-op-portrait" aria-hidden="true">
-                    <img src="/assets/images/team/antony.webp" alt="Antony" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/antony.webp" alt="Antony" loading="lazy" decoding="async" width="200" height="209">
                   </figure>
                   <div class="team-op-copy">
                     <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Science and Technology (BICT) undergraduate at UFMA.”</p>
@@ -563,7 +532,7 @@
               <li class="team-operator-item" data-sys="competidores" data-member="3">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <img src="/assets/images/team/allysson.webp" alt="Allysson" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/allysson.webp" alt="Allysson" loading="lazy" decoding="async" width="278" height="339">
                   </span>
                   <span class="team-op-headings">
                     <span class="team-op-name">Allysson</span>
@@ -574,7 +543,7 @@
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
                   <figure class="team-op-portrait" aria-hidden="true">
-                    <img src="/assets/images/team/allysson.webp" alt="Allysson" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/allysson.webp" alt="Allysson" loading="lazy" decoding="async" width="278" height="339">
                   </figure>
                   <div class="team-op-copy">
                     <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Science and Technology (BICT) undergraduate at UFMA.”</p>
@@ -585,7 +554,7 @@
               <li class="team-operator-item" data-sys="competidores" data-member="4">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <img src="/assets/images/team/johanne.webp" alt="Johanne" style="--op-pos: center 44%;" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/johanne.webp" alt="Johanne" style="--op-pos: center 44%;" loading="lazy" decoding="async" width="288" height="512">
                   </span>
                   <span class="team-op-headings">
                     <span class="team-op-name">Johanne</span>
@@ -596,7 +565,7 @@
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
                   <figure class="team-op-portrait" aria-hidden="true">
-                    <img src="/assets/images/team/johanne.webp" alt="Johanne" style="--op-pos: center 44%;" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/johanne.webp" alt="Johanne" style="--op-pos: center 44%;" loading="lazy" decoding="async" width="288" height="512">
                   </figure>
                   <div class="team-op-copy">
                     <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Science and Technology (BICT) undergraduate at UFMA.”</p>
@@ -607,7 +576,7 @@
               <li class="team-operator-item" data-sys="competidores" data-member="5">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <img src="/assets/images/team/breno.webp" alt="Breno" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/breno.webp" alt="Breno" loading="lazy" decoding="async" width="335" height="384">
                   </span>
                   <span class="team-op-headings">
                     <span class="team-op-name">Breno</span>
@@ -618,7 +587,7 @@
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
                   <figure class="team-op-portrait" aria-hidden="true">
-                    <img src="/assets/images/team/breno.webp" alt="Breno" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/breno.webp" alt="Breno" loading="lazy" decoding="async" width="335" height="384">
                   </figure>
                   <div class="team-op-copy">
                     <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Port Operations Technical student at Senai.”</p>
@@ -629,7 +598,7 @@
               <li class="team-operator-item" data-sys="competidores" data-member="6">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <img src="/assets/images/team/jose.webp" alt="José" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/jose.webp" alt="José" loading="lazy" decoding="async" width="289" height="355">
                   </span>
                   <span class="team-op-headings">
                     <span class="team-op-name">José</span>
@@ -640,7 +609,7 @@
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
                   <figure class="team-op-portrait" aria-hidden="true">
-                    <img src="/assets/images/team/jose.webp" alt="José" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/jose.webp" alt="José" loading="lazy" decoding="async" width="289" height="355">
                   </figure>
                   <div class="team-op-copy">
                     <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Software Engineering undergraduate at UNIGRANDE.”</p>
@@ -651,7 +620,7 @@
               <li class="team-operator-item" data-sys="competidores" data-member="7">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <img src="/assets/images/team/dantas.webp" alt="Dantas" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/dantas.webp" alt="Dantas" loading="lazy" decoding="async" width="324" height="369">
                   </span>
                   <span class="team-op-headings">
                     <span class="team-op-name">Dantas</span>
@@ -662,7 +631,7 @@
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
                   <figure class="team-op-portrait" aria-hidden="true">
-                    <img src="/assets/images/team/dantas.webp" alt="Dantas" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/dantas.webp" alt="Dantas" loading="lazy" decoding="async" width="324" height="369">
                   </figure>
                   <div class="team-op-copy">
                     <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Systems Analysis and Development (ADS) student at UNDB.”</p>
@@ -673,7 +642,7 @@
               <li class="team-operator-item" data-sys="competidores" data-member="8">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <img src="/assets/images/team/caua.webp" alt="Cauã" style="--op-pos: center 22%;" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/caua.webp" alt="Cauã" style="--op-pos: center 22%;" loading="lazy" decoding="async" width="324" height="405">
                   </span>
                   <span class="team-op-headings">
                     <span class="team-op-name">Cauã</span>
@@ -684,7 +653,7 @@
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
                   <figure class="team-op-portrait" aria-hidden="true">
-                    <img src="/assets/images/team/caua.webp" alt="Cauã" style="--op-pos: center 22%;" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/caua.webp" alt="Cauã" style="--op-pos: center 22%;" loading="lazy" decoding="async" width="324" height="405">
                   </figure>
                   <div class="team-op-copy">
                     <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Computer Engineering undergraduate at Cest.”</p>
@@ -695,7 +664,7 @@
               <li class="team-operator-item" data-sys="competidores" data-member="9">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <img src="/assets/images/team/ceduardo.webp" alt="C. Eduardo" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/ceduardo.webp" alt="C. Eduardo" loading="lazy" decoding="async" width="288" height="384">
                   </span>
                   <span class="team-op-headings">
                     <span class="team-op-name">C. Eduardo</span>
@@ -706,7 +675,7 @@
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
                   <figure class="team-op-portrait" aria-hidden="true">
-                    <img src="/assets/images/team/ceduardo.webp" alt="C. Eduardo" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/ceduardo.webp" alt="C. Eduardo" loading="lazy" decoding="async" width="288" height="384">
                   </figure>
                   <div class="team-op-copy">
                     <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Computer Science undergraduate at Anhanguera.”</p>
@@ -717,7 +686,7 @@
               <li class="team-operator-item" data-sys="competidores" data-member="10">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <img src="/assets/images/team/ranna.webp" alt="Ranna" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/ranna.webp" alt="Ranna" loading="lazy" decoding="async" width="324" height="249">
                   </span>
                   <span class="team-op-headings">
                     <span class="team-op-name">Ranna</span>
@@ -728,7 +697,7 @@
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
                   <figure class="team-op-portrait" aria-hidden="true">
-                    <img src="/assets/images/team/ranna.webp" alt="Ranna" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/ranna.webp" alt="Ranna" loading="lazy" decoding="async" width="324" height="249">
                   </figure>
                   <div class="team-op-copy">
                     <p class="team-op-quote">“Competitor at Liga Universitária Reborn, Mathematics undergraduate at UFMA.”</p>
@@ -769,7 +738,7 @@
               <li class="team-operator-item is-open" data-sys="coordenadores" data-member="11">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <img src="/assets/images/team/wanderson.webp" alt="Wanderson Aguiar" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/wanderson.webp" alt="Wanderson Aguiar" loading="lazy" decoding="async" width="189" height="189">
                   </span>
                   <span class="team-op-headings">
                     <span class="team-op-name">Wanderson Aguiar</span>
@@ -780,7 +749,7 @@
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
                   <figure class="team-op-portrait" aria-hidden="true">
-                    <img src="/assets/images/team/wanderson.webp" alt="Wanderson Aguiar" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/wanderson.webp" alt="Wanderson Aguiar" loading="lazy" decoding="async" width="189" height="189">
                   </figure>
                   <div class="team-op-copy">
                     <p class="team-op-quote">“Computer Engineering, Specialist in Educational Robotics, and Master in ICTs in Education. Named Featured Coach at FIRA Brazil 2026.”</p>
@@ -791,7 +760,7 @@
               <li class="team-operator-item" data-sys="coordenadores" data-member="12">
                 <button type="button" class="team-operator-trigger" aria-expanded="false">
                   <span class="team-op-avatar" aria-hidden="true">
-                    <img src="/assets/images/team/jonhatan.webp" alt="Jonhatan Camilo" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/jonhatan.webp" alt="Jonhatan Camilo" loading="lazy" decoding="async" width="291" height="293">
                   </span>
                   <span class="team-op-headings">
                     <span class="team-op-name">Jonhatan Camilo</span>
@@ -802,7 +771,7 @@
                 </button>
                 <div class="team-op-detail"><div class="team-op-detail-inner">
                   <figure class="team-op-portrait" aria-hidden="true">
-                    <img src="/assets/images/team/jonhatan.webp" alt="Jonhatan Camilo" loading="lazy" decoding="async">
+                    <img src="/assets/images/team/jonhatan.webp" alt="Jonhatan Camilo" loading="lazy" decoding="async" width="291" height="293">
                   </figure>
                   <div class="team-op-copy">
                     <p class="team-op-quote">“Computer Engineering, Specialist in Science Teaching, and Master in Education. Coordinates team training and competitive operations.”</p>
@@ -835,6 +804,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <div class="section-bridge" data-chapter="04" aria-hidden="true"><span class="bridge-label">Timeline</span><span class="bridge-beam"></span></div>
 
@@ -843,7 +813,7 @@
       <div class="container container-wide">
         <div class="section-head section-head-split" data-reveal="head">
           <div class="section-head-main">
-            <h2>Our achievements and robotics journey.</h2>
+            <h2>Every podium that built our journey.</h2>
           </div>
           <p class="section-lead">From Robotics classes with Arduino and Lego kits to the MOVIEMA program: podiums at FIRA, RoboWorld Cup, TJR, and OMR on the road to the 2027 World Cup.</p>
         </div>
@@ -865,7 +835,7 @@
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-action);">
                       <div class="timeline-inline-media">
-                        <img src="/assets/images/timeline/marco-00-fira-2022.webp" alt="IEMA robotics team members holding the Robótica IEMA banner at FIRA 2022" style="--photo-pos: center 22%;" loading="lazy" decoding="async">
+                        <img src="/assets/images/timeline/marco-00-fira-2022.webp" alt="IEMA robotics team members holding the Robótica IEMA banner at FIRA 2022" style="--photo-pos: center 22%;" loading="lazy" decoding="async" width="1152" height="1023">
                       </div>
                       <div class="timeline-inline-meta">
                         <span class="timeline-inline-badge">FIRA 2022 · Archive</span>
@@ -888,7 +858,7 @@
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-material-amber);">
                       <div class="timeline-inline-media">
-                        <img src="/assets/images/timeline/marco-01-fira-2023-alemanha.webp" alt="Reborn team on stage at the 28th FIRA RoboWorld Cup and Summit 2023 in Germany holding the Maranhão flag" style="--photo-pos: center 25%;" loading="lazy" decoding="async">
+                        <img src="/assets/images/timeline/marco-01-fira-2023-alemanha.webp" alt="Reborn team on stage at the 28th FIRA RoboWorld Cup and Summit 2023 in Germany holding the Maranhão flag" style="--photo-pos: center 25%;" loading="lazy" decoding="async" width="1200" height="900">
                       </div>
                       <div class="timeline-inline-meta">
                         <span class="timeline-inline-badge">FIRA 2023 · Germany</span>
@@ -911,7 +881,7 @@
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-action);">
                       <div class="timeline-inline-media">
-                        <img src="/assets/images/timeline/marco-02-fira-2024-brasil.webp" alt="Reborn team presenting their project at Auditório Terezinha Jansen during FIRA 2024 Brazil" style="--photo-pos: center 22%;" loading="lazy" decoding="async">
+                        <img src="/assets/images/timeline/marco-02-fira-2024-brasil.webp" alt="Reborn team presenting their project at Auditório Terezinha Jansen during FIRA 2024 Brazil" style="--photo-pos: center 22%;" loading="lazy" decoding="async" width="1200" height="800">
                       </div>
                       <div class="timeline-inline-meta">
                         <span class="timeline-inline-badge">FIRA 2024 · Brazil</span>
@@ -934,7 +904,7 @@
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-material-amber);">
                       <div class="timeline-inline-media">
-                        <img src="/assets/images/timeline/marco-01-fira-estadual-2025.webp" alt="Reborn team on the FIRA State Qualifier 2025 podium with the 1st place trophy in Autonomous Cars" style="--photo-pos: center 22%;" loading="lazy" decoding="async">
+                        <img src="/assets/images/timeline/marco-01-fira-estadual-2025.webp" alt="Reborn team on the FIRA State Qualifier 2025 podium with the 1st place trophy in Autonomous Cars" style="--photo-pos: center 22%;" loading="lazy" decoding="async" width="960" height="649">
                       </div>
                       <div class="timeline-inline-meta">
                         <span class="timeline-inline-badge">FIRA State Qualifier 2025</span>
@@ -961,7 +931,7 @@
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-action);">
                       <div class="timeline-inline-media">
-                        <img class="is-contain" src="/assets/images/timeline/marco-02-nasa-space-apps-2025.webp" alt="Official card confirming Reborn team participation in the NASA International Space Apps Challenge 2025" loading="lazy" decoding="async">
+                        <img class="is-contain" src="/assets/images/timeline/marco-02-nasa-space-apps-2025.webp" alt="Official card confirming Reborn team participation in the NASA International Space Apps Challenge 2025" loading="lazy" decoding="async" width="960" height="960">
                       </div>
                       <div class="timeline-inline-meta">
                         <span class="timeline-inline-badge">NASA, Oct 2025</span>
@@ -987,7 +957,7 @@
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-material-amber);">
                       <div class="timeline-inline-media">
-                        <img src="/assets/images/timeline/marco-03-fira-nacional-online-2025.webp" alt="Reborn autonomous car prototype running the official track at the FIRA 2025 Online National Finals" style="--photo-pos: center 45%;" loading="lazy" decoding="async">
+                        <img src="/assets/images/timeline/marco-03-fira-nacional-online-2025.webp" alt="Reborn autonomous car prototype running the official track at the FIRA 2025 Online National Finals" style="--photo-pos: center 45%;" loading="lazy" decoding="async" width="840" height="960">
                       </div>
                       <div class="timeline-inline-meta">
                         <span class="timeline-inline-badge">National Finals 2025</span>
@@ -1013,7 +983,7 @@
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-material-amber);">
                       <div class="timeline-inline-media">
-                        <img src="/assets/images/timeline/marco-04-bootcamp-lara-2026.webp" alt="Reborn and LARA League teams at the robotics Bootcamp at Oxygeni Hub in São Luís" style="--photo-pos: center 35%;" loading="lazy" decoding="async">
+                        <img src="/assets/images/timeline/marco-04-bootcamp-lara-2026.webp" alt="Reborn and LARA League teams at the robotics Bootcamp at Oxygeni Hub in São Luís" style="--photo-pos: center 35%;" loading="lazy" decoding="async" width="960" height="720">
                       </div>
                       <div class="timeline-inline-meta">
                         <span class="timeline-inline-badge">LARA, Apr 2026</span>
@@ -1040,7 +1010,7 @@
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-action);">
                       <div class="timeline-inline-media">
-                        <img src="/assets/images/timeline/marco-05-omr-2026-resgate.webp" alt="Reborn team celebrating 2nd place in OMR Up Rescue on stage at the 2nd OMR 2026" style="--photo-pos: center 22%;" loading="lazy" decoding="async">
+                        <img src="/assets/images/timeline/marco-05-omr-2026-resgate.webp" alt="Reborn team celebrating 2nd place in OMR Up Rescue on stage at the 2nd OMR 2026" style="--photo-pos: center 22%;" loading="lazy" decoding="async" width="960" height="540">
                       </div>
                       <div class="timeline-inline-meta">
                         <span class="timeline-inline-badge">2nd OMR, May 2026</span>
@@ -1067,7 +1037,7 @@
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-material-amber);">
                       <div class="timeline-inline-media">
-                        <img src="/assets/images/timeline/marco-06-pista-propria-ska-2026.webp" alt="Autonomous car calibration on Reborn’s own test track built in partnership with LARA League" style="--photo-pos: center 45%;" loading="lazy" decoding="async">
+                        <img src="/assets/images/timeline/marco-06-pista-propria-ska-2026.webp" alt="Autonomous car calibration on Reborn’s own test track built in partnership with LARA League" style="--photo-pos: center 45%;" loading="lazy" decoding="async" width="540" height="960">
                       </div>
                       <div class="timeline-inline-meta">
                         <span class="timeline-inline-badge">SKA Partnership 2026</span>
@@ -1093,7 +1063,7 @@
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-action);">
                       <div class="timeline-inline-media">
-                        <img src="/assets/images/timeline/marco-07-fira-brasil-2026-ouro.webp" alt="Reborn team holding the gold trophy and MOVIEMA flag on the 1st place podium at FIRA Brazil Nationals 2026" style="--photo-pos: center 22%;" loading="lazy" decoding="async">
+                        <img src="/assets/images/timeline/marco-07-fira-brasil-2026-ouro.webp" alt="Reborn team holding the gold trophy and MOVIEMA flag on the 1st place podium at FIRA Brazil Nationals 2026" style="--photo-pos: center 22%;" loading="lazy" decoding="async" width="960" height="640">
                       </div>
                       <div class="timeline-inline-meta">
                         <span class="timeline-inline-badge">1st in Brazil, Conde (PB)</span>
@@ -1120,7 +1090,7 @@
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-material-amber);">
                       <div class="timeline-inline-media">
-                        <img class="is-contain" src="/assets/images/timeline/marco-08-credencial-mrc-2026.webp" alt="Official Reborn Team credential for MRC Brazil 2026 issued by the National Robotics League" loading="lazy" decoding="async">
+                        <img class="is-contain" src="/assets/images/timeline/marco-08-credencial-mrc-2026.webp" alt="Official Reborn Team credential for MRC Brazil 2026 issued by the National Robotics League" loading="lazy" decoding="async" width="960" height="696">
                       </div>
                       <div class="timeline-inline-meta">
                         <span class="timeline-inline-badge">Next expedition</span>
@@ -1146,7 +1116,7 @@
                   <div class="timeline-detail-inner">
                     <div class="timeline-inline-card" style="--slide-accent: var(--reb-action);">
                       <div class="timeline-inline-media">
-                        <img src="/assets/images/timeline/marco-09-frente-drones-2026.webp" alt="Reborn multirotor drone under assembly on the workbench with flight controller, motor, and carbon arms" style="--photo-pos: center 50%;" loading="lazy" decoding="async">
+                        <img src="/assets/images/timeline/marco-09-frente-drones-2026.webp" alt="Reborn multirotor drone under assembly on the workbench with flight controller, motor, and carbon arms" style="--photo-pos: center 50%;" loading="lazy" decoding="async" width="720" height="520">
                       </div>
                       <div class="timeline-inline-meta">
                         <span class="timeline-inline-badge">New aerial chapter</span>
@@ -1177,7 +1147,7 @@
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
-                      <img class="traj-photo-img" src="/assets/images/timeline/marco-00-fira-2022.webp" alt="IEMA robotics team members holding the Robótica IEMA banner at FIRA 2022" style="--photo-pos: center 22%;" loading="lazy" decoding="async">
+                      <img class="traj-photo-img" src="/assets/images/timeline/marco-00-fira-2022.webp" alt="IEMA robotics team members holding the Robótica IEMA banner at FIRA 2022" style="--photo-pos: center 22%;" loading="lazy" decoding="async" width="1152" height="1023">
                     </div>
                     <figcaption class="traj-photo-caption">
                       <strong>FIRA 2022 &amp; First Podiums (2019–2022)</strong>
@@ -1189,7 +1159,7 @@
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
-                      <img class="traj-photo-img" src="/assets/images/timeline/marco-01-fira-2023-alemanha.webp" alt="Reborn team on stage at the 28th FIRA RoboWorld Cup and Summit 2023 in Germany holding the Maranhão flag" style="--photo-pos: center 25%;" loading="lazy" decoding="async">
+                      <img class="traj-photo-img" src="/assets/images/timeline/marco-01-fira-2023-alemanha.webp" alt="Reborn team on stage at the 28th FIRA RoboWorld Cup and Summit 2023 in Germany holding the Maranhão flag" style="--photo-pos: center 25%;" loading="lazy" decoding="async" width="1200" height="900">
                     </div>
                     <figcaption class="traj-photo-caption">
                       <strong>28th FIRA RoboWorld Cup, Germany (2023)</strong>
@@ -1201,7 +1171,7 @@
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
-                      <img class="traj-photo-img" src="/assets/images/timeline/marco-02-fira-2024-brasil.webp" alt="Reborn team presenting their project at Auditório Terezinha Jansen during FIRA 2024 Brazil" style="--photo-pos: center 22%;" loading="lazy" decoding="async">
+                      <img class="traj-photo-img" src="/assets/images/timeline/marco-02-fira-2024-brasil.webp" alt="Reborn team presenting their project at Auditório Terezinha Jansen during FIRA 2024 Brazil" style="--photo-pos: center 22%;" loading="lazy" decoding="async" width="1200" height="800">
                     </div>
                     <figcaption class="traj-photo-caption">
                       <strong>RoboWorld Cup &amp; Summit Brazil (2024)</strong>
@@ -1213,7 +1183,7 @@
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
-                      <img class="traj-photo-img" src="/assets/images/timeline/marco-01-fira-estadual-2025.webp" alt="Reborn team celebrating 1st place in Autonomous Cars debut at FIRA State Qualifier 2025 in São Luís" style="--photo-pos: center 22%;" loading="lazy" decoding="async">
+                      <img class="traj-photo-img" src="/assets/images/timeline/marco-01-fira-estadual-2025.webp" alt="Reborn team celebrating 1st place in Autonomous Cars debut at FIRA State Qualifier 2025 in São Luís" style="--photo-pos: center 22%;" loading="lazy" decoding="async" width="960" height="649">
                     </div>
                     <figcaption class="traj-photo-caption">
                       <strong>1st place in Autonomous Cars debut</strong>
@@ -1225,7 +1195,7 @@
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
-                      <img class="traj-photo-img is-contain" src="/assets/images/timeline/marco-02-nasa-space-apps-2025.webp" alt="Official card confirming Reborn team participation in the NASA International Space Apps Challenge in October 2025" loading="lazy" decoding="async">
+                      <img class="traj-photo-img is-contain" src="/assets/images/timeline/marco-02-nasa-space-apps-2025.webp" alt="Official card confirming Reborn team participation in the NASA International Space Apps Challenge in October 2025" loading="lazy" decoding="async" width="960" height="960">
                     </div>
                     <figcaption class="traj-photo-caption">
                       <strong>NASA International Space Apps Challenge</strong>
@@ -1237,7 +1207,7 @@
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
-                      <img class="traj-photo-img" src="/assets/images/timeline/marco-03-fira-nacional-online-2025.webp" alt="Reborn autonomous car prototype navigating the cone course at the FIRA 2025 Online National Finals" style="--photo-pos: center 45%;" loading="lazy" decoding="async">
+                      <img class="traj-photo-img" src="/assets/images/timeline/marco-03-fira-nacional-online-2025.webp" alt="Reborn autonomous car prototype navigating the cone course at the FIRA 2025 Online National Finals" style="--photo-pos: center 45%;" loading="lazy" decoding="async" width="840" height="960">
                     </div>
                     <figcaption class="traj-photo-caption">
                       <strong>1st &amp; 2nd place at the Online National Finals</strong>
@@ -1249,7 +1219,7 @@
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
-                      <img class="traj-photo-img" src="/assets/images/timeline/marco-04-bootcamp-lara-2026.webp" alt="Reborn and LARA League members gathered at the robotics Bootcamp at Oxygeni Hub with the FIRA track laid out" style="--photo-pos: center 36%;" loading="lazy" decoding="async">
+                      <img class="traj-photo-img" src="/assets/images/timeline/marco-04-bootcamp-lara-2026.webp" alt="Reborn and LARA League members gathered at the robotics Bootcamp at Oxygeni Hub with the FIRA track laid out" style="--photo-pos: center 36%;" loading="lazy" decoding="async" width="960" height="720">
                     </div>
                     <figcaption class="traj-photo-caption">
                       <strong>Level 4 Qualification &amp; LARA Bootcamp</strong>
@@ -1261,7 +1231,7 @@
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
-                      <img class="traj-photo-img" src="/assets/images/timeline/marco-05-omr-2026-resgate.webp" alt="Reborn team on stage at the 2nd OMR 2026 celebrating 2nd place in OMR Up Rescue with the MOVIEMA flag" style="--photo-pos: center 22%;" loading="lazy" decoding="async">
+                      <img class="traj-photo-img" src="/assets/images/timeline/marco-05-omr-2026-resgate.webp" alt="Reborn team on stage at the 2nd OMR 2026 celebrating 2nd place in OMR Up Rescue with the MOVIEMA flag" style="--photo-pos: center 22%;" loading="lazy" decoding="async" width="960" height="540">
                     </div>
                     <figcaption class="traj-photo-caption">
                       <strong>2nd Place OMR Up Rescue &amp; MRC Credential</strong>
@@ -1273,7 +1243,7 @@
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
-                      <img class="traj-photo-img" src="/assets/images/timeline/marco-06-pista-propria-ska-2026.webp" alt="Calibrating the autonomous car on the test track built by Reborn in partnership with LARA League" style="--photo-pos: center 44%;" loading="lazy" decoding="async">
+                      <img class="traj-photo-img" src="/assets/images/timeline/marco-06-pista-propria-ska-2026.webp" alt="Calibrating the autonomous car on the test track built by Reborn in partnership with LARA League" style="--photo-pos: center 44%;" loading="lazy" decoding="async" width="540" height="960">
                     </div>
                     <figcaption class="traj-photo-caption">
                       <strong>Drone Division, Own Test Track &amp; SKA</strong>
@@ -1285,7 +1255,7 @@
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
-                      <img class="traj-photo-img" src="/assets/images/timeline/marco-07-fira-brasil-2026-ouro.webp" alt="Reborn team holding the 1st place national trophy and MOVIEMA flag on stage at FIRA Brazil 2026 in Conde (PB)" style="--photo-pos: center 22%;" loading="lazy" decoding="async">
+                      <img class="traj-photo-img" src="/assets/images/timeline/marco-07-fira-brasil-2026-ouro.webp" alt="Reborn team holding the 1st place national trophy and MOVIEMA flag on stage at FIRA Brazil 2026 in Conde (PB)" style="--photo-pos: center 22%;" loading="lazy" decoding="async" width="960" height="640">
                     </div>
                     <figcaption class="traj-photo-caption">
                       <strong>National Champions: Autonomous Cars Pro</strong>
@@ -1297,7 +1267,7 @@
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
-                      <img class="traj-photo-img is-contain" src="/assets/images/timeline/marco-08-credencial-mrc-2026.webp" alt="Official Reborn Team accreditation certificate for MRC Brazil 2026" loading="lazy" decoding="async">
+                      <img class="traj-photo-img is-contain" src="/assets/images/timeline/marco-08-credencial-mrc-2026.webp" alt="Official Reborn Team accreditation certificate for MRC Brazil 2026" loading="lazy" decoding="async" width="960" height="696">
                     </div>
                     <figcaption class="traj-photo-caption">
                       <strong>MRC Brazil &amp; RoboSummit Prep</strong>
@@ -1309,7 +1279,7 @@
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
-                      <img class="traj-photo-img" src="/assets/images/timeline/marco-09-frente-drones-2026.webp" alt="Reborn multirotor drone under assembly on the workbench with flight controller, motor, and carbon arms" style="--photo-pos: center 50%;" loading="lazy" decoding="async">
+                      <img class="traj-photo-img" src="/assets/images/timeline/marco-09-frente-drones-2026.webp" alt="Reborn multirotor drone under assembly on the workbench with flight controller, motor, and carbon arms" style="--photo-pos: center 50%;" loading="lazy" decoding="async" width="720" height="520">
                     </div>
                     <figcaption class="traj-photo-caption">
                       <strong>Autonomous Drones debut</strong>
@@ -1341,6 +1311,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <div class="section-bridge" data-chapter="05" aria-hidden="true"><span class="bridge-label">Sponsors</span><span class="bridge-beam"></span></div>
 
@@ -1351,13 +1322,13 @@
           <div class="section-head-main">
             <h2>More than sponsorship: partnerships that transform lives.</h2>
           </div>
-          <p class="section-lead">Affiliated with MOVIEMA and IEMA, Liga Universitária Reborn seeks strategic partnerships to fund materials, equipment, travel, and STEM research — advancing public education toward RoboWorld Cup &amp; Summit 2027.</p>
+          <p class="section-lead">Affiliated with MOVIEMA and IEMA, Liga Universitária Reborn seeks strategic partners to scale hardware, competition travel, and STEM research toward RoboWorld Cup &amp; Summit 2027.</p>
         </div>
 
         <div class="support-grid">
           <article class="support-col magic-card" data-spotlight data-reveal="up" style="--stagger-i: 0">
             <h3>Materials, equipment &amp; technology</h3>
-            <p>Technical and structural resources for materials, equipment, technological upkeep, and educational and sustainable robotics projects.</p>
+            <p>Direct investment in components, sensors, lab upkeep, and educational and sustainable robotics prototypes.</p>
             <span class="support-benefit">Brand association with a social &amp; educational impact project</span>
             <a class="inline-link" href="#contato" data-contact-preset="patrocinio">
               Support research &amp; hardware
@@ -1602,6 +1573,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <div class="section-bridge" data-chapter="06" aria-hidden="true"><span class="bridge-label">Blog</span><span class="bridge-beam"></span></div>
 
@@ -1705,6 +1677,7 @@
         <!-- BLOG_HOME_END -->
       </div>
     </section>
+    </div>
 
     <div class="section-bridge" data-chapter="07" aria-hidden="true"><span class="bridge-label">Contact</span><span class="bridge-beam"></span></div>
 
@@ -1713,7 +1686,7 @@
       <div class="container container-wide">
         <div class="section-head section-head-split" data-reveal="head">
           <div class="section-head-main">
-            <h2>Partner with Reborn or join our robotics team.</h2>
+            <h2>Put your brand on track or build with Reborn.</h2>
           </div>
           <p class="section-lead">Supporting Reborn means investing in talent development, sustainable technology, and public education in Maranhão. We reply directly by email.</p>
         </div>
@@ -1834,6 +1807,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -1909,6 +1883,6 @@
     </div>
   </footer>
 
-  <script type="module" src="/scripts/main.js?v=91"></script>
+  <script type="module" src="/scripts/main.js?v=99"></script>
 </body>
 </html>

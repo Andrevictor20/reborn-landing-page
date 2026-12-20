@@ -98,15 +98,6 @@
     box-shadow var(--reb-dur-3) var(--reb-ease-expo),
     transform var(--reb-dur-3) var(--reb-ease-spring);
 }
-.site-header.is-phoenix-docked .brand img {
-  border-color: var(--reb-action);
-  box-shadow: 0 0 18px color-mix(in oklab, var(--reb-action) 55%, transparent);
-  transform: scale(1.08);
-}
-.site-header.is-phoenix-docked .brand-text strong {
-  color: var(--reb-action);
-}
-
 .brand-text {
   display: flex;
   flex-direction: column;

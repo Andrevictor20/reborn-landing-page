@@ -14,8 +14,6 @@
     var path = window.location.pathname || "/";
     var isHome = path === "/" || path === "/index.html" || path === "/en" || path === "/en/" || path === "/en/index.html";
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var hash = window.location.hash || "";
-    var hasDeepHash = Boolean(hash) && hash !== "#inicio";
 
     if (!reduced && !("onpagereveal" in window)) {
       var rawTx = sessionStorage.getItem("reborn_page_tx");
@@ -37,26 +35,8 @@
       // Palco cinematográfico: pin da hero + transições geométricas entre capítulos.
       // A classe entra antes da primeira pintura para não haver salto de layout.
       root.classList.add("stage-ready");
-    }
-    if (isHome && !reduced && !hasDeepHash) {
-      var force = new URLSearchParams(window.location.search).get("intro") === "1";
-      var navEntry = window.performance && window.performance.getEntriesByType
-        ? window.performance.getEntriesByType("navigation")[0]
-        : null;
-      var navType = navEntry && navEntry.type ? navEntry.type : "";
-      var isReload = navType === "reload";
-      var isBackForward = navType === "back_forward";
-      var seen = sessionStorage.getItem("reborn_intro_seen") === "1";
-      if (force || isReload || (!isBackForward && !seen)) {
-        root.classList.add("intro-pending");
-        root.dataset.introPending = "1";
-        window.setTimeout(function () {
-          if (root.classList.contains("intro-pending")) {
-            root.classList.remove("intro-pending");
-            delete root.dataset.introPending;
-          }
-        }, 3200);
-      }
+      // Top bar só aparece junto com o título e o texto principal (revelação do hero)
+      root.classList.add("hero-awaiting");
     }
   } catch (error) {}
 })();

@@ -71,7 +71,7 @@ html[data-theme="dark"] .supporter-logo {
 
 /* ---------- Impressão ---------- */
 @media print {
-  body::before, .site-header, .mobile-menu, .intro-curtain, .hero-ashes, .cinema-atmosphere, .cinema-rails, .cinema-marquee { display: none !important; }
+  body::before, .site-header, .mobile-menu, .hero-backdrop, .cinema-atmosphere, .cinema-rails, .cinema-marquee { display: none !important; }
   .reveal-item, .reveal-hero { opacity: 1 !important; transform: none !important; animation: none !important; }
   .timeline-progress { transform: scaleY(1) !important; }
   .wordmark-fill { clip-path: none !important; -webkit-mask-image: none !important; mask-image: none !important; animation: none !important; }
