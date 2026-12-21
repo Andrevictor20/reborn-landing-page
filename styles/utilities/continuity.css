@@ -8,9 +8,9 @@
 
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: exit 0% exit 100%)) {
-    /* 1. Hero se dissolve em profundidade enquanto a próxima seção sobe */
-    html.motion-ready .hero-copy,
-    html.motion-ready .hero-actions {
+    /* 1. Hero se dissolve em profundidade enquanto a próxima seção sobe
+       (apenas no wrapper .hero-copy para não sobrescrever opacity: 0 de .hero-actions.reveal-hero na intro) */
+    html.motion-ready .hero-copy {
       animation: rebHeroExit linear both;
       animation-timeline: view(block);
       animation-range: exit 0% exit 85%;
