@@ -9,7 +9,7 @@ function smoothstep01(t) {
 }
 
 function splitHeadlineWords() {
-  if (isReducedMotion() || (window.innerWidth || 0) < 768) return;
+  if (isReducedMotion()) return;
   document.querySelectorAll('[data-reveal="head"] h2').forEach((h2) => {
     if (h2.dataset.splitDone === "true") return;
     const rawText = (h2.textContent || "").replace(/\s+/g, " ").trim();
@@ -37,7 +37,7 @@ function splitHeadlineWords() {
 }
 
 function splitWordmarkChars(footerWordmark) {
-  if (!footerWordmark || isReducedMotion() || (window.innerWidth || 0) < 768 || footerWordmark.dataset.splitDone === "true") return;
+  if (!footerWordmark || isReducedMotion() || footerWordmark.dataset.splitDone === "true") return;
   footerWordmark.querySelectorAll(".wordmark-outline, .wordmark-fill, .wordmark-ember").forEach((layer) => {
     const text = (layer.textContent || "").trim();
     if (!text) return;

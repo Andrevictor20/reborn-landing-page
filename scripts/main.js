@@ -10,30 +10,7 @@ initMotionClass();
 initTheme();
 initNavigation();
 
-const isMobileBoot = (window.innerWidth || 0) < 768;
-if (isMobileBoot) {
-  let mobileScrollStarted = false;
-  const startMobileScroll = () => {
-    if (mobileScrollStarted) return;
-    mobileScrollStarted = true;
-    window.removeEventListener("touchstart", startMobileScroll);
-    window.removeEventListener("scroll", startMobileScroll);
-    initScrollChoreography();
-  };
-  const queueMobileScroll = () => {
-    window.addEventListener("touchstart", startMobileScroll, { once: true, passive: true });
-    window.addEventListener("scroll", startMobileScroll, { once: true, passive: true });
-    if (typeof window.requestIdleCallback === "function") {
-      window.requestIdleCallback(startMobileScroll, { timeout: 3500 });
-    } else {
-      window.setTimeout(startMobileScroll, 1500);
-    }
-  };
-  if (document.readyState === "complete") queueMobileScroll();
-  else window.addEventListener("load", queueMobileScroll, { once: true });
-} else {
-  initScrollChoreography();
-}
+initScrollChoreography();
 initStageTransitions();
 initHeroVideo();
 

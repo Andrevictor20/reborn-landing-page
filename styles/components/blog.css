@@ -446,6 +446,25 @@
   }
 }
 
+@media (max-width: 1023px) {
+  .blog-editorial-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .blog-lead-story {
+    grid-column: 1 / -1;
+    padding: 24px 0 28px;
+  }
+  .blog-editorial-index {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--reb-hairline);
+  }
+  .blog-index-link {
+    padding: 20px 8px 20px 14px;
+    margin-left: 0;
+  }
+}
+
 /* ---------- 2. PÁGINA DEDICADA (/blog) ---------- */
 .blog-main {
   padding-top: calc(var(--reb-header-h) + var(--reb-header-offset) + clamp(2rem, 4vw, 3.5rem));

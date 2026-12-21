@@ -484,8 +484,8 @@
     .supporters-card:not([data-supporters-paused="true"]) .supporters-logos .supporter-item:last-child,
     .supporters-card:not([data-supporters-paused="true"]) .supporters-institutional .supporter-item:first-child,
     .supporters-card:not([data-supporters-paused="true"]) .supporters-institutional .supporter-item:last-child {
-      padding-left: 16px;
-      padding-right: 16px;
+      padding-left: 0;
+      padding-right: 0;
     }
   }
   .supporters-card[data-supporters-paused="true"] .supporters-sponsors,
