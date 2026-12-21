@@ -33,6 +33,7 @@
   transition: background var(--reb-dur-2) var(--reb-ease), transform var(--reb-dur-2) var(--reb-ease-spring);
 }
 .stat-link { cursor: pointer; }
+.stat-link:active { transform: scale(0.985); }
 .stat-cell:first-child { padding-left: 0; }
 .stat-cell:last-child { padding-right: 0; }
 .stat-cell + .stat-cell { border-left: 1px solid var(--reb-hairline); }

@@ -483,3 +483,21 @@ a.contact-channel-item:hover .contact-channel-arrow {
     width: 100%;
   }
 }
+
+.contact-legal-note {
+  margin-top: 10px;
+  font-size: var(--reb-text-2xs);
+  line-height: 1.5;
+  color: var(--reb-ink-3);
+}
+.contact-legal-note a {
+  color: var(--reb-ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklab, var(--reb-ink-2) 45%, transparent);
+  transition: color var(--reb-dur-1) var(--reb-ease-out), text-decoration-color var(--reb-dur-1) var(--reb-ease-out);
+}
+.contact-legal-note a:hover {
+  color: var(--reb-action);
+  text-decoration-color: var(--reb-action);
+}

@@ -24,8 +24,8 @@
   --reb-surface: #fffdf8;         /* superfície elevada */
   --reb-surface-elevated: #ffffff;
   --reb-surface-glass: rgba(251, 249, 244, 0.78);
-  --reb-veil: rgba(246, 243, 236, 0.88);        /* header em pílula, estado topo */
-  --reb-veil-strong: rgba(246, 243, 236, 0.96); /* header, estado rolado */
+  --reb-veil: rgba(246, 243, 236, 0.92);        /* header em pílula, estado topo */
+  --reb-veil-strong: rgba(246, 243, 236, 0.97); /* header, estado rolado */
   --reb-backdrop: rgba(14, 12, 10, 0.56);
   --reb-media-bg: #0b0a09;
   --reb-media-ink: #f5f1ea;
@@ -170,6 +170,7 @@
 
   /* --- Movimento ---------------------------------------------------------- */
   --reb-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --reb-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --reb-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --reb-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --reb-dur-1: 140ms;             /* estado de controle */
@@ -252,8 +253,8 @@ html[data-theme="dark"] {
   --reb-on-ink: #0b0a09;
   --reb-hairline: rgba(245, 236, 224, 0.11);
   --reb-hairline-strong: rgba(245, 236, 224, 0.22);
-  --reb-veil: rgba(11, 10, 9, 0.84);
-  --reb-veil-strong: rgba(11, 10, 9, 0.94);
+  --reb-veil: rgba(11, 10, 9, 0.90);
+  --reb-veil-strong: rgba(11, 10, 9, 0.97);
   --reb-glow-ember: rgba(242, 92, 48, 0.16);
   --reb-glow-amber: rgba(232, 164, 73, 0.14);
   --reb-halo-ember: rgba(242, 92, 48, 0.20);

@@ -96,6 +96,9 @@
   filter: contrast(1.03) saturate(0.94);
   transition: transform var(--reb-dur-3) var(--reb-ease-expo), filter var(--reb-dur-3) var(--reb-ease);
 }
+.blog-lead-link .blog-frame img {
+  object-position: center 42%;
+}
 .blog-lead-link:hover .blog-frame img,
 .blog-spotlight-link:hover .blog-frame img,
 .blog-grid-entry-link:hover .blog-frame img {
@@ -348,6 +351,7 @@
 
 .blog-index-foot {
   padding-top: 4px;
+  padding-inline-end: 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -357,6 +361,7 @@
 .blog-index-arrow {
   color: var(--reb-action);
   font-weight: var(--reb-weight-semibold);
+  flex-shrink: 0;
   transition: transform var(--reb-dur-2) var(--reb-ease-spring);
 }
 
@@ -423,14 +428,14 @@
   .blog-index-link:hover {
     border-left-color: var(--reb-action);
     background: linear-gradient(90deg, color-mix(in oklab, var(--reb-action) 8%, transparent) 0%, transparent 92%);
-    transform: translateX(4px);
+    transform: translateX(3px);
   }
   .blog-index-link:hover .blog-index-num {
     color: var(--reb-action);
   }
   .blog-index-link:hover .blog-index-arrow,
   .blog-grid-entry-link:hover .blog-index-arrow {
-    transform: translateX(4px);
+    transform: translateX(3px);
   }
   .blog-track-link:hover {
     color: var(--reb-ink);

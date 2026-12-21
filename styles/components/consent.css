@@ -101,6 +101,14 @@
   color: var(--reb-action);
 }
 
+@media (min-width: 768px) and (max-width: 1199px) {
+  .cookie-banner {
+    width: min(370px, calc(100% - 28px));
+    padding: 12px 15px;
+    gap: 8px;
+  }
+}
+
 @media (max-width: 767px) {
   .cookie-banner {
     left: 12px;

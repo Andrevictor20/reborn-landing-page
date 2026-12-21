@@ -33,7 +33,7 @@
     height: 100svh;
     display: flex;
     flex-direction: column;
-    padding-top: calc(var(--reb-header-h) + var(--reb-header-offset) + clamp(14px, 2vh, 32px));
+    padding-top: calc(var(--reb-header-h) + var(--reb-header-offset) + clamp(24px, 3vh, 40px));
     padding-bottom: clamp(16px, 2.4vh, 34px);
   }
   .section-projects .section-head {
@@ -446,13 +446,39 @@
   .support-col + .support-col { border-left: 0; border-top: 1px solid var(--reb-hairline); }
   .supporters-card { padding: 28px 0 0; margin-top: 24px; gap: 24px; }
   @media (prefers-reduced-motion: no-preference) {
+    .supporters-card:not([data-supporters-paused="true"]) .supporters-logos {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      overflow: visible;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .supporters-card:not([data-supporters-paused="true"]) .supporters-track,
+    .supporters-card:not([data-supporters-paused="true"]) .supporters-group {
+      display: contents;
+      animation: none;
+      width: auto;
+      transform: none;
+    }
+    .supporters-card:not([data-supporters-paused="true"]) .supporters-group-clone {
+      display: none;
+    }
+    .supporters-motion-toggle {
+      display: none;
+    }
     .supporters-card:not([data-supporters-paused="true"]) .supporters-logos .supporter-item,
     .supporters-card:not([data-supporters-paused="true"]) .supporters-institutional .supporter-item {
-      flex: 0 0 auto;
-      width: clamp(240px, 68vw, 280px);
-      min-width: clamp(240px, 68vw, 280px);
-      padding: 16px;
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
+      padding: 16px 0;
       min-height: 0;
+      border-left: 0;
+      border-top: 1px solid var(--reb-hairline);
+    }
+    .supporters-card:not([data-supporters-paused="true"]) .supporters-logos .supporter-item:first-child,
+    .supporters-card:not([data-supporters-paused="true"]) .supporters-institutional .supporter-item:first-child {
+      border-top: 0;
     }
     .supporters-card:not([data-supporters-paused="true"]) .supporters-logos .supporter-item:first-child,
     .supporters-card:not([data-supporters-paused="true"]) .supporters-logos .supporter-item:last-child,

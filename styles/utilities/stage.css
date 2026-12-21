@@ -41,11 +41,11 @@
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.52;
+  opacity: 0.36;
   background-color: transparent;
   transition: background-color 1.1s var(--reb-ease-expo);
 }
-html[data-theme="light"] .stage-temperature { opacity: 0.34; }
+html[data-theme="light"] .stage-temperature { opacity: 0.22; }
 
 .stage-temperature[data-stage="warm"] { background-color: color-mix(in oklab, #7a3d14 10%, transparent); }
 .stage-temperature[data-stage="blueprint"] { background-color: color-mix(in oklab, #17466d 11%, transparent); }
@@ -58,14 +58,20 @@ html.stage-ready #blog.stage-deck,
 html.stage-ready #contato.stage-under {
   position: relative;
   transform-origin: 50% 0%;
-  will-change: transform, opacity;
 }
 
 /* ---------- Performance: adia renderização de seções pesadas abaixo da dobra (CWV) ---------- */
 #equipe,
-#patrocinio {
+#patrocinio,
+#blog {
   content-visibility: auto;
   contain-intrinsic-size: auto 760px;
+}
+@media (max-width: 1023px) {
+  #trajetoria {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 760px;
+  }
 }
 #contato {
   background-color: var(--reb-field);

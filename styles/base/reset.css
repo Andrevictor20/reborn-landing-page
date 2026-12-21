@@ -3,10 +3,14 @@
 *, *::before, *::after { box-sizing: border-box; }
 html {
   scroll-behavior: smooth;
+  scroll-padding-block-start: calc(var(--reb-header-h) + var(--reb-header-offset) + 20px);
   background: var(--reb-field);
   color: var(--reb-ink);
   overflow-x: clip;
   scrollbar-color: var(--reb-hairline-strong) var(--reb-field);
+}
+a, button, summary, [role="button"], [role="tab"] {
+  -webkit-tap-highlight-color: transparent;
 }
 html.lenis,
 html.lenis body {

@@ -288,6 +288,20 @@ html.motion-ready .footer-wordmark.is-ignited .wordmark-ember {
 .footer-motion-toggle:hover {
   color: var(--reb-action);
 }
+.footer-legal-link {
+  font-family: var(--reb-font-text);
+  font-size: var(--reb-text-sm);
+  font-weight: var(--reb-weight-medium);
+  color: var(--reb-ink-2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in oklab, var(--reb-ink-2) 45%, transparent);
+  transition: color var(--reb-dur-1) var(--reb-ease-out), text-decoration-color var(--reb-dur-1) var(--reb-ease-out);
+}
+.footer-legal-link:hover {
+  color: var(--reb-action);
+  text-decoration-color: var(--reb-action);
+}
 .footer-bar {
   margin-top: 28px;
   padding-top: 20px;

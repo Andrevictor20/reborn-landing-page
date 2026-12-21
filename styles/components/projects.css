@@ -48,7 +48,10 @@
   cursor: pointer;
   scroll-snap-align: start;
   touch-action: manipulation;
-  transition: color var(--reb-dur-2) var(--reb-ease);
+  transition: color var(--reb-dur-2) var(--reb-ease), transform var(--reb-dur-1) var(--reb-ease-out);
+}
+.project-rail-chip:active {
+  transform: scale(0.97);
 }
 .project-rail-chip::after {
   content: "";
@@ -272,6 +275,9 @@
   display: block;
   filter: contrast(1.03) saturate(0.94);
   transition: transform 680ms var(--reb-ease-expo), filter 420ms var(--reb-ease);
+}
+.project-step[data-project="drone"] .project-stage-video {
+  object-position: 50% 62%;
 }
 @media (hover: hover) and (pointer: fine) {
   .project-step:hover .project-stage-video {

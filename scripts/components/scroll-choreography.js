@@ -9,7 +9,7 @@ function smoothstep01(t) {
 }
 
 function splitHeadlineWords() {
-  if (isReducedMotion()) return;
+  if (isReducedMotion() || (window.innerWidth || 0) < 768) return;
   document.querySelectorAll('[data-reveal="head"] h2').forEach((h2) => {
     if (h2.dataset.splitDone === "true") return;
     const rawText = (h2.textContent || "").replace(/\s+/g, " ").trim();
@@ -37,7 +37,7 @@ function splitHeadlineWords() {
 }
 
 function splitWordmarkChars(footerWordmark) {
-  if (!footerWordmark || isReducedMotion() || footerWordmark.dataset.splitDone === "true") return;
+  if (!footerWordmark || isReducedMotion() || (window.innerWidth || 0) < 768 || footerWordmark.dataset.splitDone === "true") return;
   footerWordmark.querySelectorAll(".wordmark-outline, .wordmark-fill, .wordmark-ember").forEach((layer) => {
     const text = (layer.textContent || "").trim();
     if (!text) return;
@@ -185,7 +185,7 @@ export function initScrollChoreography() {
     observeBidirectional(sectionBridges, "is-in", { rootMargin: "-6% 0px -6% 0px", threshold: 0 });
     if (projectsSticky) observeBidirectional([projectsSticky], "is-onscreen", { rootMargin: "120px 0px", threshold: 0.01 });
 
-    revealVisibleOrPassed();
+    window.requestAnimationFrame(revealVisibleOrPassed);
   }
 
   // Pulso discreto ao concluir scroll programático até um capítulo (scroll-completion effect)
@@ -376,15 +376,17 @@ export function initScrollChoreography() {
     }
 
     const measuredChapters = [];
-    for (let i = 0; i < CHAPTER_PROFILES.length; i++) {
-      const def = CHAPTER_PROFILES[i];
-      const el = document.querySelector(def.selector);
-      if (!el) continue;
-      const r = el.getBoundingClientRect();
-      let centerY = r.top + sy + r.height * 0.42;
-      if (def.selector === "#inicio") centerY = vh * 0.45;
-      else if (def.selector === ".site-footer") centerY = Math.max(centerY, docHeight - vh * 0.35);
-      measuredChapters.push({ ...def, centerY });
+    if (atmoEl && (window.innerWidth || 0) >= 768) {
+      for (let i = 0; i < CHAPTER_PROFILES.length; i++) {
+        const def = CHAPTER_PROFILES[i];
+        const el = document.querySelector(def.selector);
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        let centerY = r.top + sy + r.height * 0.42;
+        if (def.selector === "#inicio") centerY = vh * 0.45;
+        else if (def.selector === ".site-footer") centerY = Math.max(centerY, docHeight - vh * 0.35);
+        measuredChapters.push({ ...def, centerY });
+      }
     }
     layout.chapters = measuredChapters;
     lenis?.resize?.();
@@ -572,10 +574,21 @@ export function initScrollChoreography() {
     });
   };
 
-  window.requestAnimationFrame(() => {
-    measureLayout();
-    applyFrame(currentY);
-  });
+  const scheduleMeasure = typeof window.requestIdleCallback === "function"
+    ? (cb) => window.requestIdleCallback(cb, { timeout: 1200 })
+    : (cb) => window.setTimeout(cb, 200);
+
+  if ((window.scrollY || 0) > 0 || (window.innerWidth || 0) >= 768) {
+    window.requestAnimationFrame(() => {
+      measureLayout();
+      applyFrame(currentY);
+    });
+  } else {
+    scheduleMeasure(() => {
+      measureLayout();
+      applyFrame(currentY);
+    });
+  }
 
   if (!isReducedMotion()) {
     if (!lenis) window.addEventListener("scroll", requestTick, { passive: true });

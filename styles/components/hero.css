@@ -53,18 +53,19 @@ html[data-theme="light"] .hero-video-light { display: block; }
   background:
     linear-gradient(
       90deg,
-      color-mix(in oklab, var(--reb-field) 88%, transparent) 0%,
-      color-mix(in oklab, var(--reb-field) 62%, transparent) 34%,
-      transparent 66%
+      color-mix(in oklab, var(--reb-field) 94%, transparent) 0%,
+      color-mix(in oklab, var(--reb-field) 78%, transparent) 34%,
+      color-mix(in oklab, var(--reb-field) 28%, transparent) 58%,
+      transparent 76%
     ),
     linear-gradient(
       180deg,
-      color-mix(in oklab, var(--reb-field) 72%, transparent) 0%,
+      color-mix(in oklab, var(--reb-field) 76%, transparent) 0%,
       transparent 24%
     ),
     linear-gradient(
       0deg,
-      color-mix(in oklab, var(--reb-field) 82%, transparent) 0%,
+      color-mix(in oklab, var(--reb-field) 86%, transparent) 0%,
       transparent 30%
     );
 }

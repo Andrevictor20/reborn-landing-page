@@ -23,32 +23,13 @@
       animation-range: entry 0% entry 55%;
     }
 
-    /* 4. Profundidade na saída: o cabeçalho do capítulo recua e esmaece enquanto o próximo chega */
+    /* 4. Profundidade na saída: o cabeçalho do capítulo recua sutilmente sem esmaecer cedo demais */
     html.motion-ready .section-team .section-head-main,
     html.motion-ready .section-support .section-head-main,
     html.motion-ready .blog-home-section .section-head-main {
       animation: rebHeadExit linear both;
       animation-timeline: view(block);
-      animation-range: exit 0% exit 60%;
-    }
-
-    /* 3. Costura luminosa no topo de cada capítulo: linha que se desenha ao entrar */
-    html.motion-ready .cinema-chapter {
-      position: relative;
-    }
-    html.motion-ready .cinema-chapter::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: min(72vw, 880px);
-      height: 1px;
-      pointer-events: none;
-      background: linear-gradient(90deg, transparent, var(--reb-ember, #ff6a2b), transparent);
-      transform-origin: center;
-      animation: rebSeam linear both;
-      animation-timeline: view(block);
-      animation-range: entry 0% entry 70%;
+      animation-range: exit 25% exit 85%;
     }
   }
 }
@@ -73,22 +54,7 @@
 
 @keyframes rebHeadExit {
   to {
-    opacity: 0.35;
-    transform: translate3d(0, -18px, 0) scale(0.99);
+    opacity: 0.55;
+    transform: translate3d(0, -14px, 0) scale(0.992);
   }
-}
-
-@keyframes rebSeam {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) scaleX(0.05);
-  }
-  to {
-    opacity: 0.7;
-    transform: translateX(-50%) scaleX(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cinema-chapter::before { display: none; }
 }

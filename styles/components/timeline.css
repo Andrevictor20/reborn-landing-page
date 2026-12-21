@@ -16,7 +16,7 @@
   display: block; width: 100%; height: 100%;
   background: linear-gradient(180deg, var(--reb-material-amber) 0%, var(--reb-action) 100%);
   transform-origin: top; transform: scaleY(var(--reb-timeline, 0));
-  transition: transform 80ms linear;
+  transition: none;
 }
 .timeline-progress::after {
   content: "";
@@ -95,6 +95,10 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
+  transition: transform var(--reb-dur-1) var(--reb-ease-out);
+}
+.timeline-trigger:active {
+  transform: scale(0.99);
 }
 .timeline-detail-inner { display: flex; flex-direction: column; gap: 10px; }
 .timeline-item > .inline-link { align-self: flex-start; }
@@ -329,6 +333,10 @@ html.motion-ready .traj-photo-stack[data-dir="prev"] .traj-slide:not(.is-active)
   place-items: center;
   background: transparent;
   cursor: pointer;
+  transition: transform var(--reb-dur-1) var(--reb-ease-out);
+}
+.timeline-trigger:active {
+  transform: scale(0.99);
 }
 .traj-dot::after {
   content: "";

@@ -133,7 +133,7 @@ export function initProjects() {
     viewportW = Math.max(1, stepsViewport.clientWidth);
     const trackW = stepsTrack.scrollWidth;
     maxTranslate = Math.max(0, trackW - viewportW);
-    scrollSpan = Math.round(Math.max(vh * 0.9, maxTranslate * 0.92));
+    scrollSpan = Math.round(Math.max(vh * 0.72, maxTranslate * 0.78));
     const runwayH = Math.round(vh + scrollSpan);
 
     if (runwayH !== lastRunwayH) {
@@ -189,7 +189,7 @@ export function initProjects() {
       currentX = targetX;
       lastFrameTime = 0;
     } else {
-      const alpha = 1 - Math.exp(-15 * dt);
+      const alpha = 1 - Math.exp(-18 * dt);
       currentX += diff * alpha;
       stepProgressRaf = window.requestAnimationFrame(updateStepProgress);
     }
