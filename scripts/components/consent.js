@@ -52,7 +52,7 @@ function createBannerElement() {
   if (banner) return banner;
 
   const en = isEn();
-  banner = document.createElement("aside");
+  banner = document.createElement("div");
   banner.id = "cookie-banner";
   banner.className = "cookie-banner";
   banner.setAttribute("role", "dialog");
