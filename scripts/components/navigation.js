@@ -11,7 +11,48 @@ export function initNavigation() {
     header.classList.toggle("is-scrolled", window.scrollY >= 8);
   };
   syncHeader();
-  window.addEventListener("scroll", syncHeader, { passive: true });
+
+  // Auto-hide estilo Zapia: esconde ao descer após a Hero e reaparece ao subir
+  const heroEl = document.getElementById("inicio");
+  const mobileMenuEl = document.getElementById("mobile-menu");
+  let lastScrollY = window.scrollY || 0;
+  let scrollRaf = 0;
+
+  const updateHeaderVisibility = () => {
+    scrollRaf = 0;
+    if (!header) return;
+    const currentY = Math.max(0, window.scrollY || 0);
+    header.classList.toggle("is-scrolled", currentY >= 8);
+
+    const hideAfter = heroEl ? Math.max(120, heroEl.offsetHeight * 0.55) : 100;
+    const menuOpen = Boolean(mobileMenuEl && !mobileMenuEl.hidden);
+
+    if (currentY <= hideAfter || menuOpen) {
+      header.classList.remove("is-hidden");
+      lastScrollY = currentY;
+      return;
+    }
+
+    const delta = currentY - lastScrollY;
+    if (delta >= 6) {
+      header.classList.add("is-hidden");
+      lastScrollY = currentY;
+    } else if (delta <= -6) {
+      header.classList.remove("is-hidden");
+      lastScrollY = currentY;
+    }
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollRaf) scrollRaf = window.requestAnimationFrame(updateHeaderVisibility);
+    },
+    { passive: true }
+  );
+  if (header) {
+    header.addEventListener("focusin", () => header.classList.remove("is-hidden"));
+  }
 
   const setActiveSection = (sectionId) => {
     navLinks.forEach((link) => {

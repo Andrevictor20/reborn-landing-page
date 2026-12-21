@@ -1,4 +1,4 @@
-/* ---------- Header arquitetônico integrado (edge-to-edge, sem caixa retangular) ---------- */
+/* ---------- Header arquitetônico integrado (100% transparente na Hero, auto-hide ao descer) ---------- */
 .site-header {
   position: fixed;
   top: 0;
@@ -6,18 +6,29 @@
   right: 0;
   z-index: var(--reb-z-header);
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    color-mix(in oklab, var(--reb-field) 56%, transparent) 0%,
-    color-mix(in oklab, var(--reb-field) 18%, transparent) 62%,
-    transparent 100%
-  );
+  background: transparent;
   border-bottom: 1px solid transparent;
   view-transition-name: site-header;
   transition:
+    transform 300ms var(--reb-ease-out),
+    opacity 240ms var(--reb-ease-out),
     background var(--reb-dur-2) var(--reb-ease),
     border-color var(--reb-dur-2) var(--reb-ease),
     backdrop-filter var(--reb-dur-2) var(--reb-ease);
+}
+
+.site-header.is-hidden {
+  transform: translate3d(0, -115%, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+.site-header.is-hidden .header-pill {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: background var(--reb-dur-2) var(--reb-ease), border-color var(--reb-dur-2) var(--reb-ease);
+  }
 }
 
 .site-header::after {

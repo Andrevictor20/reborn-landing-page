@@ -1,7 +1,7 @@
 // Reborn — Ponto de entrada modular (ES Modules nativos)
 import { initMotionClass } from "./core/env.js";
 import { initTheme } from "./core/theme.js?v=2";
-import { initNavigation } from "./components/navigation.js";
+import { initNavigation } from "./components/navigation.js?v=2";
 import { initScrollChoreography } from "./components/scroll-choreography.js";
 import { initStageTransitions } from "./components/stage.js";
 import { initHeroVideo } from "./components/hero-video.js?v=8";
