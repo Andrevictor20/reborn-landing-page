@@ -336,25 +336,7 @@ export function initHeroVideo() {
     revealUI();
   } else if (isMobileViewport()) {
     revealUI();
-    let mobileStarted = false;
-    const startMobileVideo = () => {
-      if (mobileStarted || reduced || !active) return;
-      mobileStarted = true;
-      window.removeEventListener("touchstart", startMobileVideo);
-      window.removeEventListener("pointerdown", startMobileVideo);
-      window.removeEventListener("scroll", startMobileVideo);
-      startVideo(active);
-    };
-    const queueMobile = () => {
-      window.addEventListener("touchstart", startMobileVideo, { once: true, passive: true });
-      window.addEventListener("pointerdown", startMobileVideo, { once: true, passive: true });
-      window.addEventListener("scroll", startMobileVideo, { once: true, passive: true });
-      window.setTimeout(startMobileVideo, 4800);
-    };
-    if (document.readyState === "complete") queueMobile();
-    else if (typeof window.addEventListener === "function") {
-      window.addEventListener("load", queueMobile, { once: true });
-    }
+    startVideo(active);
   } else {
     startVideo(active);
     safetyTimer = window.setTimeout(revealUI, HERO_SAFETY_REVEAL_MS);
