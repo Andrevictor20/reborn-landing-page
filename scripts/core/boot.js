@@ -33,10 +33,9 @@
 
     if (isHome && !reduced) {
       // Palco cinematográfico: pin da hero + transições geométricas entre capítulos.
-      // As classes entram antes da primeira pintura para evitar flash (FOUC) de conteúdo antes da intro.
+      // As classes entram antes da primeira pintura para evitar salto de layout ou flash.
       root.classList.add("motion-ready");
       root.classList.add("stage-ready");
-      // Top bar só aparece junto com o título e o texto principal (revelação do hero)
       root.classList.add("hero-awaiting");
     }
   } catch (error) {}

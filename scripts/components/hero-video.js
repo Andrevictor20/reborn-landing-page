@@ -248,6 +248,7 @@ export function initHeroVideo() {
     if (url && video.dataset.loadedSrc !== url) {
       video.dataset.loadedSrc = url;
       video.preload = "auto";
+      video.autoplay = Boolean(resume && !root.classList.contains("ambient-paused"));
       video.src = url;
       video.load();
     }
