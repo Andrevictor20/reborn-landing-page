@@ -1,0 +1,39 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { extractHtmlFile } from "../../lib/extract";
+import { fetchSanityPosts } from "../../lib/sanity";
+
+export async function getStaticPaths() {
+  const blogDir = path.resolve(process.cwd(), "blog");
+  const localSlugs = fs.existsSync(blogDir)
+    ? fs
+        .readdirSync(blogDir, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(blogDir, entry.name, "index.html")))
+        .map((entry) => entry.name)
+    : [];
+
+  // Consulta API do Sanity em build-time (fallback seguro para os slugs locais existentes)
+  const sanityPosts = await fetchSanityPosts();
+  const sanitySlugs = sanityPosts
+    .map((post) => post.slug)
+    .filter((slug) => Boolean(slug) && fs.existsSync(path.join(blogDir, slug, "index.html")));
+
+  const uniqueSlugs = Array.from(new Set([...sanitySlugs, ...localSlugs]));
+  return uniqueSlugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const page = extractHtmlFile(`blog/${slug}/index.html`);
+---
+
+<BaseLayout
+  lang={page.lang}
+  htmlClass={page.htmlClass}
+  bodyClass={page.bodyClass}
+  headHtml={page.headHtml}
+  bundle="full"
+>
+  <Fragment set:html={page.bodyHtml} />
+</BaseLayout>

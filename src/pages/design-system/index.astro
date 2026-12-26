@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { extractHtmlFile } from "../../lib/extract";
+
+const page = extractHtmlFile("design-system/index.html");
+---
+
+<BaseLayout
+  lang={page.lang}
+  htmlClass={page.htmlClass}
+  bodyClass={page.bodyClass}
+  headHtml={page.headHtml}
+  bundle="full"
+>
+  <Fragment set:html={page.bodyHtml} />
+</BaseLayout>
