@@ -136,7 +136,8 @@ html.motion-ready.hero-awaiting .site-header {
 }
 
 /* Revelação em cascata da copy: compositor-only (opacity + translate, sem blur caro na GPU) */
-html.motion-ready .hero .reveal-hero {
+html.motion-ready .hero .reveal-hero,
+html.hero-awaiting .hero .reveal-hero {
   opacity: 0;
   translate: 0 20px;
   pointer-events: none;
@@ -167,7 +168,8 @@ html.motion-ready .hero.is-revealed .reveal-hero {
     translate: none;
     visibility: visible;
   }
-  html.motion-ready .hero .reveal-hero {
+  html.motion-ready .hero .reveal-hero,
+  html.hero-awaiting .hero .reveal-hero {
     opacity: 1;
     translate: none;
     transition: none;
