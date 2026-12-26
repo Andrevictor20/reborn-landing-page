@@ -1,9 +1,10 @@
-# Reborn — Equipe de Robótica (MOVIEMA · São Luís, MA)
+# Reborn · Reborn SLZ — Equipe de Robótica / Robotics Team (São Luís, MA)
 
 > A Liga Universitária Reborn é uma equipe de robótica oriunda de escola pública de São Luís (Maranhão, Brasil), formada por universitários e ex-alunos vinculados ao IEMA São Luís Centro por meio do projeto MOVIEMA (que forma cerca de 500 estudantes). Além de títulos no FIRA Brasil (2023, 2025 e 2026), 7 pódios na RoboWorld Cup & Summit (Coreia 2019, 2021, Alemanha 2023 e Brasil 2024), 1º lugar no TJR Etapa Nacional e 2º lugar em Resgate na OMR 2026, desenvolve projetos de tecnologia sustentável e impacto social e educacional rumo ao Mundial 2027.
 
 ## Resumo Rápido
-- **Nome:** Reborn (também registrada como REBORN MOVIEMA, Reborn SLZ 02 e Liga Universitária Reborn)
+- **Nome:** Reborn (também buscada e conhecida como **Reborn SLZ**, **Reborn Robótica**, **Reborn Robotics**, Liga Universitária Reborn, Reborn SLZ 02 e REBORN MOVIEMA)
+- **Termos de busca principais:** Reborn, Reborn SLZ, Reborn Robótica, Reborn Robotics, equipe de robótica São Luís, robótica Maranhão, FIRA Brasil 2026
 - **Origem:** São Luís, Maranhão, Brasil
 - **Base institucional:** IEMA (Instituto Estadual de Educação, Ciência e Tecnologia do Maranhão), Unidade Plena São Luís (membro da Rede de Escolas Associadas da UNESCO), SEDUC, Governo do Maranhão e projeto de extensão MOVIEMA
 - **Coordenação:** Wanderson Aguiar (Eng. da Computação, Esp. em Robótica Educacional, Mestre em NTICs na Educação · Professor Destaque FIRA Brasil 2026) e Jonhatan Camilo (Eng. da Computação, Esp. em Ensino de Ciências, Mestre em Educação) · Coach José Nascimento (credencial MRC Brasil 2026)
