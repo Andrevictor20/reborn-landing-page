@@ -1,0 +1,40 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+
+export interface Props {
+  lang?: "pt-BR" | "en";
+  htmlClass?: string;
+  bodyClass?: string;
+  headHtml: string;
+  bundle?: "home" | "full";
+}
+
+const {
+  lang = "pt-BR",
+  htmlClass = "no-js",
+  bodyClass = "",
+  headHtml,
+  bundle = "full",
+} = Astro.props;
+
+const cssFile = bundle === "home" ? "styles/bundle-home.min.css" : "styles/bundle.min.css";
+const cssPath = path.resolve(process.cwd(), cssFile);
+const cssHash = fs.existsSync(cssPath)
+  ? crypto.createHash("sha256").update(fs.readFileSync(cssPath, "utf8")).digest("hex").slice(0, 8)
+  : "dev";
+
+// Atualiza automaticamente o hash ?v=... do bundle CSS dentro do headHtml
+const resolvedHead = headHtml
+  .replace(/bundle-home\.min\.css\?v=[a-f0-9]+/g, `bundle-home.min.css?v=${cssHash}`)
+  .replace(/bundle\.min\.css\?v=[a-f0-9]+/g, `bundle.min.css?v=${cssHash}`);
+---
+
+<!doctype html>
+<html lang={lang} class={htmlClass} data-theme="dark">
+  <head set:html={resolvedHead} />
+  <body class={bodyClass || undefined}>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "reborn-landing-page",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:css": "node scripts/build-css.mjs",
+    "build:blog": "node scripts/build-blog.mjs",
+    "sync:public": "node scripts/sync-public.mjs",
+    "dev": "npm run build:blog && npm run sync:public && astro dev",
+    "build": "npm run build:blog && npm run sync:public && astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/site-integrity.test.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.5.0"
+  }
+}
