@@ -7,7 +7,14 @@ html {
   background: var(--reb-field);
   color: var(--reb-ink);
   overflow-x: clip;
-  scrollbar-color: var(--reb-hairline-strong) var(--reb-field);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
 }
 a, button, summary, [role="button"], [role="tab"] {
   -webkit-tap-highlight-color: transparent;

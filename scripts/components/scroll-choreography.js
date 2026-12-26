@@ -107,11 +107,11 @@ export function initScrollChoreography() {
     if (!lenis) return;
     lenis.raf(time);
     const vel = Math.abs(lenis.velocity || 0);
-    const moving = Boolean(lenis.isScrolling) || vel > 0.02;
+    const moving = Boolean(lenis.isScrolling) || vel > 0.01;
     if (moving) {
       lenisIdleFrames = 0;
       lenisRaf = window.requestAnimationFrame(lenisLoop);
-    } else if (lenisIdleFrames < 6) {
+    } else if (lenisIdleFrames < 10) {
       lenisIdleFrames += 1;
       lenisRaf = window.requestAnimationFrame(lenisLoop);
     } else {
@@ -132,14 +132,14 @@ export function initScrollChoreography() {
   const useDesktopLenis =
     !isReducedMotion() &&
     typeof Lenis === "function" &&
-    (window.innerWidth || 0) >= 1024 &&
+    (window.innerWidth || 0) >= 768 &&
     Boolean(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
 
   if (useDesktopLenis) {
     try {
       lenis = new Lenis({
-        lerp: 0.11,
-        wheelMultiplier: 0.96,
+        lerp: 0.08,
+        wheelMultiplier: 0.92,
         smoothWheel: true,
         syncTouch: false,
         anchors: false,
@@ -150,6 +150,125 @@ export function initScrollChoreography() {
       window.addEventListener("scroll", kickLenis, { passive: true });
     } catch {
       lenis = null;
+    }
+  }
+
+  // Scrollbar personalizada overlay com auto-hide (aparece ao rolar, some ao parar)
+  let sbTrack = document.querySelector(".reb-scrollbar");
+  let sbThumb = sbTrack ? sbTrack.querySelector(".reb-scrollbar-thumb") : null;
+  let sbHideTimer = 0;
+  let sbDragging = false;
+  let sbDragStartY = 0;
+  let sbDragStartScroll = 0;
+  let sbTrackHeight = 1;
+  let sbThumbHeight = 40;
+  let sbMaxThumbY = 0;
+  let sbScrollable = false;
+
+  const showScrollbar = () => {
+    if (!sbTrack || !sbScrollable) return;
+    sbTrack.classList.add("is-visible");
+    if (sbHideTimer) window.clearTimeout(sbHideTimer);
+    if (!sbDragging) {
+      sbHideTimer = window.setTimeout(() => {
+        sbHideTimer = 0;
+        if (sbTrack && !sbDragging && !sbTrack.classList.contains("is-hovering")) {
+          sbTrack.classList.remove("is-visible");
+        }
+      }, 900);
+    }
+  };
+
+  const syncScrollbarMetrics = (vh, docHeight) => {
+    if (!sbTrack || !sbThumb) return;
+    const maxScroll = Math.max(0, docHeight - vh);
+    sbScrollable = maxScroll > 4;
+    sbTrack.classList.toggle("is-scrollable", sbScrollable);
+    if (!sbScrollable) {
+      sbTrack.classList.remove("is-visible");
+      return;
+    }
+    sbTrackHeight = Math.max(1, vh - 16);
+    const ratio = Math.min(1, Math.max(0.06, vh / Math.max(1, docHeight)));
+    sbThumbHeight = Math.max(36, Math.round(sbTrackHeight * ratio));
+    sbMaxThumbY = Math.max(0, sbTrackHeight - sbThumbHeight);
+    sbThumb.style.height = `${sbThumbHeight}px`;
+  };
+
+  const updateScrollbarPosition = (y, maxScroll) => {
+    if (!sbThumb || !sbScrollable) return;
+    const pct = Math.min(1, Math.max(0, y / Math.max(1, maxScroll)));
+    const thumbY = pct * sbMaxThumbY;
+    sbThumb.style.transform = `translate3d(0, ${thumbY.toFixed(1)}px, 0)`;
+  };
+
+  if (!sbTrack && document.body) {
+    sbTrack = document.createElement("div");
+    sbTrack.className = "reb-scrollbar";
+    sbTrack.setAttribute("aria-hidden", "true");
+    sbThumb = document.createElement("div");
+    sbThumb.className = "reb-scrollbar-thumb";
+    sbTrack.appendChild(sbThumb);
+    document.body.appendChild(sbTrack);
+
+    const hasFinePointer = Boolean(
+      window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    );
+    if (hasFinePointer) {
+      sbTrack.addEventListener("pointerenter", () => {
+        if (!sbScrollable) return;
+        sbTrack.classList.add("is-hovering");
+        if (sbHideTimer) {
+          window.clearTimeout(sbHideTimer);
+          sbHideTimer = 0;
+        }
+      });
+      sbTrack.addEventListener("pointerleave", () => {
+        sbTrack.classList.remove("is-hovering");
+        if (!sbDragging) showScrollbar();
+      });
+
+      sbThumb.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 || !sbScrollable) return;
+        e.preventDefault();
+        e.stopPropagation();
+        sbDragging = true;
+        sbDragStartY = e.clientY;
+        sbDragStartScroll = window.scrollY || 0;
+        sbTrack.classList.add("is-dragging", "is-visible");
+        sbThumb.setPointerCapture?.(e.pointerId);
+      });
+
+      sbThumb.addEventListener("pointermove", (e) => {
+        if (!sbDragging || sbMaxThumbY <= 0) return;
+        const deltaY = e.clientY - sbDragStartY;
+        const targetY = Math.max(
+          0,
+          Math.min(layout.maxScroll, sbDragStartScroll + (deltaY / sbMaxThumbY) * layout.maxScroll)
+        );
+        if (lenis && !ambientPaused) {
+          lenis.scrollTo(targetY, { immediate: true });
+          kickLenis();
+        } else {
+          window.scrollTo({ top: targetY, behavior: "instant" });
+        }
+      });
+
+      const endDrag = () => {
+        if (!sbDragging) return;
+        sbDragging = false;
+        sbTrack.classList.remove("is-dragging");
+        showScrollbar();
+      };
+      sbThumb.addEventListener("pointerup", endDrag);
+      sbThumb.addEventListener("pointercancel", endDrag);
+
+      sbTrack.addEventListener("click", (e) => {
+        if (e.target === sbThumb || !sbScrollable) return;
+        const rect = sbTrack.getBoundingClientRect();
+        const rel = Math.max(0, Math.min(1, (e.clientY - rect.top - sbThumbHeight / 2) / Math.max(1, sbMaxThumbY)));
+        smoothScrollToY(rel * layout.maxScroll, 680);
+      });
     }
   }
 
@@ -218,7 +337,7 @@ export function initScrollChoreography() {
     }
     if (lenis && !ambientPaused) {
       lenis.scrollTo(targetY, {
-        duration: Math.max(0.78, duration / 1000),
+        duration: Math.max(0.85, duration / 1000),
         easing: easeOutExpo,
         onComplete: () => onDone?.(),
       });
@@ -389,6 +508,7 @@ export function initScrollChoreography() {
       }
     }
     layout.chapters = measuredChapters;
+    syncScrollbarMetrics(vh, docHeight);
     lenis?.resize?.();
   };
 
@@ -435,6 +555,7 @@ export function initScrollChoreography() {
   const applyFrame = (y, velNorm = 0) => {
     const { vh, maxScroll, docHeight } = layout;
     const pagePct = Math.min(1, Math.max(0, y / maxScroll));
+    updateScrollbarPosition(y, maxScroll);
 
     if (pageScrollBar && !supportsNativeScrollProgress) {
       pageScrollBar.style.transform = `scaleY(${pagePct.toFixed(4)})`;
@@ -550,8 +671,10 @@ export function initScrollChoreography() {
       currentY = scroll;
       const vNorm = Math.max(-1, Math.min(1, (velocity || 0) / 38));
       applyFrame(scroll, vNorm);
+      showScrollbar();
     });
   }
+  window.addEventListener("scroll", showScrollbar, { passive: true });
 
   const updateScrollMetrics = () => {
     if (isReducedMotion() && lenis) {
