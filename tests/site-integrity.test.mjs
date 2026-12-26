@@ -465,8 +465,8 @@ test("Hero em vídeo full-bleed (dark/light, 1080p/4K/720p) substitui intro e ce
   assert.equal(fs.existsSync(path.join(ROOT, "scripts/components/phoenix-flight.js")), false, "phoenix-flight.js deve ser removido");
 
   const heroJs = read("scripts/components/hero-video.js");
-  assert.match(heroJs, /HERO_REVEAL_MS = 5000/);
-  assert.match(heroJs, /HERO_SAFETY_REVEAL_MS = 8000/);
+  assert.match(heroJs, /HERO_REVEAL_MS = 2200/);
+  assert.match(heroJs, /HERO_SAFETY_REVEAL_MS = 3200/);
   assert.match(heroJs, /getLoopRange/);
   assert.match(heroJs, /loopBackIfNeeded/);
   assert.match(heroJs, /requestAnimationFrame/);
@@ -477,7 +477,7 @@ test("Hero em vídeo full-bleed (dark/light, 1080p/4K/720p) substitui intro e ce
 
   setupBrowserMock({ host: "rebornslz.vercel.app" });
   const { pickHeroVariant, HERO_REVEAL_MS, getLoopRange, mapLoopTime } = await import(`../scripts/components/hero-video.js?t=${Date.now() + 3}`);
-  assert.equal(HERO_REVEAL_MS, 5000);
+  assert.equal(HERO_REVEAL_MS, 2200);
   assert.equal(pickHeroVariant(390), "mobile");
   assert.equal(pickHeroVariant(1440), "hd");
   assert.equal(pickHeroVariant(1920), "4k");

@@ -1,8 +1,8 @@
 // Hero em vídeo full-bleed: voa uma vez, revela a UI em cascata (~5s) e depois repete apenas o batimento de asas
 import { currentTheme, isReducedMotion, motionQuery, root } from "../core/env.js";
 
-export const HERO_REVEAL_MS = 5000;
-export const HERO_SAFETY_REVEAL_MS = 8000;
+export const HERO_REVEAL_MS = 2200;
+export const HERO_SAFETY_REVEAL_MS = 3200;
 export const FOUR_K_MIN_WIDTH = 1920;
 
 export function pickHeroVariant(width = 1280) {
