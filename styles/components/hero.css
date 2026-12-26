@@ -131,39 +131,36 @@ html[data-theme="light"] .hero-video-light { display: block; }
   align-items: center;
 }
 
-/* Top bar entra junto com título e texto principal (não aparece durante o voo inicial da fênix) */
+/* Cabeçalho visível desde a primeira pintura (sem esperar 5s nem causar flash/NO_LCP) */
 .site-header {
-  transition:
-    opacity 0.85s var(--reb-ease-expo),
-    translate 0.85s var(--reb-ease-expo),
-    visibility 0s linear;
+  transition: opacity 0.4s var(--reb-ease-expo), translate 0.4s var(--reb-ease-expo);
 }
 html.motion-ready.hero-awaiting .site-header {
-  opacity: 0;
-  translate: 0 -16px;
-  visibility: hidden;
+  opacity: 1;
+  translate: 0 0;
+  visibility: visible;
 }
 @media (prefers-reduced-motion: reduce) {
   .site-header { transition: none; }
-  html.hero-awaiting .site-header { opacity: 1; translate: none; visibility: visible; }
 }
 
-/* Revelação em cascata da copy: compositor-only (opacity + translate).
-   motion-ready e hero-awaiting entram síncronas no boot.js -> zero flash antes da intro. */
-html.motion-ready .hero .reveal-hero,
-html.hero-awaiting .hero .reveal-hero {
-  opacity: 0;
-  translate: 0 20px;
-  pointer-events: none;
-  transition:
-    opacity 0.72s var(--reb-ease-expo),
-    translate 0.72s var(--reb-ease-expo);
-  transition-delay: calc(var(--d, 0) * 80ms);
+/* Entrada suave única da copy da hero: nunca esconde com opacity: 0, zero flash e LCP imediato */
+@keyframes heroRiseIn {
+  from {
+    opacity: 0.99;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
-html.motion-ready .hero.is-revealed .reveal-hero {
+html.motion-ready .hero .reveal-hero {
   opacity: 1;
   translate: 0 0;
   pointer-events: auto;
+  animation: heroRiseIn 0.65s var(--reb-ease-expo) both;
+  animation-delay: calc(var(--d, 0) * 70ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -171,21 +168,17 @@ html.motion-ready .hero.is-revealed .reveal-hero {
     opacity: 1 !important;
     translate: none !important;
     filter: none !important;
+    animation: none !important;
     transition: none !important;
   }
 }
 
-/* Mobile-first LCP: texto e header pintam imediatamente sobre o poster 9:16 preloaded */
+/* Mobile-first LCP: texto e header pintam imediatamente sem animação de deslocamento */
 @media (max-width: 767px) {
-  html.motion-ready.hero-awaiting .site-header {
+  html.motion-ready .hero .reveal-hero {
     opacity: 1;
     translate: none;
-    visibility: visible;
-  }
-  html.motion-ready .hero .reveal-hero,
-  html.hero-awaiting .hero .reveal-hero {
-    opacity: 1;
-    translate: none;
+    animation: none;
     transition: none;
   }
 }
