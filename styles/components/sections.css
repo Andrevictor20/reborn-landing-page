@@ -27,3 +27,17 @@ section[id] { scroll-margin-top: 84px; }
   justify-self: end;
   max-inline-size: 46ch;
 }
+
+/* Mobile-only: pula layout/pintura das seções fora da tela no boot sem alterar o visual */
+@media (max-width: 767px) {
+  #projetos,
+  #equipe,
+  #trajetoria,
+  #patrocinio,
+  #blog,
+  #contato,
+  .site-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+  }
+}
