@@ -26,7 +26,6 @@ const bootDeferred = () => {
     const jobs = [
       import("./components/page-transitions.js?v=2").then((m) => m.initPageTransitions()),
       import("./components/skeleton.js").then((m) => m.initSkeletons()),
-      import("./core/analytics.js").then((m) => m.initAnalytics()),
       import("./components/supporters.js").then((m) => m.initSupporters()),
       import("./components/stats.js").then((m) => m.initStats()),
       import("./components/projects.js").then((m) => m.initProjects()),
@@ -43,6 +42,21 @@ const bootDeferred = () => {
     }
     Promise.all(jobs).catch(() => {});
   });
+
+  // Adia analytics (GA4/GTM) para primeira interação ou idle tardio (reduz TBT sem perder sessões)
+  let analyticsStarted = false;
+  const startAnalytics = () => {
+    if (analyticsStarted) return;
+    analyticsStarted = true;
+    ["pointerdown", "scroll", "keydown", "touchstart"].forEach((ev) =>
+      window.removeEventListener(ev, startAnalytics)
+    );
+    import("./core/analytics.js").then((m) => m.initAnalytics()).catch(() => {});
+  };
+  ["pointerdown", "scroll", "keydown", "touchstart"].forEach((ev) =>
+    window.addEventListener(ev, startAnalytics, { once: true, passive: true })
+  );
+  window.setTimeout(startAnalytics, 4500);
 };
 
 if (document.readyState === "complete") bootDeferred();

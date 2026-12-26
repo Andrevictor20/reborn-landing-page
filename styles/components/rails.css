@@ -200,9 +200,12 @@
   background: linear-gradient(180deg var(--in-oklab), var(--reb-material-amber), var(--reb-action));
   box-shadow: 0 0 10px color-mix(in oklab, var(--reb-action) 38%, transparent);
   transform: translate3d(0, 0, 0);
-  will-change: transform;
   cursor: grab;
   transition: width 160ms var(--reb-ease-out), right 160ms var(--reb-ease-out), box-shadow 160ms var(--reb-ease-out);
+}
+.reb-scrollbar.is-visible .reb-scrollbar-thumb,
+.reb-scrollbar.is-dragging .reb-scrollbar-thumb {
+  will-change: transform;
 }
 html[data-theme="dark"] .reb-scrollbar-thumb {
   background: linear-gradient(180deg var(--in-oklab), var(--reb-ink-3), var(--reb-action));

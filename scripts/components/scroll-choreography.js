@@ -72,10 +72,22 @@ export function initScrollChoreography() {
   const timelineWrap = document.querySelector(".timeline-wrap");
   const timelineProgress = document.querySelector(".timeline-progress");
   const footerWordmark = document.getElementById("footer-wordmark");
-  scheduleSplit(() => {
-    splitHeadlineWords();
-    splitWordmarkChars(footerWordmark);
-  });
+  let splitScheduled = false;
+  const runSplitOnce = () => {
+    if (splitScheduled) return;
+    splitScheduled = true;
+    ["pointerdown", "scroll", "wheel", "touchstart", "keydown"].forEach((ev) =>
+      window.removeEventListener(ev, runSplitOnce)
+    );
+    scheduleSplit(() => {
+      splitHeadlineWords();
+      splitWordmarkChars(footerWordmark);
+    });
+  };
+  ["pointerdown", "scroll", "wheel", "touchstart", "keydown"].forEach((ev) =>
+    window.addEventListener(ev, runSplitOnce, { once: true, passive: true })
+  );
+  window.setTimeout(runSplitOnce, 4500);
   const pageScrollBar = document.getElementById("page-scroll-bar");
   const pageScrollPct = document.getElementById("page-scroll-pct");
   const motionToggleBtns = [...document.querySelectorAll("[data-toggle-ambient-motion]")];
@@ -687,14 +699,19 @@ export function initScrollChoreography() {
     applyFrame(currentY);
   };
 
+  let layoutChangeTimer = 0;
   let layoutChangeRaf = 0;
   const onLayoutChange = () => {
-    if (layoutChangeRaf) return;
-    layoutChangeRaf = window.requestAnimationFrame(() => {
-      layoutChangeRaf = 0;
-      measureLayout();
-      applyFrame(currentY);
-    });
+    if (layoutChangeTimer) window.clearTimeout(layoutChangeTimer);
+    layoutChangeTimer = window.setTimeout(() => {
+      layoutChangeTimer = 0;
+      if (layoutChangeRaf) return;
+      layoutChangeRaf = window.requestAnimationFrame(() => {
+        layoutChangeRaf = 0;
+        measureLayout();
+        applyFrame(currentY);
+      });
+    }, 120);
   };
 
   const scheduleMeasure = typeof window.requestIdleCallback === "function"
