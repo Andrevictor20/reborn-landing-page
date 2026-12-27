@@ -1,4 +1,4 @@
-/* ---------- Palco contínuo: pin da hero, íris, feixe de borda e temperatura ----------
+/* ---------- Palco contínuo: pin da hero, íris e temperatura ----------
    Camada exclusivamente de movimento. Não altera tokens, cores, tipografia ou layout
    de conteúdo: apenas posiciona wrappers de cena e aplica geometria por scroll.
    Só atua quando html.stage-ready (definido no boot, respeitando reduced-motion). */
@@ -18,7 +18,7 @@
   }
 }
 
-/* ---------- Clarão de ignição (T4) ---------- */
+/* ---------- Clarão de ignição ---------- */
 .stage-flash {
   position: fixed;
   inset: 0;
@@ -32,33 +32,29 @@
     color-mix(in oklab, var(--reb-material-fire) 62%, transparent) 34%,
     transparent 70%
   );
-  will-change: opacity;
 }
 
-/* ---------- Temperatura da cena (muda com o capítulo, easing de ~1.1s) ---------- */
+/* ---------- Temperatura da cena (camadas com crossfade de opacity) ---------- */
 .stage-temperature {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   opacity: 0.36;
-  background-color: transparent;
-  transition: background-color 1.1s var(--reb-ease-expo);
 }
 html[data-theme="light"] .stage-temperature { opacity: 0.22; }
-
-.stage-temperature[data-stage="warm"] { background-color: color-mix(in oklab, #7a3d14 10%, transparent); }
-.stage-temperature[data-stage="blueprint"] { background-color: color-mix(in oklab, #17466d 11%, transparent); }
-.stage-temperature[data-stage="ember"] { background-color: color-mix(in oklab, #6d1f0c 10%, transparent); }
-.stage-temperature[data-stage="gold"] { background-color: color-mix(in oklab, #7a5708 12%, transparent); }
-.stage-temperature[data-stage="heat"] { background-color: color-mix(in oklab, #8a4212 10%, transparent); }
-
-/* ---------- T5/T6: camadas compositor-only para Blog e Contato ---------- */
-html.stage-ready #blog.stage-deck,
-html.stage-ready #contato.stage-under {
-  position: relative;
-  transform-origin: 50% 0%;
+.stage-temperature-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms var(--reb-ease-motion);
 }
+.stage-temperature-layer.is-active { opacity: 1; }
+.stage-temperature-layer[data-tone="warm"] { background-color: color-mix(in oklab, #7a3d14 10%, transparent); }
+.stage-temperature-layer[data-tone="blueprint"] { background-color: color-mix(in oklab, #17466d 11%, transparent); }
+.stage-temperature-layer[data-tone="ember"] { background-color: color-mix(in oklab, #6d1f0c 10%, transparent); }
+.stage-temperature-layer[data-tone="gold"] { background-color: color-mix(in oklab, #7a5708 12%, transparent); }
+.stage-temperature-layer[data-tone="heat"] { background-color: color-mix(in oklab, #8a4212 10%, transparent); }
 
 /* ---------- Performance: adia renderização de seções pesadas abaixo da dobra (CWV) ---------- */
 #equipe,
@@ -89,4 +85,9 @@ html.stage-ready #contato.stage-under {
   .stage-flash {
     display: none !important;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-flash { display: none !important; }
+  .stage-temperature-layer { transition: none !important; }
 }

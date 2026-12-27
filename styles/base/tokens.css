@@ -169,18 +169,23 @@
   --reb-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.72);
 
   /* --- Movimento ---------------------------------------------------------- */
-  --reb-ease: cubic-bezier(0.32, 0.72, 0, 1);
-  --reb-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --reb-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --reb-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --reb-dur-1: 140ms;             /* estado de controle */
-  --reb-dur-2: 260ms;             /* hover, menu */
-  --reb-dur-3: 480ms;             /* reveal */
+  /* Duas curvas oficiais: motion (chegada/continuidade) e ui (controles) */
+  --reb-ease-motion: cubic-bezier(0.16, 1, 0.3, 1);
+  --reb-ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
+  --reb-ease: var(--reb-ease-ui);
+  --reb-ease-out: var(--reb-ease-ui);
+  --reb-ease-spring: var(--reb-ease-motion);
+  --reb-ease-expo: var(--reb-ease-motion);
+  --reb-dur-1: 140ms;             /* estado de controle e press */
+  --reb-dur-2: 150ms;             /* hover, menu, cor */
+  --reb-dur-3: 600ms;             /* reveal */
   --reb-dur-4: 780ms;             /* entrada do hero, wordmark, transições cinematográficas */
   --reb-dur-5: 1080ms;            /* assentamento de mídia e cortina */
+  --reb-vt-in: 520ms;             /* view transition: entrada */
+  --reb-vt-out: 320ms;            /* view transition: saída */
   --reb-gradient-brand: linear-gradient(90deg var(--in-oklab), var(--reb-material-amber), var(--reb-action));
   --reb-gradient-wordmark: linear-gradient(90deg var(--in-oklab), var(--reb-ink), var(--reb-action));
-  --reb-stagger: 70ms;
+  --reb-stagger: 75ms;
   --reb-reveal-shift: 14px;
   --reb-reveal-scale: 0.985;
 

@@ -825,7 +825,7 @@ function renderHomePreviewHtml(posts, lang = "pt") {
   const baseBlog = ui.blogPath;
   if (!posts.length) {
     return `
-    <div class="blog-empty-home" data-reveal="up">
+    <div class="blog-empty-home">
       <div class="blog-empty-home-copy">
         <span class="blog-meta-mono">${lang === "en" ? "COMING SOON · LAB LOG" : "EM BREVE · DIÁRIO DE BANCADA"}</span>
         <h3>${lang === "en" ? "Reborn’s first official articles are on the way." : "As primeiras publicações oficiais da Reborn estão sendo preparadas."}</h3>
@@ -848,7 +848,7 @@ function renderHomePreviewHtml(posts, lang = "pt") {
   const isSingle = secondary.length === 0;
 
   const featuredHtml = `
-    <article class="blog-lead-story magic-card" data-spotlight data-reveal="up">
+    <article class="blog-lead-story magic-card" data-spotlight>
       <a class="blog-lead-link" href="${baseBlog}/${escapeHtml(featured.slug)}">
         <div class="blog-frame">
           <img ${sanityResponsiveAttrs(featured.coverImage.url, [480, 760, 1080], "(max-width: 1023px) 94vw, 56vw", 76)} alt="${escapeHtml(featured.coverImage.alt)}" width="1080" height="608"${coverStyleAttr(featured.coverImage)} loading="lazy" decoding="async">
@@ -876,7 +876,7 @@ function renderHomePreviewHtml(posts, lang = "pt") {
     .map((post, idx) => {
       const num = String(idx + 2).padStart(2, "0");
       return `
-        <article class="blog-index-item magic-card" data-spotlight data-reveal="up" style="--stagger-i:${idx + 1}">
+        <article class="blog-index-item magic-card" data-spotlight>
           <a class="blog-index-link" href="${baseBlog}/${escapeHtml(post.slug)}">
             <div class="blog-index-head">
               ${renderMetaLine(post, { indexLabel: num, lang })}
@@ -894,11 +894,11 @@ function renderHomePreviewHtml(posts, lang = "pt") {
     .join("\n");
 
   return `
-    <div class="blog-editorial-split${isSingle ? " is-single" : ""}">
+    <div class="blog-editorial-split${isSingle ? " is-single" : ""}" data-reveal="up">
       ${featuredHtml}
       ${isSingle ? "" : `<div class="blog-editorial-index">\n        ${secondaryHtml}\n      </div>`}
     </div>
-    <div class="blog-home-footer" data-reveal="up">
+    <div class="blog-home-footer">
       <div class="blog-home-tracks">
         <a class="blog-track-link" href="${baseBlog}?pilar=noticias">${escapeHtml(ui.newsTrack)}</a>
         <span aria-hidden="true">·</span>

@@ -1,0 +1,297 @@
+/* ---------- Atmosfera contínua (GPU, zero repaint) ---------- */
+.cinema-atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: clip;
+  contain: strict;
+}
+.cinema-atmosphere::before,
+.cinema-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: -24%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.cinema-atmosphere::before {
+  background: radial-gradient(
+    ellipse 52% 44% at 50% 42%,
+    color-mix(in oklab, var(--reb-action) 20%, transparent) 0%,
+    color-mix(in oklab, var(--reb-material-amber) 10%, transparent) 40%,
+    transparent 72%
+  );
+  opacity: var(--atmo-ember, 0.28);
+  transform: translate3d(var(--atmo-tx, 0px), calc(var(--atmo-ty, 0px) + var(--scroll-vel, 0) * -22px), 0);
+}
+.cinema-atmosphere::after {
+  background: radial-gradient(
+    ellipse 52% 44% at 50% 56%,
+    color-mix(in oklab, var(--reb-material-amber) 22%, transparent) 0%,
+    color-mix(in oklab, var(--reb-action) 9%, transparent) 44%,
+    transparent 76%
+  );
+  opacity: var(--atmo-amber, 0.20);
+  transform: translate3d(calc(var(--atmo-tx, 0px) * -0.85), calc(var(--atmo-ty, 0px) * -0.75 + var(--scroll-vel, 0) * 16px), 0);
+}
+html[data-theme="light"] .cinema-atmosphere::before {
+  opacity: calc(var(--atmo-ember, 0.28) * 0.56);
+}
+html[data-theme="light"] .cinema-atmosphere::after {
+  opacity: calc(var(--atmo-amber, 0.20) * 0.48);
+}
+
+/* ---------- Costura cinética de capítulo (feixes conectando seções) ---------- */
+.section-bridge {
+  position: relative;
+  width: 100%;
+  min-block-size: clamp(56px, 7vh, 88px);
+  margin-block: clamp(-18px, -1.6vw, -8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+  isolation: isolate;
+}
+.section-bridge::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: clamp(140px, 16vw, 220px);
+  transform: translateY(-50%);
+  background: radial-gradient(
+    ellipse 62% 52% at 50% 50%,
+    color-mix(in oklab, var(--reb-glow-ember) 85%, transparent) 0%,
+    color-mix(in oklab, var(--reb-glow-amber) 50%, transparent) 42%,
+    transparent 76%
+  );
+  opacity: 0;
+  transition: opacity var(--reb-dur-4) var(--reb-ease-motion);
+}
+.section-bridge.is-in::before {
+  opacity: 0.68;
+}
+.bridge-beam {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: min(var(--reb-container-wide), 92vw);
+  height: 1.5px;
+  margin-inline: auto;
+  background: linear-gradient(
+    90deg var(--in-oklab),
+    transparent 0%,
+    var(--reb-hairline-strong) 10%,
+    color-mix(in oklab, var(--reb-material-amber) 72%, var(--reb-hairline)) 36%,
+    var(--reb-action) 50%,
+    color-mix(in oklab, var(--reb-material-amber) 72%, var(--reb-hairline)) 64%,
+    var(--reb-hairline-strong) 90%,
+    transparent 100%
+  );
+  transform-origin: center;
+}
+.bridge-beam::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: clamp(32px, 4.4vh, 54px);
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--reb-action) 0%, color-mix(in oklab, var(--reb-material-amber) 60%, transparent) 55%, transparent 100%);
+  box-shadow: 0 0 14px color-mix(in oklab, var(--reb-action) 52%, transparent);
+  z-index: 2;
+}
+.section-bridge[data-chapter="02"] .bridge-beam::before {
+  left: 28%;
+  background: linear-gradient(180deg, var(--reb-material-amber) 0%, var(--reb-action) 50%, transparent 100%);
+}
+.section-bridge[data-chapter="03"] .bridge-beam::before {
+  left: 29%;
+  background: linear-gradient(180deg, var(--reb-material-amber) 0%, transparent 100%);
+  box-shadow: 0 0 16px color-mix(in oklab, var(--reb-material-amber) 65%, transparent);
+}
+.section-bridge[data-chapter="04"] .bridge-beam::before {
+  left: 9px;
+  transform: none;
+  height: clamp(44px, 6vh, 72px);
+  background: linear-gradient(180deg, var(--reb-material-amber) 0%, var(--reb-action) 65%, transparent 100%);
+}
+.section-bridge[data-chapter="05"] .bridge-beam {
+  height: 7px;
+  background:
+    repeating-linear-gradient(to right, var(--reb-hairline-strong) 0 1px, transparent 1px 18px),
+    linear-gradient(90deg var(--in-oklab), transparent 0%, var(--reb-hairline) 12%, var(--reb-action) 50%, var(--reb-hairline) 88%, transparent 100%);
+  background-size: 100% 6px, 100% 1.5px;
+  background-position: top left, bottom center;
+  background-repeat: no-repeat;
+}
+.section-bridge[data-chapter="05"] .bridge-beam::before {
+  left: 50%;
+  height: clamp(28px, 3.8vh, 46px);
+}
+.section-bridge[data-chapter="06"] .bridge-beam::before {
+  left: 58%;
+}
+.section-bridge[data-chapter="07"] .bridge-beam::before {
+  left: 42%;
+  box-shadow: 0 0 16px color-mix(in oklab, var(--reb-action) 70%, transparent);
+}
+.bridge-beam::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(120px, 18vw, 260px);
+  height: 2.5px;
+  border-radius: var(--reb-radius-pill);
+  background: linear-gradient(
+    90deg var(--in-oklab),
+    transparent 0%,
+    var(--reb-material-amber) 32%,
+    var(--reb-action) 50%,
+    var(--reb-material-amber) 68%,
+    transparent 100%
+  );
+  box-shadow: 0 0 24px 2px color-mix(in oklab, var(--reb-action) 58%, transparent);
+  transform: translate(-50%, -50%) scaleX(0.4);
+  opacity: 0;
+  transition: transform var(--reb-dur-4) var(--reb-ease-motion), opacity var(--reb-dur-3) var(--reb-ease-ui);
+}
+.bridge-label {
+  position: relative;
+  z-index: 2;
+  font-family: var(--reb-font-mono);
+  font-size: var(--reb-text-2xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--reb-ink-3);
+  opacity: 0.85;
+  user-select: none;
+}
+
+@keyframes targetArrivePulse {
+  0% { opacity: 0.72; transform: translate3d(0, 6px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-target-pulse {
+    animation: targetArrivePulse var(--reb-dur-3) var(--reb-ease-motion) both;
+  }
+  html.motion-ready .footer-wordmark {
+    transform: skewX(calc(var(--scroll-vel, 0) * -4deg));
+    transition: transform 240ms var(--reb-ease-motion);
+  }
+}
+
+/* ---------- Scroll-Driven exclusivo para pontes e parallax de mídia ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes sdaBridgeHalo {
+      entry 0% { opacity: 0; transform: translateY(-50%) scale(0.65); }
+      cover 48% { opacity: 0.82; transform: translateY(-50%) scale(1.06); }
+      exit 90% { opacity: 0.08; transform: translateY(-50%) scale(0.82); }
+    }
+    @keyframes sdaBridgeBeam {
+      entry 0% { transform: scaleX(0.06); opacity: 0.08; }
+      cover 42% { transform: scaleX(1); opacity: 0.96; }
+      cover 64% { transform: scaleX(1); opacity: 0.94; }
+      exit 92% { transform: scaleX(0.18); opacity: 0.1; }
+    }
+    @keyframes sdaBridgeSweep {
+      entry 0% { translate: -36vw 0; transform: translate(-50%, -50%) scaleX(0.35); opacity: 0; }
+      cover 24% { translate: 0 0; transform: translate(-50%, -50%) scaleX(1); opacity: 1; }
+      cover 76% { translate: 0 0; transform: translate(-50%, -50%) scaleX(1); opacity: 1; }
+      exit 95% { translate: 36vw 0; transform: translate(-50%, -50%) scaleX(0.35); opacity: 0; }
+    }
+    @keyframes sdaBridgeLabel {
+      entry 0% { opacity: 0; transform: translate3d(0, 18px, 0); }
+      cover 42% { opacity: 0.92; transform: translate3d(0, 0, 0); }
+      cover 66% { opacity: 0.88; transform: translate3d(0, 0, 0); }
+      exit 92% { opacity: 0.08; transform: translate3d(0, -16px, 0); }
+    }
+    @keyframes sdaMediaParallax {
+      entry 0% { transform: scale(1.07) translate3d(0, -3.5%, 0); }
+      exit 100% { transform: scale(1.02) translate3d(0, 3.5%, 0); }
+    }
+
+    html.motion-ready .section-bridge {
+      view-timeline: --bridge-tl block;
+    }
+    html.motion-ready .section-bridge::before {
+      transition: none;
+      animation: sdaBridgeHalo auto linear both;
+      animation-timeline: --bridge-tl;
+    }
+    html.motion-ready .section-bridge .bridge-beam {
+      transition: none;
+      animation: sdaBridgeBeam auto linear both;
+      animation-timeline: --bridge-tl;
+    }
+    html.motion-ready .section-bridge .bridge-beam::after {
+      transition: none;
+      animation: sdaBridgeSweep auto linear both;
+      animation-timeline: --bridge-tl;
+    }
+    html.motion-ready .section-bridge .bridge-label {
+      transition: none;
+      animation: sdaBridgeLabel auto linear both;
+      animation-timeline: --bridge-tl;
+    }
+    html.motion-ready .blog-lead-story .blog-frame img {
+      animation: sdaMediaParallax auto linear both;
+      animation-timeline: view(block);
+    }
+  }
+}
+
+/* Fallback das pontes quando SDA não é suportado */
+@supports not ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    html.motion-ready .section-bridge::before {
+      opacity: 0;
+      transition: opacity var(--reb-dur-4) var(--reb-ease-motion);
+    }
+    html.motion-ready .section-bridge.is-in::before {
+      opacity: 0.68;
+    }
+    html.motion-ready .bridge-beam {
+      transform: scaleX(0.08);
+      opacity: 0;
+      transition: transform var(--reb-dur-4) var(--reb-ease-motion), opacity var(--reb-dur-3) var(--reb-ease-ui);
+    }
+    html.motion-ready .bridge-label {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+      transition: opacity var(--reb-dur-3) var(--reb-ease-motion) 90ms, transform var(--reb-dur-4) var(--reb-ease-motion) 90ms;
+    }
+    html.motion-ready .section-bridge.is-in .bridge-beam {
+      transform: scaleX(1);
+      opacity: 0.94;
+    }
+    html.motion-ready .section-bridge.is-in .bridge-beam::after {
+      transform: translate(-50%, -50%) scaleX(1);
+      opacity: 1;
+    }
+    html.motion-ready .section-bridge.is-in .bridge-label {
+      opacity: 0.82;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-atmosphere { opacity: 0.45; }
+  .cinema-atmosphere::before, .cinema-atmosphere::after { transform: none !important; }
+  .bridge-beam { transform: scaleX(1) !important; opacity: 0.72 !important; animation: none !important; }
+  .bridge-beam::after { opacity: 0.85 !important; transform: translate(-50%, -50%) scaleX(1) !important; animation: none !important; }
+  .bridge-label { opacity: 0.78 !important; transform: none !important; animation: none !important; }
+  .section-bridge::before { opacity: 0.35 !important; animation: none !important; }
+  .footer-wordmark { transform: none !important; }
+}

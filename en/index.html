@@ -45,7 +45,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-latin.woff2" media="(min-width: 768px)" crossorigin>
   <script src="/scripts/core/boot.js?v=90"></script>
-  <link rel="stylesheet" href="/styles/bundle-home.min.css?v=72acc326">
+  <link rel="stylesheet" href="/styles/bundle-home.min.css?v=93f6ceb7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -281,26 +281,26 @@
     <section id="numeros" class="numbers-section cinema-chapter" aria-label="Team numbers and milestones">
       <div class="stats-band">
         <div class="container container-wide">
-          <div class="stats-strip" data-stagger-group>
-            <a class="stat-cell magic-card stat-link" href="#projetos" data-jump-project="auto" data-spotlight data-reveal="up" style="--stagger-i: 0">
+          <div class="stats-strip" data-stagger-group data-reveal="up">
+            <a class="stat-cell magic-card stat-link" href="#projetos" data-jump-project="auto" data-spotlight>
               <span class="stat-badge">National gold</span>
               <div class="stat-num" data-stat-value="1" data-stat-suffix="st">1st</div>
               <div class="stat-label">FIRA Brazil (2023–2026)</div>
               <p class="stat-sub">Autonomous Cars (2025–26), 2023 MA stage &amp; World Cup 2027 spot.</p>
             </a>
-            <a class="stat-cell magic-card stat-link" href="#trajetoria" data-spotlight data-reveal="up" style="--stagger-i: 1">
+            <a class="stat-cell magic-card stat-link" href="#trajetoria" data-spotlight>
               <span class="stat-badge">RoboWorld podiums</span>
               <div class="stat-num" data-stat-value="7" data-stat-suffix="">7</div>
               <div class="stat-label">RoboWorld Cup &amp; Summit</div>
               <p class="stat-sub">Korea 19, FIRA 21, Germany 23 (2nd/3rd) &amp; Brazil 24 (1st/2nd).</p>
             </a>
-            <a class="stat-cell magic-card stat-link" href="#trajetoria" data-spotlight data-reveal="up" style="--stagger-i: 2">
+            <a class="stat-cell magic-card stat-link" href="#trajetoria" data-spotlight>
               <span class="stat-badge">National Stage</span>
               <div class="stat-num" data-stat-value="1" data-stat-suffix="st">1st</div>
               <div class="stat-label">TJR · Youth Robotics</div>
               <p class="stat-sub">Tug of War and Multimedia Record.</p>
             </a>
-            <a class="stat-cell magic-card stat-link" href="#projetos" data-jump-project="rescue" data-spotlight data-reveal="up" style="--stagger-i: 3">
+            <a class="stat-cell magic-card stat-link" href="#projetos" data-jump-project="rescue" data-spotlight>
               <span class="stat-badge">MRC Brazil spot</span>
               <div class="stat-num" data-stat-value="2" data-stat-suffix="nd">2nd</div>
               <div class="stat-label">OMR 2026 · Maranhão Stage</div>
@@ -324,7 +324,7 @@
           <p class="section-lead">Automation, computer vision, and autonomous systems built in our lab — bridging national arenas, university extension, and sustainable innovation.</p>
         </div>
 
-        <div class="projects-rail-bar" data-reveal="up">
+        <div class="projects-rail-bar">
           <div class="projects-rail-chips" role="tablist" aria-label="Select project">
             <button type="button" class="project-rail-chip is-active" data-project-tab="auto" role="tab" aria-selected="true"><span class="project-chip-num">01</span> Autonomous Cars</button>
             <button type="button" class="project-rail-chip" data-project-tab="rescue" role="tab" aria-selected="false"><span class="project-chip-num">02</span> Rescue</button>
@@ -449,7 +449,7 @@
           <p class="section-lead">We bring together 11 public-school alumni now in university and 2 Master’s-level coordinators at IEMA São Luís Centro through MOVIEMA — a program reaching nearly 500 students.</p>
         </div>
 
-        <div class="team-sys-toolbar" data-reveal="up">
+        <div class="team-sys-toolbar">
           <div class="team-tracks-bar" role="tablist" aria-label="Select team group">
             <span class="team-filter-indicator" id="team-filter-indicator" aria-hidden="true"></span>
             <button type="button" class="team-sys-tab is-active" data-sys="competidores" role="tab" aria-selected="true">01 Competitors <span class="pill-count">11</span></button>
@@ -459,7 +459,7 @@
 
         <div class="team-blueprint-layout">
           <!-- Right Column: Team Members Panel (Competitors & Coordinators) -->
-          <article class="team-subsystem-panel is-active-group" id="team-subsystem-panel" data-group="competidores" data-reveal="up" aria-label="Team competitors">
+          <article class="team-subsystem-panel is-active-group" id="team-subsystem-panel" data-group="competidores" aria-label="Team competitors">
             <div class="team-sub-head">
               <div class="team-sub-meta">
                 <span id="team-sub-code">TEAM-01 · Competitors</span>
@@ -731,7 +731,7 @@
             </div>
           </article>
 
-          <article class="team-subsystem-panel" id="team-coordinators-panel" data-group="coordenadores" data-reveal="up" style="--stagger-i: 1" aria-label="Team coordinators">
+          <article class="team-subsystem-panel" id="team-coordinators-panel" data-group="coordenadores" aria-label="Team coordinators">
             <div class="team-sub-head">
               <div class="team-sub-meta">
                 <span>TEAM-02 · Coordinators</span>
@@ -831,7 +831,7 @@
               <span class="timeline-progress"></span>
             </div>
             <ol class="timeline">
-              <li class="timeline-item reveal-item is-active" data-event="0">
+              <li class="timeline-item is-active" data-event="0">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">2019–2022, FLL, Korea &amp; FIRA</span>
@@ -854,7 +854,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item reveal-item" data-event="1">
+              <li class="timeline-item" data-event="1">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">2023, FIRA Brazil, Germany &amp; TJR Nationals</span>
@@ -877,7 +877,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item reveal-item" data-event="2">
+              <li class="timeline-item" data-event="2">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">2024, RoboWorld Cup &amp; Summit Brazil</span>
@@ -900,7 +900,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item reveal-item" data-event="3">
+              <li class="timeline-item" data-event="3">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">May 2025, FIRA State Qualifier in São Luís</span>
@@ -927,7 +927,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item reveal-item" data-event="4">
+              <li class="timeline-item" data-event="4">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">Oct 2025, Global Hackathon</span>
@@ -953,7 +953,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item reveal-item" data-event="5">
+              <li class="timeline-item" data-event="5">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">Nov–Dec 2025, Santo André (SP) &amp; Online Finals</span>
@@ -979,7 +979,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item reveal-item" data-event="6">
+              <li class="timeline-item" data-event="6">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">Apr 2026, 2nd OMR Online &amp; LARA</span>
@@ -1006,7 +1006,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item reveal-item" data-event="7">
+              <li class="timeline-item" data-event="7">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">May 2026, 2nd OMR In-Person in São Luís</span>
@@ -1033,7 +1033,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item reveal-item" data-event="8">
+              <li class="timeline-item" data-event="8">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">Jun–Oct 2026, National Prep</span>
@@ -1059,7 +1059,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item timeline-highlight reveal-item is-expanded" data-event="9">
+              <li class="timeline-item timeline-highlight is-expanded" data-event="9">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">Nov 2026, FIRA Brazil Nationals in Conde (PB)</span>
@@ -1086,7 +1086,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item timeline-upcoming reveal-item" data-event="10">
+              <li class="timeline-item timeline-upcoming" data-event="10">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">Next event, credentialed team</span>
@@ -1112,7 +1112,7 @@
                 </div>
               </li>
 
-              <li class="timeline-item timeline-upcoming reveal-item" data-event="11">
+              <li class="timeline-item timeline-upcoming" data-event="11">
                 <span class="timeline-node" aria-hidden="true"></span>
                 <button type="button" class="timeline-trigger" aria-expanded="false">
                   <span class="timeline-date">Next season, field testing</span>
@@ -1333,7 +1333,7 @@
         </div>
 
         <div class="support-grid">
-          <article class="support-col magic-card" data-spotlight data-reveal="up" style="--stagger-i: 0">
+          <article class="support-col magic-card" data-spotlight>
             <h3>Materials, equipment &amp; technology</h3>
             <p>Direct investment in components, sensors, lab upkeep, and educational and sustainable robotics prototypes.</p>
             <span class="support-benefit">Brand association with a social &amp; educational impact project</span>
@@ -1342,7 +1342,7 @@
             </a>
           </article>
 
-          <article class="support-col magic-card" data-spotlight data-reveal="up" style="--stagger-i: 1">
+          <article class="support-col magic-card" data-spotlight>
             <h3>Registration, travel &amp; competitions</h3>
             <p>Support for registration fees, travel, and team presence at regional, national, and international events — from FIRA Brazil and TJR to RoboWorld Cup &amp; Summit 2027.</p>
             <span class="support-benefit">Brand visibility on uniforms, social media, materials &amp; events</span>
@@ -1351,7 +1351,7 @@
             </a>
           </article>
 
-          <article class="support-col magic-card" data-spotlight data-reveal="up" style="--stagger-i: 2">
+          <article class="support-col magic-card" data-spotlight>
             <h3>STEM talent &amp; social responsibility</h3>
             <p>Strengthen institutional image and corporate social responsibility through direct connection with young science, engineering, and technology talents and partner networking.</p>
             <span class="support-benefit">Social responsibility + development of future STEM leaders</span>
@@ -1595,9 +1595,9 @@
         </div>
 
         <!-- BLOG_HOME_START -->
-        <div class="blog-editorial-split">
+        <div class="blog-editorial-split" data-reveal="up">
       
-    <article class="blog-lead-story magic-card" data-spotlight data-reveal="up">
+    <article class="blog-lead-story magic-card" data-spotlight>
       <a class="blog-lead-link" href="/en/blog/viagem-fira-brasil-2026-conde-pb-resultados">
         <div class="blog-frame">
           <img src="https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp?auto=format&amp;fit=max&amp;w=760&amp;q=76" srcset="https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp?auto=format&amp;fit=max&amp;w=480&amp;q=76 480w, https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp?auto=format&amp;fit=max&amp;w=760&amp;q=76 760w, https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp?auto=format&amp;fit=max&amp;w=1080&amp;q=76 1080w" sizes="(max-width: 1023px) 94vw, 56vw" alt="Team Reborn holding the MOVIEMA flag, medals and the 1st place trophy on stage at the FIRA Brasil 2026 National Final in Conde (PB)" width="1080" height="608" loading="lazy" decoding="async">
@@ -1622,7 +1622,7 @@
   
       <div class="blog-editorial-index">
         
-        <article class="blog-index-item magic-card" data-spotlight data-reveal="up" style="--stagger-i:1">
+        <article class="blog-index-item magic-card" data-spotlight>
           <a class="blog-index-link" href="/en/blog/carros-autonomos-como-funcionam-na-pratica">
             <div class="blog-index-head">
               <div class="blog-meta-line"><span class="blog-meta-cat">Hands-on Robotics</span><span class="blog-meta-sep" aria-hidden="true">/</span><span class="blog-level-tag blog-level-intermediario">Intermediate</span></div>
@@ -1637,7 +1637,7 @@
         </article>
       
 
-        <article class="blog-index-item magic-card" data-spotlight data-reveal="up" style="--stagger-i:2">
+        <article class="blog-index-item magic-card" data-spotlight>
           <a class="blog-index-link" href="/en/blog/como-funciona-fira-brasil-competicoes-robotica">
             <div class="blog-index-head">
               <div class="blog-meta-line"><span class="blog-meta-cat">Competition Guides</span><span class="blog-meta-sep" aria-hidden="true">/</span><span class="blog-level-tag blog-level-iniciante">Beginner</span></div>
@@ -1652,7 +1652,7 @@
         </article>
       
 
-        <article class="blog-index-item magic-card" data-spotlight data-reveal="up" style="--stagger-i:3">
+        <article class="blog-index-item magic-card" data-spotlight>
           <a class="blog-index-link" href="/en/blog/2-omr-2026-credencial-mrc-brasil-e-drones">
             <div class="blog-index-head">
               <div class="blog-meta-line"><span class="blog-meta-cat">Competitions &amp; Results</span></div>
@@ -1668,7 +1668,7 @@
       
       </div>
     </div>
-    <div class="blog-home-footer" data-reveal="up">
+    <div class="blog-home-footer">
       <div class="blog-home-tracks">
         <a class="blog-track-link" href="/en/blog?pilar=noticias">News &amp; Lab Logs</a>
         <span aria-hidden="true">·</span>

@@ -352,5 +352,3 @@ html.motion-ready .traj-photo-stack[data-dir="prev"] .traj-slide:not(.is-active)
   background: var(--reb-action);
 }
 
-html.motion-ready .reveal-item { opacity: 0; transform: translateY(var(--reb-reveal-shift)); transition: opacity var(--reb-dur-3) var(--reb-ease-expo), transform var(--reb-dur-3) var(--reb-ease-expo); }
-html.motion-ready .reveal-item.is-visible { opacity: 1; transform: translateY(0); }

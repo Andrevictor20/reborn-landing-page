@@ -4,29 +4,27 @@
     navigation: auto;
   }
 
-  /* Header ancorado entre páginas sem piscar */
-  ::view-transition-group(site-header) {
-    z-index: 100;
-    animation-duration: 460ms;
-    animation-timing-function: var(--reb-ease-expo);
-  }
+  ::view-transition-group(site-header),
   ::view-transition-group(brand-mark) {
     z-index: 101;
-    animation-duration: 460ms;
-    animation-timing-function: var(--reb-ease-expo);
+    animation-duration: var(--reb-vt-in);
+    animation-timing-function: var(--reb-ease-motion);
   }
-  ::view-transition-old(site-header),
+  ::view-transition-old(site-header) {
+    animation-duration: var(--reb-vt-out);
+    animation-timing-function: var(--reb-ease-ui);
+  }
   ::view-transition-new(site-header) {
-    animation-duration: 240ms;
-    animation-timing-function: var(--reb-ease);
+    animation-duration: var(--reb-vt-in);
+    animation-timing-function: var(--reb-ease-motion);
   }
 
   /* Morph contextual de capa e título entre Home/Blog e Artigo */
   ::view-transition-group(blog-active-cover),
   ::view-transition-group(blog-active-title) {
     z-index: 90;
-    animation-duration: 540ms;
-    animation-timing-function: var(--reb-ease-expo);
+    animation-duration: var(--reb-vt-in);
+    animation-timing-function: var(--reb-ease-motion);
   }
   ::view-transition-old(blog-active-cover),
   ::view-transition-new(blog-active-cover) {
@@ -44,26 +42,26 @@
 
   /* Transição padrão (cross / reload / fallback) */
   ::view-transition-old(root) {
-    animation: rebVtOut 380ms var(--reb-ease) both;
+    animation: rebVtOut var(--reb-vt-out) var(--reb-ease-ui) both;
   }
   ::view-transition-new(root) {
-    animation: rebVtIn 480ms var(--reb-ease-expo) both;
+    animation: rebVtIn var(--reb-vt-in) var(--reb-ease-motion) both;
   }
 
-  /* Ida: Home -> Blog ou Blog -> Artigo (avanço editorial com profundidade) */
+  /* Ida: Home -> Blog ou Blog -> Artigo */
   :active-view-transition-type(forward)::view-transition-old(root) {
-    animation: rebVtForwardOut 440ms var(--reb-ease-expo) both;
+    animation: rebVtForwardOut var(--reb-vt-out) var(--reb-ease-motion) both;
   }
   :active-view-transition-type(forward)::view-transition-new(root) {
-    animation: rebVtForwardIn 540ms var(--reb-ease-expo) both;
+    animation: rebVtForwardIn var(--reb-vt-in) var(--reb-ease-motion) both;
   }
 
-  /* Volta: Blog -> Home ou Artigo -> Blog (retorno natural na direção oposta) */
+  /* Volta: Blog -> Home ou Artigo -> Blog */
   :active-view-transition-type(backward)::view-transition-old(root) {
-    animation: rebVtBackwardOut 420ms var(--reb-ease-expo) both;
+    animation: rebVtBackwardOut var(--reb-vt-out) var(--reb-ease-motion) both;
   }
   :active-view-transition-type(backward)::view-transition-new(root) {
-    animation: rebVtBackwardIn 520ms var(--reb-ease-expo) both;
+    animation: rebVtBackwardIn var(--reb-vt-in) var(--reb-ease-motion) both;
   }
 
   @keyframes rebVtOut {
@@ -73,35 +71,19 @@
     from { opacity: 0; transform: translate3d(0, 14px, 0); }
     to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
-
   @keyframes rebVtForwardOut {
     to { opacity: 0; transform: translate3d(-3.5%, 0, 0) scale(0.978); }
   }
   @keyframes rebVtForwardIn {
-    from {
-      opacity: 0;
-      transform: translate3d(4.5%, 0, 0);
-      clip-path: inset(0 0 0 6%);
-    }
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-      clip-path: inset(0 0 0 0);
-    }
+    from { opacity: 0; transform: translate3d(4.5%, 0, 0); clip-path: inset(0 0 0 6%); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); clip-path: inset(0 0 0 0); }
   }
-
   @keyframes rebVtBackwardOut {
     to { opacity: 0; transform: translate3d(4.5%, 0, 0) scale(0.985); }
   }
   @keyframes rebVtBackwardIn {
-    from {
-      opacity: 0;
-      transform: translate3d(-3.5%, 0, 0) scale(0.978);
-    }
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-    }
+    from { opacity: 0; transform: translate3d(-3.5%, 0, 0) scale(0.978); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
   }
 
   /* Fallback progressivo para navegadores sem Cross-Document View Transitions */
@@ -109,7 +91,7 @@
   html.is-page-leaving .site-footer {
     opacity: 0;
     transform: translate3d(-18px, 0, 0) scale(0.99);
-    transition: opacity 220ms var(--reb-ease), transform 220ms var(--reb-ease);
+    transition: opacity var(--reb-vt-out) var(--reb-ease-motion), transform var(--reb-vt-out) var(--reb-ease-motion);
     pointer-events: none;
   }
   html.is-page-leaving[data-tx-dir="backward"] main,
@@ -117,7 +99,7 @@
     transform: translate3d(18px, 0, 0) scale(0.99);
   }
   html.page-entering main {
-    animation: rebFallbackIn 380ms var(--reb-ease-expo) both;
+    animation: rebFallbackIn var(--reb-vt-in) var(--reb-ease-motion) both;
   }
   html.page-entering[data-tx-dir="backward"] main {
     animation-name: rebFallbackBackIn;
@@ -145,22 +127,16 @@
   :active-view-transition-type(theme-switch)::view-transition-new(root) {
     z-index: 2;
     mix-blend-mode: normal;
-    animation: rebThemeReveal 520ms var(--reb-ease-expo) both;
+    animation: rebThemeReveal var(--reb-vt-in) var(--reb-ease-motion) both;
   }
   @keyframes rebThemeReveal {
-    from {
-      clip-path: circle(0px at var(--theme-tx-x, 50%) var(--theme-tx-y, 50%));
-    }
-    to {
-      clip-path: circle(var(--theme-tx-r, 150vmax) at var(--theme-tx-x, 50%) var(--theme-tx-y, 50%));
-    }
+    from { clip-path: circle(0px at var(--theme-tx-x, 50%) var(--theme-tx-y, 50%)); }
+    to { clip-path: circle(var(--theme-tx-r, 150vmax) at var(--theme-tx-x, 50%) var(--theme-tx-y, 50%)); }
   }
-
-  /* Fallback suave para navegadores sem document.startViewTransition */
   html.is-theme-fading body,
   html.is-theme-fading .header-pill,
   html.is-theme-fading .site-footer {
-    transition: background-color 300ms var(--reb-ease), color 300ms var(--reb-ease), border-color 300ms var(--reb-ease);
+    transition: background-color var(--reb-vt-out) var(--reb-ease-ui), color var(--reb-vt-out) var(--reb-ease-ui), border-color var(--reb-vt-out) var(--reb-ease-ui);
   }
 
   /* ---------- Troca de idioma in-place sem recarregar do início ---------- */
@@ -170,11 +146,11 @@
   }
   html.is-lang-transition::view-transition-old(root),
   :active-view-transition-type(lang-switch)::view-transition-old(root) {
-    animation: rebLangOut 240ms var(--reb-ease) both;
+    animation: rebLangOut var(--reb-vt-out) var(--reb-ease-ui) both;
   }
   html.is-lang-transition::view-transition-new(root),
   :active-view-transition-type(lang-switch)::view-transition-new(root) {
-    animation: rebLangIn 340ms var(--reb-ease-expo) both;
+    animation: rebLangIn var(--reb-vt-in) var(--reb-ease-motion) both;
   }
   @keyframes rebLangOut {
     to { opacity: 0; transform: translate3d(0, -4px, 0); }
@@ -183,18 +159,17 @@
     from { opacity: 0; transform: translate3d(0, 6px, 0); }
     to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
-
   html.is-lang-fading main,
   html.is-lang-fading .site-header,
   html.is-lang-fading .site-footer {
     opacity: 0;
     transform: translate3d(0, -4px, 0);
-    transition: opacity 150ms var(--reb-ease), transform 150ms var(--reb-ease);
+    transition: opacity var(--reb-dur-2) var(--reb-ease-ui), transform var(--reb-dur-2) var(--reb-ease-ui);
   }
   html.is-lang-entering main,
   html.is-lang-entering .site-header,
   html.is-lang-entering .site-footer {
-    animation: rebLangIn 280ms var(--reb-ease-expo) both;
+    animation: rebLangIn var(--reb-vt-in) var(--reb-ease-motion) both;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -203,199 +178,7 @@
   }
 }
 
-/* ---------- Palco atmosférico contínuo 100% GPU-compositado (0 repaint, 0 recalc no :root) ---------- */
-.cinema-atmosphere {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  overflow: clip;
-  contain: strict;
-}
-.cinema-atmosphere::before,
-.cinema-atmosphere::after {
-  content: "";
-  position: absolute;
-  inset: -24%;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-.cinema-atmosphere::before {
-  background: radial-gradient(
-    ellipse 52% 44% at 50% 42%,
-    color-mix(in oklab, var(--reb-action) 20%, transparent) 0%,
-    color-mix(in oklab, var(--reb-material-amber) 10%, transparent) 40%,
-    transparent 72%
-  );
-  opacity: var(--atmo-ember, 0.28);
-  transform: translate3d(var(--atmo-tx, 0px), calc(var(--atmo-ty, 0px) + var(--scroll-vel, 0) * -22px), 0);
-}
-.cinema-atmosphere::after {
-  background: radial-gradient(
-    ellipse 52% 44% at 50% 56%,
-    color-mix(in oklab, var(--reb-material-amber) 22%, transparent) 0%,
-    color-mix(in oklab, var(--reb-action) 9%, transparent) 44%,
-    transparent 76%
-  );
-  opacity: var(--atmo-amber, 0.20);
-  transform: translate3d(calc(var(--atmo-tx, 0px) * -0.85), calc(var(--atmo-ty, 0px) * -0.75 + var(--scroll-vel, 0) * 16px), 0);
-}
-html[data-theme="light"] .cinema-atmosphere::before {
-  opacity: calc(var(--atmo-ember, 0.28) * 0.56);
-}
-html[data-theme="light"] .cinema-atmosphere::after {
-  opacity: calc(var(--atmo-amber, 0.20) * 0.48);
-}
-
-/* ---------- Costura cinética de capítulo (feixes morfológicos conectando cada seção à próxima) ---------- */
-.section-bridge {
-  position: relative;
-  width: 100%;
-  min-block-size: clamp(56px, 7vh, 88px);
-  margin-block: clamp(-18px, -1.6vw, -8px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  pointer-events: none;
-  z-index: 4;
-  overflow: visible;
-  isolation: isolate;
-}
-.section-bridge::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: 50%;
-  height: clamp(140px, 16vw, 220px);
-  transform: translateY(-50%);
-  background: radial-gradient(
-    ellipse 62% 52% at 50% 50%,
-    color-mix(in oklab, var(--reb-glow-ember) 85%, transparent) 0%,
-    color-mix(in oklab, var(--reb-glow-amber) 50%, transparent) 42%,
-    transparent 76%
-  );
-  opacity: 0;
-  transition: opacity var(--reb-dur-4) var(--reb-ease-expo), transform var(--reb-dur-4) var(--reb-ease-expo);
-}
-.section-bridge.is-in::before {
-  opacity: 0.68;
-}
-.bridge-beam {
-  position: relative;
-  z-index: 2;
-  display: block;
-  width: min(var(--reb-container-wide), 92vw);
-  height: 1.5px;
-  margin-inline: auto;
-  background: linear-gradient(
-    90deg var(--in-oklab),
-    transparent 0%,
-    var(--reb-hairline-strong) 10%,
-    color-mix(in oklab, var(--reb-material-amber) 72%, var(--reb-hairline)) 36%,
-    var(--reb-action) 50%,
-    color-mix(in oklab, var(--reb-material-amber) 72%, var(--reb-hairline)) 64%,
-    var(--reb-hairline-strong) 90%,
-    transparent 100%
-  );
-  transform-origin: center;
-}
-/* Conduíte vertical de saída que desce diretamente sobre a geometria do próximo capítulo */
-.bridge-beam::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 2px;
-  height: clamp(32px, 4.4vh, 54px);
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, var(--reb-action) 0%, color-mix(in oklab, var(--reb-material-amber) 60%, transparent) 55%, transparent 100%);
-  box-shadow: 0 0 14px color-mix(in oklab, var(--reb-action) 52%, transparent);
-  z-index: 2;
-}
-.section-bridge[data-chapter="02"] .bridge-beam::before {
-  left: 28%;
-  background: linear-gradient(180deg, var(--reb-material-amber) 0%, var(--reb-action) 50%, transparent 100%);
-}
-.section-bridge[data-chapter="03"] .bridge-beam::before {
-  left: 29%;
-  background: linear-gradient(180deg, var(--reb-material-amber) 0%, transparent 100%);
-  box-shadow: 0 0 16px color-mix(in oklab, var(--reb-material-amber) 65%, transparent);
-}
-/* Em 04 · Trajetória, o conduíte alinha-se exatamente à esquerda (9px) para continuar sem quebra dentro de .timeline-track (left: 8px) */
-.section-bridge[data-chapter="04"] .bridge-beam::before {
-  left: 9px;
-  transform: none;
-  height: clamp(44px, 6vh, 72px);
-  background: linear-gradient(180deg, var(--reb-material-amber) 0%, var(--reb-action) 65%, transparent 100%);
-}
-/* Em 05 · Patrocínio, o feixe exibe marcações de régua arquitetônica entrando direto na grade */
-.section-bridge[data-chapter="05"] .bridge-beam {
-  height: 7px;
-  background:
-    repeating-linear-gradient(to right, var(--reb-hairline-strong) 0 1px, transparent 1px 18px),
-    linear-gradient(90deg var(--in-oklab), transparent 0%, var(--reb-hairline) 12%, var(--reb-action) 50%, var(--reb-hairline) 88%, transparent 100%);
-  background-size: 100% 6px, 100% 1.5px;
-  background-position: top left, bottom center;
-  background-repeat: no-repeat;
-}
-.section-bridge[data-chapter="05"] .bridge-beam::before {
-  left: 50%;
-  height: clamp(28px, 3.8vh, 46px);
-}
-.section-bridge[data-chapter="06"] .bridge-beam::before {
-  left: 58%;
-}
-.section-bridge[data-chapter="07"] .bridge-beam::before {
-  left: 42%;
-  box-shadow: 0 0 16px color-mix(in oklab, var(--reb-action) 70%, transparent);
-}
-.bridge-beam::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: clamp(120px, 18vw, 260px);
-  height: 2.5px;
-  border-radius: var(--reb-radius-pill);
-  background: linear-gradient(
-    90deg var(--in-oklab),
-    transparent 0%,
-    var(--reb-material-amber) 32%,
-    var(--reb-action) 50%,
-    var(--reb-material-amber) 68%,
-    transparent 100%
-  );
-  box-shadow: 0 0 24px 2px color-mix(in oklab, var(--reb-action) 58%, transparent);
-  transform: translate(-50%, -50%) scaleX(0.4);
-  opacity: 0;
-  transition: transform var(--reb-dur-4) var(--reb-ease-expo), opacity var(--reb-dur-3) var(--reb-ease);
-}
-.bridge-label {
-  position: relative;
-  z-index: 2;
-  font-family: var(--reb-font-mono);
-  font-size: var(--reb-text-2xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--reb-ink-3);
-  opacity: 0.85;
-  user-select: none;
-}
-
-/* Pulso sutil ao concluir rolagem programática até uma seção (scrollend) */
-@keyframes targetArrivePulse {
-  0% { opacity: 0.72; transform: translate3d(0, 6px, 0); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .is-target-pulse {
-    animation: targetArrivePulse var(--reb-dur-3) var(--reb-ease-expo) both;
-  }
-}
-
-/* Profundidade e recede contínuo do Hero no scroll (mantém nitidez da Fênix em 1x no topo) */
+/* ---------- Profundidade e recede contínuo do Hero no scroll ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html.motion-ready .hero .hero-copy {
     transform: translate3d(0, calc(var(--hero-p, 0) * -42px), 0);
@@ -409,15 +192,15 @@ html[data-theme="light"] .cinema-atmosphere::after {
   }
 }
 
-/* ---------- Sistema Unificado de Reveals (Títulos por Máscara de Linha/Palavra, sem disputa com Scroll-Driven) ---------- */
+/* ---------- Sistema único de reveals (IO + tempo; sem disputa com scroll-driven) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html.motion-ready [data-reveal="head"] .eyebrow,
   html.motion-ready [data-reveal="head"] .section-lead {
     opacity: 0;
     transform: translate3d(0, var(--reb-reveal-shift), 0);
     transition:
-      opacity var(--reb-dur-3) var(--reb-ease-expo),
-      transform var(--reb-dur-3) var(--reb-ease-expo);
+      opacity var(--reb-dur-3) var(--reb-ease-motion),
+      transform var(--reb-dur-3) var(--reb-ease-motion);
   }
   html.motion-ready [data-reveal="head"] .section-lead {
     transition-delay: var(--reb-stagger);
@@ -427,14 +210,12 @@ html[data-theme="light"] .cinema-atmosphere::after {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
-
-  /* Reveal editorial por palavra/linha em máscara (evita títulos cortados na troca de seção) */
   html.motion-ready [data-reveal="head"] h2:not(.is-split-ready) {
     opacity: 0;
     transform: translate3d(0, var(--reb-reveal-shift), 0);
     transition:
-      opacity var(--reb-dur-3) var(--reb-ease-expo),
-      transform var(--reb-dur-3) var(--reb-ease-expo);
+      opacity var(--reb-dur-3) var(--reb-ease-motion),
+      transform var(--reb-dur-3) var(--reb-ease-motion);
   }
   html.motion-ready [data-reveal="head"].is-revealed h2:not(.is-split-ready) {
     opacity: 1;
@@ -450,236 +231,29 @@ html[data-theme="light"] .cinema-atmosphere::after {
   .reveal-word {
     display: inline-block;
     transform: translate3d(0, 108%, 0);
-    transition: transform var(--reb-dur-3) var(--reb-ease-expo) calc(var(--word-i, 0) * 26ms);
+    transition: transform var(--reb-dur-3) var(--reb-ease-motion) calc(var(--word-i, 0) * var(--word-stagger, 16ms));
   }
   html.motion-ready [data-reveal="head"].is-revealed .reveal-word {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-/* ---------- Coreografia Scroll-Driven (exclusiva para pontes, parallax de mídia e palco sticky) ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes sdaBridgeHalo {
-      entry 0% { opacity: 0; transform: translateY(-50%) scale(0.65); }
-      cover 48% { opacity: 0.82; transform: translateY(-50%) scale(1.06); }
-      exit 90% { opacity: 0.08; transform: translateY(-50%) scale(0.82); }
-    }
-    @keyframes sdaBridgeBeam {
-      entry 0% { transform: scaleX(0.06); opacity: 0.08; }
-      cover 42% { transform: scaleX(1); opacity: 0.96; }
-      cover 64% { transform: scaleX(1); opacity: 0.94; }
-      exit 92% { transform: scaleX(0.18); opacity: 0.1; }
-    }
-    @keyframes sdaBridgeSweep {
-      entry 0% { left: 12%; transform: translate(-50%, -50%) scaleX(0.35); opacity: 0; }
-      cover 24% { opacity: 1; transform: translate(-50%, -50%) scaleX(1); }
-      cover 76% { opacity: 1; transform: translate(-50%, -50%) scaleX(1); }
-      exit 95% { left: 88%; transform: translate(-50%, -50%) scaleX(0.35); opacity: 0; }
-    }
-    @keyframes sdaBridgeLabel {
-      entry 0% { opacity: 0; transform: translate3d(0, 18px, 0); letter-spacing: 0.24em; }
-      cover 42% { opacity: 0.92; transform: translate3d(0, 0, 0); letter-spacing: 0.14em; }
-      cover 66% { opacity: 0.88; transform: translate3d(0, 0, 0); letter-spacing: 0.14em; }
-      exit 92% { opacity: 0.08; transform: translate3d(0, -16px, 0); letter-spacing: 0.2em; }
-    }
-    @keyframes sdaWaveUp {
-      entry 0% { opacity: 0.14; transform: translate3d(0, 22px, 0) scale(0.985); }
-      cover 28% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-    @keyframes sdaStageDepth {
-      entry 0% { opacity: 0.22; transform: translate3d(0, 34px, 0) scale(0.96); }
-      cover 36% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-    @keyframes sdaTimelineGlide {
-      entry 0% { opacity: 0.24; transform: translate3d(-10px, 18px, 0); }
-      cover 26% { opacity: 1; transform: translate3d(0, 0, 0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes sdaStepFocus {
-      entry 0% { opacity: 0.35; transform: translate3d(0, 20px, 0); }
-      cover 24% { opacity: 1; transform: translate3d(0, 0, 0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes sdaMediaParallax {
-      entry 0% { transform: scale(1.07) translate3d(0, -3.5%, 0); }
-      exit 100% { transform: scale(1.02) translate3d(0, 3.5%, 0); }
-    }
-    @keyframes sdaColLeft {
-      entry 0% { opacity: 0.18; transform: translate3d(-14px, 20px, 0); }
-      cover 28% { opacity: 1; transform: translate3d(0, 0, 0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes sdaColRight {
-      entry 0% { opacity: 0.18; transform: translate3d(14px, 24px, 0); }
-      cover 30% { opacity: 1; transform: translate3d(0, 0, 0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-
-    html.motion-ready .section-bridge {
-      view-timeline: --bridge-tl block;
-    }
-    html.motion-ready .section-bridge::before {
-      transition: none;
-      animation: sdaBridgeHalo auto linear both;
-      animation-timeline: --bridge-tl;
-    }
-    html.motion-ready .section-bridge .bridge-beam {
-      transition: none;
-      animation: sdaBridgeBeam auto linear both;
-      animation-timeline: --bridge-tl;
-    }
-    html.motion-ready .section-bridge .bridge-beam::after {
-      transition: none;
-      animation: sdaBridgeSweep auto linear both;
-      animation-timeline: --bridge-tl;
-    }
-    html.motion-ready .section-bridge .bridge-label {
-      transition: none;
-      animation: sdaBridgeLabel auto linear both;
-      animation-timeline: --bridge-tl;
-    }
-
-    html.motion-ready .team-pillar,
-    html.motion-ready .support-col,
-    html.motion-ready .supporter-item,
-    html.motion-ready .blog-index-item,
-    html.motion-ready .footer-col {
-      animation: sdaWaveUp auto linear both;
-      animation-timeline: view(block);
-    }
-    html.motion-ready .team-pillar:nth-child(2),
-    html.motion-ready .support-col:nth-child(2),
-    html.motion-ready .supporter-item:nth-child(2),
-    html.motion-ready .blog-index-item:nth-child(2),
-    html.motion-ready .footer-col:nth-child(2) {
-      animation-range: entry 4% exit 96%;
-    }
-    html.motion-ready .team-pillar:nth-child(3),
-    html.motion-ready .support-col:nth-child(3),
-    html.motion-ready .supporter-item:nth-child(3),
-    html.motion-ready .blog-index-item:nth-child(3),
-    html.motion-ready .footer-col:nth-child(3) {
-      animation-range: entry 9% exit 98%;
-    }
-    html.motion-ready .team-pillar:nth-child(4),
-    html.motion-ready .supporter-item:nth-child(4),
-    html.motion-ready .footer-col:nth-child(4) {
-      animation-range: entry 14% exit 100%;
-    }
-
-    html.motion-ready .project-step {
-      animation: none;
-    }
-    html.motion-ready .footer-wordmark {
-      transform: skewX(calc(var(--scroll-vel, 0) * -4deg));
-      transition: transform 240ms var(--reb-ease-expo);
-    }
-    html.motion-ready .telemetry-console,
-    html.motion-ready .team-subsystem-panel,
-    html.motion-ready .route-map-frame,
-    html.motion-ready .blog-editorial-split,
-    html.motion-ready .contact-layout {
-      animation: sdaStageDepth auto linear both;
-      animation-timeline: view(block);
-      animation-range: entry 0% cover 36%;
-    }
-    html.motion-ready .blog-lead-story .blog-frame img {
-      animation: sdaMediaParallax auto linear both;
-      animation-timeline: view(block);
-    }
-
-    html.motion-ready .team-tracks-bar {
-      animation: sdaWaveUp auto linear both;
-      animation-timeline: view(block);
-    }
-    html.motion-ready .timeline-item {
-      opacity: 1;
-      transform: none;
-      animation: sdaTimelineGlide auto linear both;
-      animation-timeline: view(block);
-    }
-    html.motion-ready .blog-lead-story,
-    html.motion-ready .contact-intro-col {
-      animation: sdaColLeft auto linear both;
-      animation-timeline: view(block);
-    }
-    html.motion-ready .contact-form-col {
-      animation: sdaColRight auto linear both;
-      animation-timeline: view(block);
-    }
-
-    html.motion-ready [data-reveal="up"],
-    html.motion-ready [data-reveal="scale"],
-    html.motion-ready .reveal-item {
-      opacity: 1;
-    }
-  }
-}
-
-/* ---------- Fallback bidirecional (IntersectionObserver) quando SDA não suportado ---------- */
-@supports not ((animation-timeline: view()) and (animation-range: entry)) {
-  html.motion-ready .bridge-beam {
-    transform: scaleX(0.08);
-    opacity: 0;
-    transition: transform var(--reb-dur-4) var(--reb-ease-expo), opacity var(--reb-dur-3) var(--reb-ease);
-  }
-  html.motion-ready .bridge-label {
-    opacity: 0;
-    transform: translate3d(0, 8px, 0);
-    transition: opacity var(--reb-dur-3) var(--reb-ease-expo) 90ms, transform var(--reb-dur-4) var(--reb-ease-expo) 90ms;
-  }
-  html.motion-ready .section-bridge.is-in .bridge-beam {
-    transform: scaleX(1);
-    opacity: 0.94;
-  }
-  html.motion-ready .section-bridge.is-in .bridge-beam::after {
-    transform: translate(-50%, -50%) scaleX(1);
-    opacity: 1;
-  }
-  html.motion-ready .section-bridge.is-in .bridge-label {
-    opacity: 0.82;
-    transform: translate3d(0, 0, 0);
-  }
-
-  html.motion-ready [data-reveal="head"] .eyebrow,
-  html.motion-ready [data-reveal="head"] h2,
-  html.motion-ready [data-reveal="head"] .section-lead {
-    opacity: 0;
-    transform: translate3d(0, var(--reb-reveal-shift), 0);
-    transition:
-      opacity var(--reb-dur-3) var(--reb-ease-expo),
-      transform var(--reb-dur-3) var(--reb-ease-expo);
-  }
-  html.motion-ready [data-reveal="head"] h2 { transition-delay: var(--reb-stagger); }
-  html.motion-ready [data-reveal="head"] .section-lead { transition-delay: calc(var(--reb-stagger) * 2); }
-  html.motion-ready [data-reveal="head"].is-revealed .eyebrow,
-  html.motion-ready [data-reveal="head"].is-revealed h2,
-  html.motion-ready [data-reveal="head"].is-revealed .section-lead {
-    opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 
   html.motion-ready [data-reveal="up"] {
     opacity: 0;
-    transform: translate3d(0, 26px, 0) scale(0.975);
+    transform: translate3d(0, var(--reb-reveal-shift), 0) scale(var(--reb-reveal-scale));
     transition:
-      opacity var(--reb-dur-3) var(--reb-ease-expo) calc(var(--stagger-i, 0) * var(--reb-stagger)),
-      transform var(--reb-dur-4) var(--reb-ease-expo) calc(var(--stagger-i, 0) * var(--reb-stagger));
+      opacity var(--reb-dur-3) var(--reb-ease-motion) calc(var(--stagger-i, 0) * var(--reb-stagger)),
+      transform var(--reb-dur-4) var(--reb-ease-motion) calc(var(--stagger-i, 0) * var(--reb-stagger));
   }
   html.motion-ready [data-reveal="up"].is-revealed {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
-
   html.motion-ready [data-reveal="scale"] {
     opacity: 0;
-    transform: translate3d(0, 26px, 0) scale(0.96);
+    transform: translate3d(0, var(--reb-reveal-shift), 0) scale(var(--reb-reveal-scale));
     transition:
-      opacity var(--reb-dur-4) var(--reb-ease-expo),
-      transform var(--reb-dur-4) var(--reb-ease-expo);
+      opacity var(--reb-dur-4) var(--reb-ease-motion),
+      transform var(--reb-dur-4) var(--reb-ease-motion);
   }
   html.motion-ready [data-reveal="scale"].is-revealed {
     opacity: 1;
@@ -687,7 +261,7 @@ html[data-theme="light"] .cinema-atmosphere::after {
   }
 }
 
-/* ---------- Cursor customizado (exclusivo pointer: fine + sem reduced-motion) ---------- */
+/* ---------- Cursor customizado (pointer: fine + sem reduced-motion, compositor-only) ---------- */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .custom-cursor {
     position: fixed;
@@ -695,7 +269,7 @@ html[data-theme="light"] .cinema-atmosphere::after {
     pointer-events: none;
     z-index: 98;
     opacity: 0;
-    transition: opacity var(--reb-dur-2) var(--reb-ease);
+    transition: opacity var(--reb-dur-2) var(--reb-ease-ui);
   }
   .custom-cursor.is-visible {
     opacity: 1;
@@ -718,37 +292,36 @@ html[data-theme="light"] .cinema-atmosphere::after {
     position: fixed;
     top: 0;
     left: 0;
-    width: 34px;
-    height: 34px;
-    margin: -17px 0 0 -17px;
+    width: 46px;
+    height: 46px;
+    margin: -23px 0 0 -23px;
     border-radius: var(--reb-radius-circle);
     border: 1px solid color-mix(in oklab, var(--reb-ink) 42%, transparent);
     background: transparent;
     display: grid;
     place-items: center;
-    transform: translate3d(var(--rx, -100px), var(--ry, -100px), 0) scale(1);
+    --cursor-scale: 0.74;
+    --cursor-press: 1;
+    transform: translate3d(var(--rx, -100px), var(--ry, -100px), 0) scale(calc(var(--cursor-scale) * var(--cursor-press)));
     transition:
-      width var(--reb-dur-2) var(--reb-ease-expo),
-      height var(--reb-dur-2) var(--reb-ease-expo),
-      margin var(--reb-dur-2) var(--reb-ease-expo),
-      border-color var(--reb-dur-2) var(--reb-ease),
-      background var(--reb-dur-2) var(--reb-ease);
+      transform var(--reb-dur-2) var(--reb-ease-motion),
+      border-color var(--reb-dur-2) var(--reb-ease-ui),
+      background var(--reb-dur-2) var(--reb-ease-ui);
   }
   .custom-cursor.is-hover .custom-cursor-ring {
-    width: 46px;
-    height: 46px;
-    margin: -23px 0 0 -23px;
+    --cursor-scale: 1;
     border-color: var(--reb-action);
     background: color-mix(in oklab, var(--reb-action) 10%, transparent);
   }
   .custom-cursor.has-label .custom-cursor-ring {
-    width: 68px;
-    height: 68px;
-    margin: -34px 0 0 -34px;
+    --cursor-scale: 1.48;
     border-color: var(--reb-action);
     background: color-mix(in oklab, var(--reb-field) 86%, transparent);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
+  }
+  .custom-cursor.is-pressed .custom-cursor-ring {
+    --cursor-press: 0.88;
   }
   .custom-cursor-label {
     font-family: var(--reb-font-mono);
@@ -758,15 +331,12 @@ html[data-theme="light"] .cinema-atmosphere::after {
     text-transform: uppercase;
     color: var(--reb-ink);
     opacity: 0;
-    transform: scale(0.85);
-    transition: opacity var(--reb-dur-1) var(--reb-ease), transform var(--reb-dur-2) var(--reb-ease-expo);
+    transform: scale(0.6);
+    transition: opacity var(--reb-dur-1) var(--reb-ease-ui), transform var(--reb-dur-2) var(--reb-ease-motion);
   }
   .custom-cursor.has-label .custom-cursor-label {
     opacity: 1;
-    transform: scale(1);
-  }
-  .custom-cursor.is-pressed .custom-cursor-ring {
-    transform: translate3d(var(--rx, -100px), var(--ry, -100px), 0) scale(0.86);
+    transform: scale(0.675);
   }
 }
 
@@ -782,20 +352,11 @@ html.ambient-paused .border-beam::before {
 @media (prefers-reduced-motion: reduce) {
   .custom-cursor { display: none !important; }
   .reveal-word { transform: none !important; transition: none !important; }
-  .cinema-atmosphere { opacity: 0.45; }
-  .cinema-atmosphere::before, .cinema-atmosphere::after { transform: none !important; }
   .eyebrow-pulse, .hero-glow-primary, .border-beam::before, .marquee-track, .route-arc-flow { animation: none !important; }
   .wordmark-fill { clip-path: none !important; -webkit-mask-image: none !important; mask-image: none !important; animation: none !important; }
   .wordmark-ember { display: none !important; }
   .timeline-progress { transform: scaleY(1); }
-  .bridge-beam { transform: scaleX(1) !important; opacity: 0.72 !important; animation: none !important; }
-  .bridge-beam::after { opacity: 0.85 !important; left: 50% !important; transform: translate(-50%, -50%) scaleX(1) !important; animation: none !important; }
-  .bridge-label { opacity: 0.78 !important; transform: none !important; animation: none !important; }
-  .section-bridge::before { opacity: 0.35 !important; animation: none !important; }
-  .hero .hero-copy, .numbers-section .stats-band, .team-atmosphere,
-  .reveal-hero, .stat-cell, .team-pillar, .support-col, .supporter-item, .blog-index-item, .footer-col,
-  .project-step, .telemetry-console, .blog-lead-story, .blog-lead-story .blog-frame img, .blog-editorial-split, .contact-layout,
-  .team-tracks-bar, .team-subsystem-panel, .route-map-frame, .timeline-item, .contact-intro-col, .contact-form-col,
+  .hero .hero-copy, .numbers-section .stats-band, .reveal-hero, .supporters-card,
   [data-reveal], [data-reveal] .eyebrow, [data-reveal] h2, [data-reveal] .section-lead {
     opacity: 1 !important;
     transform: none !important;

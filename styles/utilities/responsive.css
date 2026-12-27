@@ -54,80 +54,20 @@
   }
 }
 
-/* Desktop >= 1024px (sem reduced-motion): Trajetória com palco fixo 100svh e transição por scroll */
+/* Desktop >= 1024px (sem reduced-motion): trilho de Projetos com máscara lateral e passos compactos */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .section-traj {
-    height: var(--stage-runway, auto);
-    padding-block: 0;
-    scroll-margin-top: 0;
-    overflow: visible;
-    display: block;
-  }
-  .section-traj > .container {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    display: flex;
-    flex-direction: column;
-    padding-top: calc(var(--reb-header-h) + var(--reb-header-offset) + clamp(18px, 2.4vh, 32px));
-    padding-bottom: clamp(20px, 2.8vh, 34px);
-  }
-  .section-traj .section-head {
-    flex-shrink: 0;
-    margin-bottom: clamp(14px, 2vh, 24px);
-  }
-  .traj-grid {
-    flex: 1;
-    min-height: 0;
-    align-items: stretch;
-  }
-  .route-map {
-    position: relative;
-    top: auto;
-    height: 100%;
-    min-height: 0;
-  }
-  .route-map-frame {
-    height: 100%;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-  }
-  .traj-stage-viewport {
-    flex: 1;
-    min-height: 0;
-    aspect-ratio: auto;
-  }
   .projects-steps-viewport {
     position: relative;
     overflow: hidden;
     -webkit-mask-image: linear-gradient(90deg, var(--reb-mask-opaque) 0%, var(--reb-mask-opaque) 91%, transparent 100%);
     mask-image: linear-gradient(90deg, var(--reb-mask-opaque) 0%, var(--reb-mask-opaque) 91%, transparent 100%);
   }
-  .timeline-wrap {
-    position: relative;
-    height: 100%;
-    min-height: 0;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, var(--reb-mask-opaque) 3%, var(--reb-mask-opaque) 88%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, var(--reb-mask-opaque) 3%, var(--reb-mask-opaque) 88%, transparent 100%);
-  }
   .projects-steps {
-    will-change: transform;
     padding-right: clamp(48px, 8vw, 120px);
-  }
-  .timeline {
-    will-change: transform;
-    padding-bottom: 32px;
   }
   .project-step {
     min-height: 0;
     padding-block: clamp(20px, 2.4vh, 32px);
-    animation: none !important;
-  }
-  .section-traj .timeline-item {
-    opacity: 1 !important;
-    transform: none !important;
     animation: none !important;
   }
 }

@@ -29,8 +29,8 @@ const CSS_FILES = [
   { file: "styles/components/legal.css", layer: "components" },
   { file: "styles/components/skeleton.css", layer: "components" },
   { file: "styles/utilities/responsive.css", layer: "utilities" },
+  { file: "styles/utilities/bridges.css", layer: "utilities" },
   { file: "styles/utilities/motion.css", layer: "utilities" },
-  { file: "styles/utilities/continuity.css", layer: "utilities" },
   { file: "styles/utilities/stage.css", layer: "utilities" },
   { file: "styles/utilities/themes.css", layer: "utilities" },
 ];

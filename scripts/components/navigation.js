@@ -1,5 +1,5 @@
 // Navegação: header rolado, scroll-spy (header + trilho lateral) e menu mobile acessível
-import { isEn } from "../core/env.js";
+import { isEn, isReducedMotion } from "../core/env.js";
 
 export function initNavigation() {
   const header = document.getElementById("site-header");
@@ -91,16 +91,35 @@ export function initNavigation() {
   const getFocusables = () =>
     [...mobileMenu.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')];
 
-  const closeMenu = (restoreFocus = false) => {
+  let menuCloseTimer = 0;
+  const finishClose = (restoreFocus) => {
     mobileMenu.hidden = true;
+    mobileMenu.classList.remove("is-closing");
+    if (restoreFocus) menuToggle.focus();
+  };
+
+  const closeMenu = (restoreFocus = false) => {
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", isEn() ? "Open menu" : "Abrir menu");
     document.body.style.overflow = "";
     window.dispatchEvent(new CustomEvent("reborn:scroll-lock", { detail: { locked: false } }));
-    if (restoreFocus) menuToggle.focus();
+    if (mobileMenu.hidden) {
+      finishClose(restoreFocus);
+      return;
+    }
+    if (isReducedMotion()) {
+      window.clearTimeout(menuCloseTimer);
+      finishClose(restoreFocus);
+      return;
+    }
+    mobileMenu.classList.add("is-closing");
+    window.clearTimeout(menuCloseTimer);
+    menuCloseTimer = window.setTimeout(() => finishClose(restoreFocus), 110);
   };
 
   const openMenu = () => {
+    window.clearTimeout(menuCloseTimer);
+    mobileMenu.classList.remove("is-closing");
     mobileMenu.hidden = false;
     menuToggle.setAttribute("aria-expanded", "true");
     menuToggle.setAttribute("aria-label", isEn() ? "Close menu" : "Fechar menu");

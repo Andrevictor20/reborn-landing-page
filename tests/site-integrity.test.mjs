@@ -294,7 +294,7 @@ test("transições cinematográficas contínuas e modern web design estão sincr
   assert.equal(css.includes("--reb-chapter-cool"), false, "Não deve introduzir azul destoante na paleta quente");
   assert.equal(css.includes("--reb-accent-cool"), false, "Não deve introduzir azul destoante na paleta quente");
   assert.match(css, /\.footer-motion-toggle\{/);
-  assert.match(css, /sdaStageDepth/);
+  assert.equal(css.includes("sdaStageDepth"), false, "SDA antigo de entrada deve ser removido (single-owner)");
   assert.match(css, /@view-transition/);
   assert.match(css, /\.reveal-word-mask/);
   assert.equal(css.includes("sdaHeadlineCurtain"), false, "h2 não deve disputar scroll-driven clip-path com reveal");
@@ -360,7 +360,7 @@ test("Lenis self-hosted, Equipe Proposta 2 (Blueprint Interativo de Subsistemas)
   const syncBody = timelineJs.slice(timelineJs.indexOf("const syncTrajOnScroll"));
   assert.equal(syncBody.includes("getBoundingClientRect"), false, "syncTrajOnScroll não deve causar reflow no scroll");
   assert.match(timelineJs, /dataset\.dir/);
-  assert.match(timelineJs, /--stage-runway/);
+  assert.equal(timelineJs.includes("--stage-runway"), false, "Trajetória não deve ter pin/runway");
 
   const css = read("styles/bundle.min.css");
   assert.match(css, /\.team-blueprint-layout\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
@@ -373,7 +373,7 @@ test("Lenis self-hosted, Equipe Proposta 2 (Blueprint Interativo de Subsistemas)
   assert.match(css, /\.cinema-atmosphere\{[^}]*contain:strict/);
   assert.match(css, /\.section-team,\.section-support,\.blog-home-section\{[^}]*min-height:100svh/);
   assert.match(css, /\.section-projects\{[^}]*--stage-runway/);
-  assert.match(css, /\.section-traj\{[^}]*--stage-runway/);
+  assert.equal(/\.section-traj\{[^}]*--stage-runway/.test(css), false, "Trajetória não deve ter --stage-runway");
   assert.match(css, /\.team-op-portrait\{[^}]*margin:0[^}]*mask-image:linear-gradient\(90deg,/);
   assert.match(css, /\.contact-info-block\{/);
   assert.match(css, /\.contact-channel-item\{/);
@@ -523,7 +523,8 @@ test("build-blog.mjs delega bundle CSS para build-css.mjs e gera bundle.min.css 
   assert.match(bundle, /^\/\* Hallmark[^\n]*\*\/\n@layer reset,base,components,utilities;@layer base\{/);
   assert.match(bundle, /@layer components\{[\s\S]*\.hero-video\{/);
   assert.match(bundle, /@layer utilities\{[\s\S]*\.section-projects\{/);
-  assert.match(bundle, /@layer utilities\{[\s\S]*\.section-traj\{/);
+  assert.match(bundle, /@layer utilities\{[\s\S]*\.section-bridge\{/);
+  assert.match(bundle, /@layer components\{[\s\S]*\.section-traj\{/);
 });
 
 test("Design System v8: Spline Sans Mono declarada, piso >= 13px, zero raios literais, zero vídeos duplicados e /design-system ativo", () => {
@@ -584,8 +585,10 @@ test("Animações da fênix voadora (WebGL e voo até o logo) foram removidas se
   assert.equal(stageJs.includes("createPhoenixFlight"), false, "stage.js não deve importar o voo da fênix");
   assert.equal(stageJs.includes("phoenix"), false, "stage.js não deve manter lógica da fênix");
   assert.equal(stageJs.includes("setPhoenixHandle"), false, "stage.js não deve expor handle da fênix");
-  assert.match(stageJs, /targets\.blinds/, "transições de capítulos devem permanecer");
-  assert.match(stageJs, /targets\.diagonal/);
+  assert.match(stageJs, /initStageTransitions/, "palco de scroll deve permanecer");
+  assert.match(stageJs, /stage-temperature-layer/);
+  assert.match(stageJs, /stage-flash/);
+  assert.equal(stageJs.includes("__stageDebug"), false, "stage.js não deve expor __stageDebug");
 
   const scrollJs = read("scripts/components/scroll-choreography.js");
   assert.equal(scrollJs.includes("phoenixHandle"), false, "scroll-choreography não deve manter handle da fênix");
@@ -682,10 +685,12 @@ test("troca de idiomas ocorre in-place sem reload do início com animação suav
   assert.match(css, /is-lang-fading/);
 
   const txJs = read("scripts/components/page-transitions.js");
-  assert.match(txJs, /performLanguageSwap/);
-  assert.match(txJs, /history\.pushState/);
-  assert.match(txJs, /syncDomSubtree/);
-  assert.match(txJs, /reborn:lang/);
+  assert.match(txJs, /setupLanguageTransitions/);
+  const langJs = read("scripts/core/lang-swap.js");
+  assert.match(langJs, /performLanguageSwap/);
+  assert.match(langJs, /history\.pushState/);
+  assert.match(langJs, /syncDomSubtree/);
+  assert.match(langJs, /reborn:lang/);
 });
 
 test("Placares de conquistas, parcerias e copy geral alinhados ao Dossiê Oficial em PT e EN", () => {

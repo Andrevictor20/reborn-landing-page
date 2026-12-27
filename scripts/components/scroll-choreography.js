@@ -1,97 +1,27 @@
-// Coreografia de transições entre seções: Lenis inercial + Scroll-Driven + atmosfera contínua
+// Coreografia de transições entre seções: Lenis inercial + atmosfera contínua + reveals
 import { isReducedMotion, isEn, root } from "../core/env.js";
 import Lenis from "../vendor/lenis.mjs";
-import { CHAPTER_PROFILES, ATMO_KEYS } from "../data/atmosphere-profiles.js";
-
-function smoothstep01(t) {
-  const c = Math.min(1, Math.max(0, t));
-  return c * c * (3 - 2 * c);
-}
-
-function splitHeadlineWords() {
-  if (isReducedMotion()) return;
-  document.querySelectorAll('[data-reveal="head"] h2').forEach((h2) => {
-    if (h2.dataset.splitDone === "true") return;
-    const rawText = (h2.textContent || "").replace(/\s+/g, " ").trim();
-    if (!rawText) return;
-    h2.setAttribute("aria-label", rawText);
-
-    const frag = document.createDocumentFragment();
-    const words = rawText.split(" ");
-    words.forEach((word, idx) => {
-      const mask = document.createElement("span");
-      mask.className = "reveal-word-mask";
-      mask.setAttribute("aria-hidden", "true");
-      const inner = document.createElement("span");
-      inner.className = "reveal-word";
-      inner.style.setProperty("--word-i", String(idx));
-      inner.textContent = word;
-      mask.appendChild(inner);
-      frag.appendChild(mask);
-      if (idx < words.length - 1) frag.appendChild(document.createTextNode(" "));
-    });
-    h2.replaceChildren(frag);
-    h2.dataset.splitDone = "true";
-    h2.classList.add("is-split-ready");
-  });
-}
-
-function splitWordmarkChars(footerWordmark) {
-  if (!footerWordmark || isReducedMotion() || footerWordmark.dataset.splitDone === "true") return;
-  footerWordmark.querySelectorAll(".wordmark-outline, .wordmark-fill, .wordmark-ember").forEach((layer) => {
-    const text = (layer.textContent || "").trim();
-    if (!text) return;
-    const frag = document.createDocumentFragment();
-    [...text].forEach((ch, idx) => {
-      const mask = document.createElement("span");
-      mask.className = "wordmark-char-mask";
-      const span = document.createElement("span");
-      span.className = "wordmark-char";
-      span.style.setProperty("--char-i", String(idx));
-      span.textContent = ch;
-      mask.appendChild(span);
-      frag.appendChild(mask);
-    });
-    layer.replaceChildren(frag);
-  });
-  footerWordmark.dataset.splitDone = "true";
-  footerWordmark.classList.add("is-split-ready");
-}
+import { CHAPTER_PROFILES } from "../data/atmosphere-profiles.js";
+import { sampleAtmosphere } from "../core/atmosphere.js";
+import { scheduleHeadlineSplit } from "../core/headline-split.js";
+import { createOverlayScrollbar } from "../core/scrollbar.js";
+import { createAnchorScroller } from "../core/anchor-scroll.js";
 
 export function initScrollChoreography() {
-  const scheduleSplit = typeof window.requestIdleCallback === "function"
-    ? (cb) => window.requestIdleCallback(cb, { timeout: 1500 })
-    : (cb) => window.setTimeout(cb, 200);
-  const revealItems = [...document.querySelectorAll(".reveal-item")];
   const cinemaReveals = [...document.querySelectorAll("[data-reveal]")];
   const sectionBridges = [...document.querySelectorAll(".section-bridge")];
   const heroSection = document.getElementById("inicio");
   const numbersSection = document.getElementById("numeros");
   const atmoEl = document.querySelector(".cinema-atmosphere");
-  const projectsSticky = document.querySelector(".projects-art-sticky");
   const timelineWrap = document.querySelector(".timeline-wrap");
   const timelineProgress = document.querySelector(".timeline-progress");
   const footerWordmark = document.getElementById("footer-wordmark");
-  let splitScheduled = false;
-  const runSplitOnce = () => {
-    if (splitScheduled) return;
-    splitScheduled = true;
-    ["pointerdown", "scroll", "wheel", "touchstart", "keydown"].forEach((ev) =>
-      window.removeEventListener(ev, runSplitOnce)
-    );
-    scheduleSplit(() => {
-      splitHeadlineWords();
-      splitWordmarkChars(footerWordmark);
-    });
-  };
-  ["pointerdown", "scroll", "wheel", "touchstart", "keydown"].forEach((ev) =>
-    window.addEventListener(ev, runSplitOnce, { once: true, passive: true })
-  );
-  window.setTimeout(runSplitOnce, 4500);
-  const pageScrollBar = document.getElementById("page-scroll-bar");
-  const pageScrollPct = document.getElementById("page-scroll-pct");
   const motionToggleBtns = [...document.querySelectorAll("[data-toggle-ambient-motion]")];
 
+  scheduleHeadlineSplit({ footerWordmark });
+
+  const pageScrollBar = document.getElementById("page-scroll-bar");
+  const pageScrollPct = document.getElementById("page-scroll-pct");
   const supportsNativeScrollProgress = Boolean(
     typeof CSS !== "undefined" &&
       typeof CSS.supports === "function" &&
@@ -101,12 +31,10 @@ export function initScrollChoreography() {
   // Lenis: inércia suave apenas em desktop/wheel, preservando touch nativo e reduced-motion
   let lenis = null;
   let lenisRaf = 0;
-  let lenisActive = false;
   let lenisIdleFrames = 0;
-  const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+  let ambientPaused = false;
 
   const stopLenisLoop = () => {
-    lenisActive = false;
     lenisIdleFrames = 0;
     if (lenisRaf) {
       window.cancelAnimationFrame(lenisRaf);
@@ -127,7 +55,6 @@ export function initScrollChoreography() {
       lenisIdleFrames += 1;
       lenisRaf = window.requestAnimationFrame(lenisLoop);
     } else {
-      lenisActive = false;
       lenisIdleFrames = 0;
     }
   };
@@ -135,10 +62,7 @@ export function initScrollChoreography() {
   const kickLenis = () => {
     if (!lenis || ambientPaused) return;
     lenisIdleFrames = 0;
-    if (!lenisRaf) {
-      lenisActive = true;
-      lenisRaf = window.requestAnimationFrame(lenisLoop);
-    }
+    if (!lenisRaf) lenisRaf = window.requestAnimationFrame(lenisLoop);
   };
 
   const useDesktopLenis =
@@ -165,144 +89,29 @@ export function initScrollChoreography() {
     }
   }
 
-  // Scrollbar personalizada overlay com auto-hide (aparece ao rolar, some ao parar)
-  let sbTrack = document.querySelector(".reb-scrollbar");
-  let sbThumb = sbTrack ? sbTrack.querySelector(".reb-scrollbar-thumb") : null;
-  let sbHideTimer = 0;
-  let sbDragging = false;
-  let sbDragStartY = 0;
-  let sbDragStartScroll = 0;
-  let sbTrackHeight = 1;
-  let sbThumbHeight = 40;
-  let sbMaxThumbY = 0;
-  let sbScrollable = false;
+  const anchorScroller = createAnchorScroller({
+    getLenis: () => lenis,
+    isPaused: () => ambientPaused,
+    kickLenis,
+  });
 
-  const showScrollbar = () => {
-    if (!sbTrack || !sbScrollable) return;
-    sbTrack.classList.add("is-visible");
-    if (sbHideTimer) window.clearTimeout(sbHideTimer);
-    if (!sbDragging) {
-      sbHideTimer = window.setTimeout(() => {
-        sbHideTimer = 0;
-        if (sbTrack && !sbDragging && !sbTrack.classList.contains("is-hovering")) {
-          sbTrack.classList.remove("is-visible");
-        }
-      }, 900);
-    }
-  };
+  const scrollbar = createOverlayScrollbar({
+    onDragTo: (y) => {
+      if (lenis && !ambientPaused) {
+        lenis.scrollTo(y, { immediate: true });
+        kickLenis();
+      } else {
+        window.scrollTo({ top: y, behavior: "instant" });
+      }
+    },
+    onTrackClick: (y) => anchorScroller.scrollToY(y, 680),
+  });
 
-  const syncScrollbarMetrics = (vh, docHeight) => {
-    if (!sbTrack || !sbThumb) return;
-    const maxScroll = Math.max(0, docHeight - vh);
-    sbScrollable = maxScroll > 4;
-    sbTrack.classList.toggle("is-scrollable", sbScrollable);
-    if (!sbScrollable) {
-      sbTrack.classList.remove("is-visible");
-      return;
-    }
-    sbTrackHeight = Math.max(1, vh - 16);
-    const ratio = Math.min(1, Math.max(0.06, vh / Math.max(1, docHeight)));
-    sbThumbHeight = Math.max(36, Math.round(sbTrackHeight * ratio));
-    sbMaxThumbY = Math.max(0, sbTrackHeight - sbThumbHeight);
-    sbThumb.style.height = `${sbThumbHeight}px`;
-  };
-
-  const updateScrollbarPosition = (y, maxScroll) => {
-    if (!sbThumb || !sbScrollable) return;
-    const pct = Math.min(1, Math.max(0, y / Math.max(1, maxScroll)));
-    const thumbY = pct * sbMaxThumbY;
-    sbThumb.style.transform = `translate3d(0, ${thumbY.toFixed(1)}px, 0)`;
-  };
-
-  if (!sbTrack && document.body) {
-    sbTrack = document.createElement("div");
-    sbTrack.className = "reb-scrollbar";
-    sbTrack.setAttribute("aria-hidden", "true");
-    sbThumb = document.createElement("div");
-    sbThumb.className = "reb-scrollbar-thumb";
-    sbTrack.appendChild(sbThumb);
-    document.body.appendChild(sbTrack);
-
-    const hasFinePointer = Boolean(
-      window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches
-    );
-    if (hasFinePointer) {
-      sbTrack.addEventListener("pointerenter", () => {
-        if (!sbScrollable) return;
-        sbTrack.classList.add("is-hovering");
-        if (sbHideTimer) {
-          window.clearTimeout(sbHideTimer);
-          sbHideTimer = 0;
-        }
-      });
-      sbTrack.addEventListener("pointerleave", () => {
-        sbTrack.classList.remove("is-hovering");
-        if (!sbDragging) showScrollbar();
-      });
-
-      sbThumb.addEventListener("pointerdown", (e) => {
-        if (e.button !== 0 || !sbScrollable) return;
-        e.preventDefault();
-        e.stopPropagation();
-        sbDragging = true;
-        sbDragStartY = e.clientY;
-        sbDragStartScroll = window.scrollY || 0;
-        sbTrack.classList.add("is-dragging", "is-visible");
-        sbThumb.setPointerCapture?.(e.pointerId);
-      });
-
-      sbThumb.addEventListener("pointermove", (e) => {
-        if (!sbDragging || sbMaxThumbY <= 0) return;
-        const deltaY = e.clientY - sbDragStartY;
-        const targetY = Math.max(
-          0,
-          Math.min(layout.maxScroll, sbDragStartScroll + (deltaY / sbMaxThumbY) * layout.maxScroll)
-        );
-        if (lenis && !ambientPaused) {
-          lenis.scrollTo(targetY, { immediate: true });
-          kickLenis();
-        } else {
-          window.scrollTo({ top: targetY, behavior: "instant" });
-        }
-      });
-
-      const endDrag = () => {
-        if (!sbDragging) return;
-        sbDragging = false;
-        sbTrack.classList.remove("is-dragging");
-        showScrollbar();
-      };
-      sbThumb.addEventListener("pointerup", endDrag);
-      sbThumb.addEventListener("pointercancel", endDrag);
-
-      sbTrack.addEventListener("click", (e) => {
-        if (e.target === sbThumb || !sbScrollable) return;
-        const rect = sbTrack.getBoundingClientRect();
-        const rel = Math.max(0, Math.min(1, (e.clientY - rect.top - sbThumbHeight / 2) / Math.max(1, sbMaxThumbY)));
-        smoothScrollToY(rel * layout.maxScroll, 680);
-      });
-    }
-  }
-
-  const revealVisibleOrPassed = () => {
-    const vh = window.innerHeight || 800;
-    revealItems.forEach((el) => {
-      if (el.getBoundingClientRect().top <= vh * 0.96) el.classList.add("is-visible");
-    });
-    cinemaReveals.forEach((el) => {
-      if (el.getBoundingClientRect().top <= vh * 0.92) el.classList.add("is-revealed");
-    });
-    sectionBridges.forEach((el) => {
-      if (el.getBoundingClientRect().top <= vh * 0.94) el.classList.add("is-in");
-    });
-  };
-
+  // Reveals bidirecionais (sem unobserve): mantêm animações vivas ao subir e descer
   if (isReducedMotion() || !("IntersectionObserver" in window)) {
-    revealItems.forEach((el) => el.classList.add("is-visible"));
     cinemaReveals.forEach((el) => el.classList.add("is-revealed"));
     sectionBridges.forEach((el) => el.classList.add("is-in"));
   } else {
-    // Fallback bidirecional (sem unobserve): mantém animações vivas ao subir e descer
     const observeBidirectional = (nodes, cls, opts) => {
       if (!nodes.length) return;
       const obs = new IntersectionObserver((entries) => {
@@ -310,16 +119,11 @@ export function initScrollChoreography() {
       }, opts);
       nodes.forEach((el) => obs.observe(el));
     };
-
-    observeBidirectional(revealItems, "is-visible", { rootMargin: "-4% 0px -4% 0px", threshold: 0.04 });
     observeBidirectional(cinemaReveals, "is-revealed", { rootMargin: "0px 0px -12% 0px", threshold: 0.04 });
     observeBidirectional(sectionBridges, "is-in", { rootMargin: "-6% 0px -6% 0px", threshold: 0 });
-    if (projectsSticky) observeBidirectional([projectsSticky], "is-onscreen", { rootMargin: "120px 0px", threshold: 0.01 });
-
-    window.requestAnimationFrame(revealVisibleOrPassed);
   }
 
-  // Pulso discreto ao concluir scroll programático até um capítulo (scroll-completion effect)
+  // Pulso discreto ao concluir scroll programático até um capítulo
   const pulseTargetHeading = (target) => {
     if (isReducedMotion() || !target) return;
     const focusEl = target.querySelector(".section-head, h2, h1") || target;
@@ -330,54 +134,6 @@ export function initScrollChoreography() {
       });
     });
     window.setTimeout(() => focusEl.classList.remove("is-target-pulse"), 640);
-  };
-
-  // Navegação suave com curva easeInOutQuart em links âncora internos
-  let smoothScrollRaf = 0;
-  const cancelSmoothScroll = () => {
-    if (smoothScrollRaf) {
-      window.cancelAnimationFrame(smoothScrollRaf);
-      smoothScrollRaf = 0;
-    }
-  };
-
-  const smoothScrollToY = (targetY, duration = 820, onDone = null) => {
-    if (isReducedMotion()) {
-      window.scrollTo(0, targetY);
-      onDone?.();
-      return;
-    }
-    if (lenis && !ambientPaused) {
-      lenis.scrollTo(targetY, {
-        duration: Math.max(0.85, duration / 1000),
-        easing: easeOutExpo,
-        onComplete: () => onDone?.(),
-      });
-      kickLenis();
-      return;
-    }
-    cancelSmoothScroll();
-    const startY = window.scrollY;
-    const delta = targetY - startY;
-    if (Math.abs(delta) < 2) {
-      onDone?.();
-      return;
-    }
-    const startTime = performance.now();
-
-    const easeInOutQuart = (t) => (t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2);
-
-    const step = (now) => {
-      const t = Math.min(1, (now - startTime) / duration);
-      window.scrollTo({ top: Math.round(startY + delta * easeInOutQuart(t)), behavior: "instant" });
-      if (t < 1) {
-        smoothScrollRaf = window.requestAnimationFrame(step);
-      } else {
-        smoothScrollRaf = 0;
-        onDone?.();
-      }
-    };
-    smoothScrollRaf = window.requestAnimationFrame(step);
   };
 
   const getDocumentTop = (el) => {
@@ -401,14 +157,12 @@ export function initScrollChoreography() {
     const fullStageProjects = target.id === "projetos" && !isReducedMotion();
     const headerOffset = target.id === "inicio" || fullStageDesktop || fullStageProjects ? 0 : 76;
     const top = Math.max(0, getDocumentTop(target) - headerOffset);
-    smoothScrollToY(top, duration, () => pulseTargetHeading(target));
+    anchorScroller.scrollToY(top, duration, () => pulseTargetHeading(target));
   };
 
-  window.addEventListener("wheel", cancelSmoothScroll, { passive: true });
-  window.addEventListener("touchstart", cancelSmoothScroll, { passive: true });
   window.addEventListener("reborn:scroll-to", (e) => {
     if (typeof e.detail?.y === "number") {
-      smoothScrollToY(e.detail.y, e.detail.duration || 680);
+      anchorScroller.scrollToY(e.detail.y, e.detail.duration || 680);
       return;
     }
     if (e.detail?.target) scrollToTarget(e.detail.target, e.detail);
@@ -435,8 +189,6 @@ export function initScrollChoreography() {
   });
 
   // Controle discreto para pausar/retomar animações ambientes contínuas (WCAG 2.2.2)
-  let ambientPaused = false;
-
   const syncMotionToggleLabels = () => {
     const en = isEn();
     const label = ambientPaused
@@ -520,41 +272,13 @@ export function initScrollChoreography() {
       }
     }
     layout.chapters = measuredChapters;
-    syncScrollbarMetrics(vh, docHeight);
+    scrollbar.syncMetrics(vh, docHeight);
     lenis?.resize?.();
   };
 
   const atmoOut = { ...CHAPTER_PROFILES[0] };
 
-  const computeAtmosphere = (scrollY) => {
-    const list = layout.chapters;
-    if (!list.length) return;
-    const focusY = scrollY + layout.vh * 0.48;
-
-    if (focusY <= list[0].centerY) {
-      for (const k of ATMO_KEYS) atmoOut[k] = list[0][k];
-      return;
-    }
-    const last = list[list.length - 1];
-    if (focusY >= last.centerY) {
-      for (const k of ATMO_KEYS) atmoOut[k] = last[k];
-      return;
-    }
-    for (let i = 0; i < list.length - 1; i++) {
-      const a = list[i];
-      const b = list[i + 1];
-      if (focusY >= a.centerY && focusY <= b.centerY) {
-        const span = Math.max(1, b.centerY - a.centerY);
-        const t = smoothstep01((focusY - a.centerY) / span);
-        for (const k of ATMO_KEYS) {
-          atmoOut[k] = a[k] + (b[k] - a[k]) * t;
-        }
-        return;
-      }
-    }
-  };
-
-  let currentY = window.scrollY || 0;
+  let lastScrollY = window.scrollY || 0;
   let smoothVel = 0;
   let rafId = 0;
   let lastNow = 0;
@@ -563,11 +287,18 @@ export function initScrollChoreography() {
   let lastHeroP = "";
   let lastTimelineRatio = "";
   let lastFooterReveal = "";
+  const atmoCache = { ember: "", amber: "", cool: "", tx: "", ty: "", vel: "", footVel: "" };
+
+  const writeAtmo = (key, value, prop) => {
+    if (atmoCache[key] === value) return;
+    atmoCache[key] = value;
+    atmoEl.style.setProperty(prop, value);
+  };
 
   const applyFrame = (y, velNorm = 0) => {
     const { vh, maxScroll, docHeight } = layout;
     const pagePct = Math.min(1, Math.max(0, y / maxScroll));
-    updateScrollbarPosition(y, maxScroll);
+    scrollbar.updatePosition(y, maxScroll);
 
     if (pageScrollBar && !supportsNativeScrollProgress) {
       pageScrollBar.style.transform = `scaleY(${pagePct.toFixed(4)})`;
@@ -591,7 +322,7 @@ export function initScrollChoreography() {
       }
     }
 
-    if (timelineWrap && timelineProgress && (window.innerWidth < 1024 || isReducedMotion())) {
+    if (timelineWrap && timelineProgress) {
       const ratioStr = isReducedMotion()
         ? "1"
         : Math.min(1, Math.max(0, (vh * 0.72 - (layout.timelineTop - y)) / layout.timelineHeight)).toFixed(3);
@@ -630,21 +361,29 @@ export function initScrollChoreography() {
       }
     }
 
-    // Escreve exclusivamente em .cinema-atmosphere (GPU transform+opacity, ZERO Recalculate Style global)
-    if (!isReducedMotion()) {
-      computeAtmosphere(y);
-      if (atmoEl) {
-        const tx = ((atmoOut.glowX - 50) * 0.36).toFixed(1);
-        const ty = ((atmoOut.glowY - 40) * 0.34).toFixed(1);
-        atmoEl.style.setProperty("--atmo-ember", atmoOut.emberGlow.toFixed(3));
-        atmoEl.style.setProperty("--atmo-amber", atmoOut.amberGlow.toFixed(3));
-        atmoEl.style.setProperty("--atmo-cool", atmoOut.coolGlow.toFixed(3));
+    // Escreve exclusivamente em .cinema-atmosphere (GPU transform+opacity, zero Recalculate Style global)
+    if (!isReducedMotion() && atmoEl) {
+      sampleAtmosphere(atmoOut, layout.chapters, y + layout.vh * 0.48);
+      const tx = ((atmoOut.glowX - 50) * 0.36).toFixed(1);
+      const ty = ((atmoOut.glowY - 40) * 0.34).toFixed(1);
+      writeAtmo("ember", atmoOut.emberGlow.toFixed(3), "--atmo-ember");
+      writeAtmo("amber", atmoOut.amberGlow.toFixed(3), "--atmo-amber");
+      writeAtmo("cool", atmoOut.coolGlow.toFixed(3), "--atmo-cool");
+      if (atmoCache.tx !== tx) {
+        atmoCache.tx = tx;
         atmoEl.style.setProperty("--atmo-tx", `${tx}vw`);
-        atmoEl.style.setProperty("--atmo-ty", `${ty}vh`);
-        atmoEl.style.setProperty("--scroll-vel", velNorm.toFixed(3));
       }
+      if (atmoCache.ty !== ty) {
+        atmoCache.ty = ty;
+        atmoEl.style.setProperty("--atmo-ty", `${ty}vh`);
+      }
+      writeAtmo("vel", velNorm.toFixed(3), "--scroll-vel");
       if (footerWordmark) {
-        footerWordmark.style.setProperty("--scroll-vel", velNorm.toFixed(3));
+        const footVel = velNorm.toFixed(3);
+        if (atmoCache.footVel !== footVel) {
+          atmoCache.footVel = footVel;
+          footerWordmark.style.setProperty("--scroll-vel", footVel);
+        }
       }
     }
   };
@@ -653,24 +392,19 @@ export function initScrollChoreography() {
     rafId = 0;
     const dt = lastNow ? Math.min((now - lastNow) / 1000, 0.05) : 0.016;
     lastNow = now;
-
     const targetY = window.scrollY || 0;
-    const diff = targetY - currentY;
+    const diff = targetY - lastScrollY;
+    lastScrollY = targetY;
     const targetVel = Math.max(-1, Math.min(1, diff / 380));
     smoothVel += (targetVel - smoothVel) * Math.min(1, dt * 16);
 
-    if (Math.abs(diff) < 0.35 && Math.abs(smoothVel) < 0.004) {
-      currentY = targetY;
+    if (Math.abs(smoothVel) < 0.004) {
       smoothVel = 0;
-      applyFrame(currentY, 0);
       lastNow = 0;
+      applyFrame(targetY, 0);
       return;
     }
-
-    const alpha = 1 - Math.exp(-16 * dt);
-    currentY += diff * alpha;
-    applyFrame(currentY, smoothVel);
-
+    applyFrame(targetY, smoothVel);
     rafId = window.requestAnimationFrame(step);
   };
 
@@ -680,13 +414,13 @@ export function initScrollChoreography() {
 
   if (lenis && !isReducedMotion()) {
     lenis.on("scroll", ({ scroll, velocity }) => {
-      currentY = scroll;
+      lastScrollY = scroll;
       const vNorm = Math.max(-1, Math.min(1, (velocity || 0) / 38));
       applyFrame(scroll, vNorm);
-      showScrollbar();
+      scrollbar.show();
     });
   }
-  window.addEventListener("scroll", showScrollbar, { passive: true });
+  window.addEventListener("scroll", () => scrollbar.show(), { passive: true });
 
   const updateScrollMetrics = () => {
     if (isReducedMotion() && lenis) {
@@ -695,8 +429,8 @@ export function initScrollChoreography() {
       lenis = null;
     }
     measureLayout();
-    currentY = window.scrollY || 0;
-    applyFrame(currentY);
+    lastScrollY = window.scrollY || 0;
+    applyFrame(lastScrollY);
   };
 
   let layoutChangeTimer = 0;
@@ -709,7 +443,8 @@ export function initScrollChoreography() {
       layoutChangeRaf = window.requestAnimationFrame(() => {
         layoutChangeRaf = 0;
         measureLayout();
-        applyFrame(currentY);
+        lastScrollY = window.scrollY || 0;
+        applyFrame(lastScrollY);
       });
     }, 120);
   };
@@ -721,12 +456,12 @@ export function initScrollChoreography() {
   if ((window.scrollY || 0) > 0 || (window.innerWidth || 0) >= 768) {
     window.requestAnimationFrame(() => {
       measureLayout();
-      applyFrame(currentY);
+      applyFrame(lastScrollY);
     });
   } else {
     scheduleMeasure(() => {
       measureLayout();
-      applyFrame(currentY);
+      applyFrame(lastScrollY);
     });
   }
 

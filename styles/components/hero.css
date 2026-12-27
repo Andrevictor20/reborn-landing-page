@@ -132,16 +132,10 @@ html[data-theme="light"] .hero-video-light { display: block; }
 }
 
 /* Cabeçalho visível desde a primeira pintura (sem esperar 5s nem causar flash/NO_LCP) */
-.site-header {
-  transition: opacity 0.4s var(--reb-ease-expo), translate 0.4s var(--reb-ease-expo);
-}
 html.motion-ready.hero-awaiting .site-header {
   opacity: 1;
   translate: 0 0;
   visibility: visible;
-}
-@media (prefers-reduced-motion: reduce) {
-  .site-header { transition: none; }
 }
 
 /* Entrada suave única da copy da hero: nunca esconde com opacity: 0, zero flash e LCP imediato */
