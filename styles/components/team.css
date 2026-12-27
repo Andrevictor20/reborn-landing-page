@@ -4,12 +4,19 @@
 
 .section-team {
   position: relative; overflow: clip; background-color: var(--reb-field);
+}
+/* Camadas de fundo em pseudo-elemento com máscara vertical: a malha, o halo âmbar
+   e o tom quente entram/saem suavemente no campo, sem corte duro no seam com as pontes. */
+.section-team::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background-image:
     radial-gradient(ellipse 64% 52% at 32% 52%, color-mix(in oklab, var(--reb-material-amber) 11%, transparent) 0%, transparent 72%),
     linear-gradient(to right, color-mix(in oklab, var(--reb-grid-line) 85%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in oklab, var(--reb-grid-line) 85%, transparent) 1px, transparent 1px),
     linear-gradient(180deg var(--in-oklab), var(--reb-field) 0%, color-mix(in oklab, var(--reb-instrument) 86%, var(--reb-field)) 14%, color-mix(in oklab, var(--reb-instrument) 86%, var(--reb-field)) 86%, var(--reb-field) 100%);
   background-size: 100% 100%, 72px 72px, 72px 72px, 100% 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, var(--reb-mask-opaque) 12%, var(--reb-mask-opaque) 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, var(--reb-mask-opaque) 12%, var(--reb-mask-opaque) 88%, transparent 100%);
 }
 .section-team > .container { position: relative; z-index: 3; }
 

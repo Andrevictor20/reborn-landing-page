@@ -14,7 +14,6 @@
   html.stage-ready .iris-stage {
     position: relative;
     z-index: 5;
-    background: var(--reb-field);
   }
 }
 

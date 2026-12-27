@@ -146,6 +146,33 @@ test("Reveals contidos e Trajetória despinada", () => {
   assert.equal(buildBlog.includes("blog-empty-home\" data-reveal"), false);
 });
 
+test("Seam de cor: fundo da Equipe em camadas mascaradas com fade vertical", () => {
+  const stageCss = read("styles/utilities/stage.css");
+  const iris = stageCss.slice(stageCss.indexOf("html.stage-ready .iris-stage"), stageCss.indexOf("/* ---------- Clarão de ignição"));
+  assert.equal(iris.includes("background"), false, "iris-stage não deve ter fundo opaco: ele corta a atmosfera e o halo da ponte");
+  assert.match(iris, /z-index:\s*5/);
+
+  const teamCss = read("styles/components/team.css");
+  const baseBlock = teamCss.slice(teamCss.indexOf(".section-team {"), teamCss.indexOf(".section-team::before"));
+  assert.match(baseBlock, /background-color:\s*var\(--reb-field\)/);
+  assert.equal(baseBlock.includes("background-image"), false, "background-image sai do bloco base para o pseudo-elemento");
+  assert.equal(baseBlock.includes("background-size"), false, "background-size sai do bloco base para o pseudo-elemento");
+
+  const before = teamCss.slice(teamCss.indexOf(".section-team::before"), teamCss.indexOf(".section-team > .container"));
+  assert.match(before, /position:\s*absolute;\s*inset:\s*0;/);
+  assert.match(before, /background-image:/);
+  assert.match(before, /radial-gradient\(ellipse 64% 52%/);
+  assert.match(before, /linear-gradient\(to right,/);
+  assert.match(before, /linear-gradient\(to bottom,/);
+  assert.match(before, /-webkit-mask-image:\s*linear-gradient\(180deg,\s*transparent 0%,/);
+  assert.match(before, /mask-image:\s*linear-gradient\(180deg,\s*transparent 0%,/);
+  assert.match(before, /var\(--reb-mask-opaque\)\s*12%/);
+  assert.match(before, /var\(--reb-mask-opaque\)\s*88%,?\s*transparent 100%\)/);
+
+  const css = read("styles/bundle.min.css");
+  assert.match(css, /\.section-team::before\{[^}]*mask-image:linear-gradient\(180deg,transparent 0%/);
+});
+
 test("Reduced motion desliga animações e mantém conteúdo visível", () => {
   const motionCss = read("styles/utilities/motion.css");
   const rm = motionCss.slice(motionCss.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
