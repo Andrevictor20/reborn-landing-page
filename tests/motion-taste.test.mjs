@@ -173,6 +173,116 @@ test("Seam de cor: fundo da Equipe em camadas mascaradas com fade vertical", () 
   assert.match(css, /\.section-team::before\{[^}]*mask-image:linear-gradient\(180deg,transparent 0%/);
 });
 
+test("F6: Hero recua em profundidade e estatísticas escalonam com o scroll", () => {
+  const motionCss = read("styles/utilities/motion.css");
+  const heroCopy = motionCss.slice(
+    motionCss.indexOf("html.motion-ready .hero .hero-copy"),
+    motionCss.indexOf("html.motion-ready .hero .hero-backdrop")
+  );
+  assert.match(heroCopy, /var\(--hero-p, 0\) \* -56px/);
+  assert.match(heroCopy, /scale\(calc\(1 - var\(--hero-p, 0\) \* 0\.045\)\)/);
+
+  const backdrop = motionCss.slice(
+    motionCss.indexOf("html.motion-ready .hero .hero-backdrop"),
+    motionCss.indexOf(".numbers-section .stats-band")
+  );
+  assert.match(backdrop, /\* 0\.085/);
+
+  const stats = motionCss.slice(
+    motionCss.indexOf(".numbers-section .stat-cell"),
+    motionCss.indexOf("Sistema único de reveals")
+  );
+  assert.match(stats, /--stat-p:\s*clamp\(0,\s*calc\(\(var\(--hero-p, 0\) - var\(--stat-i\) \* 0\.11\) \/ 0\.67\), 1\)/);
+  assert.match(stats, /:nth-child\(4\)\s*\{\s*--stat-i:\s*3;/);
+  assert.match(stats, /opacity:\s*calc\(0\.28 \+ var\(--stat-p\) \* 0\.72\)/);
+
+  const scrollJs = read("scripts/components/scroll-choreography.js");
+  assert.match(scrollJs, /numbersSection\.style\.setProperty\("--hero-p", pStr\)/);
+});
+
+test("F6: Projetos dá foco ao card ativo, parallax de mídia e barra com mola", () => {
+  const projectsCss = read("styles/components/projects.css");
+  const stepBlock = projectsCss.slice(projectsCss.indexOf(".project-step {"), projectsCss.indexOf(".project-step::after"));
+  assert.match(stepBlock, /opacity:\s*0\.4;/);
+  assert.match(stepBlock, /translate3d\(0,\s*14px,\s*0\)\s*scale\(0\.96\)/);
+  assert.match(projectsCss, /\.project-step\.is-active \{[^}]*transform:\s*translate3d\(0, 0, 0\) scale\(1\)/);
+
+  const videoBlock = projectsCss.slice(
+    projectsCss.indexOf(".project-stage-video {"),
+    projectsCss.indexOf(".project-step[data-project=\"drone\"] .project-stage-video")
+  );
+  assert.equal(videoBlock.includes("transform:"), false, "parallax deve viver em bloco motion separado");
+  assert.match(projectsCss, /translate3d\(calc\(\(var\(--step-progress, 0\.5\) - 0\.5\) \* -36px\), 0, 0\) scale\(1\.1\)/);
+  assert.equal(
+    /\.project-step:hover \.project-stage-video\s*\{[^}]*transform:/.test(projectsCss),
+    false,
+    "hover não deve disputar transform com o parallax"
+  );
+  assert.match(projectsCss, /\.projects-progress-fill\s*\{[^}]*transition:\s*transform 420ms var\(--reb-ease-back\)/);
+
+  const tokens = read("styles/base/tokens.css");
+  assert.match(tokens, /--reb-ease-back:\s*cubic-bezier\(0\.34, 1\.56, 0\.64, 1\);/);
+
+  const projectsJs = read("scripts/components/projects.js");
+  assert.match(projectsJs, /BAR_SPRING/);
+  assert.match(projectsJs, /barVelocity/);
+  const body = projectsJs.slice(
+    projectsJs.indexOf("const updateStepProgress"),
+    projectsJs.indexOf("const requestStepProgress")
+  );
+  assert.match(body, /--step-progress/);
+  assert.equal(body.includes("getBoundingClientRect"), false);
+});
+
+test("F6: Trajetória conduz foco pela linha, parallax da mídia e rota sincronizada", () => {
+  const timelineJs = read("scripts/components/timeline.js");
+  assert.match(timelineJs, /--traj-focus/);
+  assert.match(timelineJs, /--traj-photo-py/);
+  assert.match(timelineJs, /is-swapping/);
+  const syncBody = timelineJs.slice(timelineJs.indexOf("const syncTrajOnScroll"));
+  assert.equal(syncBody.includes("getBoundingClientRect"), false);
+
+  const timelineCss = read("styles/components/timeline.css");
+  assert.match(timelineCss, /--traj-focus/);
+  assert.match(timelineCss, /translate:\s*0 var\(--traj-photo-py, 0px\)/);
+  assert.match(timelineCss, /@keyframes trajCodeSwap/);
+  assert.match(timelineCss, /\.timeline-item\.is-active\s*\{[^}]*opacity:\s*1/);
+  const rm = timelineCss.slice(timelineCss.indexOf("@media (prefers-reduced-motion: reduce)"));
+  assert.match(rm, /\.timeline-item/);
+  assert.match(rm, /translate:\s*none !important/);
+});
+
+test("F6: Micro-interações (lift, retrato com parallax, header suave) e transições suavizadas", () => {
+  const buttonsCss = read("styles/components/buttons.css");
+  assert.match(
+    buttonsCss,
+    /\.btn-primary:hover\s*\{[^}]*translate3d\(var\(--mag-x, 0px\), calc\(var\(--mag-y, 0px\) - 2px\), 0\)/
+  );
+  assert.match(buttonsCss, /\.btn-primary:hover\s*\{[^}]*box-shadow:\s*var\(--reb-shadow-btn-hover\)/);
+  assert.match(buttonsCss, /\.btn-ghost:hover\s*\{[^}]*translate3d\(0, -2px, 0\)/);
+  assert.match(buttonsCss, /\.btn-quiet:hover\s*\{[^}]*translate3d\(0, -1px, 0\)/);
+  assert.match(buttonsCss, /@media \(hover: hover\) and \(pointer: fine\)\s*\{[\s\S]*\.btn-primary:active/);
+
+  const teamCss = read("styles/components/team.css");
+  assert.match(teamCss, /translate:\s*var\(--op-rx, 0px\) var\(--op-ry, 0px\)/);
+  assert.match(teamCss, /--op-scale:\s*1\.06/);
+  const teamJs = read("scripts/components/team.js");
+  assert.match(teamJs, /--op-rx/);
+  assert.match(teamJs, /--op-ry/);
+  assert.match(teamJs, /pointermove/);
+
+  const headerCss = read("styles/components/header.css");
+  assert.match(headerCss, /transition:\s*transform 420ms var\(--reb-ease-motion\)/);
+  assert.match(headerCss, /animation:\s*menuIn 320ms var\(--reb-ease-motion\)/);
+  assert.match(headerCss, /animation:\s*menuOut 200ms var\(--reb-ease-ui\) both/);
+  const navJs = read("scripts/components/navigation.js");
+  assert.match(navJs, /finishClose\(restoreFocus\), 200\)/);
+
+  const motionCss = read("styles/utilities/motion.css");
+  const rm = motionCss.slice(motionCss.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
+  assert.match(rm, /\.stat-cell/);
+});
+
 test("Reduced motion desliga animações e mantém conteúdo visível", () => {
   const motionCss = read("styles/utilities/motion.css");
   const rm = motionCss.slice(motionCss.lastIndexOf("@media (prefers-reduced-motion: reduce)"));

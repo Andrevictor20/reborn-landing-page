@@ -107,6 +107,10 @@ export function initProjects() {
   let currentX = 0;
   let lastFrameTime = 0;
   let stepProgressRaf = 0;
+  // Mola da barra de progresso: resposta rápida com leve ultrapassagem e assentamento curto
+  const BAR_SPRING = { stiffness: 150, damping: 19 };
+  let barValue = 1 / PROJECT_ORDER.length;
+  let barVelocity = 0;
 
   const measureSteps = () => {
     if (!isPinnedMode()) {
@@ -185,21 +189,36 @@ export function initProjects() {
     const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, 0.05) : 0.016;
     lastFrameTime = now;
     const diff = targetX - currentX;
-    if (Math.abs(diff) < 0.35) {
+    const trackSettled = Math.abs(diff) < 0.35;
+    if (trackSettled) {
       currentX = targetX;
-      lastFrameTime = 0;
     } else {
       const alpha = 1 - Math.exp(-18 * dt);
       currentX += diff * alpha;
-      stepProgressRaf = window.requestAnimationFrame(updateStepProgress);
+    }
+
+    const progress = maxTranslate > 0 ? currentX / maxTranslate : 0;
+    let needsFrame = !trackSettled;
+    if (progressFillEl) {
+      const barTarget = (1 / PROJECT_ORDER.length) + progress * (1 - 1 / PROJECT_ORDER.length);
+      barVelocity += (barTarget - barValue) * BAR_SPRING.stiffness * dt;
+      barVelocity *= Math.exp(-BAR_SPRING.damping * dt);
+      barValue += barVelocity * dt;
+      if (Math.abs(barTarget - barValue) < 0.0008 && Math.abs(barVelocity) < 0.004) {
+        barValue = barTarget;
+        barVelocity = 0;
+      } else {
+        needsFrame = true;
+      }
+      progressFillEl.style.transform = `scaleX(${Math.min(1, Math.max(0.1, barValue)).toFixed(4)})`;
     }
 
     stepsTrack.style.transform = `translate3d(${-currentX.toFixed(1)}px, 0, 0)`;
 
-    const progress = maxTranslate > 0 ? currentX / maxTranslate : 0;
-    if (progressFillEl) {
-      const barScale = (1 / PROJECT_ORDER.length) + progress * (1 - 1 / PROJECT_ORDER.length);
-      progressFillEl.style.transform = `scaleX(${Math.min(1, Math.max(0.1, barScale)).toFixed(4)})`;
+    if (needsFrame) {
+      stepProgressRaf = window.requestAnimationFrame(updateStepProgress);
+    } else {
+      lastFrameTime = 0;
     }
 
     const focusLine = viewportW * (0.28 + progress * 0.38);
@@ -328,6 +347,8 @@ export function initProjects() {
       const raw = (window.scrollY || 0) - sectionTop;
       const ratio = scrollSpan > 0 ? Math.min(1, Math.max(0, raw / scrollSpan)) : 0;
       currentX = ratio * maxTranslate;
+      barValue = (1 / PROJECT_ORDER.length) + ratio * (1 - 1 / PROJECT_ORDER.length);
+      barVelocity = 0;
       updateStepProgress();
     }
   };

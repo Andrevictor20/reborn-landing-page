@@ -24,6 +24,7 @@ export function initTimeline() {
 
   let activeTrajIdx = 0;
   let focusPulseTimer = 0;
+  let swapTimer = 0;
   let lastScrollAt = 0;
   window.addEventListener("scroll", () => { lastScrollAt = performance.now(); }, { passive: true });
 
@@ -57,8 +58,17 @@ export function initTimeline() {
     });
     const meta = (isEn() ? TRAJ_META_EN : TRAJ_META)[n];
     if (meta) {
+      const codeChanged = Boolean(trajStageCode && trajStageCode.textContent !== meta.code);
       if (trajStageCode) trajStageCode.textContent = meta.code;
       if (trajFootMeta) trajFootMeta.textContent = meta.foot;
+      if (codeChanged && trajStageCode && !isReducedMotion()) {
+        if (swapTimer) window.clearTimeout(swapTimer);
+        trajStageCode.classList.remove("is-swapping");
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => trajStageCode.classList.add("is-swapping"));
+        });
+        swapTimer = window.setTimeout(() => trajStageCode.classList.remove("is-swapping"), 520);
+      }
     }
   };
 
@@ -71,14 +81,24 @@ export function initTimeline() {
   };
 
   // Layout cacheado (zero getBoundingClientRect durante o scroll)
+  const timelineSection = document.getElementById("trajetoria");
   let cachedItems = [];
   let viewportH = 800;
+  let sectionTop = 0;
+  let sectionHeight = 1;
+  let lastPhotoPy = "";
 
   const measureTimeline = () => {
     viewportH = window.innerHeight || 800;
+    if (timelineSection) {
+      sectionTop = getDocumentTop(timelineSection);
+      sectionHeight = Math.max(1, timelineSection.offsetHeight);
+    }
     cachedItems = timelineEventItems.map((el) => ({
       idx: Number(el.dataset.event),
+      el,
       top: getDocumentTop(el),
+      height: Math.max(1, el.offsetHeight),
     }));
     syncTrajOnScroll();
   };
@@ -126,10 +146,13 @@ export function initTimeline() {
     });
   });
 
-  // Item ativo pela linha de foco (45% da viewport) no scroll em fluxo normal
+  // Item ativo pela linha de foco (45% da viewport) no scroll em fluxo normal.
+  // Cada item recebe foco contínuo (--traj-focus) para destaque progressivo e a mídia do marco
+  // ganha parallax vertical pelo centro da seção (--traj-photo-py).
   const syncTrajOnScroll = () => {
     if (!cachedItems.length) return;
-    const focusY = (window.scrollY || 0) + viewportH * 0.45;
+    const sy = window.scrollY || 0;
+    const focusY = sy + viewportH * 0.45;
     let closestIdx = activeTrajIdx;
     let closestDist = Infinity;
 
@@ -140,10 +163,32 @@ export function initTimeline() {
         closestDist = dist;
         closestIdx = item.idx;
       }
+      if (item.el) {
+        const center = item.top + item.height * 0.5;
+        const reach = item.height * 0.9 + viewportH * 0.08;
+        const focus = Math.min(1, Math.max(0, 1 - Math.abs(center - focusY) / reach));
+        const focusStr = focus.toFixed(3);
+        if (item.focusStr !== focusStr) {
+          item.focusStr = focusStr;
+          item.el.style.setProperty("--traj-focus", focusStr);
+        }
+      }
     }
 
     if (closestIdx !== activeTrajIdx) {
       setActiveTrajEvent(closestIdx);
+    }
+
+    if (photoStack && sectionHeight > 1) {
+      const sectionCenter = sectionTop + sectionHeight * 0.5;
+      const viewCenter = sy + viewportH * 0.52;
+      const raw = ((sectionCenter - viewCenter) / (viewportH * 0.75)) * 24;
+      const py = Math.max(-24, Math.min(24, raw));
+      const pyStr = `${py.toFixed(1)}px`;
+      if (pyStr !== lastPhotoPy) {
+        lastPhotoPy = pyStr;
+        photoStack.style.setProperty("--traj-photo-py", pyStr);
+      }
     }
   };
 

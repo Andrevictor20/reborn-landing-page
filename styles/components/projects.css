@@ -112,7 +112,7 @@
   background: var(--reb-gradient-brand);
   transform-origin: left center;
   transform: scaleX(0.333);
-  transition: transform 180ms var(--reb-ease);
+  transition: transform 420ms var(--reb-ease-back);
 }
 .console-idx {
   font-family: var(--reb-font-mono);
@@ -203,11 +203,11 @@
   border: 0;
   border-top: 1px solid var(--reb-hairline);
   cursor: pointer;
-  opacity: 0.48;
-  transform: scale(0.975);
+  opacity: 0.4;
+  transform: translate3d(0, 14px, 0) scale(0.96);
   transition:
-    opacity 420ms var(--reb-ease-expo),
-    transform 520ms var(--reb-ease-expo),
+    opacity 520ms var(--reb-ease-motion),
+    transform 620ms var(--reb-ease-motion),
     border-color var(--reb-dur-2) var(--reb-ease);
 }
 .project-step::after {
@@ -225,7 +225,7 @@
 }
 .project-step.is-active {
   opacity: 1;
-  transform: scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
   border-top-color: color-mix(in oklab, var(--reb-action) 42%, var(--reb-hairline));
   box-shadow: none;
 }
@@ -234,7 +234,8 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .project-step:not(.is-active):hover {
-    opacity: 0.78;
+    opacity: 0.74;
+    transform: translate3d(0, 6px, 0) scale(0.975);
   }
 }
 
@@ -250,6 +251,10 @@
   border: 1px solid var(--reb-hairline);
   box-shadow: none;
   contain: layout style paint;
+  transition: border-color var(--reb-dur-3) var(--reb-ease-motion);
+}
+.project-step.is-active .project-inline-stage {
+  border-color: color-mix(in oklab, var(--reb-action) 38%, var(--reb-hairline));
 }
 .project-inline-stage::after {
   content: "";
@@ -274,16 +279,24 @@
   object-position: center;
   display: block;
   filter: contrast(1.03) saturate(0.94);
-  transition: transform 680ms var(--reb-ease-expo), filter 420ms var(--reb-ease);
+  transition: filter 420ms var(--reb-ease);
 }
 .project-step[data-project="drone"] .project-stage-video {
   object-position: 50% 62%;
 }
 @media (hover: hover) and (pointer: fine) {
   .project-step:hover .project-stage-video {
-    transform: scale(1.025);
     filter: contrast(1.04) saturate(1);
   }
+}
+/* Parallax interno da mídia conduzido pelo progresso do passo no trilho (escala folgada evita borda) */
+@media (prefers-reduced-motion: no-preference) {
+  .project-stage-video {
+    transform: translate3d(calc((var(--step-progress, 0.5) - 0.5) * -36px), 0, 0) scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-stage-video { transform: none !important; }
 }
 
 .project-step-body {

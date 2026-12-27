@@ -114,7 +114,7 @@ export function initNavigation() {
     }
     mobileMenu.classList.add("is-closing");
     window.clearTimeout(menuCloseTimer);
-    menuCloseTimer = window.setTimeout(() => finishClose(restoreFocus), 110);
+    menuCloseTimer = window.setTimeout(() => finishClose(restoreFocus), 200);
   };
 
   const openMenu = () => {

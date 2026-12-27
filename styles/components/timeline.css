@@ -37,16 +37,29 @@
   border-radius: var(--reb-radius-none);
   display: flex; flex-direction: column; gap: 10px;
   cursor: pointer;
-  transition: background var(--reb-dur-2) var(--reb-ease), border-color var(--reb-dur-2) var(--reb-ease);
+  transition: background 360ms var(--reb-ease-motion), border-color var(--reb-dur-2) var(--reb-ease);
 }
 .timeline-item:first-child { border-top: 0; }
 .timeline-item.is-active {
-  background: linear-gradient(90deg var(--in-oklab), color-mix(in oklab, var(--reb-action) 8%, transparent) 0%, transparent 92%);
+  background: linear-gradient(90deg var(--in-oklab), color-mix(in oklab, var(--reb-action) 10%, transparent) 0%, transparent 92%);
+}
+/* Foco contínuo conduzido pela linha de progresso: itens distantes recuam levemente e esmaecem */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .timeline-item {
+    opacity: calc(0.46 + var(--traj-focus, 0) * 0.54);
+    transform: translate3d(calc((1 - var(--traj-focus, 0)) * -10px), 0, 0);
+  }
+  .timeline-item.is-active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    background: linear-gradient(90deg var(--in-oklab), color-mix(in oklab, var(--reb-action) 12%, transparent) 0%, transparent 94%);
+  }
+  .timeline-item:not(.is-active) .timeline-title { color: var(--reb-ink-2); }
 }
 .timeline-node {
   position: absolute; left: 4px; top: 34px; width: 10px; height: 10px; border-radius: var(--reb-radius-xs);
   background: var(--reb-field); border: 1.5px solid var(--reb-ink);
-  transition: background var(--reb-dur-2) var(--reb-ease), border-color var(--reb-dur-2) var(--reb-ease), transform var(--reb-dur-2) var(--reb-ease-spring);
+  transition: background 300ms var(--reb-ease-motion), border-color 300ms var(--reb-ease-motion), transform 440ms var(--reb-ease-back);
 }
 .timeline-item.is-active .timeline-node {
   background: var(--reb-action);
@@ -141,6 +154,17 @@
   white-space: nowrap;
   flex-shrink: 0;
 }
+.traj-stage-code {
+  display: inline-block;
+  will-change: auto;
+}
+.traj-stage-code.is-swapping {
+  animation: trajCodeSwap 480ms var(--reb-ease-motion) both;
+}
+@keyframes trajCodeSwap {
+  from { opacity: 0.15; transform: translate3d(0, 7px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
 
 .traj-stage-viewport {
   position: relative;
@@ -223,17 +247,19 @@ html.motion-ready .traj-photo-stack[data-dir="prev"] .traj-slide:not(.is-active)
   object-position: var(--photo-pos, center 25%);
   display: block;
   filter: contrast(1.03) saturate(0.94);
-  transform: scale(1.06) translate3d(0, var(--traj-photo-py, 0px), 0);
+  translate: 0 var(--traj-photo-py, 0px);
+  transform: scale(1.06);
   transition: transform var(--reb-dur-5) var(--reb-ease-expo), filter var(--reb-dur-3) var(--reb-ease);
 }
 .traj-slide.is-active .traj-photo-img:not(.is-contain) {
-  transform: scale(1) translate3d(0, var(--traj-photo-py, 0px), 0);
+  transform: scale(1);
 }
 .traj-photo-img.is-contain {
   object-fit: contain;
   object-position: center center;
   padding: 12px;
   background: var(--reb-media-bg);
+  translate: none;
   transform: none;
 }
 .traj-photo-bg {
@@ -350,5 +376,12 @@ html.motion-ready .traj-photo-stack[data-dir="prev"] .traj-slide:not(.is-active)
 .traj-dot.is-active::after {
   transform: scaleX(1);
   background: var(--reb-action);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-item,
+  .timeline-item.is-active { opacity: 1 !important; transform: none !important; }
+  .traj-photo-img { translate: none !important; }
+  .traj-stage-code.is-swapping { animation: none !important; }
 }
 

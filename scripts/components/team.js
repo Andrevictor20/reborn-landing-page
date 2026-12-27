@@ -1,5 +1,5 @@
 // Equipe — Spotlight Lado a Lado Desktop (Competidores + Coordenadores) + Carrossel Mobile
-import { isEn, isReducedMotion } from "../core/env.js";
+import { finePointerQuery, isEn, isReducedMotion } from "../core/env.js";
 import { centerHorizontalItem } from "../core/dom.js";
 import { SUBSYSTEM_ORDER } from "../data/team-data.js";
 
@@ -127,6 +127,45 @@ export function initTeam() {
     selectMemberByIndex(0, { smooth: false });
     return { panel, updatePager: () => updatePager(activeIdx) };
   });
+
+  // Retrato ativo: parallax suave seguindo o ponteiro (apenas desktop com ponteiro fino)
+  if (finePointerQuery.matches && !isReducedMotion()) {
+    panels.forEach((panel) => {
+      let rect = null;
+      let moveRaf = 0;
+      let lastEvent = null;
+      const applyPortraitParallax = () => {
+        moveRaf = 0;
+        if (!rect || !lastEvent) return;
+        const nx = (lastEvent.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+        const ny = (lastEvent.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+        panel.style.setProperty("--op-rx", `${(nx * -18).toFixed(1)}px`);
+        panel.style.setProperty("--op-ry", `${(ny * -12).toFixed(1)}px`);
+      };
+      panel.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse" || isReducedMotion() || window.innerWidth < 1024) {
+          rect = null;
+          return;
+        }
+        rect = panel.getBoundingClientRect();
+      });
+      panel.addEventListener(
+        "pointermove",
+        (e) => {
+          if (!rect || e.pointerType !== "mouse" || isReducedMotion() || window.innerWidth < 1024) return;
+          lastEvent = e;
+          if (!moveRaf) moveRaf = window.requestAnimationFrame(applyPortraitParallax);
+        },
+        { passive: true }
+      );
+      panel.addEventListener("pointerleave", () => {
+        lastEvent = null;
+        rect = null;
+        panel.style.setProperty("--op-rx", "0px");
+        panel.style.setProperty("--op-ry", "0px");
+      });
+    });
+  }
 
   const selectSubsystem = (sysKey, { scrollMobileTab = false } = {}) => {
     panels.forEach((panel) => {

@@ -9,7 +9,7 @@
   font-family: var(--reb-font-text); font-weight: var(--reb-weight-semibold);
   text-decoration: none; border-radius: var(--reb-radius-sm);
   white-space: nowrap;
-  transition: background var(--reb-dur-2) var(--reb-ease), color var(--reb-dur-2) var(--reb-ease), border-color var(--reb-dur-2) var(--reb-ease), transform var(--reb-dur-1) var(--reb-ease-out);
+  transition: background var(--reb-dur-2) var(--reb-ease), color var(--reb-dur-2) var(--reb-ease), border-color var(--reb-dur-2) var(--reb-ease), transform 240ms var(--reb-ease-motion), box-shadow 360ms var(--reb-ease-motion);
 }
 .btn-primary:disabled, .btn-quiet:disabled, .btn-ghost:disabled,
 [aria-disabled="true"] {
@@ -40,7 +40,7 @@
   pointer-events: none;
   transition: transform var(--reb-dur-4) var(--reb-ease-expo), opacity var(--reb-dur-2) var(--reb-ease);
 }
-.btn-primary:active { background: var(--reb-ink-press); transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(0.97); }
+.btn-primary:active { background: var(--reb-ink-press); transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(0.97); box-shadow: none; }
 .btn-arrow { width: 18px; height: 18px; transition: transform var(--reb-dur-2) var(--reb-ease-spring); }
 .btn-ghost {
   min-block-size: 52px; padding: 12px 22px; font-size: var(--reb-text-base); font-weight: var(--reb-weight-medium);
@@ -99,11 +99,48 @@
 .inline-link:active { color: var(--reb-action-press); }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn-primary:hover { background: var(--reb-ink-hover); }
+  .btn-primary:hover {
+    background: var(--reb-ink-hover);
+    transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 2px), 0);
+    box-shadow: var(--reb-shadow-btn-hover);
+  }
   .btn-primary.btn-cinema:hover::after { opacity: 0.55; transform: translateX(460%) skewX(-20deg); }
   .btn-primary:hover .btn-arrow { transform: translateX(5px); }
-  .btn-ghost:hover { border-color: var(--reb-action); color: var(--reb-ink); background: var(--reb-surface); }
-  .btn-quiet:hover { background: var(--reb-ink); color: var(--reb-on-ink); border-color: var(--reb-ink); }
+  .btn-ghost:hover {
+    border-color: var(--reb-action);
+    color: var(--reb-ink);
+    background: var(--reb-surface);
+    transform: translate3d(0, -2px, 0);
+    box-shadow: var(--reb-shadow-btn);
+  }
+  .btn-quiet:hover {
+    background: var(--reb-ink);
+    color: var(--reb-on-ink);
+    border-color: var(--reb-ink);
+    transform: translate3d(0, -1px, 0);
+  }
   .inline-link:hover { color: var(--reb-ink); }
   .inline-link:hover::after { transform: scaleX(1); transform-origin: left center; }
+  /* Press sempre vence o lift do hover */
+  .btn-primary:active {
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(0.97);
+    box-shadow: none;
+  }
+  .btn-ghost:active,
+  .btn-quiet:active {
+    transform: scale(0.97);
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:hover,
+  .btn-ghost:hover,
+  .btn-quiet:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .btn-primary:active { transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0); }
+  .btn-ghost:active,
+  .btn-quiet:active { transform: none; }
 }

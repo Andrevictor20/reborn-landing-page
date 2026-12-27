@@ -33,7 +33,7 @@
   transition: background var(--reb-dur-2) var(--reb-ease), transform var(--reb-dur-2) var(--reb-ease-spring);
 }
 .stat-link { cursor: pointer; }
-.stat-link:active { transform: scale(0.97); }
+.stat-link:active { --stat-press: 0.97; transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) {
   .stat-link:active { transform: none; }
 }

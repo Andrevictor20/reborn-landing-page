@@ -139,9 +139,9 @@
   --reb-container-wide: 1840px;
   --reb-gutter: clamp(1.25rem, 3.2vw, 3.25rem);
   --reb-grid-columns: 12;
-  --reb-grid-gap: clamp(1rem, 1.8vw, 1.75rem);
-  --reb-section-y: clamp(3.5rem, 6.2vw, 6.25rem);
-  --reb-section-head-y: clamp(2.1rem, 3.8vw, 3.35rem);
+  --reb-grid-gap: clamp(1.25rem, 2.4vw, 2.5rem);
+  --reb-section-y: clamp(4.5rem, 8vw, 7.5rem);
+  --reb-section-head-y: clamp(2.5rem, 4.2vw, 3.85rem);
   --reb-header-h: 52px;
   --reb-header-offset: 12px;
   --reb-sticky-top: 88px;
@@ -172,6 +172,7 @@
   /* Duas curvas oficiais: motion (chegada/continuidade) e ui (controles) */
   --reb-ease-motion: cubic-bezier(0.16, 1, 0.3, 1);
   --reb-ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
+  --reb-ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
   --reb-ease: var(--reb-ease-ui);
   --reb-ease-out: var(--reb-ease-ui);
   --reb-ease-spring: var(--reb-ease-motion);

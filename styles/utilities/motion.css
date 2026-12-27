@@ -178,18 +178,34 @@
   }
 }
 
-/* ---------- Profundidade e recede contínuo do Hero no scroll ---------- */
+/* ---------- Profundidade e recede contínuo do Hero no scroll + entrada escalonada das estatísticas ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html.motion-ready .hero .hero-copy {
-    transform: translate3d(0, calc(var(--hero-p, 0) * -42px), 0);
-    opacity: calc(1 - var(--hero-p, 0) * 0.72);
+    transform: translate3d(0, calc(var(--hero-p, 0) * -56px), 0) scale(calc(1 - var(--hero-p, 0) * 0.045));
+    opacity: calc(1 - var(--hero-p, 0) * 0.82);
+    transform-origin: 50% 38%;
   }
   html.motion-ready .hero .hero-backdrop {
-    transform: translate3d(0, calc(var(--hero-p, 0) * 18px), 0) scale(calc(1 + var(--hero-p, 0) * 0.035));
+    transform: translate3d(0, calc(var(--hero-p, 0) * 26px), 0) scale(calc(1 + var(--hero-p, 0) * 0.085));
+  }
+  html.motion-ready .hero .hero-atmosphere {
+    opacity: calc(1 - var(--hero-p, 0) * 0.55);
+    transform: translate3d(0, calc(var(--hero-p, 0) * -18px), 0);
   }
   html.motion-ready .numbers-section .stats-band {
-    transform: translate3d(0, calc(var(--hero-p, 0) * -8px), 0);
+    transform: translate3d(0, calc(var(--hero-p, 0) * -22px), 0);
   }
+  html.motion-ready .numbers-section .stat-cell {
+    --stat-i: 0;
+    --stat-p: clamp(0, calc((var(--hero-p, 0) - var(--stat-i) * 0.11) / 0.67), 1);
+    transform: translate3d(0, calc((1 - var(--stat-p)) * 30px), 0)
+      scale(calc((0.975 + var(--stat-p) * 0.025) * var(--stat-press, 1)));
+    opacity: calc(0.28 + var(--stat-p) * 0.72);
+  }
+  html.motion-ready .numbers-section .stat-cell:nth-child(1) { --stat-i: 0; }
+  html.motion-ready .numbers-section .stat-cell:nth-child(2) { --stat-i: 1; }
+  html.motion-ready .numbers-section .stat-cell:nth-child(3) { --stat-i: 2; }
+  html.motion-ready .numbers-section .stat-cell:nth-child(4) { --stat-i: 3; }
 }
 
 /* ---------- Sistema único de reveals (IO + tempo; sem disputa com scroll-driven) ---------- */
@@ -356,7 +372,7 @@ html.ambient-paused .border-beam::before {
   .wordmark-fill { clip-path: none !important; -webkit-mask-image: none !important; mask-image: none !important; animation: none !important; }
   .wordmark-ember { display: none !important; }
   .timeline-progress { transform: scaleY(1); }
-  .hero .hero-copy, .numbers-section .stats-band, .reveal-hero, .supporters-card,
+  .hero .hero-copy, .hero .hero-atmosphere, .numbers-section .stats-band, .stat-cell, .reveal-hero, .supporters-card,
   [data-reveal], [data-reveal] .eyebrow, [data-reveal] h2, [data-reveal] .section-lead {
     opacity: 1 !important;
     transform: none !important;
