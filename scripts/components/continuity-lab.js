@@ -36,7 +36,6 @@ export function initContinuityLab() {
   }
   if (!isReducedMotion()) {
     initStaggeredScrub(registerScroll);
-    initPhoenixEmbers(registerScroll);
     initScrollPhotoReveals(registerScroll);
     initTeamConvergence(registerScroll);
     initKineticEntrances();
@@ -283,103 +282,6 @@ function initStaggeredScrub(onScroll) {
   onScroll(paint);
   window.addEventListener("resize", () => { measure(); paint(); }, { passive: true });
   document.fonts?.ready?.then(() => { measure(); paint(); });
-}
-
-/* ---------- 5. Fio de Fênix: brasas e cinzas contínuas por toda a página ---------- */
-function initPhoenixEmbers(onScroll) {
-  if (document.getElementById("phoenix-embers")) return;
-  const canvas = document.createElement("canvas");
-  canvas.id = "phoenix-embers";
-  canvas.className = "phoenix-embers";
-  canvas.setAttribute("aria-hidden", "true");
-  document.body.appendChild(canvas);
-
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  const isMobile = (window.innerWidth || 0) < 768;
-  const count = isMobile ? 16 : 30;
-  let w = 1;
-  let h = 1;
-
-  const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth || 1280;
-    h = window.innerHeight || 800;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-  resize();
-  window.addEventListener("resize", resize, { passive: true });
-
-  const makeParticle = (randomY = true) => {
-    const isEmber = Math.random() < 0.58;
-    return {
-      x: Math.random() * w,
-      y: randomY ? Math.random() * h : h + 10 + Math.random() * 40,
-      r: isEmber ? 1.1 + Math.random() * 1.9 : 0.9 + Math.random() * 1.4,
-      vy: 0.22 + Math.random() * 0.55,
-      drift: (Math.random() - 0.5) * 0.35,
-      phase: Math.random() * Math.PI * 2,
-      alpha: isEmber ? 0.28 + Math.random() * 0.42 : 0.14 + Math.random() * 0.22,
-      isEmber,
-    };
-  };
-
-  const particles = Array.from({ length: count }, () => makeParticle(true));
-  let lastY = window.scrollY || 0;
-  let scrollBoost = 0;
-
-  onScroll(() => {
-    const sy = window.scrollY || 0;
-    scrollBoost = Math.min(4.5, scrollBoost + Math.abs(sy - lastY) * 0.035);
-    lastY = sy;
-  });
-
-  const frame = (t) => {
-    if (!document.documentElement.classList.contains("ambient-paused") && !document.hidden) {
-      ctx.clearRect(0, 0, w, h);
-      const isLight = document.documentElement.getAttribute("data-theme") === "light";
-      scrollBoost *= 0.92;
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.y -= p.vy + scrollBoost * (0.45 + p.r * 0.2);
-        p.x += Math.sin(t * 0.0008 + p.phase) * 0.28 + p.drift;
-        if (p.y < -16 || p.x < -20 || p.x > w + 20) {
-          particles[i] = makeParticle(false);
-          continue;
-        }
-        const twinkle = 0.72 + Math.sin(t * 0.0024 + p.phase) * 0.28;
-        if (p.isEmber) {
-          const boost = scrollBoost > 0.2 ? Math.min(0.28, scrollBoost * 0.08) : 0;
-          const a = Math.min(0.95, (p.alpha * twinkle + boost) * (isLight ? 0.78 : 1));
-          if (!isLight) {
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r * 2.8, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 118, 40, ${(a * 0.24).toFixed(3)})`;
-            ctx.fill();
-          }
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = isLight
-            ? `rgba(210, 86, 26, ${a.toFixed(3)})`
-            : `rgba(255, 168, 86, ${a.toFixed(3)})`;
-          ctx.fill();
-        } else {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = isLight
-            ? `rgba(60, 52, 44, ${(p.alpha * twinkle * 0.5).toFixed(3)})`
-            : `rgba(220, 210, 198, ${(p.alpha * twinkle).toFixed(3)})`;
-          ctx.fill();
-        }
-      }
-    }
-    window.requestAnimationFrame(frame);
-  };
-  window.requestAnimationFrame(frame);
 }
 
 /* ---------- 8. Convergência cinética de Equipe ligada ao scroll (esq + dir + onda de avatares) ---------- */

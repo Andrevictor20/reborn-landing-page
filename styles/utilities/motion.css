@@ -252,6 +252,13 @@
   html.motion-ready [data-reveal="head"].is-revealed .reveal-word {
     transform: translate3d(0, 0, 0);
   }
+  .is-scroll-lit .reveal-word,
+  .scroll-lit-word {
+    opacity: var(--lit-o, 1);
+    transition:
+      transform var(--reb-dur-3) var(--reb-ease-motion) calc(var(--word-i, 0) * var(--word-stagger, 16ms)),
+      opacity 220ms var(--reb-ease-motion);
+  }
 
   html.motion-ready [data-reveal="up"] {
     opacity: 0;

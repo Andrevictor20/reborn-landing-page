@@ -28,6 +28,7 @@ const bootDeferred = () => {
       import("./components/skeleton.js").then((m) => m.initSkeletons()),
       import("./components/supporters.js").then((m) => m.initSupporters()),
       import("./components/stats.js").then((m) => m.initStats()),
+      import("./components/continuity-flow.js").then((m) => m.initContinuityFlow()),
       import("./components/projects.js").then((m) => m.initProjects()),
       import("./components/team.js?v=91").then((m) => m.initTeam()),
       import("./components/timeline.js").then((m) => m.initTimeline()),

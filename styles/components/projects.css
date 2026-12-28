@@ -84,7 +84,12 @@
 }
 .project-rail-chip.is-active,
 .project-rail-chip[aria-selected="true"] {
+  background: var(--reb-ink);
   color: var(--reb-field);
+}
+.projects-rail-chips.has-indicator .project-rail-chip.is-active,
+.projects-rail-chips.has-indicator .project-rail-chip[aria-selected="true"] {
+  background: transparent;
 }
 .project-rail-chip.is-active .project-chip-num,
 .project-rail-chip[aria-selected="true"] .project-chip-num {

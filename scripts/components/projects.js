@@ -65,8 +65,11 @@ export function initProjects() {
     if (!tabIndicatorEl) return;
     const activeChip = railChips.find((chip) => chip.dataset.projectTab === activeKey) || railChips[0];
     if (!activeChip) return;
+    const w = activeChip.offsetWidth;
+    if (!w) return;
     tabIndicatorEl.style.setProperty("--tab-x", `${activeChip.offsetLeft}px`);
-    tabIndicatorEl.style.setProperty("--tab-w", `${activeChip.offsetWidth}px`);
+    tabIndicatorEl.style.setProperty("--tab-w", `${w}px`);
+    tabIndicatorEl.parentElement?.classList.add("has-indicator");
   };
 
   const setActiveProject = (key, { announce = false } = {}) => {
@@ -365,6 +368,11 @@ export function initProjects() {
   };
 
   handleLayoutRefresh();
+  if (typeof window.ResizeObserver === "function" && tabIndicatorEl?.parentElement) {
+    const tabRo = new window.ResizeObserver(syncTabIndicator);
+    tabRo.observe(tabIndicatorEl.parentElement);
+    railChips.forEach((chip) => tabRo.observe(chip));
+  }
   window.addEventListener("scroll", requestStepProgress, { passive: true });
   window.addEventListener("resize", handleLayoutRefresh, { passive: true });
   window.addEventListener("load", handleLayoutRefresh, { once: true });

@@ -229,7 +229,7 @@ html.motion-ready .traj-photo-stack[data-dir="prev"] .traj-slide:not(.is-active)
 }
 @keyframes emberSlideReveal {
   0% {
-    opacity: 0;
+    opacity: 0.65;
     clip-path: inset(16% 0 0 0);
     filter: brightness(1.32) saturate(1.15);
     transform: translate3d(0, 18px, 0) scale(1.04);

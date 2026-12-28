@@ -185,6 +185,7 @@ export function initTimeline() {
   };
 
   measureTimeline();
+  window.requestAnimationFrame(measureTimeline);
   window.addEventListener("resize", measureTimeline, { passive: true });
   window.addEventListener("load", measureTimeline, { once: true });
   document.fonts?.ready?.then(measureTimeline);
@@ -192,9 +193,13 @@ export function initTimeline() {
 
   if (typeof window.ResizeObserver === "function") {
     const ro = new window.ResizeObserver(measureTimeline);
+    const projectsSection = document.getElementById("projetos");
     const teamSection = document.getElementById("equipe");
+    const mainEl = document.querySelector("main");
+    if (projectsSection) ro.observe(projectsSection);
     if (teamSection) ro.observe(teamSection);
     if (timelineSection) ro.observe(timelineSection);
+    if (mainEl) ro.observe(mainEl);
   }
 
   let trajScrollRaf = 0;
