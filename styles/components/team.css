@@ -151,6 +151,55 @@
   }
 }
 
+@media (min-width: 1024px) {
+  .section-team.has-team-converge .team-subsystem-panel {
+    --eq-inv: calc(1 - var(--eq-p, 1));
+    opacity: calc(0.12 + var(--eq-p, 1) * 0.88);
+    will-change: transform, opacity;
+  }
+  .section-team.has-team-converge .team-subsystem-panel:first-child {
+    transform:
+      translate3d(calc(var(--eq-inv) * -68px), calc(var(--eq-inv) * 32px), 0)
+      scale(calc(0.92 + var(--eq-p, 1) * 0.08))
+      rotate(calc(var(--eq-inv) * -1.4deg));
+  }
+  .section-team.has-team-converge .team-subsystem-panel:last-child {
+    transform:
+      translate3d(calc(var(--eq-inv) * 68px), calc(var(--eq-inv) * 32px), 0)
+      scale(calc(0.92 + var(--eq-p, 1) * 0.08))
+      rotate(calc(var(--eq-inv) * 1.4deg));
+  }
+  .section-team.has-team-converge .team-wave-avatar {
+    transition:
+      transform 460ms var(--reb-ease-spring),
+      opacity 360ms var(--reb-ease-expo),
+      border-color 200ms var(--reb-ease),
+      box-shadow 200ms var(--reb-ease);
+  }
+  .section-team.has-team-converge:not(.is-eq-settled) .team-wave-avatar {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.45);
+  }
+  .section-team.has-team-converge.is-eq-settled .team-wave-avatar:nth-child(2) { transition-delay: 40ms; }
+  .section-team.has-team-converge.is-eq-settled .team-wave-avatar:nth-child(3) { transition-delay: 80ms; }
+  .section-team.has-team-converge.is-eq-settled .team-wave-avatar:nth-child(4) { transition-delay: 120ms; }
+  .section-team.has-team-converge.is-eq-settled .team-wave-avatar:nth-child(5) { transition-delay: 160ms; }
+  .section-team.has-team-converge.is-eq-settled .team-wave-avatar:nth-child(6) { transition-delay: 200ms; }
+  .section-team.has-team-converge.is-eq-settled .team-wave-avatar:nth-child(7) { transition-delay: 240ms; }
+  .section-team.has-team-converge.is-eq-settled .team-wave-avatar:nth-child(8) { transition-delay: 280ms; }
+  .section-team.has-team-converge.is-eq-settled .team-wave-avatar:nth-child(9) { transition-delay: 320ms; }
+  .section-team.has-team-converge.is-eq-settled .team-wave-avatar:nth-child(10) { transition-delay: 360ms; }
+  .section-team.has-team-converge.is-eq-settled .team-wave-avatar:nth-child(11) { transition-delay: 400ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-team.has-team-converge .team-subsystem-panel,
+  .section-team.has-team-converge .team-wave-avatar {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* ---------- Mobile (<768px): cartas deslizáveis com profundidade e escala fluida ---------- */
 @media (max-width: 767px) {
   .team-operators-list {

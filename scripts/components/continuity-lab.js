@@ -39,6 +39,7 @@ export function initContinuityLab() {
     initPhoenixEmbers(registerScroll);
     initPhoenixSpine(registerScroll);
     initScrollPhotoReveals(registerScroll);
+    initTeamConvergence(registerScroll);
     initKineticEntrances();
   }
 
@@ -428,9 +429,40 @@ function initPhoenixSpine(onScroll) {
   window.addEventListener("resize", draw, { passive: true });
 }
 
-/* ---------- 7. Surgimento cinético real de textos e fotos ao entrar no viewport ---------- */
+/* ---------- 8. Convergência cinética de Equipe ligada ao scroll (esq + dir + onda de avatares) ---------- */
+function initTeamConvergence(onScroll) {
+  const section = document.getElementById("equipe");
+  const panels = [...document.querySelectorAll("#equipe .team-subsystem-panel")];
+  if (!section || panels.length < 2) return;
+  section.classList.add("has-team-converge");
+
+  let top = 0;
+  const measure = () => {
+    top = section.getBoundingClientRect().top + (window.scrollY || 0);
+  };
+  let last = "";
+  const update = () => {
+    const sy = window.scrollY || 0;
+    const vh = window.innerHeight || 800;
+    const raw = (sy + vh * 0.96 - top) / (vh * 0.62);
+    const clamped = Math.min(1, Math.max(0, raw));
+    const eased = 1 - Math.pow(1 - clamped, 3);
+    const pStr = eased.toFixed(3);
+    if (pStr !== last) {
+      last = pStr;
+      section.style.setProperty("--eq-p", pStr);
+      section.classList.toggle("is-eq-settled", eased >= 0.92);
+    }
+  };
+  measure();
+  onScroll(update);
+  window.addEventListener("resize", () => { measure(); update(); }, { passive: true });
+  document.fonts?.ready?.then(() => { measure(); update(); });
+}
+
+/* ---------- 9. Surgimento cinético de textos e fotos ao entrar no viewport ---------- */
 function initKineticEntrances() {
-  const els = [...document.querySelectorAll(".team-sub-head, .team-operators-list, .timeline-item, .blog-lead-story, .blog-index-item")];
+  const els = [...document.querySelectorAll(".timeline-item, .blog-lead-story, .blog-index-item")];
   if (!els.length || !("IntersectionObserver" in window)) return;
   els.forEach((el, i) => {
     el.classList.add("kinetic-enter");
@@ -443,7 +475,7 @@ function initKineticEntrances() {
         else if (entry.boundingClientRect.top > 0) entry.target.classList.remove("is-entered");
       });
     },
-    { rootMargin: "0px 0px 18% 0px", threshold: 0.01 }
+    { rootMargin: "0px 0px -6% 0px", threshold: 0.08 }
   );
   els.forEach((el) => obs.observe(el));
 }
