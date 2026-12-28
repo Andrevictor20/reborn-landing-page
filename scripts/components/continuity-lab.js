@@ -432,26 +432,27 @@ function initPhoenixSpine(onScroll) {
 /* ---------- 8. Convergência cinética de Equipe ligada ao scroll (esq + dir + onda de avatares) ---------- */
 function initTeamConvergence(onScroll) {
   const section = document.getElementById("equipe");
+  const layout = document.querySelector("#equipe .team-blueprint-layout");
   const panels = [...document.querySelectorAll("#equipe .team-subsystem-panel")];
-  if (!section || panels.length < 2) return;
+  if (!section || !layout || panels.length < 2) return;
   section.classList.add("has-team-converge");
 
   let top = 0;
   const measure = () => {
-    top = section.getBoundingClientRect().top + (window.scrollY || 0);
+    top = layout.getBoundingClientRect().top + (window.scrollY || 0);
   };
   let last = "";
   const update = () => {
     const sy = window.scrollY || 0;
     const vh = window.innerHeight || 800;
-    const raw = (sy + vh * 0.96 - top) / (vh * 0.62);
+    const raw = (sy + vh * 0.92 - top) / (vh * 0.62);
     const clamped = Math.min(1, Math.max(0, raw));
-    const eased = 1 - Math.pow(1 - clamped, 3);
+    const eased = clamped * (2 - clamped);
     const pStr = eased.toFixed(3);
     if (pStr !== last) {
       last = pStr;
       section.style.setProperty("--eq-p", pStr);
-      section.classList.toggle("is-eq-settled", eased >= 0.92);
+      section.classList.toggle("is-eq-settled", eased >= 0.88);
     }
   };
   measure();
