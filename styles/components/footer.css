@@ -1,35 +1,68 @@
-/* ---------- Rodapé arquitetônico (fusão contínua com #contato) ---------- */
+/* ---------- Rodapé arquitetônico — Quebra de Contraste Editorial Esculpida ---------- */
 .site-footer {
-  border-top: 0;
-  background: linear-gradient(
-    180deg var(--in-oklab),
-    transparent 0%,
-    color-mix(in oklab, var(--reb-field-sunken) 78%, transparent) 18%,
-    var(--reb-field) 64%
-  );
-  padding-top: clamp(44px, 5vw, 72px);
+  --reb-field: #f4f0e8;
+  --reb-field-sunken: #e8e2d7;
+  --reb-surface: #fbf9f5;
+  --reb-ink: #141210;
+  --reb-ink-2: #403a34;
+  --reb-ink-3: #5d554d;
+  --reb-hairline: rgba(20, 18, 16, 0.14);
+  --reb-hairline-strong: rgba(20, 18, 16, 0.28);
+  --reb-action: #c44a14;
+  --reb-material-amber: #a85b08;
+  --reb-gradient-brand: linear-gradient(90deg, #a85b08 0%, #c44a14 100%);
+  --reb-wordmark-stroke: rgba(20, 18, 16, 0.22);
+  --reb-gradient-wordmark: linear-gradient(90deg, #141210 0%, #3d2c1e 48%, #c44a14 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 0;
+  background:
+    radial-gradient(ellipse 68% 36% at 50% 0%, rgba(255, 198, 128, 0.24) 0%, transparent 72%),
+    linear-gradient(180deg, #f8f5ef 0%, #f4f0e8 54%, #eae4d9 100%);
+  color: var(--reb-ink);
+  padding-top: clamp(56px, 6.5vw, 92px);
   padding-bottom: 36px;
+  margin-top: clamp(28px, 4vh, 52px);
   position: relative;
   overflow: clip;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 -24px 80px -44px rgba(0, 0, 0, 0.58);
+}
+@media (min-width: 768px) {
+  .site-footer {
+    margin-inline: clamp(14px, 2.2vw, 32px);
+    border-radius: var(--reb-radius-lg) var(--reb-radius-lg) var(--reb-radius-none) var(--reb-radius-none);
+  }
+}
+@media (min-width: 1440px) {
+  .site-footer {
+    margin-inline: 68px;
+  }
+}
+html[data-theme="light"] .site-footer {
+  --reb-field: #171513;
+  --reb-field-sunken: #0f0e0d;
+  --reb-surface: #221f1c;
+  --reb-ink: #f6f2eb;
+  --reb-ink-2: #cbc3b8;
+  --reb-ink-3: #9e958a;
+  --reb-hairline: rgba(246, 242, 235, 0.14);
+  --reb-hairline-strong: rgba(246, 242, 235, 0.26);
+  --reb-action: #ff7a3c;
+  --reb-material-amber: #f2a93b;
+  --reb-gradient-brand: linear-gradient(90deg, #f2a93b 0%, #ff7a3c 100%);
+  --reb-wordmark-stroke: rgba(246, 242, 235, 0.24);
+  --reb-gradient-wordmark: linear-gradient(90deg, #f6f2eb 0%, #f2a93b 58%, #ff7a3c 100%);
+  background:
+    radial-gradient(ellipse 68% 36% at 50% 0%, rgba(255, 122, 60, 0.16) 0%, transparent 72%),
+    linear-gradient(180deg, #1b1815 0%, #141210 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 -24px 72px -44px rgba(20, 18, 16, 0.36);
 }
 .site-footer::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(var(--reb-container-wide), 92vw);
-  height: 1px;
-  background: linear-gradient(
-    90deg var(--in-oklab),
-    transparent 0%,
-    color-mix(in oklab, var(--reb-hairline) 65%, transparent) 18%,
-    color-mix(in oklab, var(--reb-material-amber) 42%, var(--reb-hairline)) 50%,
-    color-mix(in oklab, var(--reb-hairline) 65%, transparent) 82%,
-    transparent 100%
-  );
-  opacity: 0.72;
-  pointer-events: none;
+  display: none;
 }
 .footer-grid {
   display: grid;

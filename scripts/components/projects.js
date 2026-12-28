@@ -30,6 +30,7 @@ export function initProjects() {
   const stepsTrack = document.querySelector(".projects-steps");
   const projectSteps = [...document.querySelectorAll(".project-step")];
   const railChips = [...document.querySelectorAll(".project-rail-chip[data-project-tab]")];
+  const tabIndicatorEl = document.getElementById("projects-tab-indicator");
   const progressFillEl = document.getElementById("projects-progress-fill");
   const consoleIdxEl = document.getElementById("project-console-idx");
   const prevBtn = document.getElementById("projects-prev");
@@ -60,6 +61,14 @@ export function initProjects() {
     }
   };
 
+  const syncTabIndicator = () => {
+    if (!tabIndicatorEl) return;
+    const activeChip = railChips.find((chip) => chip.dataset.projectTab === activeKey) || railChips[0];
+    if (!activeChip) return;
+    tabIndicatorEl.style.setProperty("--tab-x", `${activeChip.offsetLeft}px`);
+    tabIndicatorEl.style.setProperty("--tab-w", `${activeChip.offsetWidth}px`);
+  };
+
   const setActiveProject = (key, { announce = false } = {}) => {
     if (!key || !projectsLayout) return;
     const prevIdx = PROJECT_ORDER.indexOf(activeKey);
@@ -80,6 +89,7 @@ export function initProjects() {
       chip.classList.toggle("is-active", isMatch);
       chip.setAttribute("aria-selected", String(isMatch));
     });
+    syncTabIndicator();
     if (consoleIdxEl) {
       consoleIdxEl.textContent = `0${nextIdx + 1} / 0${PROJECT_ORDER.length}`;
     }
@@ -343,6 +353,7 @@ export function initProjects() {
 
   const handleLayoutRefresh = () => {
     measureSteps();
+    syncTabIndicator();
     if (isPinnedMode()) {
       const raw = (window.scrollY || 0) - sectionTop;
       const ratio = scrollSpan > 0 ? Math.min(1, Math.max(0, raw / scrollSpan)) : 0;

@@ -26,6 +26,42 @@ html[data-theme="dark"] .supporter-logo {
   }
 }
 
+/* Contraste invertido no capítulo editorial de Patrocínio (#patrocinio) */
+html[data-theme="dark"] .section-support h2:not(.is-split-ready),
+html[data-theme="dark"] .section-support h2.is-split-ready .reveal-word {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: #141210;
+  color: #141210;
+}
+html[data-theme="dark"] .section-support .supporter-logo {
+  filter: grayscale(1) contrast(1.12);
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .section-support .supporter-item:hover .supporter-logo {
+    filter: grayscale(0) contrast(1.06);
+    mix-blend-mode: multiply;
+    opacity: 1;
+    transform: translate3d(0, -2px, 0);
+  }
+}
+html[data-theme="light"] .section-support .supporter-logo {
+  filter: grayscale(1) invert(1) brightness(1.18) contrast(1.38);
+  mix-blend-mode: screen;
+  opacity: 0.92;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="light"] .section-support .supporter-item:hover .supporter-logo {
+    filter: grayscale(1) invert(1) brightness(1.28) contrast(1.45);
+    mix-blend-mode: screen;
+    opacity: 1;
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
 /* ---------- Forced Colors Mode (Windows High Contrast) ---------- */
 @media (forced-colors: active) {
   h2 {

@@ -113,7 +113,31 @@
     linear-gradient(180deg, color-mix(in oklab, var(--reb-field) 48%, transparent) 0%, transparent 18%, transparent 78%, color-mix(in oklab, var(--reb-field) 68%, transparent) 100%),
     radial-gradient(ellipse 78% 78% at 44% 40%, transparent 52%, color-mix(in oklab, var(--reb-field) 56%, transparent) 100%);
 }
-.team-operator-item.is-open .team-op-portrait { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+.team-operator-item.is-open .team-op-portrait {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  animation: emberPhotoReveal 560ms var(--reb-ease-expo) both;
+}
+@keyframes emberPhotoReveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    filter: brightness(1.38) contrast(1.12);
+    transform: translate3d(-14px, 0, 0) scale(1.07);
+  }
+  55% {
+    filter: brightness(1.14) contrast(1.06);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    filter: brightness(1) contrast(1.03);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .team-operator-item.is-open .team-op-portrait { animation: none; }
+}
 .team-op-portrait img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--op-pos, center 14%); display: block;
   filter: contrast(1.03) saturate(0.94); mix-blend-mode: multiply;

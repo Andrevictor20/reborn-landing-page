@@ -45,7 +45,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-latin.woff2" media="(min-width: 768px)" crossorigin>
   <script src="/scripts/core/boot.js?v=90"></script>
-  <link rel="stylesheet" href="/styles/bundle-home.min.css?v=66c65c30">
+  <link rel="stylesheet" href="/styles/bundle-home.min.css?v=a12ed646">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -139,6 +139,7 @@
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Skip to content</a>
+  <div class="top-scroll-progress" id="top-scroll-progress" aria-hidden="true"></div>
 
 
   <!-- Trilhos arquitetônicos laterais (aproveitamento widescreen >= 1360px) -->
@@ -324,8 +325,19 @@
           <p class="section-lead">Automation, computer vision, and autonomous systems built in our lab — bridging national arenas, university extension, and sustainable innovation.</p>
         </div>
 
+        <div class="projects-pipeline" aria-hidden="true">
+          <span class="pipeline-node"><span class="pipeline-dot"></span><span class="pipeline-num">01</span> CAD Design</span>
+          <span class="pipeline-line"></span>
+          <span class="pipeline-node"><span class="pipeline-dot"></span><span class="pipeline-num">02</span> Electronics</span>
+          <span class="pipeline-line"></span>
+          <span class="pipeline-node"><span class="pipeline-dot"></span><span class="pipeline-num">03</span> Vision &amp; PID</span>
+          <span class="pipeline-line"></span>
+          <span class="pipeline-node is-peak"><span class="pipeline-dot"></span><span class="pipeline-num">04</span> Track</span>
+        </div>
+
         <div class="projects-rail-bar">
           <div class="projects-rail-chips" role="tablist" aria-label="Select project">
+            <span class="projects-tab-indicator" id="projects-tab-indicator" aria-hidden="true"></span>
             <button type="button" class="project-rail-chip is-active" data-project-tab="auto" role="tab" aria-selected="true"><span class="project-chip-num">01</span> Autonomous Cars</button>
             <button type="button" class="project-rail-chip" data-project-tab="rescue" role="tab" aria-selected="false"><span class="project-chip-num">02</span> Rescue</button>
             <button type="button" class="project-rail-chip" data-project-tab="drone" role="tab" aria-selected="false"><span class="project-chip-num">03</span> Drones</button>
@@ -345,6 +357,7 @@
             <div class="projects-steps">
               <article class="project-step magic-card is-active" data-project="auto" data-spotlight aria-label="1 of 3 · Autonomous Cars Pro">
                 <div class="project-inline-stage has-video" data-video-slot="auto">
+                  <span class="project-media-badge" aria-hidden="true">National Gold · 2026</span>
                   <video
                     class="project-stage-video"
                     data-src="/assets/video/projects/carros-autonomos.mp4"
@@ -369,6 +382,7 @@
 
               <article class="project-step magic-card" data-project="rescue" data-spotlight aria-label="2 of 3 · Autonomous Rescue">
                 <div class="project-inline-stage has-video" data-video-slot="rescue">
+                  <span class="project-media-badge" aria-hidden="true">OMR Silver · 2026</span>
                   <video
                     class="project-stage-video"
                     data-src="/assets/video/projects/resgate-autonomo.mp4"
@@ -393,6 +407,7 @@
 
               <article class="project-step magic-card" data-project="drone" data-spotlight aria-label="3 of 3 · Autonomous Drones">
                 <div class="project-inline-stage has-video" data-video-slot="drone">
+                  <span class="project-media-badge" aria-hidden="true">Field Tests · 2026</span>
                   <video
                     class="project-stage-video"
                     data-src="/assets/video/projects/drones-autonomos.mp4"
@@ -1183,7 +1198,7 @@
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
-                      <img class="traj-photo-img" src="/assets/images/timeline/marco-03-fira-nacional-online-2025.webp" alt="Reborn autonomous car prototype navigating the cone course at the FIRA 2025 Online National Finals" style="--photo-pos: center 45%;" loading="lazy" decoding="async" width="840" height="960">
+                      <img class="traj-photo-img is-contain" src="/assets/images/timeline/marco-03-fira-nacional-online-2025.webp" alt="Reborn autonomous car prototype navigating the cone course at the FIRA 2025 Online National Finals" style="--photo-pos: center 45%;" loading="lazy" decoding="async" width="840" height="960">
                     </div>
                     <figcaption class="traj-photo-caption">
                       <strong>1st &amp; 2nd place at the Online National Finals</strong>
@@ -1219,7 +1234,7 @@
                     <div class="traj-photo-canvas">
                       <span class="viewfinder-corner tl"></span><span class="viewfinder-corner tr"></span>
                       <span class="viewfinder-corner bl"></span><span class="viewfinder-corner br"></span>
-                      <img class="traj-photo-img" src="/assets/images/timeline/marco-06-pista-propria-ska-2026.webp" alt="Calibrating the autonomous car on the test track built by Reborn in partnership with LARA League" style="--photo-pos: center 44%;" loading="lazy" decoding="async" width="540" height="960">
+                      <img class="traj-photo-img is-contain" src="/assets/images/timeline/marco-06-pista-propria-ska-2026.webp" alt="Calibrating the autonomous car on the test track built by Reborn in partnership with LARA League" style="--photo-pos: center 44%;" loading="lazy" decoding="async" width="540" height="960">
                     </div>
                     <figcaption class="traj-photo-caption">
                       <strong>Drone Division, Own Test Track &amp; SKA</strong>

@@ -1,12 +1,92 @@
-/* ---------- 6. Apoio (arquitetura aberta em filetes, régua de precisão calibrada) ---------- */
+/* ---------- Ponte acima de Patrocínio: respiro limpo + rótulo legível ---------- */
+.section-bridge[data-chapter="05"] {
+  margin-bottom: clamp(18px, 2.4vh, 30px);
+}
+.section-bridge[data-chapter="05"] .bridge-label {
+  color: var(--reb-ink-2);
+  opacity: 0.95;
+}
+.section-bridge[data-chapter="06"] {
+  margin-top: clamp(18px, 2.4vh, 30px);
+}
+
+/* ---------- 6. Apoio — Capítulo de Contraste Editorial (Bloco Arquiteto Esculpido) ---------- */
 .section-support {
-  background: linear-gradient(
-    180deg var(--in-oklab),
-    transparent 0%,
-    color-mix(in oklab, var(--reb-field-sunken) 78%, var(--reb-field)) 16%,
-    color-mix(in oklab, var(--reb-field-sunken) 78%, var(--reb-field)) 84%,
-    transparent 100%
-  );
+  --reb-field: #f4f0e8;
+  --reb-field-sunken: #e8e2d7;
+  --reb-surface: #fbf9f5;
+  --reb-ink: #141210;
+  --reb-ink-2: #403a34;
+  --reb-ink-3: #5d554d;
+  --reb-hairline: rgba(20, 18, 16, 0.14);
+  --reb-hairline-strong: rgba(20, 18, 16, 0.28);
+  --reb-action: #c44a14;
+  --reb-material-amber: #a85b08;
+  --reb-gradient-brand: linear-gradient(90deg, #a85b08 0%, #c44a14 100%);
+  position: relative;
+  z-index: 4;
+  padding-block: clamp(64px, 9vh, 112px);
+  background:
+    radial-gradient(ellipse 68% 42% at 50% 0%, rgba(255, 198, 128, 0.26) 0%, transparent 72%),
+    linear-gradient(180deg, #f8f5ef 0%, #f4f0e8 50%, #eae4d9 100%);
+  color: var(--reb-ink);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 42px 110px -48px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .section-support {
+    margin-inline: clamp(14px, 2.2vw, 32px);
+    border-radius: var(--reb-radius-lg);
+  }
+}
+@media (min-width: 1440px) {
+  .section-support {
+    margin-inline: 68px;
+  }
+}
+html[data-theme="light"] .section-support {
+  --reb-field: #171513;
+  --reb-field-sunken: #0f0e0d;
+  --reb-surface: #221f1c;
+  --reb-ink: #f6f2eb;
+  --reb-ink-2: #cbc3b8;
+  --reb-ink-3: #9e958a;
+  --reb-hairline: rgba(246, 242, 235, 0.14);
+  --reb-hairline-strong: rgba(246, 242, 235, 0.26);
+  --reb-action: #ff7a3c;
+  --reb-material-amber: #f2a93b;
+  --reb-gradient-brand: linear-gradient(90deg, #f2a93b 0%, #ff7a3c 100%);
+  background:
+    radial-gradient(ellipse 68% 42% at 50% 0%, rgba(255, 122, 60, 0.16) 0%, transparent 72%),
+    linear-gradient(180deg, #1b1815 0%, #141210 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 36px 96px -44px rgba(20, 18, 16, 0.42);
+}
+.section-support h2 {
+  font-size: clamp(2.1rem, 3.8vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--reb-ink);
+}
+.section-support .inline-link {
+  color: var(--reb-action);
+  font-weight: var(--reb-weight-semibold);
+}
+.section-support .support-col h3 {
+  color: var(--reb-ink);
+}
+.section-support .support-col p {
+  color: var(--reb-ink-2);
+}
+.section-support .supporters-motion-toggle {
+  background: var(--reb-surface);
+  color: var(--reb-ink);
+  border-color: var(--reb-hairline-strong);
 }
 .support-grid {
   position: relative;

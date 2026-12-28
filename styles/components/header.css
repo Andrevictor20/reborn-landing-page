@@ -1,3 +1,256 @@
+/* ---------- Topbar única que encolhe suavemente em largura e altura ---------- */
+.site-header.is-hidden {
+  transform: translate3d(0, 0, 0) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+.site-header {
+  transition:
+    top 300ms var(--reb-ease-expo),
+    background 260ms var(--reb-ease),
+    border-color 260ms var(--reb-ease);
+}
+.site-header.is-compact {
+  top: 10px;
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.site-header.is-compact::after {
+  opacity: 0 !important;
+}
+.site-header .header-pill {
+  width: min(var(--reb-container-wide), 100% - (2 * clamp(1.25rem, 5vw, 5.25rem)));
+  max-width: 100%;
+  min-block-size: calc(74px - var(--hdr-t, 0) * 32px);
+  padding-block: calc(6px - var(--hdr-t, 0) * 4px);
+  padding-inline: calc(var(--hdr-t, 0) * 16px);
+  border-radius: var(--reb-radius-none);
+  transition:
+    width 360ms var(--reb-ease-expo),
+    max-width 360ms var(--reb-ease-expo),
+    min-block-size 260ms var(--reb-ease-expo),
+    padding 280ms var(--reb-ease-expo),
+    border-radius 280ms var(--reb-ease-expo),
+    background 240ms var(--reb-ease),
+    border-color 240ms var(--reb-ease),
+    box-shadow 260ms var(--reb-ease);
+}
+.site-header.is-compact .header-pill {
+  width: min(960px, 100% - 24px);
+  min-block-size: 46px;
+  gap: 12px;
+  padding: 4px 12px 4px 16px;
+  border-radius: var(--reb-radius-pill);
+  border: 1px solid color-mix(in oklab, var(--reb-ink) 16%, transparent);
+  background: color-mix(in oklab, var(--reb-field-sunken) 86%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 18px 46px -20px rgba(0, 0, 0, 0.58);
+}
+.site-header .brand {
+  min-height: calc(44px - var(--hdr-t, 0) * 10px);
+}
+.site-header .brand img {
+  flex-shrink: 0;
+  transform: scale(calc(1 - var(--hdr-t, 0) * 0.18));
+  transform-origin: left center;
+  transition: transform 220ms var(--reb-ease-expo), border-color var(--reb-dur-2) var(--reb-ease);
+}
+.site-header .brand-text small,
+.site-header .brand-sub {
+  opacity: calc(1 - var(--hdr-t, 0) * 1.6);
+  max-height: calc((1 - var(--hdr-t, 0)) * 16px);
+  overflow: hidden;
+  transition: opacity 160ms var(--reb-ease), max-height 200ms var(--reb-ease-expo);
+}
+.site-header.is-compact .header-nav {
+  gap: 14px;
+}
+.site-header.is-compact .header-nav a {
+  padding-block: 4px;
+  font-size: var(--reb-text-2xs);
+}
+.site-header.is-compact .btn-quiet,
+.site-header.is-compact .header-cta,
+.site-header.is-compact .lang-switch,
+.site-header.is-compact .theme-toggle {
+  min-block-size: 30px;
+  padding-block: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header .header-pill,
+  .site-header .brand img,
+  .site-header .brand-text small,
+  .site-header .brand-sub { transition: none; }
+}
+
+/* ---------- Fio de Fênix: canvas sutil de brasas e cinzas ---------- */
+.phoenix-embers {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.9;
+}
+html.ambient-paused .phoenix-embers { opacity: 0; transition: opacity 280ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  .phoenix-embers { display: none !important; }
+}
+
+/* ---------- Fio Condutor SVG da Fênix (fora dos trilhos 0..54px em >= 1440px) ---------- */
+.phoenix-spine {
+  position: fixed;
+  top: 56px;
+  bottom: 24px;
+  left: 56px;
+  width: 28px;
+  z-index: 32;
+  pointer-events: none;
+  opacity: 0.92;
+}
+@media (max-width: 1439px) {
+  .phoenix-spine { left: 10px; }
+}
+.phoenix-spine svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.phoenix-spine .spine-bg {
+  stroke: color-mix(in oklab, var(--reb-hairline-strong) 55%, transparent);
+  stroke-width: 1;
+}
+.phoenix-spine .spine-live {
+  stroke: var(--reb-action);
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--reb-action) 70%, transparent));
+}
+.phoenix-spine .spine-ember {
+  fill: #fff2df;
+  stroke: var(--reb-action);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(255, 118, 40, 0.95));
+}
+html.ambient-paused .phoenix-spine { opacity: 0.25; }
+@media (prefers-reduced-motion: reduce) {
+  .phoenix-spine { display: none !important; }
+}
+
+/* ---------- Surgimento cinético de textos e fotos ---------- */
+.kinetic-enter {
+  opacity: 0;
+  filter: blur(5px);
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 540ms var(--reb-ease-expo) var(--ke-delay, 0ms),
+    filter 540ms var(--reb-ease-expo) var(--ke-delay, 0ms),
+    transform 620ms var(--reb-ease-expo) var(--ke-delay, 0ms);
+}
+.kinetic-enter.is-entered {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-enter { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }
+}
+
+/* ---------- Scrub contínuo em fotos (clip-path shutter + counter-scale) ---------- */
+.is-photo-scrub {
+  will-change: clip-path;
+}
+.is-photo-scrub img:not(.is-contain) {
+  scale: var(--photo-scrub-scale, 1);
+  transition: scale 120ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-photo-scrub { clip-path: none !important; }
+  .is-photo-scrub img { scale: 1 !important; }
+}
+
+/* ---------- Spatial Tooltip / Preview Card (Rauno Craft) ---------- */
+.spatial-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: calc(var(--reb-z-header) + 8);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 280px;
+  padding: 8px 12px;
+  border-radius: var(--reb-radius-md);
+  border: 1px solid color-mix(in oklab, var(--reb-ink) 18%, transparent);
+  background: color-mix(in oklab, var(--reb-field-sunken) 90%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms var(--reb-ease-expo);
+}
+.spatial-tooltip.is-visible { opacity: 1; }
+.spatial-tooltip img {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--reb-radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.spatial-tooltip-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.spatial-tooltip-copy strong {
+  font-family: var(--reb-font-display);
+  font-size: var(--reb-text-2xs);
+  color: var(--reb-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.spatial-tooltip-copy span {
+  font-size: var(--reb-text-2xs);
+  line-height: 1.3;
+  color: var(--reb-ink-2);
+}
+
+/* ---------- Staggered Scrub contínuo (Lenis / Apple) ---------- */
+.is-scrub-ready {
+  opacity: calc(0.28 + var(--scrub-p, 1) * 0.72);
+  transform: translate3d(0, calc((1 - var(--scrub-p, 1)) * 22px), 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-scrub-ready { opacity: 1 !important; transform: none !important; }
+  .morph-dock-progress i { transition: none; }
+}
+
+/* ---------- Barra global de progresso no topo (estilo Lenis, compositor-only) ---------- */
+.top-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: calc(var(--reb-z-header) + 2);
+  background: linear-gradient(90deg var(--in-oklab), var(--reb-material-amber) 0%, var(--reb-action) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0.92;
+}
+@media (prefers-reduced-motion: reduce) {
+  .top-scroll-progress { display: none; }
+}
+
 /* ---------- Header arquitetônico integrado (100% transparente na Hero, auto-hide ao descer) ---------- */
 .site-header {
   position: fixed;

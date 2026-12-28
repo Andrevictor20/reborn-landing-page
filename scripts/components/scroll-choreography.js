@@ -21,6 +21,7 @@ export function initScrollChoreography() {
   scheduleHeadlineSplit({ footerWordmark });
 
   const pageScrollBar = document.getElementById("page-scroll-bar");
+  const topScrollProgress = document.getElementById("top-scroll-progress");
   const pageScrollPct = document.getElementById("page-scroll-pct");
   const supportsNativeScrollProgress = Boolean(
     typeof CSS !== "undefined" &&
@@ -303,6 +304,7 @@ export function initScrollChoreography() {
     if (pageScrollBar && !supportsNativeScrollProgress) {
       pageScrollBar.style.transform = `scaleY(${pagePct.toFixed(4)})`;
     }
+    if (topScrollProgress) topScrollProgress.style.transform = `scaleX(${pagePct.toFixed(4)})`;
     if (pageScrollPct) {
       const pctText = `${String(Math.round(pagePct * 100)).padStart(2, "0")}%`;
       if (pctText !== lastPctText) {

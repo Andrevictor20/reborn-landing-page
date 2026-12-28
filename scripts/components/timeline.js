@@ -1,5 +1,5 @@
 // Trajetória — galeria sincronizada com a linha do tempo em fluxo normal + Accordion mobile
-import { finePointerQuery, isEn, isReducedMotion } from "../core/env.js";
+import { isEn, isReducedMotion } from "../core/env.js";
 import { TRAJ_META, TRAJ_META_EN } from "../data/timeline-meta.js";
 
 function getDocumentTop(el) {
@@ -22,17 +22,15 @@ export function initTimeline() {
 
   if (!timelineEventItems.length || !trajSlides.length) return;
 
-  let activeTrajIdx = 0;
+  let activeTrajIdx = -1;
   let focusPulseTimer = 0;
   let swapTimer = 0;
-  let lastScrollAt = 0;
-  window.addEventListener("scroll", () => { lastScrollAt = performance.now(); }, { passive: true });
 
   const setActiveTrajEvent = (idx) => {
     const n = Number(idx);
     if (!Number.isFinite(n) || n < 0 || n >= trajSlides.length) return;
     const prevIdx = activeTrajIdx;
-    if (photoStack && prevIdx !== n) {
+    if (photoStack && prevIdx >= 0 && prevIdx !== n) {
       photoStack.dataset.dir = n > prevIdx ? "next" : "prev";
       if (!isReducedMotion()) {
         photoStack.classList.remove("is-focusing");
@@ -128,12 +126,6 @@ export function initTimeline() {
       }
       setActiveTrajEvent(idx);
     });
-    item.addEventListener("pointermove", (e) => {
-      if (!finePointerQuery.matches || activeTrajIdx === idx) return;
-      if (Math.abs(e.movementX) + Math.abs(e.movementY) < 2) return;
-      if (performance.now() - lastScrollAt < 350) return;
-      setActiveTrajEvent(idx);
-    });
   });
 
   syncExpandedAttrs();
@@ -158,13 +150,13 @@ export function initTimeline() {
 
     for (let i = 0; i < cachedItems.length; i++) {
       const item = cachedItems[i];
-      const dist = Math.abs(item.top - focusY);
+      const center = item.top + item.height * 0.5;
+      const dist = Math.abs(center - focusY);
       if (dist < closestDist) {
         closestDist = dist;
         closestIdx = item.idx;
       }
       if (item.el) {
-        const center = item.top + item.height * 0.5;
         const reach = item.height * 0.9 + viewportH * 0.08;
         const focus = Math.min(1, Math.max(0, 1 - Math.abs(center - focusY) / reach));
         const focusStr = focus.toFixed(3);
@@ -182,8 +174,8 @@ export function initTimeline() {
     if (photoStack && sectionHeight > 1) {
       const sectionCenter = sectionTop + sectionHeight * 0.5;
       const viewCenter = sy + viewportH * 0.52;
-      const raw = ((sectionCenter - viewCenter) / (viewportH * 0.75)) * 24;
-      const py = Math.max(-24, Math.min(24, raw));
+      const raw = ((sectionCenter - viewCenter) / (viewportH * 0.75)) * 12;
+      const py = Math.max(-12, Math.min(12, raw));
       const pyStr = `${py.toFixed(1)}px`;
       if (pyStr !== lastPhotoPy) {
         lastPhotoPy = pyStr;
@@ -198,6 +190,13 @@ export function initTimeline() {
   document.fonts?.ready?.then(measureTimeline);
   window.addEventListener("reborn:layout-change", measureTimeline);
 
+  if (typeof window.ResizeObserver === "function") {
+    const ro = new window.ResizeObserver(measureTimeline);
+    const teamSection = document.getElementById("equipe");
+    if (teamSection) ro.observe(teamSection);
+    if (timelineSection) ro.observe(timelineSection);
+  }
+
   let trajScrollRaf = 0;
   window.addEventListener(
     "scroll",
@@ -211,6 +210,4 @@ export function initTimeline() {
     },
     { passive: true }
   );
-
-  setActiveTrajEvent(0);
 }

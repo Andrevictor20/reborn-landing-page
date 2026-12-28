@@ -4,6 +4,15 @@
    ========================================================================== */
 
 /* ---------- Tipografia e metadados editoriais ---------- */
+@media (min-width: 1024px) {
+  .blog-editorial-split {
+    align-items: start;
+  }
+  .blog-editorial-split .blog-lead-story {
+    position: sticky;
+    top: 96px;
+  }
+}
 .blog-eyebrow {
   font-family: var(--reb-font-text);
   font-size: var(--reb-text-sm);

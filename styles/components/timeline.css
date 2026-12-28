@@ -23,12 +23,15 @@
   position: absolute;
   left: 50%;
   bottom: 0;
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: var(--reb-radius-circle);
-  background: var(--reb-action);
+  background: #fff3e4;
+  border: 1.5px solid var(--reb-action);
   transform: translate(-50%, 50%);
-  box-shadow: 0 0 10px color-mix(in oklab, var(--reb-action) 75%, transparent);
+  box-shadow:
+    0 0 0 4px color-mix(in oklab, var(--reb-action) 20%, transparent),
+    0 0 16px 2px color-mix(in oklab, var(--reb-action) 80%, transparent);
 }
 .timeline { list-style: none; padding: 0; }
 .timeline-item {
@@ -143,7 +146,12 @@
   background: transparent;
 }
 .route-map-head { border-bottom: 1px solid var(--reb-hairline); }
-.route-map-foot { border-top: 1px solid var(--reb-hairline); }
+.route-map-foot {
+  border-top: 1px solid var(--reb-hairline);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
 
 .traj-stage-badge {
   font-family: var(--reb-font-text);
@@ -168,8 +176,9 @@
 
 .traj-stage-viewport {
   position: relative;
-  aspect-ratio: 4 / 3.25;
-  min-height: clamp(380px, calc(100svh - var(--reb-sticky-top) - 180px), 560px);
+  width: 100%;
+  max-width: 100%;
+  height: clamp(380px, calc(100svh - var(--reb-sticky-top) - 210px), 520px);
   background: transparent;
   overflow: hidden;
 }
@@ -188,10 +197,10 @@
   flex-direction: column;
   clip-path: inset(0 0 0 0);
   transition:
-    opacity var(--reb-dur-3) var(--reb-ease-expo),
-    transform var(--reb-dur-3) var(--reb-ease-expo),
-    clip-path var(--reb-dur-3) var(--reb-ease-expo),
-    visibility 0s linear var(--reb-dur-3);
+    opacity 320ms var(--reb-ease-expo),
+    transform 320ms var(--reb-ease-expo),
+    clip-path 320ms var(--reb-ease-expo),
+    visibility 0s linear 320ms;
 }
 html.motion-ready .traj-slide:not(.is-active) {
   opacity: 0;
@@ -211,11 +220,32 @@ html.motion-ready .traj-photo-stack[data-dir="prev"] .traj-slide:not(.is-active)
   clip-path: inset(0 0 0 0);
   pointer-events: auto;
   z-index: 2;
+  animation: emberSlideReveal 520ms var(--reb-ease-expo) both;
   transition:
-    opacity var(--reb-dur-3) var(--reb-ease-expo),
-    transform var(--reb-dur-3) var(--reb-ease-expo),
-    clip-path var(--reb-dur-3) var(--reb-ease-expo),
+    opacity 320ms var(--reb-ease-expo),
+    transform 320ms var(--reb-ease-expo),
+    clip-path 320ms var(--reb-ease-expo),
     visibility 0s linear 0s;
+}
+@keyframes emberSlideReveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(16% 0 0 0);
+    filter: brightness(1.32) saturate(1.15);
+    transform: translate3d(0, 18px, 0) scale(1.04);
+  }
+  60% {
+    filter: brightness(1.1) saturate(1.04);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    filter: brightness(1) saturate(1);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .traj-slide.is-active { animation: none; }
 }
 .traj-photo-canvas {
   position: relative;
@@ -239,10 +269,10 @@ html.motion-ready .traj-photo-stack[data-dir="prev"] .traj-slide:not(.is-active)
 }
 .traj-photo-img {
   position: absolute;
-  inset: 0;
+  inset: -14px 0;
   z-index: 0;
   width: 100%;
-  height: 100%;
+  height: calc(100% + 28px);
   object-fit: cover;
   object-position: var(--photo-pos, center 25%);
   display: block;
@@ -255,6 +285,8 @@ html.motion-ready .traj-photo-stack[data-dir="prev"] .traj-slide:not(.is-active)
   transform: scale(1);
 }
 .traj-photo-img.is-contain {
+  inset: 0;
+  height: 100%;
   object-fit: contain;
   object-position: center center;
   padding: 12px;
@@ -344,38 +376,113 @@ html.motion-ready .traj-photo-stack[data-dir="prev"] .traj-slide:not(.is-active)
   color: var(--reb-ink-2);
 }
 
+/* Minimap de marcos (régua de traços finos estilo Rauno Craft) */
 .traj-dots {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 2px;
+  height: 26px;
 }
 .traj-dot {
   position: relative;
   min-width: 24px;
-  min-height: 24px;
+  min-height: 26px;
   padding: 0;
   border: 0;
   display: inline-grid;
-  place-items: center;
+  place-items: end center;
   background: transparent;
   cursor: pointer;
+  touch-action: manipulation;
   transition: transform var(--reb-dur-1) var(--reb-ease-out);
-}
-.timeline-trigger:active {
-  transform: scale(0.99);
 }
 .traj-dot::after {
   content: "";
-  width: 18px;
-  height: 8px;
+  width: 2px;
+  height: 10px;
   border-radius: var(--reb-radius-pill);
   background: var(--reb-hairline-strong);
-  transform: scaleX(0.45);
-  transition: transform var(--reb-dur-2) var(--reb-ease-spring), background var(--reb-dur-2) var(--reb-ease);
+  transform-origin: bottom center;
+  transition:
+    height 260ms var(--reb-ease-expo),
+    transform 260ms var(--reb-ease-spring),
+    background 220ms var(--reb-ease),
+    box-shadow 220ms var(--reb-ease);
+}
+/* Marcos principais (2019-22, 2024, 2025 Nacional, 2026 OMR, 2026 Ouro, Drones) */
+.traj-dot[data-slide-target="0"]::after,
+.traj-dot[data-slide-target="2"]::after,
+.traj-dot[data-slide-target="5"]::after,
+.traj-dot[data-slide-target="7"]::after,
+.traj-dot[data-slide-target="9"]::after,
+.traj-dot[data-slide-target="11"]::after {
+  height: 17px;
+  background: color-mix(in oklab, var(--reb-ink-2) 60%, var(--reb-hairline-strong));
+}
+@media (hover: hover) and (pointer: fine) {
+  .traj-dot:not(.is-active):hover::after {
+    background: var(--reb-ink);
+    transform: scaleY(1.25);
+  }
 }
 .traj-dot.is-active::after {
-  transform: scaleX(1);
+  height: 22px;
   background: var(--reb-action);
+  transform: scaleX(1.35);
+  box-shadow: 0 0 8px color-mix(in oklab, var(--reb-action) 65%, transparent);
+}
+
+.traj-dots.is-scrubber-replaced {
+  display: none;
+}
+
+/* Adaptive Precision Scrubber (Rauno Craft) */
+.traj-scrubber {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+.traj-scrubber-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--reb-font-mono);
+  font-size: var(--reb-text-2xs);
+  color: var(--reb-ink-3);
+}
+.traj-scrubber-track {
+  position: relative;
+  height: 4px;
+  border-radius: var(--reb-radius-pill);
+  background: var(--reb-hairline-strong);
+}
+.traj-scrubber-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--reb-radius-pill);
+  background: linear-gradient(90deg, var(--reb-material-amber), var(--reb-action));
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+.traj-scrubber-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--reb-radius-circle);
+  background: var(--reb-ink);
+  border: 2px solid var(--reb-action);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--reb-action) 55%, transparent);
+  transition: transform 160ms var(--reb-ease-spring);
+}
+.traj-scrubber.is-dragging .traj-scrubber-thumb {
+  transform: translate(-50%, -50%) scale(1.25);
 }
 
 @media (prefers-reduced-motion: reduce) {

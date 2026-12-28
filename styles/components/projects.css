@@ -9,6 +9,53 @@
   );
 }
 
+/* Linha de fluxo de engenharia 1px (estilo Linear) */
+.projects-pipeline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  margin-bottom: 14px;
+  border-top: 1px solid var(--reb-hairline);
+  border-bottom: 1px solid var(--reb-hairline);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.projects-pipeline::-webkit-scrollbar { display: none; }
+.pipeline-node {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--reb-font-mono);
+  font-size: var(--reb-text-2xs);
+  color: var(--reb-ink-2);
+  white-space: nowrap;
+}
+.pipeline-node.is-peak {
+  color: var(--reb-ink);
+}
+.pipeline-num {
+  color: var(--reb-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.pipeline-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--reb-radius-circle);
+  background: var(--reb-hairline-strong);
+}
+.pipeline-node.is-peak .pipeline-dot {
+  background: var(--reb-action);
+  box-shadow: 0 0 8px color-mix(in oklab, var(--reb-action) 65%, transparent);
+}
+.pipeline-line {
+  flex: 1 1 28px;
+  min-width: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--reb-hairline), var(--reb-hairline-strong), var(--reb-hairline));
+}
+
 /* Barra superior integrada de controle e progresso do trilho */
 .projects-rail-bar {
   display: flex;
@@ -20,26 +67,48 @@
   margin-bottom: clamp(16px, 2.2vh, 26px);
   border-bottom: 1px solid var(--reb-hairline);
 }
+/* Abas com pílula deslizante e texto invertido (estilo Rauno Exclusion Tabs) */
 .projects-rail-chips {
-  display: flex;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
   align-items: center;
-  gap: clamp(14px, 2vw, 28px);
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--reb-radius-pill);
+  border: 1px solid var(--reb-hairline);
+  background: color-mix(in oklab, var(--reb-surface) 48%, transparent);
   overflow-x: auto;
   scrollbar-width: none;
   scroll-snap-type: inline proximity;
   overscroll-behavior-x: contain;
 }
 .projects-rail-chips::-webkit-scrollbar { display: none; }
+.projects-tab-indicator {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: var(--tab-w, 0px);
+  border-radius: var(--reb-radius-pill);
+  background: var(--reb-ink);
+  transform: translate3d(var(--tab-x, 3px), 0, 0);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 380ms var(--reb-ease-expo), width 380ms var(--reb-ease-expo);
+}
 
 .project-rail-chip {
   position: relative;
+  z-index: 1;
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   gap: 7px;
   min-block-size: 36px;
-  padding: 6px 2px 10px;
+  padding: 6px 14px;
   border: 0;
+  border-radius: var(--reb-radius-pill);
   background: transparent;
   color: var(--reb-ink-2);
   font-family: var(--reb-font-text);
@@ -48,48 +117,33 @@
   cursor: pointer;
   scroll-snap-align: start;
   touch-action: manipulation;
-  transition: color var(--reb-dur-2) var(--reb-ease), transform var(--reb-dur-1) var(--reb-ease-out);
+  transition: color 260ms var(--reb-ease-expo), transform var(--reb-dur-1) var(--reb-ease-out);
 }
 .project-rail-chip:active {
   transform: scale(0.97);
-}
-.project-rail-chip::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  border-bottom: 2px solid var(--reb-action);
-  transform: scaleX(0);
-  transform-origin: left center;
-  opacity: 0;
-  transition: transform 360ms var(--reb-ease-expo), opacity 240ms var(--reb-ease);
 }
 .project-chip-num {
   font-family: var(--reb-font-mono);
   font-size: var(--reb-text-2xs);
   font-variant-numeric: tabular-nums;
   color: var(--reb-ink-3);
-  transition: color var(--reb-dur-2) var(--reb-ease);
+  transition: color 260ms var(--reb-ease-expo);
 }
 .project-rail-chip.is-active,
 .project-rail-chip[aria-selected="true"] {
-  color: var(--reb-ink);
+  color: var(--reb-field);
 }
 .project-rail-chip.is-active .project-chip-num,
 .project-rail-chip[aria-selected="true"] .project-chip-num {
-  color: var(--reb-action);
-}
-.project-rail-chip.is-active::after,
-.project-rail-chip[aria-selected="true"]::after {
-  transform: scaleX(1);
-  opacity: 1;
+  color: color-mix(in oklab, var(--reb-action) 85%, var(--reb-field));
 }
 @media (hover: hover) and (pointer: fine) {
   .project-rail-chip:not(.is-active):hover {
     color: var(--reb-ink);
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .projects-tab-indicator { transition: none; }
 }
 
 .projects-rail-meta {
@@ -256,6 +310,44 @@
 .project-step.is-active .project-inline-stage {
   border-color: color-mix(in oklab, var(--reb-action) 38%, var(--reb-hairline));
 }
+/* Pill discreta de conquista/ano (estilo GSAP Showcase) */
+.project-media-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: var(--reb-radius-pill);
+  border: 1px solid color-mix(in oklab, var(--reb-ink) 18%, transparent);
+  background: color-mix(in oklab, var(--reb-field-sunken) 78%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--reb-font-mono);
+  font-size: var(--reb-text-2xs);
+  font-weight: var(--reb-weight-medium);
+  letter-spacing: 0.02em;
+  color: var(--reb-ink);
+  pointer-events: none;
+}
+/* Camada X-Ray blueprint sutil no hover (estilo Rauno Craft, compositor-only opacity) */
+.project-inline-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--reb-material-amber) 24%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--reb-material-amber) 24%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  transition: opacity 320ms var(--reb-ease-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-step:hover .project-inline-stage::before {
+    opacity: 0.55;
+  }
+}
 .project-inline-stage::after {
   content: "";
   position: absolute;
@@ -373,4 +465,110 @@
 }
 .project-step.is-active .project-specs li {
   color: var(--reb-ink);
+}
+
+/* ---------- Palco Cinematográfico Full-Bleed em Projetos (Desktop >= 1024px) ---------- */
+@media (min-width: 1024px) {
+  .projects-pipeline {
+    margin-bottom: 12px;
+  }
+  .projects-steps {
+    gap: clamp(20px, 2.4vw, 36px);
+  }
+  .project-step {
+    position: relative;
+    flex: 0 0 clamp(780px, 80vw, 1200px);
+    min-height: clamp(440px, 58svh, 580px);
+    display: flex;
+    align-items: flex-end;
+    padding: 0;
+    border-radius: var(--reb-radius-md);
+    overflow: hidden;
+    border: 1px solid var(--reb-hairline-strong);
+    background: #0a0a0c;
+  }
+  .project-step.magic-card::before {
+    position: absolute;
+    inset: 18px 32px auto auto;
+    width: auto;
+    height: auto;
+    z-index: 4;
+    background: none;
+    opacity: 1;
+    font-family: var(--reb-font-display);
+    font-size: clamp(4rem, 7.5vw, 6.75rem);
+    font-weight: var(--reb-weight-bold);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: rgba(255, 255, 255, 0.24);
+    pointer-events: none;
+    user-select: none;
+  }
+  .project-step.magic-card[data-project="auto"]::before { content: "01"; }
+  .project-step.magic-card[data-project="rescue"]::before { content: "02"; }
+  .project-step.magic-card[data-project="drone"]::before { content: "03"; }
+  .project-step::after {
+    top: 0;
+    height: 3px;
+    z-index: 5;
+  }
+  .project-step.is-active {
+    border-color: color-mix(in oklab, var(--reb-action) 60%, rgba(255, 255, 255, 0.16));
+    box-shadow: 0 28px 80px -32px rgba(0, 0, 0, 0.72);
+  }
+  .project-inline-stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: var(--reb-radius-none);
+    background: #0a0a0c;
+  }
+  .project-inline-stage::after {
+    background:
+      linear-gradient(180deg, rgba(6, 6, 8, 0.22) 0%, rgba(6, 6, 8, 0.08) 36%, rgba(6, 6, 8, 0.74) 72%, rgba(6, 6, 8, 0.94) 100%),
+      linear-gradient(90deg, rgba(6, 6, 8, 0.84) 0%, rgba(6, 6, 8, 0.42) 48%, rgba(6, 6, 8, 0.06) 100%);
+    box-shadow: none;
+  }
+  .project-media-badge {
+    top: 24px;
+    left: 28px;
+    z-index: 4;
+    padding: 6px 14px;
+    color: #f6f4ef;
+    background: rgba(12, 12, 15, 0.62);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+  .project-step-body {
+    position: relative;
+    z-index: 4;
+    max-width: min(640px, 78%);
+    padding: clamp(28px, 3.6vw, 52px);
+    gap: 8px;
+  }
+  .project-step-top {
+    margin-bottom: 6px;
+  }
+  .project-step-idx {
+    color: var(--reb-material-amber);
+  }
+  .project-status,
+  .project-step.is-active .project-status {
+    color: rgba(246, 244, 239, 0.88);
+  }
+  .project-step h3 {
+    font-size: clamp(2.15rem, 4.1vw, 3.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: #f6f4ef;
+    margin-bottom: 10px;
+  }
+  .project-step p {
+    font-size: clamp(0.975rem, 1.05vw, 1.0625rem);
+    line-height: 1.5;
+    color: rgba(246, 244, 239, 0.84);
+    max-inline-size: 56ch;
+  }
 }
