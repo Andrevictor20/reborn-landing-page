@@ -388,7 +388,7 @@
   @media (prefers-reduced-motion: no-preference) {
     .supporters-card:not([data-supporters-paused="true"]) .supporters-logos {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       overflow: visible;
       -webkit-mask-image: none;
       mask-image: none;
@@ -408,24 +408,26 @@
     }
     .supporters-card:not([data-supporters-paused="true"]) .supporters-logos .supporter-item,
     .supporters-card:not([data-supporters-paused="true"]) .supporters-institutional .supporter-item {
-      flex: 1 1 auto;
       width: 100%;
       min-width: 0;
-      padding: 16px 0;
+      padding: 14px 10px;
       min-height: 0;
       border-left: 0;
-      border-top: 1px solid var(--reb-hairline);
-    }
-    .supporters-card:not([data-supporters-paused="true"]) .supporters-logos .supporter-item:first-child,
-    .supporters-card:not([data-supporters-paused="true"]) .supporters-institutional .supporter-item:first-child {
       border-top: 0;
     }
-    .supporters-card:not([data-supporters-paused="true"]) .supporters-logos .supporter-item:first-child,
-    .supporters-card:not([data-supporters-paused="true"]) .supporters-logos .supporter-item:last-child,
-    .supporters-card:not([data-supporters-paused="true"]) .supporters-institutional .supporter-item:first-child,
-    .supporters-card:not([data-supporters-paused="true"]) .supporters-institutional .supporter-item:last-child {
+    .supporters-card:not([data-supporters-paused="true"]) .supporters-logos .supporter-item:nth-child(odd),
+    .supporters-card:not([data-supporters-paused="true"]) .supporters-institutional .supporter-item:nth-child(odd) {
       padding-left: 0;
+      border-left: 0;
+    }
+    .supporters-card:not([data-supporters-paused="true"]) .supporters-logos .supporter-item:nth-child(even),
+    .supporters-card:not([data-supporters-paused="true"]) .supporters-institutional .supporter-item:nth-child(even) {
       padding-right: 0;
+      border-left: 1px solid var(--reb-hairline);
+    }
+    .supporters-card:not([data-supporters-paused="true"]) .supporters-logos .supporter-item:nth-child(n+3),
+    .supporters-card:not([data-supporters-paused="true"]) .supporters-institutional .supporter-item:nth-child(n+3) {
+      border-top: 1px solid var(--reb-hairline);
     }
   }
   .supporters-sponsors,
