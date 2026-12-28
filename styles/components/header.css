@@ -126,16 +126,27 @@ html.ambient-paused .phoenix-embers { opacity: 0; transition: opacity 280ms ease
   stroke-width: 1;
 }
 .phoenix-spine .spine-live {
-  stroke: var(--reb-action);
-  stroke-width: 2;
+  stroke: url(#phoenix-comet-grad);
+  stroke-width: 2.25;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--reb-action) 70%, transparent));
+  filter: drop-shadow(0 0 8px color-mix(in oklab, var(--reb-action) 78%, transparent));
 }
 .phoenix-spine .spine-ember {
-  fill: #fff2df;
+  fill: #fff4e2;
   stroke: var(--reb-action);
   stroke-width: 2;
-  filter: drop-shadow(0 0 10px rgba(255, 118, 40, 0.95));
+  filter: drop-shadow(0 0 12px rgba(255, 118, 40, 0.95));
+  animation: spineEmberPulse 2.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes spineEmberPulse {
+  0%, 100% { transform: scale(1); opacity: 0.96; }
+  50% { transform: scale(1.24); opacity: 1; }
+}
+html.ambient-paused .phoenix-spine .spine-ember { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .phoenix-spine .spine-ember { animation: none; }
 }
 html.ambient-paused .phoenix-spine { opacity: 0.25; }
 @media (prefers-reduced-motion: reduce) {

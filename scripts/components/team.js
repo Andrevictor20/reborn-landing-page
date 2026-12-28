@@ -72,18 +72,70 @@ export function initTeam() {
       if (!total) return;
       const wrapped = ((idx % total) + total) % total;
       panel.dataset.memberDir = wrapped < activeIdx ? "prev" : "next";
+      const prevIdx = (wrapped - 1 + total) % total;
+      const nextIdx = (wrapped + 1) % total;
 
       ops.forEach((op, i) => {
         const open = i === wrapped;
         op.classList.toggle("is-open", open);
+        if (open) op.dataset.wave = "center";
+        else if (total > 1 && i === prevIdx) op.dataset.wave = "prev";
+        else if (total > 2 && i === nextIdx) op.dataset.wave = "next";
+        else op.dataset.wave = "hidden";
         op.querySelector(".team-operator-trigger")?.setAttribute("aria-expanded", String(open));
       });
 
       updatePager(wrapped);
+      avatarButtons.forEach((btn, i) => {
+        btn.classList.toggle("is-active", i === wrapped);
+        btn.setAttribute("aria-current", i === wrapped ? "true" : "false");
+      });
       if (isMobileCarousel()) {
         scrollMobileCardTo(wrapped, { smooth });
       }
     };
+
+    // Clique direto nos cards vizinhos (prev/next) do Wave Carousel traz o integrante para o centro
+    ops.forEach((op, i) => {
+      op.addEventListener("click", (e) => {
+        if (isMobileCarousel() || op.classList.contains("is-open")) return;
+        if (op.dataset.wave === "prev" || op.dataset.wave === "next") {
+          e.preventDefault();
+          selectMemberByIndex(i);
+        }
+      });
+    });
+
+    // Barra de avatares clicáveis para navegação rápida (desktop >= 768px)
+    const avatarStrip = document.createElement("div");
+    avatarStrip.className = "team-wave-avatars";
+    avatarStrip.setAttribute("role", "group");
+    avatarStrip.setAttribute("aria-label", lang === "en" ? "Select team member" : "Selecionar integrante");
+    const avatarButtons = ops.map((op, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `team-wave-avatar${i === 0 ? " is-active" : ""}`;
+      const name = op.querySelector(".team-op-name")?.textContent?.trim() || `#${i + 1}`;
+      btn.setAttribute("aria-label", name);
+      btn.title = name;
+      const srcImg = op.querySelector("img");
+      const src = srcImg?.getAttribute("src") || "";
+      if (src) {
+        const im = document.createElement("img");
+        im.src = src;
+        im.alt = "";
+        im.loading = "lazy";
+        im.decoding = "async";
+        btn.appendChild(im);
+      }
+      btn.addEventListener("click", () => selectMemberByIndex(i));
+      avatarStrip.appendChild(btn);
+      return btn;
+    });
+    if (ops.length > 1 && operatorsList) {
+      operatorsList.insertAdjacentElement("afterend", avatarStrip);
+    }
+    selectMemberByIndex(0, { smooth: false });
 
     if (prevBtn) prevBtn.addEventListener("click", () => selectMemberByIndex(activeIdx - 1));
     if (nextBtn) nextBtn.addEventListener("click", () => selectMemberByIndex(activeIdx + 1));

@@ -344,11 +344,13 @@ function initPhoenixEmbers() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         if (p.isEmber) {
+          const boost = scrollBoost > 0.2 ? Math.min(0.28, scrollBoost * 0.08) : 0;
+          const a = Math.min(0.95, (p.alpha * twinkle + boost) * (isLight ? 0.78 : 1));
           ctx.fillStyle = isLight
-            ? `rgba(210, 86, 26, ${(p.alpha * twinkle * 0.75).toFixed(3)})`
-            : `rgba(255, 138, 56, ${(p.alpha * twinkle).toFixed(3)})`;
-          ctx.shadowBlur = isLight ? 0 : 8;
-          ctx.shadowColor = "rgba(255, 110, 40, 0.7)";
+            ? `rgba(210, 86, 26, ${a.toFixed(3)})`
+            : `rgba(255, 148, 62, ${a.toFixed(3)})`;
+          ctx.shadowBlur = isLight ? 0 : Math.round(8 + boost * 28);
+          ctx.shadowColor = "rgba(255, 110, 40, 0.8)";
         } else {
           ctx.fillStyle = isLight
             ? `rgba(60, 52, 44, ${(p.alpha * twinkle * 0.5).toFixed(3)})`
@@ -372,6 +374,14 @@ function initPhoenixSpine() {
   wrap.setAttribute("aria-hidden", "true");
   wrap.innerHTML = `
     <svg viewBox="0 0 36 800" fill="none" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="phoenix-comet-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(229, 114, 43, 0.06)" />
+          <stop offset="52%" stop-color="rgba(242, 169, 59, 0.62)" />
+          <stop offset="88%" stop-color="rgba(255, 122, 60, 0.96)" />
+          <stop offset="100%" stop-color="#fff4e2" />
+        </linearGradient>
+      </defs>
       <path class="spine-bg" d="M18 0 C18 90, 6 140, 18 220 C30 300, 8 360, 18 440 C28 520, 6 600, 18 680 C26 735, 18 770, 18 800" />
       <path class="spine-live" id="spine-live" d="M18 0 C18 90, 6 140, 18 220 C30 300, 8 360, 18 440 C28 520, 6 600, 18 680 C26 735, 18 770, 18 800" />
       <circle class="spine-ember" id="spine-ember" cx="18" cy="0" r="4.5" />
@@ -419,7 +429,7 @@ function initKineticEntrances() {
         else if (entry.boundingClientRect.top > 0) entry.target.classList.remove("is-entered");
       });
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    { rootMargin: "0px 0px 18% 0px", threshold: 0.01 }
   );
   els.forEach((el) => obs.observe(el));
 }
