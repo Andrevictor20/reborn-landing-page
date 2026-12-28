@@ -707,13 +707,13 @@ test("Placares de conquistas, parcerias e copy geral alinhados ao Dossiê Oficia
     assert.match(html, /OMR 2026/);
   }
 
-  // Copy de parcerias alinhada ao dossiê (PT e EN)
-  assert.match(ptHtml, /parcerias que transformam realidades/);
-  assert.match(ptHtml, /Materiais, equipamentos e tecnologia/);
-  assert.match(ptHtml, /Impacto STEM e responsabilidade social/);
-  assert.match(enHtml, /partnerships that transform lives/);
-  assert.match(enHtml, /Materials, equipment &amp; technology/);
-  assert.match(enHtml, /STEM talent &amp; social responsibility/);
+  // Copy de parcerias enxuta (PT e EN)
+  assert.match(ptHtml, /Patrocine a temporada 2027/);
+  assert.match(ptHtml, /Hardware e bancada/);
+  assert.match(ptHtml, /Impacto STEM/);
+  assert.match(enHtml, /Sponsor the 2027 season/);
+  assert.match(enHtml, /Hardware &amp; lab/);
+  assert.match(enHtml, /STEM impact/);
 
   // Sem resquícios óbvios de português na página em inglês (JSON-LD FAQ, timeline e parceiros)
   assert.equal(enHtml.includes("Quem é a equipe de robótica Reborn"), false);

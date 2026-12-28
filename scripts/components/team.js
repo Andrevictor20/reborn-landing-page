@@ -124,11 +124,14 @@ export function initTeam() {
         const im = document.createElement("img");
         im.src = src;
         im.alt = "";
-        im.loading = "lazy";
+        im.loading = "eager";
         im.decoding = "async";
         btn.appendChild(im);
       }
       btn.addEventListener("click", () => selectMemberByIndex(i));
+      btn.addEventListener("pointerenter", () => {
+        if (finePointerQuery.matches && activeIdx !== i) selectMemberByIndex(i);
+      });
       avatarStrip.appendChild(btn);
       return btn;
     });
@@ -170,6 +173,15 @@ export function initTeam() {
               }
             }
             if (closestIdx !== activeIdx) updatePager(closestIdx);
+            if (!isReducedMotion()) {
+              const viewCenter = scrollLeft + operatorsList.clientWidth * 0.5;
+              for (let i = 0; i < ops.length; i++) {
+                const card = ops[i];
+                const center = card.offsetLeft + card.offsetWidth * 0.5;
+                const d = Math.min(1, Math.abs(center - viewCenter) / Math.max(180, operatorsList.clientWidth * 0.72));
+                card.style.setProperty("--swipe-t", d.toFixed(3));
+              }
+            }
           });
         },
         { passive: true }

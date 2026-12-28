@@ -428,6 +428,16 @@
       padding-right: 0;
     }
   }
+  .supporters-sponsors,
+  .supporters-institutional { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .supporter-item,
+  .supporters-institutional .supporter-item { padding: 14px 10px; min-height: 0; gap: 6px; }
+  .supporters-sponsors .supporter-item:nth-child(odd),
+  .supporters-institutional .supporter-item:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .supporters-sponsors .supporter-item:nth-child(even),
+  .supporters-institutional .supporter-item:nth-child(even) { padding-right: 0; border-left: 1px solid var(--reb-hairline); }
+  .supporters-sponsors .supporter-item:nth-child(n+3),
+  .supporters-institutional .supporter-item:nth-child(n+3) { border-top: 1px solid var(--reb-hairline); }
   .supporters-card[data-supporters-paused="true"] .supporters-sponsors,
   .supporters-card[data-supporters-paused="true"] .supporters-institutional { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .supporters-card[data-supporters-paused="true"] .supporter-item,

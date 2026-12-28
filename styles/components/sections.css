@@ -17,15 +17,13 @@ section[id] { scroll-margin-top: 84px; }
   align-items: end;
 }
 .section-head-main {
-  grid-column: 1 / 8;
+  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   gap: var(--reb-space-4);
 }
 .section-head-split .section-lead {
-  grid-column: 8 / 13;
-  justify-self: end;
-  max-inline-size: 46ch;
+  display: none;
 }
 
 /* Mobile-only: pula layout/pintura das seções fora da tela no boot sem alterar o visual */

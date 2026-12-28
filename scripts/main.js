@@ -29,9 +29,9 @@ const bootDeferred = () => {
       import("./components/supporters.js").then((m) => m.initSupporters()),
       import("./components/stats.js").then((m) => m.initStats()),
       import("./components/projects.js").then((m) => m.initProjects()),
-      import("./components/team.js?v=90").then((m) => m.initTeam()),
+      import("./components/team.js?v=91").then((m) => m.initTeam()),
       import("./components/timeline.js").then((m) => m.initTimeline()),
-      import("./components/continuity-lab.js?v=2").then((m) => m.initContinuityLab()),
+      import("./components/continuity-lab.js?v=5").then((m) => m.initContinuityLab()),
       import("./components/consent.js").then((m) => m.initCookieConsent()),
       import("./components/contact.js").then((m) => m.initContact()),
     ];

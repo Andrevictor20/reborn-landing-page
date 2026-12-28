@@ -9,53 +9,6 @@
   );
 }
 
-/* Linha de fluxo de engenharia 1px (estilo Linear) */
-.projects-pipeline {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 0;
-  margin-bottom: 14px;
-  border-top: 1px solid var(--reb-hairline);
-  border-bottom: 1px solid var(--reb-hairline);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.projects-pipeline::-webkit-scrollbar { display: none; }
-.pipeline-node {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--reb-font-mono);
-  font-size: var(--reb-text-2xs);
-  color: var(--reb-ink-2);
-  white-space: nowrap;
-}
-.pipeline-node.is-peak {
-  color: var(--reb-ink);
-}
-.pipeline-num {
-  color: var(--reb-ink-3);
-  font-variant-numeric: tabular-nums;
-}
-.pipeline-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: var(--reb-radius-circle);
-  background: var(--reb-hairline-strong);
-}
-.pipeline-node.is-peak .pipeline-dot {
-  background: var(--reb-action);
-  box-shadow: 0 0 8px color-mix(in oklab, var(--reb-action) 65%, transparent);
-}
-.pipeline-line {
-  flex: 1 1 28px;
-  min-width: 18px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--reb-hairline), var(--reb-hairline-strong), var(--reb-hairline));
-}
-
 /* Barra superior integrada de controle e progresso do trilho */
 .projects-rail-bar {
   display: flex;
@@ -144,6 +97,21 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .projects-tab-indicator { transition: none; }
+}
+@media (max-width: 767px) {
+  .projects-rail-chips {
+    width: 100%;
+    max-width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .project-rail-chip {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 6px 8px;
+    gap: 5px;
+    font-size: var(--reb-text-2xs);
+  }
 }
 
 .projects-rail-meta {
@@ -438,40 +406,9 @@
   color: var(--reb-ink-2);
   max-inline-size: 52ch;
 }
-.project-specs {
-  list-style: none;
-  padding: var(--reb-space-3) 0 0;
-  margin-top: var(--reb-space-5);
-  border-top: 1px solid var(--reb-hairline);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-}
-.project-specs li {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--reb-font-text);
-  font-size: var(--reb-text-sm);
-  font-weight: var(--reb-weight-medium);
-  letter-spacing: 0;
-  color: var(--reb-ink-2);
-  transition: color var(--reb-dur-2) var(--reb-ease);
-}
-.project-specs li + li::before {
-  content: "·";
-  margin-right: 10px;
-  color: var(--reb-hairline-strong);
-}
-.project-step.is-active .project-specs li {
-  color: var(--reb-ink);
-}
 
 /* ---------- Palco Cinematográfico Full-Bleed em Projetos (Desktop >= 1024px) ---------- */
 @media (min-width: 1024px) {
-  .projects-pipeline {
-    margin-bottom: 12px;
-  }
   .projects-steps {
     gap: clamp(20px, 2.4vw, 36px);
   }

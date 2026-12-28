@@ -26,40 +26,55 @@ const CHAPTERS_EN = [
 ];
 
 export function initContinuityLab() {
-  initHeaderShrink();
+  const scrollTasks = [];
+  const registerScroll = (fn) => scrollTasks.push(fn);
+
+  initHeaderShrink(registerScroll);
   initTrajectoryScrubber();
   if (finePointerQuery.matches && !isReducedMotion()) {
     initSpatialTooltip();
   }
   if (!isReducedMotion()) {
-    initStaggeredScrub();
-    initPhoenixEmbers();
-    initPhoenixSpine();
-    initScrollPhotoReveals();
+    initStaggeredScrub(registerScroll);
+    initPhoenixEmbers(registerScroll);
+    initPhoenixSpine(registerScroll);
+    initScrollPhotoReveals(registerScroll);
     initKineticEntrances();
   }
+
+  let scrollRaf = 0;
+  const flushScroll = () => {
+    scrollRaf = 0;
+    for (let i = 0; i < scrollTasks.length; i++) scrollTasks[i]();
+  };
+  const onScroll = () => {
+    if (!scrollRaf) scrollRaf = window.requestAnimationFrame(flushScroll);
+  };
+  flushScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 }
 
-/* ---------- 1. Header único que anima suavemente ficando ultra-compacto (38px) ---------- */
-function initHeaderShrink() {
+/* ---------- 1. Header único que encolhe com fluidez real (easeOut + lerping suave) ---------- */
+function initHeaderShrink(onScroll) {
   const header = document.querySelector(".site-header");
   if (!header) return;
   let raf = 0;
-  let last = "";
-  const sync = () => {
+  let curT = 0;
+  let targetT = 0;
+  const step = () => {
     raf = 0;
     const sy = window.scrollY || 0;
-    const t = Math.min(1, Math.max(0, sy / 220));
-    const tStr = t.toFixed(3);
-    if (tStr !== last) {
-      last = tStr;
-      header.style.setProperty("--hdr-t", tStr);
+    const raw = Math.min(1, Math.max(0, sy / 300));
+    targetT = 1 - Math.pow(1 - raw, 3);
+    curT += (targetT - curT) * 0.22;
+    if (Math.abs(targetT - curT) < 0.002) curT = targetT;
+    header.style.setProperty("--hdr-t", curT.toFixed(4));
+    header.classList.toggle("is-compact", curT > 0.35);
+    if (Math.abs(targetT - curT) > 0.002) {
+      raf = window.requestAnimationFrame(step);
     }
-    header.classList.toggle("is-compact", sy > 60);
   };
-  const req = () => { if (!raf) raf = window.requestAnimationFrame(sync); };
-  sync();
-  window.addEventListener("scroll", req, { passive: true });
+  onScroll(() => { if (!raf) raf = window.requestAnimationFrame(step); });
 }
 
 /* ---------- 2. Adaptive Precision Scrubber na Trajetória ---------- */
@@ -235,7 +250,7 @@ function initSpatialTooltip() {
 }
 
 /* ---------- 4. Staggered Scrub contínuo ligado ao scroll ---------- */
-function initStaggeredScrub() {
+function initStaggeredScrub(onScroll) {
   const els = [...document.querySelectorAll(".support-col, .stat-cell")];
   if (!els.length) return;
   els.forEach((el) => el.classList.add("is-scrub-ready"));
@@ -250,9 +265,7 @@ function initStaggeredScrub() {
     }));
   };
 
-  let raf = 0;
   const paint = () => {
-    raf = 0;
     const sy = window.scrollY || 0;
     const vh = window.innerHeight || 800;
     for (let i = 0; i < metrics.length; i++) {
@@ -266,16 +279,14 @@ function initStaggeredScrub() {
       }
     }
   };
-  const req = () => { if (!raf) raf = window.requestAnimationFrame(paint); };
   measure();
-  paint();
-  window.addEventListener("scroll", req, { passive: true });
-  window.addEventListener("resize", () => { measure(); req(); }, { passive: true });
-  document.fonts?.ready?.then(() => { measure(); req(); });
+  onScroll(paint);
+  window.addEventListener("resize", () => { measure(); paint(); }, { passive: true });
+  document.fonts?.ready?.then(() => { measure(); paint(); });
 }
 
 /* ---------- 5. Fio de Fênix: brasas e cinzas contínuas por toda a página ---------- */
-function initPhoenixEmbers() {
+function initPhoenixEmbers(onScroll) {
   if (document.getElementById("phoenix-embers")) return;
   const canvas = document.createElement("canvas");
   canvas.id = "phoenix-embers";
@@ -320,11 +331,11 @@ function initPhoenixEmbers() {
   let lastY = window.scrollY || 0;
   let scrollBoost = 0;
 
-  window.addEventListener("scroll", () => {
+  onScroll(() => {
     const sy = window.scrollY || 0;
     scrollBoost = Math.min(4.5, scrollBoost + Math.abs(sy - lastY) * 0.035);
     lastY = sy;
-  }, { passive: true });
+  });
 
   const frame = (t) => {
     if (!document.documentElement.classList.contains("ambient-paused") && !document.hidden) {
@@ -341,23 +352,29 @@ function initPhoenixEmbers() {
           continue;
         }
         const twinkle = 0.72 + Math.sin(t * 0.0024 + p.phase) * 0.28;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         if (p.isEmber) {
           const boost = scrollBoost > 0.2 ? Math.min(0.28, scrollBoost * 0.08) : 0;
           const a = Math.min(0.95, (p.alpha * twinkle + boost) * (isLight ? 0.78 : 1));
+          if (!isLight) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 2.8, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 118, 40, ${(a * 0.24).toFixed(3)})`;
+            ctx.fill();
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fillStyle = isLight
             ? `rgba(210, 86, 26, ${a.toFixed(3)})`
-            : `rgba(255, 148, 62, ${a.toFixed(3)})`;
-          ctx.shadowBlur = isLight ? 0 : Math.round(8 + boost * 28);
-          ctx.shadowColor = "rgba(255, 110, 40, 0.8)";
+            : `rgba(255, 168, 86, ${a.toFixed(3)})`;
+          ctx.fill();
         } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fillStyle = isLight
             ? `rgba(60, 52, 44, ${(p.alpha * twinkle * 0.5).toFixed(3)})`
             : `rgba(220, 210, 198, ${(p.alpha * twinkle).toFixed(3)})`;
-          ctx.shadowBlur = 0;
+          ctx.fill();
         }
-        ctx.fill();
       }
     }
     window.requestAnimationFrame(frame);
@@ -365,26 +382,27 @@ function initPhoenixEmbers() {
   window.requestAnimationFrame(frame);
 }
 
-/* ---------- 6. Fio Condutor SVG da Fênix (linha viva que se desenha com o scroll) ---------- */
-function initPhoenixSpine() {
+/* ---------- 6. Trilha ampla de fundo (estilo Mindmark — voo da Fênix por trás do conteúdo) ---------- */
+function initPhoenixSpine(onScroll) {
   if (document.getElementById("phoenix-spine") || (window.innerWidth || 0) < 1024) return;
   const wrap = document.createElement("div");
   wrap.id = "phoenix-spine";
   wrap.className = "phoenix-spine";
   wrap.setAttribute("aria-hidden", "true");
+  const d = "M 180 0 C 180 180, 1260 220, 1180 430 C 1100 640, 220 560, 260 820 C 300 1000, 1140 940, 960 1120";
   wrap.innerHTML = `
-    <svg viewBox="0 0 36 800" fill="none" preserveAspectRatio="none">
+    <svg viewBox="0 0 1440 1120" fill="none" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id="phoenix-comet-grad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="rgba(229, 114, 43, 0.06)" />
-          <stop offset="52%" stop-color="rgba(242, 169, 59, 0.62)" />
-          <stop offset="88%" stop-color="rgba(255, 122, 60, 0.96)" />
+        <linearGradient id="phoenix-comet-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="rgba(229, 114, 43, 0.05)" />
+          <stop offset="48%" stop-color="rgba(242, 169, 59, 0.34)" />
+          <stop offset="86%" stop-color="rgba(255, 122, 60, 0.68)" />
           <stop offset="100%" stop-color="#fff4e2" />
         </linearGradient>
       </defs>
-      <path class="spine-bg" d="M18 0 C18 90, 6 140, 18 220 C30 300, 8 360, 18 440 C28 520, 6 600, 18 680 C26 735, 18 770, 18 800" />
-      <path class="spine-live" id="spine-live" d="M18 0 C18 90, 6 140, 18 220 C30 300, 8 360, 18 440 C28 520, 6 600, 18 680 C26 735, 18 770, 18 800" />
-      <circle class="spine-ember" id="spine-ember" cx="18" cy="0" r="4.5" />
+      <path class="spine-bg" d="${d}" />
+      <path class="spine-live" id="spine-live" d="${d}" />
+      <circle class="spine-ember" id="spine-ember" cx="180" cy="0" r="5" />
     </svg>
   `;
   document.body.appendChild(wrap);
@@ -396,9 +414,7 @@ function initPhoenixSpine() {
   path.style.strokeDasharray = String(totalLen);
   path.style.strokeDashoffset = String(totalLen);
 
-  let raf = 0;
   const draw = () => {
-    raf = 0;
     const sy = window.scrollY || 0;
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - (window.innerHeight || 800));
     const p = Math.min(1, Math.max(0, sy / maxScroll));
@@ -408,10 +424,8 @@ function initPhoenixSpine() {
     ember.setAttribute("cx", pt.x.toFixed(1));
     ember.setAttribute("cy", pt.y.toFixed(1));
   };
-  const req = () => { if (!raf) raf = window.requestAnimationFrame(draw); };
-  draw();
-  window.addEventListener("scroll", req, { passive: true });
-  window.addEventListener("resize", req, { passive: true });
+  onScroll(draw);
+  window.addEventListener("resize", draw, { passive: true });
 }
 
 /* ---------- 7. Surgimento cinético real de textos e fotos ao entrar no viewport ---------- */
@@ -435,7 +449,7 @@ function initKineticEntrances() {
 }
 
 /* ---------- 7. Reveal contínuo real (clip-path shutter + counter-scale) em fotos ---------- */
-function initScrollPhotoReveals() {
+function initScrollPhotoReveals(onScroll) {
   const frames = [...document.querySelectorAll(".team-op-portrait, .traj-photo-canvas, .blog-frame")];
   if (!frames.length) return;
   frames.forEach((f) => f.classList.add("is-photo-scrub"));
@@ -452,9 +466,7 @@ function initScrollPhotoReveals() {
     }));
   };
 
-  let raf = 0;
   const update = () => {
-    raf = 0;
     const sy = window.scrollY || 0;
     const vh = window.innerHeight || 800;
     for (let i = 0; i < metrics.length; i++) {
@@ -475,10 +487,8 @@ function initScrollPhotoReveals() {
       }
     }
   };
-  const req = () => { if (!raf) raf = window.requestAnimationFrame(update); };
   measure();
-  update();
-  window.addEventListener("scroll", req, { passive: true });
-  window.addEventListener("resize", () => { measure(); req(); }, { passive: true });
-  document.fonts?.ready?.then(() => { measure(); req(); });
+  onScroll(update);
+  window.addEventListener("resize", () => { measure(); update(); }, { passive: true });
+  document.fonts?.ready?.then(() => { measure(); update(); });
 }

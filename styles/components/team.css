@@ -150,6 +150,24 @@
     box-shadow: 0 0 12px color-mix(in oklab, var(--reb-action) 55%, transparent);
   }
 }
+
+/* ---------- Mobile (<768px): cartas deslizáveis com profundidade e escala fluida ---------- */
+@media (max-width: 767px) {
+  .team-operators-list {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    gap: 14px;
+  }
+  .team-operator-item {
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    opacity: calc(1 - var(--swipe-t, 0) * 0.42);
+    transform: scale(calc(1 - var(--swipe-t, 0) * 0.08)) translate3d(0, calc(var(--swipe-t, 0) * 10px), 0);
+    transition: opacity 160ms linear, transform 180ms var(--reb-ease-out);
+  }
+}
 .team-operator-trigger {
   position: relative; z-index: 2; width: 100%; padding: 20px 18px 8px clamp(168px, 38%, 226px); border: 0; background: transparent;
   color: inherit; font: inherit; text-align: left; cursor: default; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 10px;
