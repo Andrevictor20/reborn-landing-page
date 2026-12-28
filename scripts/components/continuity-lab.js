@@ -37,7 +37,6 @@ export function initContinuityLab() {
   if (!isReducedMotion()) {
     initStaggeredScrub(registerScroll);
     initPhoenixEmbers(registerScroll);
-    initPhoenixSpine(registerScroll);
     initScrollPhotoReveals(registerScroll);
     initTeamConvergence(registerScroll);
     initKineticEntrances();
@@ -381,52 +380,6 @@ function initPhoenixEmbers(onScroll) {
     window.requestAnimationFrame(frame);
   };
   window.requestAnimationFrame(frame);
-}
-
-/* ---------- 6. Trilha ampla de fundo (estilo Mindmark — voo da Fênix por trás do conteúdo) ---------- */
-function initPhoenixSpine(onScroll) {
-  if (document.getElementById("phoenix-spine") || (window.innerWidth || 0) < 1024) return;
-  const wrap = document.createElement("div");
-  wrap.id = "phoenix-spine";
-  wrap.className = "phoenix-spine";
-  wrap.setAttribute("aria-hidden", "true");
-  const d = "M 180 0 C 180 180, 1260 220, 1180 430 C 1100 640, 220 560, 260 820 C 300 1000, 1140 940, 960 1120";
-  wrap.innerHTML = `
-    <svg viewBox="0 0 1440 1120" fill="none" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="phoenix-comet-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="rgba(229, 114, 43, 0.05)" />
-          <stop offset="48%" stop-color="rgba(242, 169, 59, 0.34)" />
-          <stop offset="86%" stop-color="rgba(255, 122, 60, 0.68)" />
-          <stop offset="100%" stop-color="#fff4e2" />
-        </linearGradient>
-      </defs>
-      <path class="spine-bg" d="${d}" />
-      <path class="spine-live" id="spine-live" d="${d}" />
-      <circle class="spine-ember" id="spine-ember" cx="180" cy="0" r="5" />
-    </svg>
-  `;
-  document.body.appendChild(wrap);
-
-  const path = wrap.querySelector("#spine-live");
-  const ember = wrap.querySelector("#spine-ember");
-  if (!path || !ember || typeof path.getTotalLength !== "function") return;
-  const totalLen = path.getTotalLength();
-  path.style.strokeDasharray = String(totalLen);
-  path.style.strokeDashoffset = String(totalLen);
-
-  const draw = () => {
-    const sy = window.scrollY || 0;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - (window.innerHeight || 800));
-    const p = Math.min(1, Math.max(0, sy / maxScroll));
-    const len = totalLen * p;
-    path.style.strokeDashoffset = (totalLen - len).toFixed(1);
-    const pt = path.getPointAtLength(len);
-    ember.setAttribute("cx", pt.x.toFixed(1));
-    ember.setAttribute("cy", pt.y.toFixed(1));
-  };
-  onScroll(draw);
-  window.addEventListener("resize", draw, { passive: true });
 }
 
 /* ---------- 8. Convergência cinética de Equipe ligada ao scroll (esq + dir + onda de avatares) ---------- */
