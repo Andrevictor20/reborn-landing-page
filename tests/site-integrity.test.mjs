@@ -203,7 +203,7 @@ test("Home PT/EN possuem atmosfera fixa contínua, hash CSS dinâmico e zero fio
     const html = read(file);
     assert.match(html, /boot\.js\?v=90/);
     assert.match(html, /bundle(?:-home)?\.min\.css\?v=[a-f0-9]{8}/);
-    assert.match(html, /scripts\/main\.js\?v=99/);
+    assert.match(html, /scripts\/main\.js\?v=100/);
     assert.match(html, /class="hero-backdrop"/);
     assert.equal(html.includes("hero-ashes"), false, `${file} não deve manter o canvas de cinzas`);
     assert.equal(html.includes("mobile-lang-switch"), false);

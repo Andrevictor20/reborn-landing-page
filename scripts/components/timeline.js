@@ -143,6 +143,20 @@ export function initTimeline() {
   // ganha parallax vertical pelo centro da seção (--traj-photo-py).
   const syncTrajOnScroll = () => {
     if (!cachedItems.length) return;
+    if (timelineSection) {
+      const liveSectionTop = getDocumentTop(timelineSection);
+      const liveSectionH = Math.max(1, timelineSection.offsetHeight);
+      if (liveSectionTop !== sectionTop || liveSectionH !== sectionHeight) {
+        sectionTop = liveSectionTop;
+        sectionHeight = liveSectionH;
+        cachedItems = timelineEventItems.map((el) => ({
+          idx: Number(el.dataset.event),
+          el,
+          top: getDocumentTop(el),
+          height: Math.max(1, el.offsetHeight),
+        }));
+      }
+    }
     const sy = window.scrollY || 0;
     const focusY = sy + viewportH * 0.45;
     let closestIdx = activeTrajIdx;
