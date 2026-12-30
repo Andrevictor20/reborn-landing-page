@@ -6,6 +6,7 @@ import { sampleAtmosphere } from "../core/atmosphere.js";
 import { scheduleHeadlineSplit } from "../core/headline-split.js";
 import { createOverlayScrollbar } from "../core/scrollbar.js";
 import { createAnchorScroller } from "../core/anchor-scroll.js";
+import { initTeamEditorial } from "./team-grid.js";
 
 export function initScrollChoreography() {
   const cinemaReveals = [...document.querySelectorAll("[data-reveal]")];
@@ -17,6 +18,7 @@ export function initScrollChoreography() {
   const timelineProgress = document.querySelector(".timeline-progress");
   const footerWordmark = document.getElementById("footer-wordmark");
   const motionToggleBtns = [...document.querySelectorAll("[data-toggle-ambient-motion]")];
+  initTeamEditorial();
 
   scheduleHeadlineSplit({ footerWordmark });
 

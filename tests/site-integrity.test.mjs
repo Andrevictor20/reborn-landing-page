@@ -308,9 +308,8 @@ test("transições cinematográficas contínuas e modern web design estão sincr
     const html = read(file);
     assert.match(html, /<div class="cinema-atmosphere" aria-hidden="true"><\/div>/);
     assert.match(html, /data-rail="contato"/);
-    assert.match(html, /data-chapter="02"/);
     assert.equal(html.includes("hero-scroll-cue"), false, `${file} não deve manter .hero-scroll-cue`);
-    assert.match(html, /class="bridge-label"/);
+    assert.equal(html.includes("section-bridge"), false, `${file} não deve ter faixas de texto entre seções`);
     assert.match(html, /data-toggle-ambient-motion/);
     assert.equal(html.includes("team-blueprint-stage"), false, `${file} não deve manter robô CAD na equipe`);
     assert.equal(html.includes("robot-blueprint-svg"), false, `${file} não deve manter SVG do robô CAD`);

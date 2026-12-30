@@ -47,3 +47,8 @@ opencode.json
 
 # graphify (grafo gerado)
 graphify-out/
+
+# Fontes pesadas e arquivos de referência locais (nunca versionar)
+assets/video/source/
+pdf
+Reborn_*.html

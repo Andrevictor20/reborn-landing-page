@@ -32,6 +32,7 @@ const CSS_FILES = [
   { file: "styles/utilities/bridges.css", layer: "utilities" },
   { file: "styles/utilities/motion.css", layer: "utilities" },
   { file: "styles/utilities/stage.css", layer: "utilities" },
+  { file: "styles/utilities/team-editorial.css", layer: "utilities" },
   { file: "styles/utilities/themes.css", layer: "utilities" },
 ];
 

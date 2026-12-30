@@ -1,0 +1,282 @@
+/* ==========================================================================
+   Equipe: Split-Text Character Stagger Reveal
+   + Full-Bleed Architectural Portrait Grid com Hover Reveal & Sibling Dimming
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Full-Bleed Architectural Portrait Grid (Mobile + Desktop) */
+  #equipe.has-arch-grid .team-sys-toolbar,
+  #equipe.has-arch-grid .team-blueprint-layout {
+    display: none !important;
+  }
+
+  .team-arch-grid-wrap {
+    display: block;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-top: clamp(24px, 3.5vw, 48px);
+    border-top: 1px solid color-mix(in oklab, var(--reb-ink) 14%, transparent);
+    border-bottom: 1px solid color-mix(in oklab, var(--reb-ink) 14%, transparent);
+  }
+
+  .team-arch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
+    background-color: var(--reb-field);
+  }
+
+  @media (min-width: 640px) {
+    .team-arch-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .team-arch-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .team-arch-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .team-arch-cell {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-right: 1px solid color-mix(in oklab, var(--reb-ink) 12%, transparent);
+    border-bottom: 1px solid color-mix(in oklab, var(--reb-ink) 12%, transparent);
+    cursor: pointer;
+    outline: none;
+    transition:
+      opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 680ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .team-arch-media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .team-arch-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--op-pos, center 22%);
+    transform: scale(1.01);
+    transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* No mobile o texto fica oculto (abre no modal ao tocar); no desktop aparece no hover */
+  .team-arch-overlay {
+    display: none;
+  }
+
+  /* Modal de detalhe ao tocar/clicar em um retrato (mobile & desktop) */
+  .team-arch-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(8, 10, 14, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .team-arch-modal.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .team-arch-modal-card {
+    position: relative;
+    width: min(100%, 420px);
+    background: var(--reb-surface, #14171d);
+    color: var(--reb-ink, #f8fafc);
+    border: 1px solid color-mix(in oklab, var(--reb-ink) 14%, transparent);
+    overflow: hidden;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    transform: translate3d(0, 20px, 0) scale(0.96);
+    transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .team-arch-modal.is-open .team-arch-modal-card {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  .team-arch-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: rgba(8, 10, 14, 0.52);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .team-arch-modal-media {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    overflow: hidden;
+    background: #0d1015;
+  }
+  .team-arch-modal-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--op-pos, center 22%);
+  }
+  .team-arch-modal-body {
+    padding: 20px 22px 24px;
+  }
+  .team-arch-modal-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .team-arch-modal-name {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .team-arch-modal-role {
+    margin: 0;
+    font-size: 0.9rem;
+    color: color-mix(in oklab, var(--reb-ink) 68%, transparent);
+  }
+  .team-arch-modal-bio {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: color-mix(in oklab, var(--reb-ink) 86%, transparent);
+  }
+
+  @media (min-width: 1024px) {
+
+    .team-arch-grid:hover .team-arch-cell:not(:hover):not(:focus-within) {
+      opacity: 0.42;
+      filter: grayscale(0.42);
+    }
+
+    .team-arch-media {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .team-arch-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--op-pos, center 22%);
+      transform: scale(1.01);
+      transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .team-arch-cell:hover .team-arch-media img,
+    .team-arch-cell:focus-within .team-arch-media img {
+      transform: scale(1.07);
+    }
+
+    .team-arch-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(18px, 1.8vw, 28px);
+      background: linear-gradient(
+        180deg,
+        rgba(8, 10, 14, 0.04) 0%,
+        rgba(8, 10, 14, 0.35) 45%,
+        rgba(8, 10, 14, 0.92) 100%
+      );
+      opacity: 0;
+      transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .team-arch-cell:hover .team-arch-overlay,
+    .team-arch-cell:focus-within .team-arch-overlay {
+      opacity: 1;
+    }
+
+    .team-arch-code,
+    .team-arch-name,
+    .team-arch-role,
+    .team-arch-bio {
+      color: #f8fafc;
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+      transition:
+        opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .team-arch-code {
+      font-family: var(--reb-font-mono);
+      font-size: var(--reb-text-2xs, 13px);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--reb-action);
+      margin-bottom: 6px;
+      transition-delay: 40ms;
+    }
+
+    .team-arch-name {
+      font-size: clamp(1.15rem, 1.4vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0 0 4px;
+      transition-delay: 90ms;
+    }
+
+    .team-arch-role {
+      font-size: 0.85rem;
+      color: rgba(248, 250, 252, 0.78);
+      margin: 0 0 10px;
+      transition-delay: 140ms;
+    }
+
+    .team-arch-bio {
+      font-size: 0.82rem;
+      line-height: 1.42;
+      color: rgba(248, 250, 252, 0.9);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition-delay: 190ms;
+    }
+
+    .team-arch-cell:hover .team-arch-code,
+    .team-arch-cell:hover .team-arch-name,
+    .team-arch-cell:hover .team-arch-role,
+    .team-arch-cell:hover .team-arch-bio,
+    .team-arch-cell:focus-within .team-arch-code,
+    .team-arch-cell:focus-within .team-arch-name,
+    .team-arch-cell:focus-within .team-arch-role,
+    .team-arch-cell:focus-within .team-arch-bio {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+}

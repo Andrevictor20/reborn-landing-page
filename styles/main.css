@@ -31,4 +31,5 @@
 @import url("./utilities/bridges.css") layer(utilities);
 @import url("./utilities/motion.css") layer(utilities);
 @import url("./utilities/stage.css") layer(utilities);
+@import url("./utilities/team-editorial.css") layer(utilities);
 @import url("./utilities/themes.css") layer(utilities);
