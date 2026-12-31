@@ -250,7 +250,7 @@ function initSpatialTooltip() {
 
 /* ---------- 4. Staggered Scrub contínuo ligado ao scroll ---------- */
 function initStaggeredScrub(onScroll) {
-  const els = [...document.querySelectorAll(".support-col, .stat-cell")];
+  const els = [...document.querySelectorAll(".support-col, .stat-cell")].filter((el) => !el.hasAttribute("data-bento"));
   if (!els.length) return;
   els.forEach((el) => el.classList.add("is-scrub-ready"));
 
@@ -318,7 +318,9 @@ function initTeamConvergence(onScroll) {
 
 /* ---------- 9. Surgimento cinético de textos e fotos ao entrar no viewport ---------- */
 function initKineticEntrances() {
-  const els = [...document.querySelectorAll(".timeline-item, .blog-lead-story, .blog-index-item")];
+  const els = [...document.querySelectorAll(".timeline-item, .blog-lead-story, .blog-index-item")].filter(
+    (el) => !el.hasAttribute("data-bento")
+  );
   if (!els.length || !("IntersectionObserver" in window)) return;
   els.forEach((el, i) => {
     el.classList.add("kinetic-enter");

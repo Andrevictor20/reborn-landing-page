@@ -363,12 +363,117 @@
   }
 }
 
+/* ---------- Controles de alta frequência: resposta em 140ms com curva de UI ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  :where(html.motion-ready) :where(:is(button, a, input, select, textarea, summary)) { transition-property: transform, opacity, color, background-color, border-color, box-shadow; transition-duration: 140ms; transition-timing-function: var(--reb-ease-ui); }
+}
+
+/* ---------- Split-Text mascarado (H1 hero + H2s-chave) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready [data-split-text] .split-group { display: inline-block; white-space: nowrap; }
+  html.motion-ready [data-split-text].is-split-ready .split-mask {
+    display: inline-block;
+    overflow: clip;
+    vertical-align: bottom;
+    padding-bottom: 0.09em;
+    margin-bottom: -0.09em;
+  }
+  html.motion-ready [data-split-text].is-split-ready .split-unit {
+    display: inline-block;
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+    transition:
+      transform 520ms var(--ease-out-expo) calc(var(--split-i, 0) * var(--split-stagger, 20ms)),
+      opacity 520ms var(--ease-out-expo) calc(var(--split-i, 0) * var(--split-stagger, 20ms));
+  }
+  html.motion-ready [data-split-text].is-split-ready.is-split-in .split-unit {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---------- Text Scrub Reveal (manifesto do Patrocínio) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready [data-scrub-words].is-scrub-ready .scrub-word {
+    opacity: calc(0.22 + 0.78 * var(--scrub-p, 0));
+  }
+}
+
+/* ---------- Staggered Bento Reveal (Stats, Patrocínio e Blog) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready [data-bento].is-bento-pending {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.985);
+    transition:
+      opacity 280ms var(--ease-out-quart) calc(var(--bento-i, 0) * var(--bento-step, 65ms)),
+      transform 280ms var(--ease-out-quart) calc(var(--bento-i, 0) * var(--bento-step, 65ms));
+  }
+  html.motion-ready [data-bento].is-bento-pending.is-bento-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  html.motion-ready [data-bento].is-bento-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  html.motion-ready .numbers-section .stats-strip .stat-cell.is-bento-pending {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.985);
+    transition:
+      opacity 280ms var(--ease-out-quart) calc(var(--bento-i, 0) * var(--bento-step, 65ms)),
+      transform 280ms var(--ease-out-quart) calc(var(--bento-i, 0) * var(--bento-step, 65ms));
+  }
+  html.motion-ready .numbers-section .stats-strip .stat-cell.is-bento-pending.is-bento-in,
+  html.motion-ready .numbers-section .stats-strip .stat-cell.is-bento-in {
+    opacity: calc(0.28 + var(--stat-p, 0) * 0.72);
+    transform: translate3d(0, calc((1 - var(--stat-p, 0)) * 30px), 0)
+      scale(calc((0.975 + var(--stat-p, 0) * 0.025) * var(--stat-press, 1)));
+  }
+}
+
+/* ---------- Reveal dedicado do Contato ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready [data-reveal][data-contact-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  html.motion-ready [data-reveal][data-contact-reveal].is-contact-pending {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition: opacity 240ms var(--ease-out-cubic), transform 240ms var(--ease-out-cubic);
+  }
+  html.motion-ready [data-reveal][data-contact-reveal].is-contact-pending.is-contact-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---------- Reveal da grade da Equipe: fade + subida suave (referência Wallnut) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready #equipe .team-arch-cell.is-grid-pending { opacity: 0; transform: translate3d(0, 15%, 0); transition: none; }
+  html.motion-ready #equipe .team-arch-cell.is-grid-in { animation: reb-grid-rise 1000ms var(--ease-out-cubic) 400ms both; }
+  @keyframes reb-grid-rise { from { opacity: 0; transform: translate3d(0, 15%, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+}
+
 /* ---------- Pausa manual de animações contínuas (WCAG 2.2.2) ---------- */
 html.ambient-paused .cinema-atmosphere {
   opacity: 0.35;
 }
 html.ambient-paused .border-beam::before {
   animation-play-state: paused !important;
+}
+html.ambient-paused [data-split-text] .split-unit,
+html.ambient-paused [data-scrub-words] .scrub-word,
+html.ambient-paused [data-bento],
+html.ambient-paused [data-contact-reveal],
+html.ambient-paused .kinetic-enter,
+html.ambient-paused .project-step-body,
+html.ambient-paused #equipe .team-arch-cell.is-grid-pending {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+  animation: none !important;
 }
 
 /* ---------- Reduced motion ---------- */
@@ -380,11 +485,14 @@ html.ambient-paused .border-beam::before {
   .wordmark-ember { display: none !important; }
   .timeline-progress { transform: scaleY(1); }
   .hero .hero-copy, .hero .hero-atmosphere, .numbers-section .stats-band, .stat-cell, .reveal-hero, .supporters-card,
-  [data-reveal], [data-reveal] .eyebrow, [data-reveal] h2, [data-reveal] .section-lead {
+  [data-reveal], [data-reveal] .eyebrow, [data-reveal] h2, [data-reveal] .section-lead,
+  .split-unit, .scrub-word, [data-bento], [data-contact-reveal], .project-step-body,
+  .team-arch-cell, .is-stack-held, .is-stack-front {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
     animation: none !important;
+    transition: none !important;
   }
   .scene-video { display: none !important; }
 }

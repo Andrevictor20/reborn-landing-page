@@ -305,6 +305,7 @@ test("Reduced motion desliga animações e mantém conteúdo visível", () => {
 test("Módulos de motion permanecem abaixo de 500 linhas e entram no build", () => {
   const modules = [
     "scripts/components/scroll-choreography.js",
+    "scripts/components/scroll-motion.js",
     "scripts/components/page-transitions.js",
     "scripts/components/stage.js",
     "scripts/components/timeline.js",
@@ -335,4 +336,130 @@ test("Módulos de motion permanecem abaixo de 500 linhas e entram no build", () 
   assert.match(css, /\.section-bridge\{/);
   assert.match(css, /\.stage-temperature-layer\{/);
   assert.match(css, /--word-stagger/);
+});
+
+test("Coreografia completa: split mascarado, scrub, bento, contato e sticky stacking com progressive enhancement", () => {
+  const tokens = read("styles/base/tokens.css");
+  for (const token of [
+    "--ease-out-expo:",
+    "--ease-out-quart:",
+    "--ease-out-cubic:",
+    "--ease-in-out-cubic:",
+    "--ease-in-out-quart:",
+  ]) {
+    assert.ok(tokens.includes(token), `tokens devem definir ${token}`);
+  }
+
+  const split = read("scripts/core/headline-split.js");
+  assert.match(split, /MASKED_CHAR_LIMIT = 35/);
+  assert.match(split, /setAttribute\("aria-hidden", "true"\)/);
+  assert.match(split, /setAttribute\("aria-label", rawText\)/);
+  assert.match(split, /:not\(\[data-split-text\]\)/);
+  assert.match(split, /data-split-source|splitSource/);
+  assert.match(split, /MASKED_CHAR_STAGGER = "20ms"/);
+  assert.match(split, /MASKED_WORD_STAGGER = "40ms"/);
+
+  const scrollMotion = read("scripts/components/scroll-motion.js");
+  assert.match(scrollMotion, /threshold: 0\.12/);
+  assert.match(scrollMotion, /vh \* 0\.78/);
+  assert.match(scrollMotion, /vh \* 0\.42/);
+  assert.match(scrollMotion, /is-bento-pending/);
+  assert.match(scrollMotion, /is-contact-pending/);
+  assert.match(scrollMotion, /is-scrub-ready/);
+  assert.match(scrollMotion, /is-stack-held/);
+  assert.match(scrollMotion, /min-height: 681px/);
+  assert.doesNotMatch(scrollMotion, /min-width: 901px.*pointer: fine/);
+  assert.match(scrollMotion, /ambient-paused/);
+  assert.match(scrollMotion, /isReducedMotion\(\)/);
+  assert.equal(scrollMotion.includes("filter"), false, "motion nunca deve animar filter");
+
+  const motionCss = read("styles/utilities/motion.css");
+  assert.match(motionCss, /opacity: calc\(0\.22 \+ 0\.78 \* var\(--scrub-p, 0\)\)/);
+  assert.match(motionCss, /\[data-split-text\]\.is-split-ready \.split-mask/);
+  assert.match(motionCss, /\[data-bento\]\.is-bento-pending/);
+  assert.match(motionCss, /html\.ambient-paused \[data-scrub-words\] \.scrub-word/);
+  assert.equal(/html\.motion-ready \[data-reveal\]\[data-contact-reveal\]\s*\{[^}]*opacity:\s*0;/.test(motionCss), false, "contato só esconde com classe JS");
+
+  const bridges = read("styles/utilities/bridges.css");
+  assert.match(bridges, /html\.motion-ready #numeros\.is-stack-held/);
+  assert.match(bridges, /html\.motion-ready #trajetoria\.is-stack-held/);
+  assert.match(bridges, /@media \(min-height: 681px\) and \(prefers-reduced-motion: no-preference\)/);
+  assert.equal(bridges.includes(".hero-stage.is-stack-held"), false, "hero deve fluir contínuo com os números");
+  assert.match(scrollMotion, /held: "#numeros", front: "#projetos"/);
+  const stackBlock = bridges.slice(bridges.indexOf("Sticky Stacking"), bridges.indexOf("@media (prefers-reduced-motion: reduce)"));
+  assert.equal(stackBlock.includes(".project-step"), false, "sticky stacking só em Números→Projetos e Trajetória→Patrocínio");
+  assert.equal(stackBlock.includes(".iris-stage"), false, "sticky stacking não deve depender de .iris-stage");
+
+  const timelineCss = read("styles/components/timeline.css");
+  assert.match(timelineCss, /@media \(max-width: 1023px\)\s*\{\s*#trajetoria \.section-head\s*\{[\s\S]*?position: sticky/);
+  assert.match(timelineCss, /transform: scaleY\(var\(--traj-track-scale, 1\)\); transform-origin: bottom/);
+
+  // Grade da Equipe com reveal suave (referência Wallnut: fade + 15% de subida, 1s, delay 0.4s)
+  const gridJs = read("scripts/components/scroll-motion.js");
+  assert.match(gridJs, /function setupTeamGridReveal/);
+  assert.match(gridJs, /is-grid-pending/);
+  assert.match(gridJs, /rootMargin: "0px 0px -5% 0px"/);
+  assert.match(motionCss, /\.team-arch-cell\.is-grid-pending/);
+  assert.match(motionCss, /\.team-arch-cell\.is-grid-in/);
+  assert.match(motionCss, /reb-grid-rise 1000ms var\(--ease-out-cubic\) 400ms both/);
+  assert.match(motionCss, /@keyframes reb-grid-rise/);
+  assert.match(motionCss, /html\.ambient-paused #equipe \.team-arch-cell\.is-grid-pending/);
+
+  const langJs = read("scripts/core/lang-swap.js");
+  assert.match(langJs, /syncScrubWords/);
+  assert.match(langJs, /syncMaskedSplit/);
+  assert.match(langJs, /reborn:layout-change/);
+  assert.match(scrollMotion, /reborn:layout-change/);
+  assert.match(scrollMotion, /reborn:lang/);
+  assert.match(scrollMotion, /offsetHeight/);
+  assert.match(motionCss, /:where\(html\.motion-ready\) :where\(:is\(button, a, input, select, textarea, summary\)\)/);
+
+  const themes = read("styles/utilities/themes.css");
+  assert.match(themes, /h2\.is-split-ready \.split-unit/);
+  assert.match(themes, /\.section-support h2\.is-split-ready \.split-unit/);
+
+  const continuity = read("scripts/components/continuity-lab.js");
+  assert.match(continuity, /!el\.hasAttribute\("data-bento"\)/, "bento não deve disputar com kinetic-enter");
+  assert.match(motionCss, /html\.ambient-paused \.kinetic-enter/);
+  assert.match(motionCss, /html\.ambient-paused \.project-step-body/);
+  assert.match(motionCss, /\.split-group\s*\{[^}]*white-space:\s*nowrap/);
+
+  for (const file of ["index.html", "en/index.html"]) {
+    const html = read(file);
+    assert.equal((html.match(/data-split-text/g) || []).length, 5, `${file}: 5 títulos mascarados`);
+    assert.equal((html.match(/data-scrub-words/g) || []).length, 1, `${file}: 1 manifesto scrub`);
+    assert.equal((html.match(/data-contact-reveal/g) || []).length, 1, `${file}: 1 contato`);
+    assert.equal((html.match(/ data-bento(?=[ >])/g) || []).length, 11, `${file}: 11 itens bento`);
+  }
+});
+
+test("Layout mobile: footer em duas colunas, canais compactos e Trajetória contida sob a topbar", () => {
+  const responsive = read("styles/utilities/responsive.css");
+  assert.match(responsive, /\.footer-grid\s*\{\s*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);\s*gap: 24px 18px/);
+  assert.match(responsive, /\.footer-col-brand,\s*\.footer-col-contact\s*\{\s*grid-column: 1 \/ -1/);
+
+  const contact = read("styles/components/contact.css");
+  const compactContact = contact.slice(contact.indexOf("@media (max-width: 639px)"));
+  assert.match(compactContact, /\.contact-channels\s*\{[^}]*display:\s*flex;[^}]*flex-direction:\s*row/);
+  assert.match(compactContact, /\.contact-channel-item\s*\{[^}]*width:\s*56px;[^}]*border:\s*0;[^}]*border-radius:\s*var\(--reb-radius-pill\)/);
+  assert.match(compactContact, /\.contact-channel-text\s*\{\s*display:\s*none/);
+  assert.match(compactContact, /\.contact-channel-arrow\s*\{\s*display:\s*none/);
+  assert.match(compactContact, /\.contact-topic-pills\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+
+  for (const file of ["index.html", "en/index.html"]) {
+    const html = read(file);
+    assert.match(html, /class="contact-channel-item"[^>]*aria-label="[^"]+"/);
+  }
+
+  const timeline = read("styles/components/timeline.css");
+  const mobileHead = timeline.slice(timeline.indexOf("/* No mobile, o título permanece"));
+  assert.match(mobileHead, /top:\s*calc\(var\(--reb-header-h\) \+ 8px\)/);
+  assert.match(mobileHead, /background:\s*color-mix\(in oklab, var\(--reb-chapter-warm\) 84%, var\(--reb-field\)\)/);
+  assert.match(mobileHead, /@media \(max-width: 1023px\) and \(prefers-reduced-motion: no-preference\)\s*\{\s*#trajetoria \.timeline-item\s*\{\s*opacity: var\(--traj-exit-clearance, 1\)/);
+  const timelineJs = read("scripts/components/timeline.js");
+  assert.match(timelineJs, /const itemBottomInView = itemTopInView \+ item\.height/);
+  assert.match(timelineJs, /\(itemBottomInView - fadeEnd\) \/ \(fadeStart - fadeEnd\)/);
+  assert.match(timelineJs, /item\.el\.style\.setProperty\("--traj-exit-clearance", exitClearanceStr\)/);
+  assert.match(responsive, /#trajetoria\s*\{\s*padding-top: calc\(var\(--reb-header-h\) \+ 24px\)/);
+  assert.match(contact, /\.join-section\s*\{\s*padding-top: calc\(var\(--reb-header-h\) \+ 24px\)/);
 });

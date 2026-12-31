@@ -1,6 +1,7 @@
 // Troca de idioma in-place com View Transition e fallback suave, sem recarregar do início
 import { isReducedMotion } from "./env.js";
-import { syncHeadlineWords } from "./headline-split.js";
+import { syncHeadlineWords, syncMaskedSplit } from "./headline-split.js";
+import { syncScrubWords } from "../components/scroll-motion.js";
 
 const TRANSLATABLE_ATTRS = [
   "aria-label",
@@ -58,6 +59,14 @@ export function syncDomSubtree(cur, next) {
 
   syncElementAttrs(cur, next);
 
+  if (cur.hasAttribute?.("data-scrub-words") && cur.dataset.scrubDone === "true") {
+    syncScrubWords(cur, next);
+    return;
+  }
+  if (cur.hasAttribute?.("data-split-text") && cur.dataset.splitDone === "true") {
+    syncMaskedSplit(cur, next);
+    return;
+  }
   if (cur.tagName === "H2" && cur.dataset.splitDone === "true") {
     syncHeadlineWords(cur, next);
     return;
@@ -152,6 +161,7 @@ export async function performLanguageSwap(url, { pushHistory = true } = {}) {
         window.scrollTo({ top: savedScrollY, behavior: "instant" });
       }
       document.dispatchEvent(new CustomEvent("reborn:lang", { detail: { lang: document.documentElement.lang } }));
+      window.dispatchEvent(new Event("reborn:layout-change"));
     };
 
     if (isReducedMotion()) {

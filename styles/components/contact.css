@@ -458,7 +458,7 @@ a.contact-channel-item:hover .contact-channel-arrow {
 
 @media (max-width: 1023px) {
   .join-section {
-    padding-top: clamp(44px, 6vw, 68px);
+    padding-top: calc(var(--reb-header-h) + 24px);
     padding-bottom: clamp(44px, 6vw, 68px);
   }
   .contact-intro-col,
@@ -476,6 +476,40 @@ a.contact-channel-item:hover .contact-channel-arrow {
 }
 
 @media (max-width: 639px) {
+  .contact-channels {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  .contact-channel-item {
+    flex: 0 0 56px;
+    width: 56px;
+    min-height: 56px;
+    padding: 0;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    border: 0;
+    border-radius: var(--reb-radius-pill);
+  }
+  .contact-channel-item:focus-visible {
+    outline: 2px solid var(--reb-action);
+    outline-offset: 3px;
+  }
+  .contact-channel-icon { width: 48px; height: 48px; }
+  .contact-channel-text { display: none; }
+  .contact-channel-arrow { display: none; }
+  .contact-topic-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contact-topic-pill {
+    min-width: 0;
+    padding-inline: 10px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
   .contact-field-row {
     grid-template-columns: minmax(0, 1fr);
   }

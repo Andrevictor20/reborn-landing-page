@@ -31,7 +31,7 @@ const bootDeferred = () => {
       import("./components/continuity-flow.js").then((m) => m.initContinuityFlow()),
       import("./components/projects.js?v=100").then((m) => m.initProjects()),
       import("./components/team.js?v=91").then((m) => m.initTeam()),
-      import("./components/timeline.js?v=100").then((m) => m.initTimeline()),
+      import("./components/timeline.js?v=103").then((m) => m.initTimeline()),
       import("./components/continuity-lab.js?v=8").then((m) => m.initContinuityLab()),
       import("./components/consent.js").then((m) => m.initCookieConsent()),
       import("./components/contact.js").then((m) => m.initContact()),

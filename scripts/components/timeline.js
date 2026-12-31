@@ -80,6 +80,16 @@ export function initTimeline() {
 
   // Layout cacheado (zero getBoundingClientRect durante o scroll)
   const timelineSection = document.getElementById("trajetoria");
+  const sectionHead = timelineSection ? timelineSection.querySelector(".section-head") : null;
+  const timelineTrack = timelineSection ? timelineSection.querySelector(".timeline-track") : null;
+  const stickyTopRaw = sectionHead ? parseFloat(getComputedStyle(sectionHead).top || "") : NaN;
+  const stickyTop = Number.isFinite(stickyTopRaw) ? stickyTopRaw : 88;
+  let sectionHeadTop = 0;
+  let sectionHeadHeight = 0;
+  let timelineTrackTop = 0;
+  let timelineTrackHeight = 1;
+  let lastTrackScale = "";
+  let sectionHeadPinned = false;
   let cachedItems = [];
   let viewportH = 800;
   let sectionTop = 0;
@@ -92,6 +102,10 @@ export function initTimeline() {
       sectionTop = getDocumentTop(timelineSection);
       sectionHeight = Math.max(1, timelineSection.offsetHeight);
     }
+    sectionHeadTop = sectionHead ? getDocumentTop(sectionHead) : 0;
+    sectionHeadHeight = sectionHead ? sectionHead.offsetHeight : 0;
+    timelineTrackTop = timelineTrack ? getDocumentTop(timelineTrack) : 0;
+    timelineTrackHeight = timelineTrack ? Math.max(1, timelineTrack.offsetHeight) : 1;
     cachedItems = timelineEventItems.map((el) => ({
       idx: Number(el.dataset.event),
       el,
@@ -149,6 +163,8 @@ export function initTimeline() {
       if (liveSectionTop !== sectionTop || liveSectionH !== sectionHeight) {
         sectionTop = liveSectionTop;
         sectionHeight = liveSectionH;
+        timelineTrackTop = timelineTrack ? getDocumentTop(timelineTrack) : timelineTrackTop;
+        timelineTrackHeight = timelineTrack ? Math.max(1, timelineTrack.offsetHeight) : timelineTrackHeight;
         cachedItems = timelineEventItems.map((el) => ({
           idx: Number(el.dataset.event),
           el,
@@ -158,6 +174,24 @@ export function initTimeline() {
       }
     }
     const sy = window.scrollY || 0;
+    if (sectionHead) {
+      const pinned = sy + stickyTop >= sectionHeadTop;
+      if (pinned !== sectionHeadPinned) {
+        sectionHeadPinned = pinned;
+        sectionHead.classList.toggle("is-head-pinned", pinned);
+      }
+    }
+    if (timelineTrack) {
+      const lineTopInView = timelineTrackTop - sy;
+      const clearBoundary = stickyTop + sectionHeadHeight + 24;
+      const hiddenTop = Math.max(0, clearBoundary - lineTopInView);
+      const visibleScale = Math.min(1, Math.max(0, (timelineTrackHeight - hiddenTop) / timelineTrackHeight));
+      const scaleStr = visibleScale.toFixed(4);
+      if (scaleStr !== lastTrackScale) {
+        lastTrackScale = scaleStr;
+        timelineTrack.style.setProperty("--traj-track-scale", scaleStr);
+      }
+    }
     const focusY = sy + viewportH * 0.45;
     let closestIdx = activeTrajIdx;
     let closestDist = Infinity;
@@ -177,6 +211,23 @@ export function initTimeline() {
         if (item.focusStr !== focusStr) {
           item.focusStr = focusStr;
           item.el.style.setProperty("--traj-focus", focusStr);
+        }
+        const itemTopInView = item.top - sy;
+        const headBottom = stickyTop + sectionHeadHeight;
+        const fadeStart = headBottom + 144;
+        const fadeEnd = headBottom + 12;
+        const clearance = Math.min(1, Math.max(0, (itemTopInView - fadeEnd) / (fadeStart - fadeEnd)));
+        const clearanceStr = clearance.toFixed(3);
+        if (item.clearanceStr !== clearanceStr) {
+          item.clearanceStr = clearanceStr;
+          item.el.style.setProperty("--traj-head-clearance", clearanceStr);
+        }
+        const itemBottomInView = itemTopInView + item.height;
+        const exitClearance = Math.min(1, Math.max(0, (itemBottomInView - fadeEnd) / (fadeStart - fadeEnd)));
+        const exitClearanceStr = exitClearance.toFixed(3);
+        if (item.exitClearanceStr !== exitClearanceStr) {
+          item.exitClearanceStr = exitClearanceStr;
+          item.el.style.setProperty("--traj-exit-clearance", exitClearanceStr);
         }
       }
     }

@@ -233,8 +233,8 @@
   opacity: 0.4;
   transform: translate3d(0, 14px, 0) scale(0.96);
   transition:
-    opacity 520ms var(--reb-ease-motion),
-    transform 620ms var(--reb-ease-motion),
+    opacity 240ms var(--ease-in-out-cubic),
+    transform 240ms var(--ease-in-out-cubic),
     border-color var(--reb-dur-2) var(--reb-ease);
 }
 .project-step::after {
@@ -516,5 +516,17 @@
     line-height: 1.5;
     color: rgba(246, 244, 239, 0.84);
     max-inline-size: 56ch;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .project-step-body {
+    opacity: 0.62;
+    transform: translate3d(0, 8px, 0);
+    transition: opacity 240ms var(--ease-in-out-cubic), transform 240ms var(--ease-in-out-cubic);
+  }
+  .project-step.is-active .project-step-body {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }

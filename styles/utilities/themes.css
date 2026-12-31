@@ -1,7 +1,8 @@
 /* ---------- Tema escuro cinematográfico ---------- */
 html[data-theme="dark"] body::before { opacity: 0.018; }
 html[data-theme="dark"] h2:not(.is-split-ready),
-html[data-theme="dark"] h2.is-split-ready .reveal-word {
+html[data-theme="dark"] h2.is-split-ready .reveal-word,
+html[data-theme="dark"] h2.is-split-ready .split-unit {
   background: linear-gradient(180deg var(--in-oklab), #fffdf9 0%, var(--reb-ink) 56%, color-mix(in oklab, var(--reb-ink) 72%, var(--reb-ink-2)) 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -28,7 +29,8 @@ html[data-theme="dark"] .supporter-logo {
 
 /* Contraste invertido no capítulo editorial de Patrocínio (#patrocinio) */
 html[data-theme="dark"] .section-support h2:not(.is-split-ready),
-html[data-theme="dark"] .section-support h2.is-split-ready .reveal-word {
+html[data-theme="dark"] .section-support h2.is-split-ready .reveal-word,
+html[data-theme="dark"] .section-support h2.is-split-ready .split-unit {
   background: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;

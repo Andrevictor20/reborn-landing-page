@@ -45,7 +45,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-sans-latin.woff2" media="(min-width: 768px)" crossorigin>
   <script src="scripts/core/boot.js?v=90"></script>
-  <link rel="stylesheet" href="styles/bundle-home.min.css?v=574a4d78">
+  <link rel="stylesheet" href="styles/bundle-home.min.css?v=7637c863">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -264,7 +264,7 @@
       </div>
       <div class="container container-wide hero-grid">
         <div class="hero-copy">
-          <h1 class="reveal-hero" style="--d:0">Da escola pública no Maranhão ao <span class="text-ember">pódio mundial.</span></h1>
+          <h1 class="reveal-hero" style="--d:0" data-split-text>Da escola pública no Maranhão ao <span class="text-ember">pódio mundial.</span></h1>
           <p class="hero-sub reveal-hero" style="--d:1">Robótica de escola pública. 7 pódios na RoboWorld Cup e vaga no Mundial 2027.</p>
           <div class="hero-actions reveal-hero" style="--d:2">
             <a class="btn-primary btn-cinema" href="#projetos">
@@ -284,25 +284,25 @@
       <div class="stats-band">
         <div class="container container-wide">
           <div class="stats-strip" data-stagger-group data-reveal="up">
-            <a class="stat-cell magic-card stat-link" href="#projetos" data-jump-project="auto" data-spotlight>
+            <a class="stat-cell magic-card stat-link" data-bento href="#projetos" data-jump-project="auto" data-spotlight>
               <span class="stat-badge">Ouro nacional</span>
               <div class="stat-num" data-stat-value="1" data-stat-suffix="º">1º</div>
               <div class="stat-label">FIRA Brasil (2023–2026)</div>
               <p class="stat-sub">Carros Autônomos (2025–26), etapa MA 2023 e vaga Mundial 2027.</p>
             </a>
-            <a class="stat-cell magic-card stat-link" href="#trajetoria" data-spotlight>
+            <a class="stat-cell magic-card stat-link" data-bento href="#trajetoria" data-spotlight>
               <span class="stat-badge">Pódios RoboWorld</span>
               <div class="stat-num" data-stat-value="7" data-stat-suffix="">7</div>
               <div class="stat-label">RoboWorld Cup &amp; Summit</div>
               <p class="stat-sub">Coreia 19, FIRA 21, Alemanha 23 (2º/3º) e Brasil 24 (1º e 2º).</p>
             </a>
-            <a class="stat-cell magic-card stat-link" href="#trajetoria" data-spotlight>
+            <a class="stat-cell magic-card stat-link" data-bento href="#trajetoria" data-spotlight>
               <span class="stat-badge">Etapa Nacional</span>
               <div class="stat-num" data-stat-value="1" data-stat-suffix="º">1º</div>
               <div class="stat-label">TJR · Torneio Juvenil</div>
               <p class="stat-sub">Cabo de Guerra e Registro Multimidiático.</p>
             </a>
-            <a class="stat-cell magic-card stat-link" href="#projetos" data-jump-project="rescue" data-spotlight>
+            <a class="stat-cell magic-card stat-link" data-bento href="#projetos" data-jump-project="rescue" data-spotlight>
               <span class="stat-badge">Vaga MRC Brasil</span>
               <div class="stat-num" data-stat-value="2" data-stat-suffix="º">2º</div>
               <div class="stat-label">OMR 2026 · Etapa Maranhão</div>
@@ -319,7 +319,7 @@
       <div class="container container-wide">
         <div class="section-head section-head-split" data-reveal="head">
           <div class="section-head-main">
-            <h2>Três frentes na pista.</h2>
+            <h2 data-split-text>Três frentes na pista.</h2>
           </div>
         </div>
 
@@ -428,7 +428,7 @@
       <div class="container container-wide">
         <div class="section-head section-head-split" data-reveal="head">
           <div class="section-head-main">
-            <h2>Jovens talentos, ex-alunos do IEMA e professores.</h2>
+            <h2 data-split-text>Jovens talentos, ex-alunos do IEMA e professores.</h2>
           </div>
         </div>
 
@@ -779,7 +779,7 @@
       <div class="container container-wide">
         <div class="section-head section-head-split" data-reveal="head">
           <div class="section-head-main">
-            <h2>Cada pódio que construiu nossa trajetória.</h2>
+            <h2 data-split-text>Cada pódio que construiu nossa trajetória.</h2>
           </div>
         </div>
 
@@ -1283,12 +1283,14 @@
       <div class="container container-wide">
         <div class="section-head section-head-split" data-reveal="head">
           <div class="section-head-main">
-            <h2>Patrocine a temporada 2027.</h2>
+            <h2 data-split-text>Patrocine a temporada 2027.</h2>
           </div>
         </div>
 
+        <p class="support-manifesto" data-scrub-words>Nenhuma conquista nasce sozinha. Cada temporada é construída por mãos, parcerias e marcas que acreditam no talento que nasce na escola pública.</p>
+
         <div class="support-grid">
-          <article class="support-col magic-card" data-spotlight>
+          <article class="support-col magic-card" data-spotlight data-bento>
             <h3>Hardware e bancada</h3>
             <p>Componentes, sensores e manutenção dos protótipos.</p>
             <a class="inline-link" href="#contato" data-contact-preset="patrocinio">
@@ -1296,7 +1298,7 @@
             </a>
           </article>
 
-          <article class="support-col magic-card" data-spotlight>
+          <article class="support-col magic-card" data-spotlight data-bento>
             <h3>Viagens e competições</h3>
             <p>Inscrições e transporte para FIRA Brasil, TJR e Mundial 2027.</p>
             <a class="inline-link" href="#contato" data-contact-preset="parceria">
@@ -1304,7 +1306,7 @@
             </a>
           </article>
 
-          <article class="support-col magic-card" data-spotlight>
+          <article class="support-col magic-card" data-spotlight data-bento>
             <h3>Impacto STEM</h3>
             <p>Marca associada a jovens talentos em engenharia e ciência.</p>
             <a class="inline-link" href="#contato" data-contact-preset="parceria">
@@ -1546,7 +1548,7 @@
         <!-- BLOG_HOME_START -->
         <div class="blog-editorial-split" data-reveal="up">
       
-    <article class="blog-lead-story magic-card" data-spotlight>
+    <article class="blog-lead-story magic-card" data-spotlight data-bento>
       <a class="blog-lead-link" href="/blog/viagem-fira-brasil-2026-conde-pb-resultados">
         <div class="blog-frame">
           <img src="https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp?auto=format&amp;fit=max&amp;w=760&amp;q=76" srcset="https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp?auto=format&amp;fit=max&amp;w=480&amp;q=76 480w, https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp?auto=format&amp;fit=max&amp;w=760&amp;q=76 760w, https://cdn.sanity.io/images/z2dg2wz0/production/eec0365e88fd990f28423d77872e0e6cad894fe1-1440x960.webp?auto=format&amp;fit=max&amp;w=1080&amp;q=76 1080w" sizes="(max-width: 1023px) 94vw, 56vw" alt="Equipe Reborn segurando a bandeira MOVIEMA, medalhas e o troféu de 1º lugar no palco da Final Nacional do FIRA Brasil 2026 em Conde (PB)" width="1080" height="608" loading="lazy" decoding="async">
@@ -1571,7 +1573,7 @@
   
       <div class="blog-editorial-index">
         
-        <article class="blog-index-item magic-card" data-spotlight>
+        <article class="blog-index-item magic-card" data-spotlight data-bento>
           <a class="blog-index-link" href="/blog/carros-autonomos-como-funcionam-na-pratica">
             <div class="blog-index-head">
               <div class="blog-meta-line"><span class="blog-meta-cat">Robótica na Prática</span><span class="blog-meta-sep" aria-hidden="true">/</span><span class="blog-level-tag blog-level-intermediario">Intermediário</span></div>
@@ -1586,7 +1588,7 @@
         </article>
       
 
-        <article class="blog-index-item magic-card" data-spotlight>
+        <article class="blog-index-item magic-card" data-spotlight data-bento>
           <a class="blog-index-link" href="/blog/como-funciona-fira-brasil-competicoes-robotica">
             <div class="blog-index-head">
               <div class="blog-meta-line"><span class="blog-meta-cat">Guia de Competições</span><span class="blog-meta-sep" aria-hidden="true">/</span><span class="blog-level-tag blog-level-iniciante">Iniciante</span></div>
@@ -1601,7 +1603,7 @@
         </article>
       
 
-        <article class="blog-index-item magic-card" data-spotlight>
+        <article class="blog-index-item magic-card" data-spotlight data-bento>
           <a class="blog-index-link" href="/blog/2-omr-2026-credencial-mrc-brasil-e-drones">
             <div class="blog-index-head">
               <div class="blog-meta-line"><span class="blog-meta-cat">Competições &amp; Resultados</span></div>
@@ -1644,12 +1646,12 @@
           </div>
         </div>
 
-        <div class="contact-layout" data-reveal="up">
+        <div class="contact-layout" data-reveal="up" data-contact-reveal>
           <div class="contact-intro-col">
             <div class="contact-info-block">
               <span class="contact-info-label">Canais diretos</span>
               <div class="contact-channels">
-                <a class="contact-channel-item" href="mailto:reborniemaslz@gmail.com">
+                <a class="contact-channel-item" href="mailto:reborniemaslz@gmail.com" aria-label="Enviar e-mail para reborniemaslz@gmail.com">
                   <span class="contact-channel-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
                   </span>
@@ -1660,7 +1662,7 @@
                   <span class="contact-channel-arrow" aria-hidden="true">↗</span>
                 </a>
 
-                <a class="contact-channel-item" href="tel:+5598984097322">
+                <a class="contact-channel-item" href="tel:+5598984097322" aria-label="Ligar ou enviar mensagem para (98) 98409-7322">
                   <span class="contact-channel-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                   </span>
@@ -1671,7 +1673,7 @@
                   <span class="contact-channel-arrow" aria-hidden="true">↗</span>
                 </a>
 
-                <a class="contact-channel-item" href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer">
+                <a class="contact-channel-item" href="https://www.instagram.com/reborn.iemaslz/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram da Reborn">
                   <span class="contact-channel-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
                   </span>
@@ -1835,6 +1837,6 @@
     </div>
   </footer>
 
-  <script type="module" src="scripts/main.js?v=100"></script>
+  <script type="module" src="scripts/main.js?v=102"></script>
 </body>
 </html>

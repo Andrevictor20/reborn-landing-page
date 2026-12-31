@@ -177,6 +177,11 @@
   --reb-ease-out: var(--reb-ease-ui);
   --reb-ease-spring: var(--reb-ease-motion);
   --reb-ease-expo: var(--reb-ease-motion);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
   --reb-dur-1: 140ms;             /* estado de controle e press */
   --reb-dur-2: 150ms;             /* hover, menu, cor */
   --reb-dur-3: 600ms;             /* reveal */

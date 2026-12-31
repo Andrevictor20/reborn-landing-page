@@ -1,22 +1,18 @@
 /* ---------- 5. Trajetória ---------- */
 .section-traj {
-  background: linear-gradient(
-    180deg var(--in-oklab),
-    transparent 0%,
-    color-mix(in oklab, var(--reb-chapter-warm) 84%, var(--reb-field)) 14%,
-    color-mix(in oklab, var(--reb-chapter-warm) 84%, var(--reb-field)) 86%,
-    transparent 100%
-  );
+  background: linear-gradient(180deg var(--in-oklab), transparent 0%, color-mix(in oklab, var(--reb-chapter-warm) 84%, var(--reb-field)) 14%, color-mix(in oklab, var(--reb-chapter-warm) 84%, var(--reb-field)) 86%, transparent 100%);
 }
 .traj-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--reb-grid-gap); align-items: start; }
 .timeline-wrap { grid-column: 1 / 8; position: relative; }
-.timeline-track { position: absolute; top: 0; bottom: 0; left: 8px; width: 2px; background: var(--reb-hairline); border-radius: var(--reb-radius-pill); }
+.timeline-track {
+  position: absolute; top: 0; bottom: 0; left: 8px; width: 2px;
+  background: var(--reb-hairline); border-radius: var(--reb-radius-pill);
+  transform: scaleY(var(--traj-track-scale, 1)); transform-origin: bottom;
+}
 .timeline-progress {
-  position: relative;
-  display: block; width: 100%; height: 100%;
+  position: relative; display: block; width: 100%; height: 100%;
   background: linear-gradient(180deg, var(--reb-material-amber) 0%, var(--reb-action) 100%);
-  transform-origin: top; transform: scaleY(var(--reb-timeline, 0));
-  transition: none;
+  transform-origin: top; transform: scaleY(var(--reb-timeline, 0)); transition: none;
 }
 .timeline-progress::after {
   content: "";
@@ -48,12 +44,14 @@
 }
 /* Foco contínuo conduzido pela linha de progresso: itens distantes recuam levemente e esmaecem */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .timeline-item.kinetic-enter.is-entered,
   .timeline-item {
-    opacity: calc(0.46 + var(--traj-focus, 0) * 0.54);
+    opacity: calc((0.46 + var(--traj-focus, 0) * 0.54) * var(--traj-head-clearance, 1));
     transform: translate3d(calc((1 - var(--traj-focus, 0)) * -10px), 0, 0);
   }
+  .timeline-item.kinetic-enter.is-entered.is-active,
   .timeline-item.is-active {
-    opacity: 1;
+    opacity: var(--traj-head-clearance, 1);
     transform: translate3d(0, 0, 0);
     background: linear-gradient(90deg var(--in-oklab), color-mix(in oklab, var(--reb-action) 12%, transparent) 0%, transparent 94%);
   }
@@ -494,5 +492,30 @@ html.motion-ready .traj-photo-stack[data-dir="prev"] .traj-slide:not(.is-active)
   .timeline-item.is-active { opacity: 1 !important; transform: none !important; }
   .traj-photo-img { translate: none !important; }
   .traj-stage-code.is-swapping { animation: none !important; }
+}
+
+/* Cabeçalho fixo na Trajetória (desktop): fixa no topo enquanto timeline e imagem rolam */
+@media (min-width: 1024px) {
+  #trajetoria .section-head { position: sticky; top: var(--reb-sticky-top); z-index: 2; }
+  #trajetoria .route-map { z-index: 3; top: calc(var(--reb-sticky-top) + 88px); margin-top: 0; }
+}
+
+/* No mobile, o título permanece visível enquanto a timeline passa por baixo. */
+@media (max-width: 1023px) {
+  #trajetoria .section-head {
+    position: sticky;
+    top: calc(var(--reb-header-h) + 8px);
+    z-index: 5;
+    margin-bottom: 0;
+    padding-block: 12px calc(var(--reb-section-head-y) + 12px);
+    background: color-mix(in oklab, var(--reb-chapter-warm) 84%, var(--reb-field));
+  }
+}
+
+/* Apaga cada marco ao chegar no corredor do título fixo, antes de alcançar a topbar. */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  #trajetoria .timeline-item {
+    opacity: var(--traj-exit-clearance, 1);
+  }
 }
 

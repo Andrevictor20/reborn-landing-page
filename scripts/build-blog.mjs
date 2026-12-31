@@ -848,7 +848,7 @@ function renderHomePreviewHtml(posts, lang = "pt") {
   const isSingle = secondary.length === 0;
 
   const featuredHtml = `
-    <article class="blog-lead-story magic-card" data-spotlight>
+    <article class="blog-lead-story magic-card" data-spotlight data-bento>
       <a class="blog-lead-link" href="${baseBlog}/${escapeHtml(featured.slug)}">
         <div class="blog-frame">
           <img ${sanityResponsiveAttrs(featured.coverImage.url, [480, 760, 1080], "(max-width: 1023px) 94vw, 56vw", 76)} alt="${escapeHtml(featured.coverImage.alt)}" width="1080" height="608"${coverStyleAttr(featured.coverImage)} loading="lazy" decoding="async">
@@ -876,7 +876,7 @@ function renderHomePreviewHtml(posts, lang = "pt") {
     .map((post, idx) => {
       const num = String(idx + 2).padStart(2, "0");
       return `
-        <article class="blog-index-item magic-card" data-spotlight>
+        <article class="blog-index-item magic-card" data-spotlight data-bento>
           <a class="blog-index-link" href="${baseBlog}/${escapeHtml(post.slug)}">
             <div class="blog-index-head">
               ${renderMetaLine(post, { indexLabel: num, lang })}

@@ -47,9 +47,139 @@ export function syncHeadlineWords(h2, nextH2) {
 
 export function splitHeadlineWords(scope = document) {
   if (isReducedMotion()) return;
-  scope.querySelectorAll('[data-reveal="head"] h2').forEach((h2) => {
+  scope.querySelectorAll('[data-reveal="head"] h2:not([data-split-text])').forEach((h2) => {
     if (h2.dataset.splitDone === "true") return;
     splitHeadlineElement(h2);
+  });
+}
+
+/* ---------- Split-Text mascarado (H1 hero + H2s-chave) ---------- */
+const MASKED_CHAR_LIMIT = 35;
+const MASKED_CHAR_STAGGER = "20ms";
+const MASKED_WORD_STAGGER = "40ms";
+
+function normalizeText(value) {
+  return (value || "").replace(/\s+/g, " ").trim();
+}
+
+function buildMaskUnit(text, ctx) {
+  const mask = document.createElement("span");
+  mask.className = "split-mask";
+  mask.setAttribute("aria-hidden", "true");
+  const unit = document.createElement("span");
+  unit.className = "split-unit";
+  unit.setAttribute("aria-hidden", "true");
+  unit.style.setProperty("--split-i", String(ctx.index++));
+  unit.textContent = text;
+  mask.appendChild(unit);
+  return mask;
+}
+
+function buildSplitTextFragment(text, ctx) {
+  const frag = document.createDocumentFragment();
+  if (ctx.mode === "chars") {
+    for (const part of text.split(/(\s+)/)) {
+      if (!part) continue;
+      if (/^\s+$/.test(part)) {
+        frag.appendChild(document.createTextNode(part));
+        continue;
+      }
+      const group = document.createElement("span");
+      group.className = "split-group";
+      for (const ch of [...part]) group.appendChild(buildMaskUnit(ch, ctx));
+      frag.appendChild(group);
+    }
+    return frag;
+  }
+  for (const part of text.split(/(\s+)/)) {
+    if (!part) continue;
+    if (/^\s+$/.test(part)) frag.appendChild(document.createTextNode(part));
+    else frag.appendChild(buildMaskUnit(part, ctx));
+  }
+  return frag;
+}
+
+function maskChildNodes(sourceEl, targetEl, ctx) {
+  for (const node of [...sourceEl.childNodes]) {
+    if (node.nodeType === 3) {
+      targetEl.appendChild(buildSplitTextFragment(node.nodeValue || "", ctx));
+    } else if (node.nodeType === 1) {
+      const tag = node.tagName;
+      if (tag === "BR") {
+        targetEl.appendChild(document.createElement("br"));
+        continue;
+      }
+      const clone = node.cloneNode(false);
+      maskChildNodes(node, clone, ctx);
+      targetEl.appendChild(clone);
+    }
+  }
+}
+
+export function splitMaskedElement(el, sourceEl = el) {
+  if (!el || !sourceEl) return;
+  const rawText = normalizeText(sourceEl.textContent);
+  if (!rawText) return;
+  const charCount = [...rawText].length;
+  const mode = charCount <= MASKED_CHAR_LIMIT ? "chars" : "words";
+  const ctx = { mode, index: 0 };
+  const builder = document.createElement("span");
+  maskChildNodes(sourceEl, builder, ctx);
+
+  el.setAttribute("aria-label", rawText);
+  el.dataset.splitSource = rawText;
+  el.dataset.splitMode = mode;
+  el.style.setProperty("--split-stagger", mode === "chars" ? MASKED_CHAR_STAGGER : MASKED_WORD_STAGGER);
+  el.replaceChildren(...builder.childNodes);
+  el.dataset.splitDone = "true";
+  el.classList.add("is-split-ready");
+}
+
+export function syncMaskedSplit(cur, next) {
+  if (!cur || !next) return;
+  splitMaskedElement(cur, next);
+}
+
+function revealMasked(el) {
+  if (el.classList.contains("is-split-in")) return;
+  el.classList.add("is-split-in");
+}
+
+let maskedObserver = null;
+
+function getMaskedObserver() {
+  if (!("IntersectionObserver" in window)) return null;
+  if (!maskedObserver) {
+    maskedObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+            revealMasked(entry.target);
+            maskedObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+    );
+  }
+  return maskedObserver;
+}
+
+export function initMaskedHeadlines(scope = document) {
+  if (isReducedMotion()) return;
+  const els = [...scope.querySelectorAll("[data-split-text]")];
+  if (!els.length) return;
+
+  const io = getMaskedObserver();
+  els.forEach((el) => {
+    if (el.dataset.splitDone === "true") return;
+    splitMaskedElement(el);
+    const isHero = el.tagName === "H1" || Boolean(el.closest(".hero"));
+    if (!io || isHero) {
+      window.requestAnimationFrame(() => revealMasked(el));
+      return;
+    }
+    io.observe(el);
   });
 }
 

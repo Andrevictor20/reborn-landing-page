@@ -168,11 +168,6 @@
 
   @media (min-width: 1024px) {
 
-    .team-arch-grid:hover .team-arch-cell:not(:hover):not(:focus-within) {
-      opacity: 0.42;
-      filter: grayscale(0.42);
-    }
-
     .team-arch-media {
       position: absolute;
       inset: 0;

@@ -3,13 +3,14 @@ import { isReducedMotion, isEn, root } from "../core/env.js";
 import Lenis from "../vendor/lenis.mjs";
 import { CHAPTER_PROFILES } from "../data/atmosphere-profiles.js";
 import { sampleAtmosphere } from "../core/atmosphere.js";
-import { scheduleHeadlineSplit } from "../core/headline-split.js";
+import { scheduleHeadlineSplit, initMaskedHeadlines } from "../core/headline-split.js";
 import { createOverlayScrollbar } from "../core/scrollbar.js";
 import { createAnchorScroller } from "../core/anchor-scroll.js";
 import { initTeamEditorial } from "./team-grid.js";
+import { initScrollMotion, wireLangRevealRefresh } from "./scroll-motion.js";
 
 export function initScrollChoreography() {
-  const cinemaReveals = [...document.querySelectorAll("[data-reveal]")];
+  const cinemaReveals = [...document.querySelectorAll("[data-reveal]:not([data-contact-reveal])")];
   const sectionBridges = [...document.querySelectorAll(".section-bridge")];
   const heroSection = document.getElementById("inicio");
   const numbersSection = document.getElementById("numeros");
@@ -20,6 +21,8 @@ export function initScrollChoreography() {
   const motionToggleBtns = [...document.querySelectorAll("[data-toggle-ambient-motion]")];
   initTeamEditorial();
 
+  initMaskedHeadlines();
+  const scrollMotion = initScrollMotion();
   scheduleHeadlineSplit({ footerWordmark });
 
   const pageScrollBar = document.getElementById("page-scroll-bar");
@@ -111,20 +114,22 @@ export function initScrollChoreography() {
   });
 
   // Reveals bidirecionais (sem unobserve): mantêm animações vivas ao subir e descer
+  const revealObs = { reveals: null, bridges: null };
+  const observeBidirectional = (nodes, cls, opts) => {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle(cls, entry.isIntersecting));
+    }, opts);
+    nodes.forEach((el) => obs.observe(el));
+    return obs;
+  };
   if (isReducedMotion() || !("IntersectionObserver" in window)) {
     cinemaReveals.forEach((el) => el.classList.add("is-revealed"));
     sectionBridges.forEach((el) => el.classList.add("is-in"));
   } else {
-    const observeBidirectional = (nodes, cls, opts) => {
-      if (!nodes.length) return;
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => entry.target.classList.toggle(cls, entry.isIntersecting));
-      }, opts);
-      nodes.forEach((el) => obs.observe(el));
-    };
-    observeBidirectional(cinemaReveals, "is-revealed", { rootMargin: "0px 0px -12% 0px", threshold: 0.04 });
-    observeBidirectional(sectionBridges, "is-in", { rootMargin: "-6% 0px -6% 0px", threshold: 0 });
+    revealObs.reveals = observeBidirectional(cinemaReveals, "is-revealed", { rootMargin: "0px 0px -12% 0px", threshold: 0.04 });
+    revealObs.bridges = observeBidirectional(sectionBridges, "is-in", { rootMargin: "-6% 0px -6% 0px", threshold: 0 });
   }
+  wireLangRevealRefresh(revealObs);
 
   // Pulso discreto ao concluir scroll programático até um capítulo
   const pulseTargetHeading = (target) => {
@@ -275,6 +280,7 @@ export function initScrollChoreography() {
       }
     }
     layout.chapters = measuredChapters;
+    scrollMotion.measure(sy);
     scrollbar.syncMetrics(vh, docHeight);
     lenis?.resize?.();
   };
@@ -390,6 +396,7 @@ export function initScrollChoreography() {
         }
       }
     }
+    scrollMotion.update(y, layout.vh);
   };
 
   const step = (now) => {

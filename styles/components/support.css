@@ -88,6 +88,17 @@ html[data-theme="light"] .section-support {
   color: var(--reb-ink);
   border-color: var(--reb-hairline-strong);
 }
+.support-manifesto {
+  margin: 0 0 clamp(24px, 4vh, 44px);
+  max-inline-size: 56ch;
+  font-family: var(--reb-font-text);
+  font-size: clamp(1.1875rem, 1.35vw + 0.55rem, 1.75rem);
+  font-weight: var(--reb-weight-medium);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--reb-ink);
+  text-wrap: pretty;
+}
 .support-grid {
   position: relative;
   display: grid;
