@@ -55,9 +55,17 @@ export function initProjects() {
     !isReducedMotion() && Boolean(projectsSection && stepsViewport && stepsTrack);
 
   const syncVideos = () => {
+    const nextKey = PROJECT_ORDER[PROJECT_ORDER.indexOf(activeKey) + 1];
     for (const [key, video] of videoByKey.entries()) {
-      if (sectionVisible && key === activeKey) playVideo(video);
-      else pauseVideo(video);
+      if (sectionVisible && key === activeKey) {
+        playVideo(video);
+      } else {
+        pauseVideo(video);
+        if (sectionVisible && key === nextKey && video.dataset.hydrated !== "true") {
+          video.preload = "metadata";
+          hydrateVideo(video);
+        }
+      }
     }
   };
 
@@ -206,7 +214,7 @@ export function initProjects() {
     if (trackSettled) {
       currentX = targetX;
     } else {
-      const alpha = 1 - Math.exp(-18 * dt);
+      const alpha = 1 - Math.exp(-14 * dt);
       currentX += diff * alpha;
     }
 
@@ -391,5 +399,34 @@ export function initProjects() {
   } else {
     sectionVisible = true;
     syncVideos();
+  }
+
+  // Reveal editorial one-shot dos containers de vídeo em Projetos
+  const revealStages = projectSteps
+    .map((step) => ({ step, stage: step.querySelector('.project-inline-stage[data-reveal="up"]') }))
+    .filter((item) => item.stage);
+  const revealStageItem = ({ step, stage }) => {
+    stage.classList.add("is-revealed");
+    step.classList.add("is-stage-revealed");
+  };
+  if (revealStages.length) {
+    if (isReducedMotion() || !("IntersectionObserver" in window)) {
+      revealStages.forEach(revealStageItem);
+    } else {
+      const stageMap = new Map(revealStages.map((item) => [item.stage, item]));
+      const stageObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const item = stageMap.get(entry.target);
+            if (!item) return;
+            revealStageItem(item);
+            stageObs.unobserve(entry.target);
+          });
+        },
+        { rootMargin: "0px 0px -10% 0px", threshold: 0.08 }
+      );
+      revealStages.forEach(({ stage }) => stageObs.observe(stage));
+    }
   }
 }

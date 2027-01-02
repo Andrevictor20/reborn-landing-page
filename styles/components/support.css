@@ -12,9 +12,9 @@
 
 /* ---------- 6. Apoio — Capítulo de Contraste Editorial (Bloco Arquiteto Esculpido) ---------- */
 .section-support {
-  --reb-field: #f4f0e8;
-  --reb-field-sunken: #e8e2d7;
-  --reb-surface: #fbf9f5;
+  --reb-field: #f5f4f1;
+  --reb-field-sunken: #eae8e4;
+  --reb-surface: #fbfaf8;
   --reb-ink: #141210;
   --reb-ink-2: #403a34;
   --reb-ink-3: #5d554d;
@@ -27,8 +27,8 @@
   z-index: 4;
   padding-block: clamp(64px, 9vh, 112px);
   background:
-    radial-gradient(ellipse 68% 42% at 50% 0%, rgba(255, 198, 128, 0.26) 0%, transparent 72%),
-    linear-gradient(180deg, #f8f5ef 0%, #f4f0e8 50%, #eae4d9 100%);
+    radial-gradient(ellipse 68% 42% at 50% 0%, rgba(196, 54, 16, 0.045) 0%, transparent 72%),
+    linear-gradient(180deg, #f8f7f5 0%, #f4f3f0 50%, #eceae6 100%);
   color: var(--reb-ink);
   border: 1px solid rgba(255, 255, 255, 0.35);
   box-shadow:
@@ -60,7 +60,7 @@ html[data-theme="light"] .section-support {
   --reb-material-amber: #f2a93b;
   --reb-gradient-brand: linear-gradient(90deg, #f2a93b 0%, #ff7a3c 100%);
   background:
-    radial-gradient(ellipse 68% 42% at 50% 0%, rgba(255, 122, 60, 0.16) 0%, transparent 72%),
+    radial-gradient(ellipse 68% 42% at 50% 0%, rgba(255, 122, 60, 0.07) 0%, transparent 72%),
     linear-gradient(180deg, #1b1815 0%, #141210 100%);
   border-color: rgba(255, 255, 255, 0.12);
   box-shadow:

@@ -3,7 +3,25 @@
    Disciplina tipográfica de 3 famílias: Archivo (display, eixos wdth/wght) + Instrument Sans (texto e tabular-nums) + Spline Sans Mono (telemetria e código).
    Licenças em assets/fonts/OFL-*.txt. Fallbacks com métricas medidas para evitar CLS. */
 
-/* ---------- Archivo: display ---------- */
+/* ---------- Clash Display: display editorial ---------- */
+@font-face {
+  font-family: "Clash Display";
+  src: url("../../assets/fonts/clash-display-variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Satoshi: texto e UI ---------- */
+@font-face {
+  font-family: "Satoshi";
+  src: url("../../assets/fonts/satoshi-variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Archivo: display (fallback/legado) ---------- */
 @font-face {
   font-family: "Archivo";
   src: url("../../assets/fonts/archivo-latin.woff2") format("woff2");

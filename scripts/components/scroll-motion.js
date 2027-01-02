@@ -237,7 +237,9 @@ export function initScrollMotion() {
       if (!stacksOn) {
         if (state.active) {
           state.active = false;
+          state.lastP = "0";
           held.classList.remove("is-stack-held");
+          held.style.setProperty("--stack-progress", "0");
         }
         continue;
       }

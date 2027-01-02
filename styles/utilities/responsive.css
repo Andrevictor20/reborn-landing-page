@@ -90,7 +90,7 @@
 
 /* ---------- Tablet & Mobile (<1024px) — Padrões nativos de alto padrão ---------- */
 @media (max-width: 1023px) {
-  #trajetoria { padding-top: calc(var(--reb-header-h) + 24px); }
+  #trajetoria { padding-top: calc(var(--reb-header-h) + 24px); padding-bottom: clamp(140px, 24svh, 220px); }
   .section-head-split { grid-template-columns: 1fr; gap: var(--reb-space-3); }
   .section-head-main, .section-head-split .section-lead { grid-column: 1 / -1; justify-self: start; }
 

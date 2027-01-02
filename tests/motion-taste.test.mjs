@@ -123,7 +123,7 @@ test("Reveals contidos e Trajetória despinada", () => {
   for (const file of ["index.html", "en/index.html"]) {
     const html = read(file);
     assert.equal((html.match(/class="timeline-item/g) || []).length, 12, `${file} deve manter os 12 itens da Trajetória`);
-    assert.equal((html.match(/data-reveal=/g) || []).length, 10, `${file} deve manter reveals apenas nas seções-chave`);
+    assert.equal((html.match(/data-reveal=/g) || []).length, 13, `${file} deve manter reveals apenas nas seções-chave e nos 3 containers de vídeo`);
     assert.match(html, /class="stats-strip"[^>]*data-reveal="up"/);
     assert.match(html, /class="blog-editorial-split"[^>]*data-reveal="up"/);
     assert.equal(
@@ -460,6 +460,8 @@ test("Layout mobile: footer em duas colunas, canais compactos e Trajetória cont
   assert.match(timelineJs, /const itemBottomInView = itemTopInView \+ item\.height/);
   assert.match(timelineJs, /\(itemBottomInView - fadeEnd\) \/ \(fadeStart - fadeEnd\)/);
   assert.match(timelineJs, /item\.el\.style\.setProperty\("--traj-exit-clearance", exitClearanceStr\)/);
-  assert.match(responsive, /#trajetoria\s*\{\s*padding-top: calc\(var\(--reb-header-h\) \+ 24px\)/);
+  assert.match(responsive, /#trajetoria\s*\{\s*padding-top: calc\(var\(--reb-header-h\) \+ 24px\);\s*padding-bottom: clamp\(140px, 24svh, 220px\)/);
   assert.match(contact, /\.join-section\s*\{\s*padding-top: calc\(var\(--reb-header-h\) \+ 24px\)/);
+  const bridges = read("styles/utilities/bridges.css");
+  assert.match(bridges, /top:\s*min\(0px,\s*calc\(100svh - var\(--stack-h, 100svh\)\)\)/);
 });

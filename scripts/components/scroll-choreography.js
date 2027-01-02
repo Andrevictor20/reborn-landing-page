@@ -10,7 +10,7 @@ import { initTeamEditorial } from "./team-grid.js";
 import { initScrollMotion, wireLangRevealRefresh } from "./scroll-motion.js";
 
 export function initScrollChoreography() {
-  const cinemaReveals = [...document.querySelectorAll("[data-reveal]:not([data-contact-reveal])")];
+  const cinemaReveals = [...document.querySelectorAll("[data-reveal]:not([data-contact-reveal]):not(.project-inline-stage)")];
   const sectionBridges = [...document.querySelectorAll(".section-bridge")];
   const heroSection = document.getElementById("inicio");
   const numbersSection = document.getElementById("numeros");
@@ -80,8 +80,8 @@ export function initScrollChoreography() {
   if (useDesktopLenis) {
     try {
       lenis = new Lenis({
-        lerp: 0.08,
-        wheelMultiplier: 0.92,
+        lerp: 0.068,
+        wheelMultiplier: 0.88,
         smoothWheel: true,
         syncTouch: false,
         anchors: false,

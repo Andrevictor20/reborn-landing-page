@@ -283,6 +283,50 @@
 .project-step.is-active .project-inline-stage {
   border-color: color-mix(in oklab, var(--reb-action) 38%, var(--reb-hairline));
 }
+/* Aparição editorial one-shot dos containers de vídeo em Projetos (compositor-only, sem :has) */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready .project-step:not(.is-stage-revealed) {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.95);
+    pointer-events: none;
+  }
+  html.motion-ready .project-step.is-stage-revealed {
+    transition:
+      opacity 760ms var(--reb-ease-motion),
+      transform 860ms var(--reb-ease-motion),
+      border-color var(--reb-dur-2) var(--reb-ease);
+  }
+  html.motion-ready .project-inline-stage[data-reveal="up"] {
+    opacity: 0;
+    clip-path: inset(0 0 12% 0 round var(--reb-radius-sm));
+    transform: translate3d(0, 32px, 0) scale(0.95);
+    transition:
+      opacity 820ms var(--reb-ease-motion) calc(var(--stagger-i, 0) * 120ms),
+      transform 920ms var(--reb-ease-motion) calc(var(--stagger-i, 0) * 120ms),
+      clip-path 920ms var(--reb-ease-motion) calc(var(--stagger-i, 0) * 120ms);
+  }
+  html.motion-ready .project-inline-stage[data-reveal="up"].is-revealed {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0 round var(--reb-radius-sm));
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+html.ambient-paused .project-step:not(.is-stage-revealed),
+html.ambient-paused .project-inline-stage[data-reveal="up"] {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  pointer-events: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-step:not(.is-stage-revealed),
+  .project-inline-stage[data-reveal="up"] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    pointer-events: auto !important;
+  }
+}
 /* Pill discreta de conquista/ano (estilo GSAP Showcase) */
 .project-media-badge {
   position: absolute;
